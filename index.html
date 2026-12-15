@@ -1,251 +1,373 @@
-<!doctype html>
-<html lang="es" data-type="place" data-page-mode="short" data-radius="soft" data-buttons="solid" data-motion>
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Covefar: quads, buggys, motos y remolques en Teruel</title>
+<meta name="claude:search" content="Web de Covefar, tienda de Teruel que vende quads, buggys y motos de Polaris y CFMOTO y remolques. Empieza con una animación en blanco y negro ligada al scroll en la que un buggy, un quad y una moto pasan y acaban subidos a un remolque. Después se elige catálogo entre CFMOTO, Polaris y Remolques, con listas de modelos y precios, y los datos de la tienda.">
 <meta name="description" content="Quads y buggys Polaris y CFMOTO, motos CFMOTO y remolques, con sus precios, en la tienda de Covefar de la carretera de Alcañiz de Teruel.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Covefar: quads, buggys, motos y remolques en Teruel">
-<meta property="og:description" content="Polaris y CFMOTO en la carretera de Alcañiz 65 de Teruel. Quads desde 7.490 €.">
-<meta property="og:image" content="share.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dedad3">
-<!-- <link rel="canonical" href="https://[dominio de Covefar]/"> -->
-<meta name="site-kind" content="other">
-<meta name="page-type" content="place">
-<meta name="page-kind" content="place">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
 <style>
 :root {
-  --p-bg: #dedad3; --p-surface: #d3cec6; --p-ink: #0a0a0a; --p-muted: #55514c;
-  --p-accent: #1c5868; --p-accent-ink: #ffffff; --p-action: #1c5868; --p-action-ink: #ffffff;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #151515; --p-inv-ink: #dedad3; --p-inv-muted: #84827e;
-  --p-inv-accent: #1c5868; --p-inv-accent-ink: #ffffff; --p-inv-action: #1c5868; --p-inv-action-ink: #ffffff;
-  --font-display: "Instrument Sans", system-ui, sans-serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
+  --bg: #ffffff; --ink: #0a0a0a; --muted: #5c5c5c; --line: #e3e3e3; --surface: #f3f3f1;
+  --accent: #1c5868; --accent-ink: #ffffff;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --gut: 20px; --bar: 72px;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-</style>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
-<!-- page CSS: the short page's tablet rule (sections.md, The short page) and the visit block's gap -->
-<style>
-  .offer .visit { margin-top: var(--s-7); }
-  .visit__address > a { display: inline-flex; align-items: center; min-height: 44px; }
-  @media (min-width: 1024px) { #gama .rows > li { padding-block: var(--s-5); } #gama .rows > li:first-child { padding-top: 0; } }
-  @media (max-width: 639px) { .offer .rows > li { padding-block: var(--s-2); } .offer .rows > li:first-child { padding-top: 0; } .offer .grid { row-gap: var(--s-5); } .offer .visit { margin-top: var(--s-5); } .offer .visit__cols { row-gap: var(--s-4); } .offer .section-head--split { margin-bottom: var(--s-5); } }
-  @media (min-width: 640px) and (max-width: 1023px) {
-    .offer .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .offer .grid > .span-4 { grid-column: auto; }
-    .offer .visit__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--font); padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px)); }
+a { color: inherit; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+.wrap { width: min(100% - 2 * var(--gut), 1120px); margin-inline: auto; }
+.label { font-size: 13px; font-weight: 500; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* header */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.top nav { display: none; gap: 28px; }
+.top nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding-block: 12px; }
+.top__tel { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 10px; font: 500 16px/1 var(--font); text-decoration: none; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); transition: transform 160ms var(--ease-out); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:active { transform: scale(0.97); }
+
+/* intro: a tall section, its stage pinned while the finger scrolls */
+.intro { height: 420svh; position: relative; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; padding-top: 56px; padding-bottom: calc(var(--bar) + 40px); }
+.stage__head { padding-top: 28px; }
+.stage__head h1 { font-size: clamp(30px, 8.6vw, 60px); line-height: 1.05; font-weight: 400; letter-spacing: -0.03em; max-width: 14ch; }
+.stage__head p { margin-top: 12px; font-size: 17px; color: var(--muted); max-width: 34ch; }
+.lane { position: relative; min-height: 0; }
+.ground { position: absolute; left: 0; right: 0; bottom: 22%; height: 2px; background: var(--ink); }
+.veh { position: absolute; left: 50%; bottom: calc(22% + 2px); width: min(74vw, 420px); margin-left: calc(min(74vw, 420px) / -2); will-change: transform; transform: translate3d(-120vw, 0, 0); }
+.veh svg, .trailer > svg, .mini svg { display: block; width: 100%; height: auto; fill: var(--ink); }
+.trailer { position: absolute; left: 50%; bottom: calc(22% + 2px); width: min(88vw, 560px); margin-left: calc(min(88vw, 560px) / -2); will-change: transform; transform: translate3d(120vw, 0, 0); }
+.mini { position: absolute; bottom: 50%; width: 24%; will-change: transform; transform: translate3d(-120vw, 0, 0); }
+.mini--1 { left: 58%; } .mini--2 { left: 33.5%; } .mini--3 { left: 10%; width: 22%; }
+.caps { position: relative; height: 96px; }
+.cap { position: absolute; inset: 0; opacity: 0; display: flex; flex-direction: column; gap: 2px; will-change: opacity; }
+.cap b { font-size: clamp(26px, 7vw, 44px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; }
+.cap span { color: var(--muted); }
+.hint { position: absolute; left: 0; right: 0; bottom: calc(var(--bar) + 12px); text-align: center; font-size: 13px; font-weight: 500; color: var(--muted); transition: opacity 200ms ease; }
+.hint.is-off { opacity: 0; }
+
+/* sections */
+.section { padding-block: 72px; scroll-margin-top: 56px; }
+.section > .wrap > h2 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; }
+.section > .wrap > h2 + p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
+
+/* chooser */
+.picks { display: grid; gap: 12px; margin-top: 28px; }
+.pick { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 8px 16px; padding: 20px; background: var(--surface); border-radius: 16px; text-decoration: none; min-height: 148px; transition: transform 160ms var(--ease-out); }
+.pick:active { transform: scale(0.98); }
+.pick__art { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 14px; height: 52px; }
+.pick__art svg { height: 100%; width: auto; fill: var(--ink); }
+.pick__name { font-size: 30px; line-height: 1.1; letter-spacing: -0.02em; }
+.pick__line { grid-column: 1; color: var(--muted); font-size: 15px; }
+.pick__go { grid-column: 2; grid-row: 2 / 4; align-self: end; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.pick__go svg { width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* catalogue */
+.groups { display: grid; gap: 36px; margin-top: 32px; }
+.group h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
+.rows > li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 13px; border-bottom: 1px solid var(--line); }
+.rows b { font-weight: 500; }
+.rows span { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* visit */
+.visit { display: grid; gap: 32px; margin-top: 32px; }
+.visit address, .visit .big { font-style: normal; font-size: 20px; line-height: 30px; }
+.visit .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 4px; }
+.hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 8px 0 0; }
+.hours dt { color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 14px; color: var(--muted); }
+footer .wrap { display: grid; gap: 8px; }
+
+/* the phone's action bar */
+.bar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+
+@media (hover: hover) and (pointer: fine) {
+  .pick:hover { transform: translateY(-2px); }
+  .top nav a:hover, .visit .link:hover { text-decoration: underline; text-underline-offset: 6px; }
+}
+@media (min-width: 760px) {
+  :root { --gut: 40px; --bar: 0px; }
+  .top { height: 64px; } .top nav { display: flex; }
+  .bar { display: none; }
+  .stage { padding-top: 64px; }
+  .stage__head { padding-top: 48px; }
+  .veh { width: min(38vw, 460px); margin-left: calc(min(38vw, 460px) / -2); }
+  .trailer { width: min(60vw, 720px); margin-left: calc(min(60vw, 720px) / -2); }
+  .section { padding-block: 112px; scroll-margin-top: 64px; }
+  .picks { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .pick { min-height: 300px; padding: 28px; align-content: space-between; }
+  .pick__art { height: 72px; }
+  .groups { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .visit { grid-template-columns: repeat(3, 1fr); }
+}
+/* reduced motion: no pinned scroll; the last frame stands still */
+@media (prefers-reduced-motion: reduce) {
+  .intro { height: auto; }
+  .stage { position: relative; }
+  .btn, .pick { transition: none; }
+  .hint { display: none; }
+}
 </style>
 </head>
 <body>
-<!-- type: place (un concesionario con tienda: la puerta decide)
-     deal: hero statement sobre .ground-brand (sin fotografías), nav nav-split sin panel, close close-word sin el nombre,
-           footer footer-columns, rhythm space, buttons solid, mark leaf, paleta putty-black-teal, tipo instrument-sans
-     no usado (página corta): composición de la oferta (pair), del lugar (wall), momento tipográfico (name), habitaciones (row)
-     moments: word-highlight en #tienda
-     alcance ampliado: Polaris y CFMOTO (quads, buggys), motos CFMOTO y remolques
-     FOTOS PENDIENTES DEL CLIENTE: fachada de Covefar (hero), quads y buggys CFMOTO (gama), logo de Covefar (nav) -->
 
-<header class="nav nav--split">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Saltar al contenido</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Covefar</a>
-    <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#quads">Quads</a></div>
-      <div class="nav__item"><a class="nav__link" href="#buggys">Buggys</a></div>
-      <div class="nav__item"><a class="nav__link" href="#motos">Motos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#remolques">Remolques</a></div>
-      <div class="nav__item"><a class="nav__link" href="#visit">Tienda</a></div>
+<!-- the silhouettes: generic stand-ins drawn in code; the client's own cut-out photographs replace them -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="v-buggy" viewBox="0 0 220 100">
+    <path d="M26 68 28 46 62 42 76 56h56l10-14 34 2 28 10 4 14z"/>
+    <path d="M142 44 120 12 72 10 58 44M72 10 38 44M120 12 100 44" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:6"/>
+    <path d="M90 56 84 28l10-2 10 30z"/>
+    <path d="M128 46 118 34" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:5"/>
+    <circle cx="50" cy="74" r="24"/><circle cx="50" cy="74" r="9" fill="#fff"/>
+    <circle cx="174" cy="74" r="24"/><circle cx="174" cy="74" r="9" fill="#fff"/>
+  </symbol>
+  <symbol id="v-quad" viewBox="0 0 220 100">
+    <path d="M20 54Q22 40 48 40l22 2 4-6 38-2 10-6 18 2 10 12 26-2q24 2 28 16l-8 4-44 2-18 8H86L72 60H20z"/>
+    <path d="M18 34h50M150 32h48M142 30 132 10l-14 2" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:5"/>
+    <circle cx="48" cy="72" r="25"/><circle cx="48" cy="72" r="9" fill="#fff"/>
+    <circle cx="172" cy="72" r="25"/><circle cx="172" cy="72" r="9" fill="#fff"/>
+  </symbol>
+  <symbol id="v-moto" viewBox="0 0 220 100">
+    <path d="M48 42 100 40l12-8 28-2 14 14-14 20-42 6-14-14-36-6z"/>
+    <path d="M150 30 166 20l4 10 16 10-26 2z"/>
+    <path d="M150 26 178 72M150 26 138 16M98 60 42 72M28 42 56 38M62 54 92 62" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:6"/>
+    <circle cx="42" cy="72" r="23" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:8"/><circle cx="42" cy="72" r="5"/>
+    <circle cx="178" cy="72" r="23" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:8"/><circle cx="178" cy="72" r="5"/>
+  </symbol>
+  <symbol id="v-trailer" viewBox="0 0 300 80">
+    <path d="M0 74 26 40h236v10h36v6h-40l-6 6H22L8 78z"/>
+    <path d="M258 18h6v24h-6zM26 34h6v8h-6z"/>
+    <circle cx="128" cy="62" r="16"/><circle cx="128" cy="62" r="6" fill="#fff"/>
+    <circle cx="166" cy="62" r="16"/><circle cx="166" cy="62" r="6" fill="#fff"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">Covefar</a>
+    <nav aria-label="Principal">
+      <a href="#cfmoto">CFMOTO</a><a href="#polaris">Polaris</a><a href="#remolques">Remolques</a><a href="#tienda">Tienda</a>
     </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#visit">Cómo llegar</a>
-    </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <a class="top__tel" href="tel:+34978221367">978 22 13 67</a>
   </div>
 </header>
 
 <main id="top">
-  <section class="hero hero--statement ground-brand" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div>
+  <section class="intro" id="intro" aria-labelledby="hero-h">
+    <div class="stage">
+      <div class="wrap stage__head">
         <h1 id="hero-h">Quads, buggys, motos y remolques en Teruel</h1>
-        <p class="hero__lead">Polaris y CFMOTO en la tienda de Covefar de la carretera de Alcañiz. Quads desde 7.490 € y motos desde 2.995 €. Abrimos de lunes a sábado.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#visit">Cómo llegar</a></div>
+        <p>Polaris y CFMOTO en la tienda de Covefar, en la carretera de Alcañiz.</p>
       </div>
-      <dl class="hero__facts">
-        <div><dt>Tienda</dt><dd>Ctra. Alcañiz 65, Teruel</dd></div>
-        <div><dt>Teléfono</dt><dd>978 22 13 67</dd></div>
-        <div><dt>Marcas</dt><dd>Polaris y CFMOTO</dd></div>
-        <div><dt>En Teruel</dt><dd>Desde febrero de 2006</dd></div>
-      </dl>
-    </div></div>
-  </section>
-
-  <section class="section statement" id="tienda" data-moment="word-highlight" aria-label="La tienda">
-    <div class="wrap">
-      <p class="t-label">La tienda</p>
-      <p class="mo-wh__text">Estamos en Teruel desde febrero de 2006. Ven a la carretera de Alcañiz, cuéntanos para qué quieres el quad, el buggy, la moto o el remolque, y te preparamos <strong>el presupuesto</strong> del modelo que encaja.</p>
+      <div class="lane" aria-hidden="true">
+        <div class="ground"></div>
+        <div class="veh" data-veh="0"><svg viewBox="0 0 220 100"><use href="#v-buggy"/></svg></div>
+        <div class="veh" data-veh="1"><svg viewBox="0 0 220 100"><use href="#v-quad"/></svg></div>
+        <div class="veh" data-veh="2"><svg viewBox="0 0 220 100"><use href="#v-moto"/></svg></div>
+        <div class="trailer" data-trailer>
+          <svg viewBox="0 0 300 80"><use href="#v-trailer"/></svg>
+          <div class="mini mini--1" data-mini="0"><svg viewBox="0 0 220 100"><use href="#v-buggy"/></svg></div>
+          <div class="mini mini--2" data-mini="1"><svg viewBox="0 0 220 100"><use href="#v-quad"/></svg></div>
+          <div class="mini mini--3" data-mini="2"><svg viewBox="0 0 220 100"><use href="#v-moto"/></svg></div>
+        </div>
+      </div>
+      <div class="wrap caps" aria-hidden="true">
+        <div class="cap" data-cap="0"><b>Buggys Polaris</b><span>RZR para el monte, Ranger para el trabajo.</span></div>
+        <div class="cap" data-cap="1"><b>Quads</b><span>Polaris Sportsman y CFMOTO CFORCE.</span></div>
+        <div class="cap" data-cap="2"><b>Motos CFMOTO</b><span>Trail y carretera, desde 2.995 €.</span></div>
+        <div class="cap" data-cap="3"><b>Y el remolque para llevarlos</b><span>Elige catálogo aquí debajo.</span></div>
+      </div>
+      <p class="hint" data-hint aria-hidden="true">Desliza</p>
     </div>
   </section>
 
-  <section class="section offer" id="gama" style="--h: 1; --hm: 2" aria-labelledby="gama-h">
+  <section class="section" id="elige" aria-labelledby="elige-h">
     <div class="wrap">
-      <div class="section-head--split">
-        <div><h2 id="gama-h">Quads y buggys con precios</h2><p>Polaris y CFMOTO. Precios desde, con IVA, sin matriculación.</p></div>
-      </div>
-      <div class="grid grid--top">
-        <div class="span-4" id="quads">
-          <p class="t-label">Quads</p>
-          <ul class="rows">
-            <li><span class="rows__name">Polaris Sportsman 600</span><span class="rows__value">7.490 €</span></li>
-            <li><span class="rows__name">CFMOTO C4</span><span class="rows__value">7.495 €</span></li>
-            <li><span class="rows__name">Polaris Sportsman 600 EPS</span><span class="rows__value">8.490 €</span></li>
-            <li><span class="rows__name">CFMOTO CFORCE 625</span><span class="rows__value">8.894 €</span></li>
-            <li><span class="rows__name">CFMOTO CFORCE 850 Touring</span><span class="rows__value">12.896 €</span></li>
-            <li><span class="rows__name">Polaris Sportsman XP 1000 2UP</span><span class="rows__value">19.999 €</span></li>
-          </ul>
-        </div>
-        <div class="span-4" id="buggys">
-          <p class="t-label">Buggys deportivos</p>
-          <ul class="rows">
-            <li><span class="rows__name">CFMOTO ZFORCE 950</span><span class="rows__value">16.995 €</span></li>
-            <li><span class="rows__name">CFMOTO Z10 Basic</span><span class="rows__value">24.495 €</span></li>
-            <li><span class="rows__name">Polaris RZR XP 1000 Sport</span><span class="rows__value">24.990 €</span></li>
-            <li><span class="rows__name">CFMOTO Z10 Turbo</span><span class="rows__value">27.495 €</span></li>
-            <li><span class="rows__name">Polaris RZR XP 4 1000</span><span class="rows__value">27.690 €</span></li>
-            <li><span class="rows__name">Polaris RZR Pro XP</span><span class="rows__value">39.290 €</span></li>
-          </ul>
-        </div>
-        <div class="span-4" id="trabajo">
-          <p class="t-label">Buggys de trabajo</p>
-          <ul class="rows">
-            <li><span class="rows__name">CFMOTO UFORCE 600</span><span class="rows__value">11.995 €</span></li>
-            <li><span class="rows__name">Polaris Ranger 500</span><span class="rows__value">12.990 €</span></li>
-            <li><span class="rows__name">CFMOTO UFORCE 1000 XL</span><span class="rows__value">18.495 €</span></li>
-            <li><span class="rows__name">CFMOTO U10 Pro</span><span class="rows__value">19.995 €</span></li>
-            <li><span class="rows__name">Polaris Ranger 1000 EPS</span><span class="rows__value">20.990 €</span></li>
-            <li><span class="rows__name">Polaris Ranger Crew 1000</span><span class="rows__value">24.999 €</span></li>
-          </ul>
-        </div>
+      <h2 id="elige-h">Elige catálogo</h2>
+      <div class="picks">
+        <a class="pick" href="#cfmoto">
+          <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 220 100"><use href="#v-quad"/></svg><svg viewBox="0 0 220 100"><use href="#v-moto"/></svg></span>
+          <span class="pick__name">CFMOTO</span>
+          <span class="pick__line">Quads, buggys y motos. Desde 2.995 €.</span>
+          <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+        <a class="pick" href="#polaris">
+          <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 220 100"><use href="#v-buggy"/></svg></span>
+          <span class="pick__name">Polaris</span>
+          <span class="pick__line">Quads Sportsman y buggys RZR y Ranger.</span>
+          <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
+        <a class="pick" href="#remolques">
+          <span class="pick__art" aria-hidden="true"><svg viewBox="0 0 300 80"><use href="#v-trailer"/></svg></span>
+          <span class="pick__name">Remolques</span>
+          <span class="pick__line">Para caballos, ganado, carga, motos y perros.</span>
+          <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section offer" id="motos-remolques" style="--h: 1; --hm: 2" aria-labelledby="motos-h">
+  <section class="section" id="cfmoto" aria-labelledby="cfmoto-h">
     <div class="wrap">
-      <div class="section-head--split">
-        <div><h2 id="motos-h">Motos CFMOTO y remolques</h2><p>También montamos enganches, portabicicletas y portaesquís.</p></div>
+      <h2 id="cfmoto-h">Catálogo CFMOTO</h2>
+      <p>Precios desde, con IVA y transporte a la península, sin matriculación.</p>
+      <div class="groups">
+        <div class="group"><h3>Quads</h3><ul class="rows">
+          <li><b>C4</b><span>7.495 €</span></li><li><b>C5</b><span>8.395 €</span></li><li><b>CFORCE 625</b><span>8.894 €</span></li>
+          <li><b>CFORCE 850 Touring</b><span>12.896 €</span></li><li><b>CFORCE 1000 Touring</b><span>14.653 €</span></li><li><b>CFORCE 1000 Overland</b><span>16.038 €</span></li>
+        </ul></div>
+        <div class="group"><h3>Buggys</h3><ul class="rows">
+          <li><b>UFORCE 600</b><span>11.995 €</span></li><li><b>ZFORCE 950</b><span>16.995 €</span></li><li><b>UFORCE 1000 XL</b><span>18.495 €</span></li>
+          <li><b>U10 Pro</b><span>19.995 €</span></li><li><b>Z10 Basic</b><span>24.495 €</span></li><li><b>Z10 Turbo</b><span>27.495 €</span></li>
+        </ul></div>
+        <div class="group"><h3>Motos</h3><ul class="rows">
+          <li><b>125NK</b><span>2.995 €</span></li><li><b>250 Dual</b><span>2.995 €</span></li><li><b>450MT</b><span>5.995 €</span></li>
+          <li><b>700MT</b><span>6.195 €</span></li><li><b>675NK</b><span>6.495 €</span></li><li><b>800NK</b><span>7.495 €</span></li>
+        </ul></div>
       </div>
-      <div class="grid grid--top">
-        <div class="span-4" id="motos">
-          <p class="t-label">Motos trail</p>
-          <ul class="rows">
-            <li><span class="rows__name">CFMOTO 250 Dual</span><span class="rows__value">2.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 450MT</span><span class="rows__value">5.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 700MT</span><span class="rows__value">6.195 €</span></li>
-            <li><span class="rows__name">CFMOTO 800MT-X</span><span class="rows__value">7.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 1000MT-X</span><span class="rows__value">9.990 €</span></li>
-          </ul>
-        </div>
-        <div class="span-4" id="carretera">
-          <p class="t-label">Motos de carretera</p>
-          <ul class="rows">
-            <li><span class="rows__name">CFMOTO 125NK</span><span class="rows__value">2.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 450CL-C Bobber</span><span class="rows__value">6.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 675NK</span><span class="rows__value">6.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 675SR-R</span><span class="rows__value">7.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 800NK</span><span class="rows__value">7.495 €</span></li>
-          </ul>
-        </div>
-        <div class="span-4" id="remolques">
-          <p class="t-label">Remolques</p>
-          <ul class="rows">
-            <li><span class="rows__name">Para caballos</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Ganaderos</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">De carga y plataformas</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Para motos y quads</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Para perros</span><span class="rows__value">A consultar</span></li>
-          </ul>
-        </div>
-      </div>
+    </div>
+  </section>
 
-      <div class="visit visit--cols" id="visit" data-place="visit">
-        <div class="visit__cols">
-          <div class="visit__col stack-4">
-            <p class="t-label">Dirección</p>
-            <address class="visit__address">Ctra. Alcañiz 65<br>44003 Teruel</address>
-            <a class="link" href="https://www.openstreetmap.org/search?query=Carretera%20de%20Alca%C3%B1iz%2065%20Teruel">Abrir el mapa</a>
-          </div>
-          <div class="visit__col">
-            <p class="t-label">Horario</p>
-            <dl class="hours" data-tz="Europe/Madrid">
-              <dt data-days="mon-fri">Lunes a viernes</dt><dd>9:00 a 14:00 y 16:00 a 19:00</dd>
-              <dt data-days="sat">Sábado</dt><dd>10:00 a 14:00</dd>
-              <dt data-days="sun">Domingo</dt><dd>Cerrado</dd>
-            </dl>
-          </div>
-          <div class="visit__col stack-4">
-            <p class="t-label">Teléfono</p>
-            <p class="visit__address"><a href="tel:+34978221367">978 22 13 67</a></p>
-            <a class="link" href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a>
-          </div>
+  <section class="section" id="polaris" aria-labelledby="polaris-h">
+    <div class="wrap">
+      <h2 id="polaris-h">Catálogo Polaris</h2>
+      <p>Covefar es distribuidor oficial de Polaris. Precios desde, con IVA, sin matriculación.</p>
+      <div class="groups">
+        <div class="group"><h3>Quads Sportsman</h3><ul class="rows">
+          <li><b>Sportsman 110</b><span>4.290 €</span></li><li><b>Sportsman 600</b><span>7.490 €</span></li><li><b>Sportsman 600 EPS</b><span>8.490 €</span></li>
+          <li><b>Sportsman 600 EPS 2UP</b><span>9.090 €</span></li><li><b>Sportsman Touring 600</b><span>14.690 €</span></li><li><b>Sportsman XP 1000 2UP</b><span>19.999 €</span></li>
+        </ul></div>
+        <div class="group"><h3>Buggys deportivos RZR</h3><ul class="rows">
+          <li><b>RZR 200 EFI</b><span>6.890 €</span></li><li><b>RZR XP 1000 Sport</b><span>24.990 €</span></li><li><b>RZR XP 4 1000</b><span>27.690 €</span></li>
+          <li><b>RZR Pro XP</b><span>39.290 €</span></li><li><b>RZR Pro XP 4</b><span>42.290 €</span></li><li><b>RZR Pro R</b><span>50.990 €</span></li>
+        </ul></div>
+        <div class="group"><h3>Buggys de trabajo Ranger</h3><ul class="rows">
+          <li><b>Ranger 500</b><span>12.990 €</span></li><li><b>Ranger 600</b><span>15.990 €</span></li><li><b>Ranger 1000 EPS</b><span>20.990 €</span></li>
+          <li><b>Ranger Crew 1000</b><span>24.999 €</span></li><li><b>Ranger XP 1000 Premium</b><span>26.990 €</span></li><li><b>Ranger Diesel</b><span>27.490 €</span></li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="remolques" aria-labelledby="remolques-h">
+    <div class="wrap">
+      <h2 id="remolques-h">Remolques y enganches</h2>
+      <p>Pide el precio en la tienda o por teléfono.</p>
+      <div class="groups">
+        <div class="group"><h3>Para animales</h3><ul class="rows"><li><b>Remolques para caballos</b></li><li><b>Remolques ganaderos</b></li><li><b>Remolques para perros</b></li></ul></div>
+        <div class="group"><h3>Para carga</h3><ul class="rows"><li><b>Remolques de carga</b></li><li><b>Plataformas</b></li><li><b>Remolques para motos y quads</b></li></ul></div>
+        <div class="group"><h3>Para el coche</h3><ul class="rows"><li><b>Enganches</b></li><li><b>Portabicicletas</b></li><li><b>Portaesquís</b></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tienda" aria-labelledby="tienda-h">
+    <div class="wrap">
+      <h2 id="tienda-h">La tienda, en Teruel desde 2006</h2>
+      <p>Ven a la carretera de Alcañiz, cuéntanos para qué quieres el quad, el buggy, la moto o el remolque, y te preparamos el presupuesto del modelo que encaja.</p>
+      <div class="visit">
+        <div>
+          <p class="label">Dirección</p>
+          <address>Ctra. Alcañiz 65<br>44003 Teruel</address>
+          <a class="link" href="https://www.openstreetmap.org/search?query=Carretera%20de%20Alca%C3%B1iz%2065%20Teruel">Abrir el mapa</a>
+        </div>
+        <div>
+          <p class="label">Horario</p>
+          <dl class="hours"><dt>Lunes a viernes</dt><dd>9:00 a 14:00 y 16:00 a 19:00</dd><dt>Sábado</dt><dd>10:00 a 14:00</dd><dt>Domingo</dt><dd>Cerrado</dd></dl>
+        </div>
+        <div>
+          <p class="label">Teléfono y correo</p>
+          <p class="big"><a href="tel:+34978221367">978 22 13 67</a></p>
+          <a class="link" href="mailto:contacta@covefar.com?subject=Presupuesto">contacta@covefar.com</a>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="footer closing" id="contact" aria-labelledby="close-h">
+<footer>
   <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="section-head--split">
-        <div><h2 id="close-h">Ven a ver las máquinas a la tienda</h2><p class="t-lead">Sábados de 10:00 a 14:00, por si entre semana no puedes.</p></div>
-        <a class="btn btn--primary" href="tel:+34978221367">Llamar a la tienda</a>
-      </div>
-    </div>
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Covefar</a>
-          <p class="footer__lede">Quads, buggys, motos y remolques en la carretera de Alcañiz 65, Teruel.</p>
-        </div>
-        <div class="span-2 start-7 footer__col"><h3>Gama</h3><ul><li><a href="#quads">Quads</a></li><li><a href="#buggys">Buggys</a></li><li><a href="#motos">Motos</a></li><li><a href="#remolques">Remolques</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Tienda</h3><ul><li><a href="#visit">Dirección y horario</a></li><li><a href="#tienda">Sobre Covefar</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Redes</h3><ul><li><a href="https://www.facebook.com/CovefarTeruel/">Facebook</a></li><li><a href="https://www.instagram.com/covefar.teruel/">Instagram</a></li></ul></div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 Covefar</span>
-        <span>Polaris y CFMOTO son marcas de sus propietarios.</span>
-      </div>
-    </div>
+    <span>&copy; 2026 Covefar. Ctra. Alcañiz 65, Teruel.</span>
+    <span>Polaris y CFMOTO son marcas de sus propietarios.</span>
   </div>
 </footer>
 
-<nav class="actionbar" aria-label="Acciones rápidas">
-  <a class="btn btn--primary" href="#visit">Cómo llegar</a>
-  <a class="btn btn--secondary" href="tel:+34978221367">Llamar</a>
+<nav class="bar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="tel:+34978221367">Llamar</a>
+  <a class="btn" href="#tienda">Cómo llegar</a>
 </nav>
 
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+<script>
+(function () {
+  var intro = document.getElementById('intro');
+  var vehs = [].slice.call(document.querySelectorAll('[data-veh]'));
+  var minis = [].slice.call(document.querySelectorAll('[data-mini]'));
+  var caps = [].slice.call(document.querySelectorAll('[data-cap]'));
+  var trailer = document.querySelector('[data-trailer]');
+  var hint = document.querySelector('[data-hint]');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function span(p, a, b) { return clamp((p - a) / (b - a)); }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeIn(t) { return t * t * t; }
+
+  // each vehicle drives in from the left, rests in the middle, drives off to the right
+  var PASS = [[0.00, 0.22], [0.22, 0.44], [0.44, 0.66]];
+  var LOAD = [[0.76, 0.86], [0.82, 0.92], [0.88, 0.98]];
+
+  function draw(p) {
+    vehs.forEach(function (el, i) {
+      var t = span(p, PASS[i][0], PASS[i][1]);
+      if (i === 0) t = 0.35 + t * 0.65;                 // the Polaris buggy is already there when the page opens
+      var x = t < 0.35 ? -120 * (1 - easeOut(t / 0.35)) : t > 0.7 ? 120 * easeIn((t - 0.7) / 0.3) : 0;
+      el.style.transform = 'translate3d(' + x + 'vw,0,0)';
+    });
+    trailer.style.transform = 'translate3d(' + (120 * (1 - easeOut(span(p, 0.66, 0.78)))) + 'vw,0,0)';
+    minis.forEach(function (el, i) {
+      el.style.transform = 'translate3d(' + (-120 * (1 - easeOut(span(p, LOAD[i][0], LOAD[i][1])))) + 'vw,0,0)';
+      el.style.visibility = p < LOAD[i][0] ? 'hidden' : 'visible';   // they ride inside the trailer, so keep them out of sight until it has parked
+    });
+    caps.forEach(function (el, i) {
+      var a = i < 3 ? PASS[i][0] : 0.68, b = i < 3 ? PASS[i][1] : 1.2;
+      var inn = i === 0 ? 1 : span(p, a + 0.02, a + 0.07), out = 1 - span(p, b - 0.05, b);
+      el.style.opacity = Math.min(inn, out);
+    });
+    if (hint) hint.classList.toggle('is-off', p > 0.04);
+  }
+
+  function progress() {
+    var r = intro.getBoundingClientRect();
+    var room = r.height - window.innerHeight;
+    return room > 0 ? clamp(-r.top / room) : 1;
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; draw(reduce.matches ? 1 : progress()); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
+  draw(reduce.matches ? 1 : progress());
+})();
+</script>
 </body>
 </html>
