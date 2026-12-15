@@ -13,7 +13,7 @@
 <style>
 :root {
   --bg: #ffffff; --ink: #0a0a0a; --muted: #5c5c5c; --line: #e3e3e3; --surface: #f3f3f1;
-  --accent: #1c5868; --accent-ink: #ffffff;
+  --accent: #0a0a0a; --accent-ink: #ffffff; --earth: #a8663c; --earth-soft: #f4ece5;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gut: 20px; --bar: 72px;
   --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -26,7 +26,8 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
 .wrap { width: min(100% - 2 * var(--gut), 1120px); margin-inline: auto; }
 .label { font-size: 13px; font-weight: 500; color: var(--muted); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.section .label::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--earth); }
+:focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
 
 /* header */
 .top { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -47,8 +48,8 @@ ul { padding: 0; list-style: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lane { position: absolute; inset: 0; }
 /* the ground: a plane tilted away from the eye, its lines run past as the vehicles drive */
-.floor { position: absolute; inset: auto 0 0 0; height: 56%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(10, 10, 10, 0.16); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34%); mask-image: linear-gradient(to bottom, transparent 0, #000 34%); }
-.floor__plane { position: absolute; left: -150%; right: -150%; top: 0; height: 320%; transform-origin: 50% 0; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(10, 10, 10, 0.16) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(10, 10, 10, 0.1) 0 2px, transparent 2px 90px); will-change: background-position; }
+.floor { position: absolute; inset: auto 0 0 0; height: 56%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
+.floor__plane { position: absolute; left: -150%; right: -150%; top: 0; height: 320%; transform-origin: 50% 0; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: background-position; }
 .veh { position: absolute; left: 50%; bottom: 36%; width: min(96vw, 860px); margin-left: calc(min(96vw, 860px) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-140vw, 0, 0); }
 .veh::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -5%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.34), rgba(10, 10, 10, 0)); z-index: -1; }
 .veh svg, .trailer > svg, .mini svg { display: block; width: 100%; height: auto; fill: var(--ink); overflow: visible; }
@@ -58,7 +59,7 @@ ul { padding: 0; list-style: none; }
 .veh .bob { animation: idle 0.17s ease-in-out infinite alternate; }
 @keyframes idle { from { transform: translateY(0); } to { transform: translateY(-1.3px); } }
 .dust { position: absolute; left: 8%; bottom: 0; width: 1px; height: 1px; opacity: var(--spd, 0); }
-.dust i { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(10, 10, 10, 0.2); filter: blur(3px); animation: dust 0.7s linear infinite; }
+.dust i { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(168, 102, 60, 0.42); filter: blur(3px); animation: dust 0.7s linear infinite; }
 .dust i:nth-child(2) { animation-delay: -0.24s; width: 26px; height: 26px; }
 .dust i:nth-child(3) { animation-delay: -0.47s; width: 42px; height: 42px; }
 @keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.3); opacity: 0.9; } to { transform: translate3d(-150px, -46px, 0) scale(1.9); opacity: 0; } }
@@ -83,7 +84,7 @@ body.is-intro .bar { transform: translateY(100%); }
 .opt { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 14px; border-radius: 16px; text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent; }
 .opt__car { display: block; width: min(100%, 170px); transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 14px 10px rgba(10, 10, 10, 0.22)); transition: filter 200ms ease; }
 .opt__car svg { display: block; width: 100%; height: auto; fill: var(--ink); }
-.opt__name { margin-top: 10px; font-size: clamp(17px, 4.6vw, 30px); font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; opacity: var(--lab, 0); }
+.opt__name { margin-top: 10px; padding-bottom: 6px; border-bottom: 3px solid var(--earth); font-size: clamp(17px, 4.6vw, 30px); font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; opacity: var(--lab, 0); }
 .opt__line { font-size: 13px; line-height: 1.3; color: var(--muted); opacity: var(--lab, 0); }
 .opt:active .opt__car { filter: drop-shadow(0 4px 4px rgba(10, 10, 10, 0.3)); }
 
@@ -97,13 +98,16 @@ body.is-intro .bar { transform: translateY(100%); }
 /* visit */
 .visit { display: grid; gap: 32px; margin-top: 32px; }
 .visit address, .visit .big { font-style: normal; font-size: 20px; line-height: 30px; }
+.visit address a, .visit .big a { text-decoration-color: var(--earth); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .visit .link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 4px; }
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 8px 0 0; }
 .hours dt { color: var(--muted); }
 footer { border-top: 1px solid var(--line); padding-block: 32px; font-size: 14px; color: var(--muted); }
 footer .wrap { display: grid; gap: 8px; }
+footer a { text-underline-offset: 3px; }
 
 /* the three catalogue sites: each one opens as its own site inside the site, with its own colours */
+body[data-site] { --earth: var(--accent); --earth-soft: var(--surface); }
 body[data-site="polaris"] { --bg: #ffffff; --ink: #0b1b33; --muted: #4a586d; --line: #d9e1ec; --surface: #edf2f9; --accent: #0a4fa3; --accent-ink: #ffffff; --head: #0a4fa3; --head-ink: #ffffff; }
 body[data-site="cfmoto"] { --bg: #0b0d0e; --ink: #f4f6f6; --muted: #a6b0b2; --line: #272c2e; --surface: #15191a; --accent: #19c3d3; --accent-ink: #03181b; --head: #0b0d0e; --head-ink: #19c3d3; }
 body[data-site="remolques"] { --bg: #f3f1ea; --ink: #17150f; --muted: #5a564a; --line: #d8d4c6; --surface: #e8e5d9; --accent: #17150f; --accent-ink: #f3f1ea; --head: #e8ab00; --head-ink: #17150f; }
@@ -135,6 +139,8 @@ body[data-site] .top { display: none; }
 .site__end h3 { font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; }
 .site__end > p { margin-top: 8px; color: var(--muted); }
 .site__end > p a { color: var(--ink); font-weight: 500; text-underline-offset: 4px; }
+.site__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.site__acts .btn { flex: 1 1 220px; }
 .site__others { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
 .site__others .label { flex-basis: 100%; }
 .site.is-in { animation: site-in 260ms var(--ease-out) both; }
@@ -145,7 +151,7 @@ body[data-site] .top { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover { transform: translateY(-2px); }
-  .opt:hover { background: var(--surface); }
+  .opt:hover { background: var(--earth-soft); }
   .top nav a:hover, .visit .link:hover { text-decoration: underline; text-underline-offset: 6px; }
 }
 @media (min-width: 760px) {
@@ -160,8 +166,9 @@ body[data-site] .top { display: none; }
   .site__hero .wrap > * { grid-column: 1; }
   .site__hero .site__art { grid-column: 2; grid-row: 1 / 4; width: min(40vw, 520px); margin: 0; }
   .fams { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
+  #polaris .fams { grid-template-columns: repeat(2, 1fr); }
   .fam { padding: 28px 28px 12px; }
-  .visit { grid-template-columns: repeat(3, 1fr); }
+  .visit { grid-template-columns: repeat(4, 1fr); }
 }
 /* reduced motion: no pinned scroll; the last frame stands still */
 @media (prefers-reduced-motion: reduce) {
@@ -324,12 +331,12 @@ body[data-site] .top { display: none; }
   <section class="section" id="tienda" aria-labelledby="tienda-h">
     <div class="wrap">
       <h2 id="tienda-h">La tienda, en Teruel desde 2006</h2>
-      <p>Ven a la carretera de Alcañiz, cuéntanos para qué quieres el quad, el buggy, la moto o el remolque, y te preparamos el presupuesto del modelo que encaja.</p>
+      <p>Somos distribuidor oficial de Polaris y tenemos varios modelos en la tienda para que los pruebes. Ven a la carretera de Alcañiz y te preparamos el presupuesto del quad, el buggy, la moto o el remolque que encaja.</p>
       <div class="visit">
         <div>
           <p class="label">Dirección</p>
-          <address>Ctra. Alcañiz 65<br>44003 Teruel</address>
-          <a class="link" href="https://www.openstreetmap.org/search?query=Carretera%20de%20Alca%C3%B1iz%2065%20Teruel">Abrir el mapa</a>
+          <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65<br>44003 Teruel</a></address>
+          <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar con Google Maps</a>
         </div>
         <div>
           <p class="label">Horario</p>
@@ -339,6 +346,11 @@ body[data-site] .top { display: none; }
           <p class="label">Teléfono y correo</p>
           <p class="big"><a href="tel:+34978221367">978 22 13 67</a></p>
           <a class="link" href="mailto:contacta@covefar.com?subject=Presupuesto">contacta@covefar.com</a>
+        </div>
+        <div>
+          <p class="label">Redes</p>
+          <p><a class="link" href="https://www.instagram.com/covefar.teruel/" target="_blank" rel="noopener">Instagram, @covefar.teruel</a></p>
+          <p><a class="link" href="https://www.facebook.com/CovefarTeruel/" target="_blank" rel="noopener">Facebook, Covefar Teruel</a></p>
         </div>
       </div>
     </div>
@@ -356,9 +368,9 @@ body[data-site] .top { display: none; }
       <div class="wrap">
         <p class="label">Distribuidor oficial en Teruel</p>
         <h2 class="site__title" id="polaris-h">Polaris</h2>
-        <p class="site__lead">Quads Sportsman, buggys deportivos RZR y buggys de trabajo Ranger.</p>
+        <p class="site__lead">Para trabajar y para la aventura: Ranger, RZR, General y Sportsman. Tenemos varios modelos en la tienda para que los pruebes.</p>
         <svg class="site__art" viewBox="0 0 400 181" aria-hidden="true"><use href="#v-rzr"/></svg>
-        <nav class="chips" aria-label="Gamas de Polaris"><a class="chip" data-jump href="#p-sportsman">Sportsman</a><a class="chip" data-jump href="#p-rzr">RZR</a><a class="chip" data-jump href="#p-ranger">Ranger</a></nav>
+        <nav class="chips" aria-label="Gamas de Polaris"><a class="chip" data-jump href="#p-sportsman">Sportsman</a><a class="chip" data-jump href="#p-rzr">RZR</a><a class="chip" data-jump href="#p-ranger">Ranger</a><a class="chip" data-jump href="#p-general">General</a></nav>
       </div>
     </div>
     <div class="wrap">
@@ -375,11 +387,17 @@ body[data-site] .top { display: none; }
           <div class="fam__head"><div><h3 id="p-ranger-h">Ranger</h3><p>Buggys de trabajo</p></div><svg viewBox="0 0 400 181" aria-hidden="true"><use href="#v-rzr"/></svg></div>
           <ul class="rows"><li><b>Ranger 500</b><span>12.990 €</span></li><li><b>Ranger 600</b><span>15.990 €</span></li><li><b>Ranger 1000 EPS</b><span>20.990 €</span></li><li><b>Ranger Crew 1000</b><span>24.999 €</span></li><li><b>Ranger XP 1000 Premium</b><span>26.990 €</span></li><li><b>Ranger Diesel</b><span>27.490 €</span></li></ul>
         </section>
+
+        <section class="fam" id="p-general" aria-labelledby="p-general-h">
+          <div class="fam__head"><div><h3 id="p-general-h">General</h3><p>Buggys para trabajo y ocio</p></div><svg viewBox="0 0 400 181" aria-hidden="true"><use href="#v-zforce"/></svg></div>
+          <ul class="rows"><li><b>Gama General</b><span>Consultar</span></li></ul>
+        </section>
       </div>
-      <p class="site__note">Precios desde, con IVA, sin matriculación.</p>
+      <p class="site__note">Precios desde, con IVA, sin matriculación. Toda la gama Polaris, en <a href="https://polaristeruel.es/" target="_blank" rel="noopener">polaristeruel.es</a>.</p>
       <div class="site__end">
         <h3>Pide presupuesto en la tienda</h3>
-        <p>Ctra. Alcañiz 65, Teruel. Teléfono <a href="tel:+34978221367">978 22 13 67</a>.</p>
+        <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto">Escribir un correo</a></div>
         <div class="site__others"><span class="label">Los otros catálogos</span><a class="btn" href="#cfmoto">CFMOTO</a><a class="btn" href="#remolques">Remolques</a></div>
       </div>
     </div>
@@ -418,7 +436,8 @@ body[data-site] .top { display: none; }
       <p class="site__note">Precios desde, con IVA y transporte a la península, sin matriculación.</p>
       <div class="site__end">
         <h3>Pide presupuesto en la tienda</h3>
-        <p>Ctra. Alcañiz 65, Teruel. Teléfono <a href="tel:+34978221367">978 22 13 67</a>.</p>
+        <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto">Escribir un correo</a></div>
         <div class="site__others"><span class="label">Los otros catálogos</span><a class="btn" href="#polaris">Polaris</a><a class="btn" href="#remolques">Remolques</a></div>
       </div>
     </div>
@@ -434,7 +453,7 @@ body[data-site] .top { display: none; }
       <div class="wrap">
         <p class="label">En Covefar, Teruel</p>
         <h2 class="site__title" id="remolques-h">Remolques</h2>
-        <p class="site__lead">Remolques para animales y para carga, y enganches para el coche.</p>
+        <p class="site__lead">Para todas las necesidades: de remolques para caballos a portabicicletas y portaesquís. Pide el catálogo completo en la tienda.</p>
         <svg class="site__art" viewBox="0 0 300 80" aria-hidden="true"><use href="#v-trailer"/></svg>
         <nav class="chips" aria-label="Gamas de Remolques"><a class="chip" data-jump href="#r-animales">Para animales</a><a class="chip" data-jump href="#r-carga">Para carga</a><a class="chip" data-jump href="#r-coche">Para el coche</a></nav>
       </div>
@@ -457,7 +476,8 @@ body[data-site] .top { display: none; }
       <p class="site__note">Los remolques van con precio a medida: pídelo en la tienda o por teléfono.</p>
       <div class="site__end">
         <h3>Pide presupuesto en la tienda</h3>
-        <p>Ctra. Alcañiz 65, Teruel. Teléfono <a href="tel:+34978221367">978 22 13 67</a>.</p>
+        <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto">Escribir un correo</a></div>
         <div class="site__others"><span class="label">Los otros catálogos</span><a class="btn" href="#polaris">Polaris</a><a class="btn" href="#cfmoto">CFMOTO</a></div>
       </div>
     </div>
@@ -466,14 +486,15 @@ body[data-site] .top { display: none; }
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Covefar. Ctra. Alcañiz 65, Teruel.</span>
+    <span>&copy; 2026 Covefar. <a href="https://www.google.com/maps/search/?api=1&amp;query=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, 44003 Teruel</a>. <a href="tel:+34978221367">978 22 13 67</a>. <a href="mailto:contacta@covefar.com">contacta@covefar.com</a></span>
+    <span><a href="https://covefar.es/aviso-legal" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://covefar.es/politica-de-privacidad" target="_blank" rel="noopener">Privacidad y cookies</a> · <a href="https://covefar.es/declaracion-de-accesibilidad" target="_blank" rel="noopener">Accesibilidad</a></span>
     <span>Polaris y CFMOTO son marcas de sus propietarios.</span>
   </div>
 </footer>
 
 <nav class="bar" aria-label="Acciones rápidas">
   <a class="btn btn--primary" href="tel:+34978221367">Llamar</a>
-  <a class="btn" href="#tienda">Cómo llegar</a>
+  <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a>
 </nav>
 
 <script>
