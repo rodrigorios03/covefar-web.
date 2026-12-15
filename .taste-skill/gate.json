@@ -1,0 +1,372 @@
+{
+ "start": "2026-12-15T07:30:29.206Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-15T07:33:28.463Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 8,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T07:35:30.519Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 3,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T07:37:02.980Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 3,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "index.html",
+  "url": null,
+  "root": null,
+  "kind": "place",
+  "category": "quads y buggys CFMOTO",
+  "primary": "Cómo llegar",
+  "rounds": 3,
+  "start": "2026-12-15T07:30:29.206Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "0b23d7b480e67e2f:cea4f905",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "0b23d7b480e67e2f",
+ "page": "index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "postcode",
+    "where": "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address \"44003 Teruel\"",
+    "msg": "a postcode with its town: \"44003 Teruel\"; with the street it points at one building, which the brief does not give",
+    "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "postcode"
+    ],
+    "wheres": [
+     "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address \"44003 Teruel\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"tel:+34978221367\"",
+    "msg": "a tel: link calls a number in a real dialable format: \"tel:+34978221367\"; a visitor can dial it and reach a stranger (and 2 more like it: div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, nav.actionbar > a.btn.btn--secondary)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"tel:+34978221367\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\""
+    ]
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\"",
+    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "scroll-reveal"
+    ],
+    "wheres": [
+     "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\"",
+    "msg": "a phone number after its label: \"978 22 13 67\"; a visitor can dial it and reach a stranger (not shown at this width: a closed part, a tab, a slide or a hidden link)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 390, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Cómo llegar\"",
+    "msg": "\"Cómo llegar\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Llamar a la tienda\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Cómo llegar\" does not read word for word the same in the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Covefar\"",
+    "msg": "\"Covefar\" opens a section headed \"Quads y buggys CFMOTO en Teruel\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "footer#contact \"Ven a ver los CFMOTO a la tienda\"",
+    "msg": "44% of the section is empty: 304px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"cómo llegar\"",
+    "msg": "\"cómo llegar\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
+    "msg": "a 98x24px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.visit__cols > div.visit__col:nth-of-type(2) > dl.hours > dd:nth-of-type(1) \"9:00 a 14:00 y 16:00 a 19:00\"",
+    "msg": "its last line holds only \"19:00\"",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 70,
+   "layout": 3
+  }
+ },
+ "open": [
+  {
+   "check": "scroll-reveal",
+   "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\""
+   ]
+  },
+  {
+   "check": "scroll-reveal",
+   "where": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\"",
+   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
+   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "scroll-reveal"
+   ],
+   "wheres": [
+    "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "postcode",
+   "where": "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address \"44003 Teruel\"",
+   "msg": "a postcode with its town: \"44003 Teruel\"; with the street it points at one building, which the brief does not give",
+   "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "postcode"
+   ],
+   "wheres": [
+    "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address \"44003 Teruel\""
+   ],
+   "reason": "The client's own site (covefar.es) publishes this exact address, Ctra. Alcañiz 65, 44003 Teruel; it is the shop's real door."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"tel:+34978221367\"",
+   "msg": "a tel: link calls a number in a real dialable format: \"tel:+34978221367\"; a visitor can dial it and reach a stranger (and 2 more like it: div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, nav.actionbar > a.btn.btn--secondary)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"tel:+34978221367\""
+   ],
+   "reason": "978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\"",
+   "msg": "a phone number after its label: \"978 22 13 67\"; a visitor can dial it and reach a stranger (not shown at this width: a closed part, a tab, a slide or a hidden link)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\""
+   ],
+   "reason": "978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 390, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "The h1 is final at 31 characters and takes 2 lines at 390; the stress test fills it to 54."
+  }
+ ],
+ "warnCount": 7,
+ "at": "2026-12-15T07:37:02.980Z",
+ "openTold": true
+}

@@ -1,0 +1,20 @@
+{
+  "palettes": [
+    "putty-black-teal"
+  ],
+  "types": [
+    "instrument-sans"
+  ],
+  "dealt": [
+    "instrument-sans",
+    "lora",
+    "nunito"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-15T07:30:29.322Z",
+      "seed": "f85fb81d"
+    }
+  ]
+}

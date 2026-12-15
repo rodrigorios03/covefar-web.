@@ -1,0 +1,6 @@
+[
+ {"check":"postcode","target":"div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__addre","reason":"The client's own site (covefar.es) publishes this exact address, Ctra. Alcañiz 65, 44003 Teruel; it is the shop's real door."},
+ {"check":"phone-number","target":"div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a","reason":"978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."},
+ {"check":"phone-number","target":"div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2)","reason":"978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."},
+ {"check":"hero-lines","target":"section.hero h1","reason":"The h1 is final at 31 characters and takes 2 lines at 390; the stress test fills it to 54."}
+]
