@@ -1,0 +1,299 @@
+[
+ {
+  "href": "/moto/450cl-c-bobber",
+  "name": "450CL-C BOBBER",
+  "cat": "CLASSIC",
+  "pvp": 6495,
+  "promo": null,
+  "lic": "A2",
+  "img": "cfmoto/moto-450cl-c-bobber.webp"
+ },
+ {
+  "href": "/moto/675sr-r",
+  "name": "675SR-R",
+  "cat": "Sport",
+  "pvp": 7995,
+  "promo": 7495,
+  "lic": "A2",
+  "img": "cfmoto/moto-675sr-r.webp"
+ },
+ {
+  "href": "/moto/800mt-es",
+  "name": "800MT-ES",
+  "cat": "Trail",
+  "pvp": 10495,
+  "promo": null,
+  "lic": "A2",
+  "img": "cfmoto/moto-800mt-es.webp"
+ },
+ {
+  "href": "/moto/800nk",
+  "name": "800NK",
+  "cat": "Naked",
+  "pvp": 7495,
+  "promo": null,
+  "lic": "A2",
+  "img": "cfmoto/moto-800nk.webp"
+ },
+ {
+  "href": "/moto/1000mt-x",
+  "name": "1000MT-X",
+  "cat": "Trail",
+  "pvp": 9990,
+  "promo": null,
+  "lic": "A",
+  "img": "cfmoto/moto-1000mt-x.webp"
+ },
+ {
+  "href": "/moto/125nk",
+  "name": "125NK",
+  "cat": "Naked",
+  "pvp": 3895,
+  "promo": 2995,
+  "lic": "A1",
+  "img": "cfmoto/moto-125nk.webp"
+ },
+ {
+  "href": "/moto/250-dual",
+  "name": "250 DUAL",
+  "cat": "Trail",
+  "pvp": 2995,
+  "promo": null,
+  "lic": "A2",
+  "img": "cfmoto/moto-250-dual.webp"
+ },
+ {
+  "href": "/moto/450mt",
+  "name": "450MT",
+  "cat": "Trail",
+  "pvp": 6495,
+  "promo": 5995,
+  "lic": "A2",
+  "img": "cfmoto/moto-450mt.webp"
+ },
+ {
+  "href": "/moto/675nk",
+  "name": "675NK",
+  "cat": "Naked",
+  "pvp": 6495,
+  "promo": null,
+  "lic": "A2",
+  "img": "cfmoto/moto-675nk.webp"
+ },
+ {
+  "href": "/moto/700mt",
+  "name": "700MT",
+  "cat": "Trail",
+  "pvp": 6995,
+  "promo": 6195,
+  "lic": "A2",
+  "img": "cfmoto/moto-700mt.webp"
+ },
+ {
+  "href": "/moto/800mt-x",
+  "name": "800MT-X",
+  "cat": "Trail",
+  "pvp": 9995,
+  "promo": 7995,
+  "lic": "A2",
+  "img": "cfmoto/moto-800mt-x.webp"
+ },
+ {
+  "href": "/moto/800mt-explore",
+  "name": "800MT EXPLORE",
+  "cat": "Trail",
+  "pvp": 10995,
+  "promo": 9595,
+  "lic": "A2",
+  "img": "cfmoto/moto-800mt-explore.webp"
+ },
+ {
+  "href": "/atv/cforce-1000-mv",
+  "name": "CFORCE 1000 MV",
+  "cat": "",
+  "pvp": 16598,
+  "promo": 14798,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-1000-mv.webp"
+ },
+ {
+  "href": "/atv/cforce-1000-touring",
+  "name": "CFORCE 1000 TOURING",
+  "cat": "",
+  "pvp": 15253,
+  "promo": 14653,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-1000-touring.webp"
+ },
+ {
+  "href": "/atv/cforce-1000-overland",
+  "name": "CFORCE 1000 OVERLAND",
+  "cat": "",
+  "pvp": 16038,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-1000-overland.webp"
+ },
+ {
+  "href": "/atv/cforce-850-touring",
+  "name": "CFORCE 850 TOURING",
+  "cat": "",
+  "pvp": 12896,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-850-touring.webp"
+ },
+ {
+  "href": "/atv/c6-pro",
+  "name": "C6 PRO & PRO TOURING",
+  "cat": "",
+  "pvp": 9395,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-c6-pro.webp"
+ },
+ {
+  "href": "/atv/cforce-625-touring",
+  "name": "CFORCE 625 TOURING",
+  "cat": "",
+  "pvp": 10092,
+  "promo": 9792,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-625-touring.webp"
+ },
+ {
+  "href": "/atv/cforce-625",
+  "name": "CFORCE 625",
+  "cat": "",
+  "pvp": 9194,
+  "promo": 8894,
+  "lic": "",
+  "img": "cfmoto/atv-cforce-625.webp"
+ },
+ {
+  "href": "/atv/c5",
+  "name": "C5 & TOURING",
+  "cat": "",
+  "pvp": 8395,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-c5.webp"
+ },
+ {
+  "href": "/atv/c4",
+  "name": "C4",
+  "cat": "",
+  "pvp": 7495,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-c4.webp"
+ },
+ {
+  "href": "/atv/z10-4-basic",
+  "name": "Z10-4 BASIC",
+  "cat": "",
+  "pvp": 27395,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-z10-4-basic.webp"
+ },
+ {
+  "href": "/atv/z10-basic",
+  "name": "Z10 BASIC",
+  "cat": "",
+  "pvp": 24495,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-z10-basic.webp"
+ },
+ {
+  "href": "/atv/z10",
+  "name": "Z10 TURBO",
+  "cat": "",
+  "pvp": 27495,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-z10.webp"
+ },
+ {
+  "href": "/atv/z10-4",
+  "name": "Z10-4 TURBO",
+  "cat": "",
+  "pvp": 30395,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-z10-4.webp"
+ },
+ {
+  "href": "/atv/zforce-950-sport",
+  "name": "ZFORCE 950",
+  "cat": "",
+  "pvp": 16995,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-zforce-950-sport.webp"
+ },
+ {
+  "href": "/atv/zforce-950-sport-4",
+  "name": "ZFORCE 950 - 4",
+  "cat": "",
+  "pvp": 21495,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-zforce-950-sport-4.webp"
+ },
+ {
+  "href": "/atv/u10-pro-xl",
+  "name": "U10 XL PRO",
+  "cat": "",
+  "pvp": 20995,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-u10-pro-xl.webp"
+ },
+ {
+  "href": "/atv/u6-ev",
+  "name": "U6 EV",
+  "cat": "",
+  "pvp": 18995,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-u6-ev.webp"
+ },
+ {
+  "href": "/atv/u10-pro",
+  "name": "U10 PRO & Highland",
+  "cat": "",
+  "pvp": 19995,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-u10-pro.webp"
+ },
+ {
+  "href": "/atv/uforce-1000-xl",
+  "name": "UFORCE 1000 XL",
+  "cat": "",
+  "pvp": 19494,
+  "promo": 18495,
+  "lic": "",
+  "img": "cfmoto/atv-uforce-1000-xl.webp"
+ },
+ {
+  "href": "/atv/uforce-800xl",
+  "name": "UFORCE 800XL",
+  "cat": "",
+  "pvp": 16995,
+  "promo": 15995,
+  "lic": "",
+  "img": "cfmoto/atv-uforce-800xl.webp"
+ },
+ {
+  "href": "/atv/uforce-600",
+  "name": "UFORCE 600",
+  "cat": "",
+  "pvp": 11995,
+  "promo": null,
+  "lic": "",
+  "img": "cfmoto/atv-uforce-600.webp"
+ }
+]

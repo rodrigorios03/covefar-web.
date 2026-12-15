@@ -1,0 +1,42 @@
+{
+ "rzr": {
+  "w": 675,
+  "h": 422,
+  "alt": "Polaris RZR XP"
+ },
+ "sportsman": {
+  "w": 684,
+  "h": 429,
+  "alt": "Polaris Sportsman"
+ },
+ "zforce": {
+  "w": 900,
+  "h": 629,
+  "alt": "CFMOTO ZFORCE 950"
+ },
+ "cforce": {
+  "w": 820,
+  "h": 706,
+  "alt": "CFMOTO CFORCE 625"
+ },
+ "moto": {
+  "w": 401,
+  "h": 363,
+  "alt": "CFMOTO 450MT"
+ },
+ "remolque": {
+  "w": 700,
+  "h": 520,
+  "alt": "Remolque para caballos"
+ },
+ "ranger": {
+  "w": 603,
+  "h": 424,
+  "alt": "Polaris Ranger XP 1000"
+ },
+ "general": {
+  "w": 649,
+  "h": 424,
+  "alt": "Polaris General"
+ }
+}

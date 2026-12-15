@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Covefar: quads, buggys, motos y remolques en Teruel</title>
-<meta name="claude:search" content="Web de Covefar, tienda de Teruel que vende quads, buggys y motos de Polaris y CFMOTO y remolques. Empieza con una animación en blanco y negro ligada al scroll en la que un buggy, un quad y una moto pasan y acaban subidos a un remolque. Después se elige catálogo entre CFMOTO, Polaris y Remolques, con listas de modelos y precios, y los datos de la tienda.">
+<meta name="claude:search" content="Web de Covefar, tienda de Teruel que vende quads, buggys y motos de Polaris y CFMOTO y remolques. Empieza con una animación ligada al scroll en la que pasan fotos reales de buggys, quads y una moto de Polaris y CFMOTO. Después se elige catálogo entre Polaris, CFMOTO y Remolques, con fotos, modelos y precios, y los datos de la tienda.">
 <meta name="description" content="Quads y buggys Polaris y CFMOTO, motos CFMOTO y remolques, con sus precios, en la tienda de Covefar de la carretera de Alcañiz de Teruel.">
 <meta name="theme-color" content="#ffffff">
+<link rel="preload" as="image" href="img/intro/rzr.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
@@ -47,39 +48,35 @@ ul { padding: 0; list-style: none; }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lane { position: absolute; inset: 0; }
-/* the ground: a plane tilted away from the eye, its lines run past as the vehicles drive */
-.floor { position: absolute; inset: auto 0 0 0; height: 56%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
-.floor__plane { position: absolute; left: -150%; right: -150%; top: 0; height: 320%; transform-origin: 50% 0; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: background-position; }
-.veh { position: absolute; left: 50%; bottom: 36%; width: min(96vw, 860px); margin-left: calc(min(96vw, 860px) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-140vw, 0, 0); }
-.veh::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: -5%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 10, 10, 0.34), rgba(10, 10, 10, 0)); z-index: -1; }
-.veh svg, .trailer > svg, .mini svg { display: block; width: 100%; height: auto; fill: var(--ink); overflow: visible; }
-/* speed: far hills drift slowly, wind lines and roadside posts rush past with the finger */
-.far { position: absolute; left: 0; right: 0; bottom: 56%; height: 70px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='70' viewBox='0 0 900 70'%3E%3Cpath d='M0 70V52l60-22 70 18 90-40 80 34 70-14 110-26 90 30 80-20 100 24 70-12 80 28v18z' fill='%23a8663c' fill-opacity='.16'/%3E%3Cpath d='M0 70V60l120-16 100 10 140-22 130 20 150-14 140 18 120-8v22z' fill='%23a8663c' fill-opacity='.14'/%3E%3C/svg%3E") repeat-x 0 100% / 900px 70px; will-change: background-position; }
-.wind { position: absolute; inset: 14% 0 30% 0; opacity: var(--spd, 0); will-change: background-position, opacity;
-  background:
-    linear-gradient(90deg, transparent, rgba(10, 10, 10, 0.55) 40%, transparent) repeat-x 0 8% / 420px 2px,
-    linear-gradient(90deg, transparent, rgba(168, 102, 60, 0.8) 50%, transparent) repeat-x 0 27% / 610px 3px,
-    linear-gradient(90deg, transparent, rgba(10, 10, 10, 0.4) 60%, transparent) repeat-x 0 46% / 350px 2px,
-    linear-gradient(90deg, transparent, rgba(10, 10, 10, 0.5) 40%, transparent) repeat-x 0 68% / 520px 2px,
-    linear-gradient(90deg, transparent, rgba(168, 102, 60, 0.7) 50%, transparent) repeat-x 0 88% / 460px 3px; }
-.near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: calc(var(--spd, 0) * 0.85); filter: blur(5px); will-change: background-position;
-  background: linear-gradient(90deg, rgba(168, 102, 60, 0.75) 0 34px, transparent 34px) repeat-x 0 0 / 760px 100%; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
-.veh svg { transform-origin: 50% 100%; transform: skewX(var(--lean, 0deg)); }
-/* wheels turn with the distance covered; the body leans on its suspension and shakes with the engine */
-.veh .wh { transform: rotate(var(--rot, 0deg)); }
-.veh .pitch { transform-origin: 200px 150px; transform: rotate(var(--pitch, 0deg)) translateY(var(--squat, 0px)); }
-.veh .bob { animation: idle 0.17s ease-in-out infinite alternate; }
+/* the ground: a plane tilted away from the eye; its lines run away behind the vehicles as they drive */
+.floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
+.floor__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: transform; }
+/* everything that streams past is a strip one pattern wider than the screen, slid with a transform */
+.loop { position: absolute; top: 0; bottom: 0; left: calc(var(--period) * -1); right: 0; background-repeat: repeat-x; background-size: var(--period) 100%; will-change: transform; }
+.far { position: absolute; left: 0; right: 0; bottom: 60%; height: 70px; overflow: hidden; }
+.far .loop { --period: 900px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='70' viewBox='0 0 900 70'%3E%3Cpath d='M0 70V52l60-22 70 18 90-40 80 34 70-14 110-26 90 30 80-20 100 24 70-12 80 28v18z' fill='%23a8663c' fill-opacity='.16'/%3E%3Cpath d='M0 70V60l120-16 100 10 140-22 130 20 150-14 140 18 120-8v22z' fill='%23a8663c' fill-opacity='.14'/%3E%3C/svg%3E"); }
+.wind { position: absolute; inset: 12% 0 30% 0; opacity: 0; will-change: opacity; }
+.wind i { position: absolute; left: 0; right: 0; height: 3px; }
+.wind .loop { background-image: linear-gradient(90deg, transparent 0, var(--c) 16%, transparent 34%); }
+.near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
+.near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.6) 14px, rgba(168, 102, 60, 0.6) 40px, transparent 54px); }
+/* the vehicles: real cut-out photographs. Each one comes from far away on the right and leaves close to the eye on the left */
+.veh { position: absolute; left: 50%; bottom: 32%; width: min(var(--w), var(--wmax)); margin-left: calc(min(var(--w), var(--wmax)) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(160vw, 0, 0); }
+.veh__body { position: relative; transform-origin: 50% 100%; will-change: transform; }
+.veh__body img { display: block; width: 100%; height: auto; animation: idle 0.17s ease-in-out infinite alternate; }
 @keyframes idle { from { transform: translateY(0); } to { transform: translateY(-1.3px); } }
-.dust { position: absolute; left: 8%; bottom: 0; width: 1px; height: 1px; opacity: var(--spd, 0); }
-.dust i { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: rgba(168, 102, 60, 0.42); filter: blur(3px); animation: dust 0.7s linear infinite; }
+/* the streak a fast vehicle leaves behind: the same photograph, smeared sideways */
+.veh__ghost, .opt__ghost { position: absolute; left: 0; bottom: 0; width: 125%; height: 100%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.dust { position: absolute; right: 12%; bottom: 3%; width: 1px; height: 1px; opacity: 0; will-change: opacity; }
+.dust i { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 102, 60, 0.5), rgba(168, 102, 60, 0)); animation: dust 0.7s linear infinite; }
 .dust i:nth-child(2) { animation-delay: -0.24s; width: 26px; height: 26px; }
-.dust i:nth-child(3) { animation-delay: -0.47s; width: 42px; height: 42px; }
-.dust i:nth-child(4) { animation-delay: -0.12s; width: 54px; height: 54px; }
+.dust i:nth-child(3) { animation-delay: -0.47s; width: 44px; height: 44px; }
+.dust i:nth-child(4) { animation-delay: -0.12s; width: 58px; height: 58px; }
 .dust i:nth-child(5) { animation-delay: -0.58s; width: 30px; height: 30px; }
-@keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.3); opacity: 0.9; } to { transform: translate3d(-260px, -60px, 0) scale(2.6); opacity: 0; } }
-.trailer { position: absolute; left: 50%; bottom: 36%; width: min(98vw, 1000px); margin-left: calc(min(98vw, 1000px) / -2); will-change: transform; transform: translate3d(120vw, 0, 0); }
-.mini { position: absolute; bottom: 50%; width: 15.5%; will-change: transform; transform: translate3d(-120vw, 0, 0); }
-.mini--1 { left: 70.5%; } .mini--2 { left: 55%; } .mini--3 { left: 39.5%; } .mini--4 { left: 24%; } .mini--5 { left: 9%; }
+@keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(240px, -70px, 0) scale(3); opacity: 0; } }
+.hint { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 28px; height: 44px; margin-left: -14px; border: 2px solid var(--ink); border-radius: 14px; z-index: 31; will-change: opacity; }
+.hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: var(--earth); animation: hint 1.5s var(--ease-out) infinite; }
+@keyframes hint { from { transform: translateY(0); opacity: 1; } 70%, to { transform: translateY(16px); opacity: 0; } }
 /* nothing but the animation until the chooser: the header and the phone bar wait off screen */
 .top, .bar { transition: transform 260ms var(--ease-out); }
 body.is-intro .top { transform: translateY(-100%); }
@@ -90,17 +87,20 @@ body.is-intro .bar { transform: translateY(100%); }
 .section > .wrap > h2 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; }
 .section > .wrap > h2 + p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
 
-/* chooser: the last frame of the animation. Three vehicles seen from above drive down into place */
+/* chooser: the last frame of the animation. One real vehicle per catalogue drives in and parks */
 .intro__end { position: absolute; left: 0; right: 0; bottom: 0; height: 100svh; pointer-events: none; }
-.choose { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 20px; padding: 24px 12px; visibility: hidden; }
-.choose__h { font-size: clamp(26px, 6.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
-.choose__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(100%, 760px); perspective: 700px; perspective-origin: 50% 0; }
-.opt { display: grid; justify-items: center; gap: 4px; padding: 8px 4px 14px; border-radius: 16px; text-decoration: none; text-align: center; -webkit-tap-highlight-color: transparent; }
-.opt__car { display: block; width: min(100%, 170px); transform-origin: 50% 100%; will-change: transform; filter: drop-shadow(0 14px 10px rgba(10, 10, 10, 0.22)); transition: filter 200ms ease; }
-.opt__car svg { display: block; width: 100%; height: auto; fill: var(--ink); }
-.opt__name { margin-top: 10px; padding-bottom: 6px; border-bottom: 3px solid var(--earth); font-size: clamp(17px, 4.6vw, 30px); font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; opacity: var(--lab, 0); }
-.opt__line { font-size: 13px; line-height: 1.3; color: var(--muted); opacity: var(--lab, 0); }
-.opt:active .opt__car { filter: drop-shadow(0 4px 4px rgba(10, 10, 10, 0.3)); }
+.choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 20px 16px 12px; visibility: hidden; }
+.choose__h { padding-top: 4px; text-align: center; font-size: clamp(26px, 6.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
+.choose__row { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; }
+.opt { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); align-items: center; gap: 14px; min-height: 0; text-decoration: none; border-bottom: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
+.opt:last-child { border-bottom: 0; }
+.opt__car { position: relative; display: block; height: 100%; min-height: 0; will-change: transform; transition: scale 160ms var(--ease-out); }
+.opt__img { position: absolute; left: 0; top: 6px; width: 100%; height: calc(100% - 12px); object-fit: contain; object-position: 50% 100%; }
+.opt__ghost { top: 6px; bottom: auto; height: calc(100% - 12px); object-fit: contain; object-position: 50% 100%; }
+.opt__txt { display: grid; justify-items: start; gap: 6px; opacity: var(--lab, 0); }
+.opt__name { padding-bottom: 5px; border-bottom: 3px solid var(--earth); font-size: clamp(24px, 7.4vw, 40px); line-height: 1; font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; }
+.opt__line { font-size: 14px; line-height: 1.3; color: var(--muted); }
+.opt:active .opt__car { scale: 0.97; }
 
 /* catalogue */
 .groups { display: grid; gap: 36px; margin-top: 32px; }
@@ -165,13 +165,19 @@ body[data-site] .top { display: none; }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover { transform: translateY(-2px); }
-  .opt:hover { background: var(--earth-soft); }
+  .opt:hover .opt__car { scale: 1.04; }
   .top nav a:hover, .visit .link:hover { text-decoration: underline; text-underline-offset: 6px; }
 }
 @media (min-width: 760px) {
   :root { --gut: 40px; --bar: 0px; }
   .top { height: 64px; } .top nav { display: flex; }
   .bar { display: none; }
+  .veh { bottom: 26%; }
+  .choose { padding: 40px 40px 32px; }
+  .choose__row { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(100%, 1320px); margin-inline: auto; align-items: center; }
+  .opt { grid-template-columns: none; grid-template-rows: minmax(0, 46svh) auto; justify-items: center; gap: 20px; border-bottom: 0; }
+  .opt__car { width: 100%; }
+  .opt__txt { justify-items: center; text-align: center; }
   .section { padding-block: 112px; scroll-margin-top: 64px; }
   .groups { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .site__top { height: 64px; }
@@ -189,9 +195,8 @@ body[data-site] .top { display: none; }
   .intro { height: auto; }
   .stage { position: relative; }
   .btn, .chip, .top, .bar, .opt__car { transition: none; }
-  .veh { display: none; }
-  .veh .bob, .dust i { animation: none; }
-  .wind, .near { display: none; }
+  .lane, .hint { display: none; }
+  .veh__body img, .dust i, .hint::after { animation: none; }
   .site.is-in { animation: none; }
 }
 </style>
@@ -267,79 +272,24 @@ body[data-site] .top { display: none; }
   <section class="intro" id="intro" aria-labelledby="hero-h">
     <div class="stage">
       <h1 class="sr" id="hero-h">Covefar: quads, buggys y motos de Polaris y CFMOTO, y remolques, en Teruel</h1>
-      <div class="lane" aria-hidden="true">
-        <div class="far" data-far></div>
+      <div class="lane" data-lane aria-hidden="true">
+        <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="floor"><div class="floor__plane" data-floor></div></div>
-        <div class="wind" data-wind></div>
-        <div class="veh" data-veh="0"><span class="dust"><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 400 181"><g class="pitch"><g class="bob">
-    <path d="M30 124 40 98 108 88 126 102H230l16-12 56 8 48 12 18 16-2 22-78 10H112l-74-6z"/>
-    <path d="M246 92 212 40 142 33 112 88M142 33 56 94M178 37 172 100" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:9"/>
-    <path d="M140 29 216 36l-4 9-74-7z"/>
-    <path d="M150 102 143 60l13-8 10 10 5 40z"/>
-    <path d="M216 86 204 70" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:7"/>
-    <path d="M336 112 358 120l-6 8-22-8z" class="hub"/>
-    <path d="M130 108 226 144M232 104 226 144" style="fill:none;stroke:var(--hub, var(--bg));stroke-width:4;stroke-linecap:round"/>
-    </g></g><circle cx="78" cy="146" r="41" class="hub"/><g class="wh" style="transform-origin:78px 146px"><circle cx="78" cy="146" r="31"/><circle cx="78" cy="146" r="32" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="78" cy="146" r="19" class="hub"/><circle cx="78" cy="146" r="5"/><path d="M84.8 146.0L95.0 146.0M80.1 152.5L83.3 162.2M72.5 150.0L64.2 156.0M72.5 142.0L64.2 136.0M80.1 139.5L83.3 129.8" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g><circle cx="318" cy="146" r="41" class="hub"/><g class="wh" style="transform-origin:318px 146px"><circle cx="318" cy="146" r="31"/><circle cx="318" cy="146" r="32" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="318" cy="146" r="19" class="hub"/><circle cx="318" cy="146" r="5"/><path d="M324.8 146.0L335.0 146.0M320.1 152.5L323.3 162.2M312.5 150.0L304.2 156.0M312.5 142.0L304.2 136.0M320.1 139.5L323.3 129.8" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g></svg></div>
-        <div class="veh" data-veh="1"><span class="dust"><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 400 181"><g class="pitch"><g class="bob">
-    <path d="M28 114Q32 86 86 84q34 0 50 14l14-14 74-6q20-18 38-12l14 20q24-8 54-2 36 8 42 36l-12 4q-20-24-54-26-30 2-44 26l-12 26H140l-12-28q-16-22-42-22-34 0-46 18z"/>
-    <path d="M26 72H120M44 72l4 14M104 72v14M286 66l84 2M300 67v14M356 68l2 16M262 70 246 36l-22 2M372 116l14 4v18l-18 12" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:7"/>
-    <path d="M248 42 278 46l-2 18-24-4z"/>
-    </g></g><circle cx="86" cy="142" r="45" class="hub"/><g class="wh" style="transform-origin:86px 142px"><circle cx="86" cy="142" r="35"/><circle cx="86" cy="142" r="36" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="86" cy="142" r="21" class="hub"/><circle cx="86" cy="142" r="5"/><path d="M93.6 142.0L105.0 142.0M88.3 149.2L91.9 160.1M79.9 146.5L70.6 153.2M79.9 137.5L70.6 130.8M88.3 134.8L91.9 123.9" style="fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round"/></g><circle cx="306" cy="142" r="45" class="hub"/><g class="wh" style="transform-origin:306px 142px"><circle cx="306" cy="142" r="35"/><circle cx="306" cy="142" r="36" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="306" cy="142" r="21" class="hub"/><circle cx="306" cy="142" r="5"/><path d="M313.6 142.0L325.0 142.0M308.3 149.2L311.9 160.1M299.9 146.5L290.6 153.2M299.9 137.5L290.6 130.8M308.3 134.8L311.9 123.9" style="fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round"/></g></svg></div>
-        <div class="veh" data-veh="2"><span class="dust"><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 400 181"><g class="pitch"><g class="bob">
-    <path d="M36 150 38 100 126 96v16H230l12-18 54 2 60 18 12 18-4 20-82 10H116z"/>
-    <path d="M244 96 226 38H130L124 98M130 38 84 100M178 38V112" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:9"/>
-    <path d="M122 30H232l-4 12H126z"/>
-    <path d="M152 112 146 66l14-8 10 10 4 44z"/>
-    <path d="M214 96 202 80" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:7"/>
-    <path d="M330 112 356 122l-4 8-26-10z" class="hub"/>
-    <path d="M132 118H228V148H132z" style="fill:none;stroke:var(--hub, var(--bg));stroke-width:4;stroke-linejoin:round"/>
-    <path d="M44 106H116" style="fill:none;stroke:var(--hub, var(--bg));stroke-width:4"/>
-    </g></g><circle cx="84" cy="147" r="40" class="hub"/><g class="wh" style="transform-origin:84px 147px"><circle cx="84" cy="147" r="30"/><circle cx="84" cy="147" r="31" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="84" cy="147" r="18" class="hub"/><circle cx="84" cy="147" r="5"/><path d="M90.6 147.0L100.5 147.0M86.0 153.3L89.1 162.7M78.7 150.9L70.7 156.7M78.7 143.1L70.7 137.3M86.0 140.7L89.1 131.3" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g><circle cx="312" cy="147" r="40" class="hub"/><g class="wh" style="transform-origin:312px 147px"><circle cx="312" cy="147" r="30"/><circle cx="312" cy="147" r="31" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="312" cy="147" r="18" class="hub"/><circle cx="312" cy="147" r="5"/><path d="M318.6 147.0L328.5 147.0M314.0 153.3L317.1 162.7M306.7 150.9L298.7 156.7M306.7 143.1L298.7 137.3M314.0 140.7L317.1 131.3" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g></svg></div>
-        <div class="veh" data-veh="3"><span class="dust"><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 400 181"><g class="pitch"><g class="bob">
-    <path d="M26 118 40 88 96 80l36 16 16-14 70-6 22-20 28 6 12 22 50-8 46 20 4 18-28-2-26-14-36 2-28 28-12 26H142l-16-30-22-22H62l-20 20z"/>
-    <path d="M28 66H120v8H28zM290 60l84 2v8l-84-2z"/>
-    <path d="M46 74l4 12M102 74v10M304 68v12M358 70l2 16M262 64 248 36M378 114l10 6-2 18-18 12" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:7"/>
-    <path d="M228 26 258 30l-4 16-28-4z"/>
-    </g></g><circle cx="86" cy="143" r="44" class="hub"/><g class="wh" style="transform-origin:86px 143px"><circle cx="86" cy="143" r="34"/><circle cx="86" cy="143" r="35" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="86" cy="143" r="21" class="hub"/><circle cx="86" cy="143" r="5"/><path d="M93.4 143.0L104.5 143.0M88.3 150.0L91.7 160.6M80.0 147.3L71.0 153.9M80.0 138.7L71.0 132.1M88.3 136.0L91.7 125.4" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g><circle cx="306" cy="143" r="44" class="hub"/><g class="wh" style="transform-origin:306px 143px"><circle cx="306" cy="143" r="34"/><circle cx="306" cy="143" r="35" style="fill:none;stroke:var(--ink);stroke-width:5;stroke-dasharray:6 4.5"/><circle cx="306" cy="143" r="21" class="hub"/><circle cx="306" cy="143" r="5"/><path d="M313.4 143.0L324.5 143.0M308.3 150.0L311.7 160.6M300.0 147.3L291.0 153.9M300.0 138.7L291.0 132.1M308.3 136.0L311.7 125.4" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round"/></g></svg></div>
-        <div class="veh" data-veh="4"><span class="dust"><i></i><i></i><i></i><i></i><i></i></span><svg viewBox="0 0 400 181"><g class="pitch"><g class="bob">
-    <path d="M150 86 196 80l30-16 36-4 22 12 16-4 20 10-28 12-22 20-34 14-46 2-30-12z"/>
-    <path d="M262 62 270 28h9l9 44z"/>
-    <path d="M86 78 128 82l32 10 32-10 6 10-34 18-66-10z"/>
-    <path d="M176 116h76l-10 40-52 4-20-20z"/>
-    <path d="M94 104 152 112l2 12-64-6z"/>
-    <path d="M276 72 318 140M276 64 258 50M192 140 82 144M56 72 100 80M100 98 180 130" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:9"/>
-    <path d="M286 104q30-14 56 6l-6 8q-22-16-46-4z"/>
-    </g></g><g class="wh" style="transform-origin:82px 144px"><circle cx="82" cy="144" r="30" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:10"/><circle cx="82" cy="144" r="34" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:5 4"/><path d="M82 144L112.0 144.0M82 144L100.7 167.5M82 144L75.3 173.2M82 144L55.0 157.0M82 144L55.0 131.0M82 144L75.3 114.8M82 144L100.7 120.5" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5"/><circle cx="82" cy="144" r="11"/><circle cx="88.1" cy="144" r="3" class="hub"/></g><g class="wh" style="transform-origin:318px 140px"><circle cx="318" cy="140" r="34" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:10"/><circle cx="318" cy="140" r="38" style="fill:none;stroke:var(--ink);stroke-width:4;stroke-dasharray:5 4"/><path d="M318 140L352.0 140.0M318 140L339.2 166.6M318 140L310.4 173.1M318 140L287.4 154.8M318 140L287.4 125.2M318 140L310.4 106.9M318 140L339.2 113.4" style="fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round;stroke-width:2.5"/><circle cx="318" cy="140" r="12"/><circle cx="324.8" cy="140" r="3" class="hub"/></g></svg></div>
-        <div class="near" data-near></div>
-        <div class="trailer" data-trailer>
-          <svg viewBox="0 0 300 80"><use href="#v-trailer"/></svg>
-          <div class="mini mini--1" data-mini="0"><svg viewBox="0 0 400 181"><use href="#v-rzr"/></svg></div>
-          <div class="mini mini--2" data-mini="1"><svg viewBox="0 0 400 181"><use href="#v-pquad"/></svg></div>
-          <div class="mini mini--3" data-mini="2"><svg viewBox="0 0 400 181"><use href="#v-zforce"/></svg></div>
-          <div class="mini mini--4" data-mini="3"><svg viewBox="0 0 400 181"><use href="#v-cquad"/></svg></div>
-          <div class="mini mini--5" data-mini="4"><svg viewBox="0 0 400 181"><use href="#v-moto"/></svg></div>
-        </div>
+        <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
+        <div class="veh" data-veh="0" style="--w:104vw;--wmax:820px"><img class="veh__ghost" data-ghost src="img/intro/rzr-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/rzr.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="1" style="--w:92vw;--wmax:700px"><img class="veh__ghost" data-ghost src="img/intro/sportsman-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/sportsman.webp" width="684" height="429" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="2" style="--w:106vw;--wmax:840px"><img class="veh__ghost" data-ghost src="img/intro/zforce-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/zforce.webp" width="900" height="629" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="3" style="--w:88vw;--wmax:680px"><img class="veh__ghost" data-ghost src="img/intro/cforce-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/cforce.webp" width="820" height="706" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="4" style="--w:76vw;--wmax:560px"><img class="veh__ghost" data-ghost src="img/intro/moto-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/moto.webp" width="401" height="363" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="near" data-near><div class="loop" data-loop="760" data-k="4.5"></div></div>
       </div>
+      <div class="hint" data-hint aria-hidden="true"></div>
       <div class="choose" data-choose>
         <p class="choose__h" data-choose-h>Elige catálogo</p>
         <div class="choose__row">
-          <a class="opt" href="#polaris" data-opt><span class="opt__car" data-opt-car><svg viewBox="0 0 120 220" aria-hidden="true"><path d="M26 52H94M24 172H96" style="fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"/><rect x="2" y="30" width="22" height="46" rx="6"/><rect x="2" y="150" width="22" height="46" rx="6"/><rect x="96" y="30" width="22" height="46" rx="6"/><rect x="96" y="150" width="22" height="46" rx="6"/>
-  <path d="M34 22Q60 14 86 22L92 70 94 136 88 186Q60 206 32 186L26 136 28 70z"/>
-  <path d="M36 74H84V132H36z" style="fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/><path d="M60 74V132M36 104H84" style="fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
-  <rect x="40" y="80" width="16" height="20" rx="4" class="hub"/><rect x="64" y="80" width="16" height="20" rx="4" class="hub"/>
-  <path d="M40 150Q60 142 80 150M44 34H76" style="fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
-  <path d="M38 190 46 196M82 190 74 196" style="fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/></svg></span><span class="opt__name">Polaris</span><span class="opt__line">Buggys y quads</span></a>
-          <a class="opt" href="#cfmoto" data-opt><span class="opt__car" data-opt-car><svg viewBox="0 0 120 220" aria-hidden="true"><rect x="2" y="26" width="26" height="50" rx="6"/><rect x="2" y="146" width="26" height="50" rx="6"/><rect x="92" y="26" width="26" height="50" rx="6"/><rect x="92" y="146" width="26" height="50" rx="6"/>
-  <path d="M24 28Q60 12 96 28L98 78 82 92 84 128 98 142 96 194Q60 210 24 194L22 142 36 128 38 92 22 78z"/>
-  <rect x="48" y="44" width="24" height="70" rx="12" class="hub"/>
-  <path d="M30 22H90M36 22V40M84 22V40M30 198H90M38 180V198M82 180V198M60 180V198" style="fill:none;stroke:var(--bg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round"/>
-  <path d="M14 136H106" style="fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/><path d="M14 136h12M94 136h12" style="fill:none;stroke:var(--ink);stroke-width:11;stroke-linecap:round;stroke-linejoin:round"/>
-  <circle cx="60" cy="136" r="9"/><path d="M48 166h24" style="fill:none;stroke:var(--bg);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/></svg></span><span class="opt__name">CFMOTO</span><span class="opt__line">Buggys, quads y motos</span></a>
-          <a class="opt" href="#remolques" data-opt><span class="opt__car" data-opt-car><svg viewBox="0 0 120 220" aria-hidden="true"><rect x="2" y="62" width="18" height="50" rx="6"/><rect x="100" y="62" width="18" height="50" rx="6"/>
-  <path d="M18 14H102V152H18z"/><path d="M39 14V152M60 14V152M81 14V152" style="fill:none;stroke:var(--bg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
-  <path d="M24 20H96V146H24z" style="fill:none;stroke:var(--bg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/>
-  <path d="M26 152 60 206 94 152" style="fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round;stroke-linejoin:round"/><circle cx="60" cy="206" r="8"/><circle cx="60" cy="206" r="3" class="hub"/>
-  <path d="M12 56H26V118H12zM94 56h14V118H94z"/></svg></span><span class="opt__name">Remolques</span><span class="opt__line">Y enganches</span></a>
+          <a class="opt" href="#polaris" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/rzr-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/rzr.webp" width="675" height="422" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Polaris</span><span class="opt__line">Buggys y quads</span></span></a>
+          <a class="opt" href="#cfmoto" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/zforce-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/zforce.webp" width="900" height="629" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">CFMOTO</span><span class="opt__line">Buggys, quads y motos</span></span></a>
+          <a class="opt" href="#remolques" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/remolque-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/remolque.webp" width="700" height="520" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Remolques</span><span class="opt__line">Y enganches</span></span></a>
         </div>
       </div>
     </div>
@@ -518,72 +468,68 @@ body[data-site] .top { display: none; }
 <script>
 (function () {
   var intro = document.getElementById('intro');
-  var vehs = [].slice.call(document.querySelectorAll('[data-veh]'));
-  var minis = [].slice.call(document.querySelectorAll('[data-mini]'));
-  var trailer = document.querySelector('[data-trailer]');
+  var lane = document.querySelector('[data-lane]'), hint = document.querySelector('[data-hint]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function parts(sel, a, b, c) {
+    return [].slice.call(document.querySelectorAll(sel)).map(function (el) {
+      return { el: el, body: el.querySelector(a), ghost: el.querySelector(b), dust: c ? el.querySelector(c) : null };
+    });
+  }
+  var vehs = parts('[data-veh]', '[data-body]', '[data-ghost]', '[data-dust]');
+  var opts = parts('[data-opt]', '[data-opt-car]', '[data-opt-ghost]');
+  var loops = [].slice.call(document.querySelectorAll('[data-loop]')).map(function (el) {
+    return { el: el, period: +el.getAttribute('data-loop'), k: +el.getAttribute('data-k') };
+  });
+  var floor = document.querySelector('[data-floor]');
+  var wind = document.querySelector('[data-wind]'), near = document.querySelector('[data-near]');
+  var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
-  function easeIn(t) { return t * t * t; }
 
-  // each vehicle drives in from the left, rests in the middle, drives off to the right
-  var floor = document.querySelector('[data-floor]'), far = document.querySelector('[data-far]');
-  var wind = document.querySelector('[data-wind]'), near = document.querySelector('[data-near]');
-  var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
-  var opts = [].slice.call(document.querySelectorAll('[data-opt]'));
-  var N = vehs.length, RUN = 0.60;                 // the five vehicles share the first 60% of the scroll
+  var N = vehs.length, RUN = 0.62;                 // the five vehicles share the first 62% of the scroll
   var vel = 0, lastP = null, running = false;
 
-  // a vehicle comes from far away on the left, small, and leaves close to the eye on the right, big
   function draw(p) {
-    var vw = window.innerWidth / 100, vh = window.innerHeight;
+    var vh = window.innerHeight;
     var speed = Math.min(1, Math.abs(vel) * 170);
     var dir = vel < 0 ? -1 : 1;
-    vehs.forEach(function (el, i) {
+    // each vehicle comes from far away on the right, small, and leaves close to the eye on the left, big
+    vehs.forEach(function (v, i) {
       var c = RUN * (i + 0.5) / N, h = RUN / N * 0.8;   // each one enters while the one before is still leaving
       var t = i === 0 ? clamp((p + c + h) / (2 * (c + h))) : span(p, c - h, c + h);   // the Polaris buggy is already there when the page opens
       var u = 2 * t - 1;
-      var x = 140 * (0.3 * u * u * u + 0.7 * u);        // it keeps driving through the middle, it never parks
-      var sc = 0.6 + 0.8 * t;
+      var x = -150 * (0.3 * u * u * u + 0.7 * u);       // it keeps driving through the middle, it never parks
+      var sc = 0.5 + t;
       var y = (sc - 1) * 0.2 * vh;                  // further away sits higher, towards the horizon
-      var w = el.offsetWidth * sc;
-      el.style.transform = 'translate3d(' + x + 'vw,' + y + 'px,0) scale(' + sc + ')';
-      el.style.setProperty('--rot', (x * vw / (0.085 * w) * 57.3) + 'deg');
-      el.style.setProperty('--pitch', Math.max(-2.6, Math.min(2.6, -vel * 220)) + 'deg');
-      el.style.setProperty('--squat', (speed * 2.2) + 'px');
-      el.style.setProperty('--lean', (-dir * speed * 7) + 'deg');
-      el.style.setProperty('--spd', (t > 0 && t < 1 ? speed : 0).toFixed(3));
-      el.style.zIndex = Math.round(sc * 10);
+      var on = t > 0 && t < 1;
+      v.el.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
+      v.el.style.zIndex = Math.round(sc * 10);
+      // the body leans into its speed and squats on its suspension; a streak and dust trail behind it
+      v.body.style.transform = 'skewX(' + (dir * speed * 5).toFixed(2) + 'deg) rotate(' + Math.max(-2, Math.min(2, vel * 160)).toFixed(2) + 'deg) translate3d(0,' + (speed * 2.2).toFixed(1) + 'px,0)';
+      v.ghost.style.opacity = on ? (speed * 0.55).toFixed(3) : 0;
+      v.ghost.style.transform = 'translate3d(' + (dir * speed * 16 - (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
+      v.dust.style.opacity = on && dir > 0 ? speed.toFixed(3) : 0;
     });
-    // the trailer backs in, takes the five on board and drives off with them
-    var tx = 120 * (1 - easeOut(span(p, 0.60, 0.67))) + 150 * easeIn(span(p, 0.84, 0.91));
-    trailer.style.transform = 'translate3d(' + tx + 'vw,0,0)';
-    minis.forEach(function (el, i) {
-      var a = 0.66 + i * 0.028;
-      el.style.transform = 'translate3d(' + (-120 * (1 - easeOut(span(p, a, a + 0.05)))) + 'vw,0,0)';
-      el.style.visibility = p < a ? 'hidden' : 'visible';   // they ride inside the trailer, so keep them out of sight until it has parked
+    // then one vehicle per catalogue drives in from the right and parks in its place
+    choose.style.visibility = p < 0.64 ? 'hidden' : 'visible';
+    lane.style.opacity = (1 - span(p, 0.62, 0.70)).toFixed(3);
+    chooseH.style.opacity = span(p, 0.66, 0.72).toFixed(3);
+    opts.forEach(function (o, i) {
+      var a = 0.68 + i * 0.07, lin = span(p, a, a + 0.12), t = easeOut(lin);
+      o.body.style.transform = 'translate3d(' + ((1 - t) * 130).toFixed(2) + 'vw,0,0)';
+      o.ghost.style.opacity = lin > 0 && lin < 1 ? ((1 - t) * 0.7).toFixed(3) : 0;
+      o.ghost.style.transform = 'translate3d(' + ((1 - t) * 22).toFixed(1) + '%,0,0)';
+      o.el.style.setProperty('--lab', span(p, a + 0.09, a + 0.14).toFixed(3));
     });
-    // then the three choices come down from the top, seen from above
-    choose.style.visibility = p < 0.895 ? 'hidden' : 'visible';
-    opts.forEach(function (el, i) {
-      var t = easeOut(span(p, 0.90 + i * 0.022, 0.955 + i * 0.022));
-      var car = el.querySelector('[data-opt-car]');
-      car.style.transform = 'translate3d(0,' + (-(1 - t) * 1.15 * vh) + 'px,0) rotateX(' + (34 - 6 * t) + 'deg) scale(' + (0.45 + 0.55 * t) + ')';
-      el.style.setProperty('--lab', span(p, 0.975, 0.998).toFixed(3));
-    });
-    chooseH.style.opacity = span(p, 0.965, 0.995);
-    var road = intro.offsetHeight - vh;               // every layer moves with the real distance scrolled
-    if (floor) floor.style.backgroundPosition = (-p * road * 1.6) + 'px 0, 0 0';
-    if (far) far.style.backgroundPosition = (-p * road * 0.12) + 'px 100%';
-    if (near) near.style.backgroundPosition = (-p * road * 4.5) + 'px 0';
-    if (wind) {
-      var d = p * road;
-      wind.style.backgroundPosition = (-d * 3.1) + 'px 8%,' + (-d * 4.3) + 'px 27%,' + (-d * 2.6) + 'px 46%,' + (-d * 3.7) + 'px 68%,' + (-d * 5) + 'px 88%';
-      wind.style.setProperty('--spd', speed.toFixed(3));
-      near.style.setProperty('--spd', speed.toFixed(3));
-    }
+    // every layer that streams past moves with the real distance scrolled
+    var d = p * (intro.offsetHeight - vh);
+    loops.forEach(function (l) { l.el.style.transform = 'translate3d(' + ((d * l.k) % l.period).toFixed(1) + 'px,0,0)'; });
+    floor.style.transform = 'rotateX(72deg) translate3d(' + ((d * 1.6) % 90).toFixed(1) + 'px,' + (-((d * 0.9) % 90)).toFixed(1) + 'px,0)';
+    wind.style.opacity = speed.toFixed(3);
+    near.style.opacity = (speed * 0.85).toFixed(3);
+    hint.style.opacity = (1 - span(p, 0.004, 0.03)).toFixed(3);
     document.body.classList.toggle('is-intro', intro.getBoundingClientRect().bottom > vh - 40 && !document.body.hasAttribute('data-site'));
   }
 
