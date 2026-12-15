@@ -21,11 +21,13 @@ def flip_quad(a, quad):
     """Gira un rótulo dentro de su cuadrilátero (TL, TR, BR, BL) para que vuelva a leerse."""
     q = np.float32(quad); w = int(max(q[1][0] - q[0][0], q[2][0] - q[3][0]) * 4); h = int(max(q[3][1] - q[0][1], q[2][1] - q[1][1]) * 4)
     rect = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
-    patch = cv2.warpPerspective(a, cv2.getPerspectiveTransform(q, rect), (w, h), flags=cv2.INTER_CUBIC)[:, ::-1]
-    back = cv2.warpPerspective(np.ascontiguousarray(patch), cv2.getPerspectiveTransform(rect, q), (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA)
+    patch = cv2.warpPerspective(a, cv2.getPerspectiveTransform(q, rect), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[:, ::-1]
+    back = cv2.warpPerspective(np.ascontiguousarray(patch), cv2.getPerspectiveTransform(rect, q), (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     m = np.zeros(a.shape[:2], np.uint8); cv2.fillConvexPoly(m, np.int32(np.round(q)), 255)
     m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (3, 3), 0)[..., None] / 255.0
-    return (a * (1 - m) + back * m).astype(np.uint8)
+    out = (a * (1 - m) + back * m).astype(np.uint8)
+    out[..., 3] = a[..., 3]                     # el rótulo cambia; el recorte de la foto no
+    return out
 
 def erase_light(a, rects, holes=()):
     """Borra un rótulo claro pintado sobre un panel de color, rellenando con el color de alrededor."""
@@ -47,7 +49,9 @@ def soften(a):
     return a
 
 FIX = {
-    'rzr':    lambda a: flip_quad(a, [(154, 140.5), (222.5, 148), (222.5, 169.5), (154, 161)]),
+    'rzr':    lambda a: flip_quad(flip_quad(a, [(154, 140.5), (222.5, 148), (222.5, 169.5), (154, 161)]), [(179, 256), (219, 261), (219, 274.5), (179, 269.5)]),
+    'sportsman': lambda a: flip_quad(a, [(454, 133.5), (510, 133.5), (510, 144.5), (454, 144.5)]),
+    'cforce': lambda a: flip_quad(flip_quad(a, [(55, 240), (94, 264), (88, 274), (49, 250)]), [(283, 241), (319, 245), (319, 261.5), (283, 257.5)]),
     'zforce': lambda a: flip_quad(erase_light(a, [(176, 234, 346, 316), (360, 212, 382, 234)], [(150, 190, 207, 249)]), [(708, 366), (774, 366), (774, 387), (708, 387)]),
 }
 # llantas visibles en la foto ya volteada: centro, semieje vertical, semieje horizontal

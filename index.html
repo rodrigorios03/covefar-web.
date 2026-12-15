@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Web de Covefar, tienda de Teruel que vende quads, buggys y motos de Polaris y CFMOTO y remolques. Empieza con una animación ligada al scroll en la que pasan fotos reales de buggys, quads y una moto de Polaris y CFMOTO. Después se elige catálogo entre Polaris, CFMOTO y Remolques, con fotos, modelos y precios, y los datos de la tienda.">
 <meta name="description" content="Quads y buggys Polaris y CFMOTO, motos CFMOTO y remolques, con sus precios, en la tienda de Covefar de la carretera de Alcañiz de Teruel.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icono-180.png">
 <link rel="preload" as="image" href="img/intro/rzr-r.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +31,7 @@ ul { padding: 0; list-style: none; }
 .label { font-size: 13px; font-weight: 500; color: var(--muted); }
 .section .label::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--earth); }
 :focus-visible { outline: 2px solid var(--earth); outline-offset: 3px; }
+::selection { background: var(--earth); color: var(--bg); }
 
 /* header */
 .top { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
@@ -60,9 +63,9 @@ ul { padding: 0; list-style: none; }
 .wind i { position: absolute; left: 0; right: 0; height: 3px; }
 .wind .loop { background-image: linear-gradient(90deg, transparent 0, var(--c) 16%, transparent 34%); }
 .near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
-.near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.6) 14px, rgba(168, 102, 60, 0.6) 40px, transparent 54px); }
+.near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.42) 14px, rgba(168, 102, 60, 0.42) 40px, transparent 54px); }
 /* the vehicles: real cut-out photographs. Each one comes from far away on the left and leaves close to the eye on the right */
-.veh { position: absolute; left: 50%; bottom: 32%; width: min(var(--w), var(--wmax)); margin-left: calc(min(var(--w), var(--wmax)) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-160vw, 0, 0); }
+.veh { --vw: min(var(--w), var(--wmax), var(--wh)); position: absolute; left: 50%; bottom: 32%; width: var(--vw); margin-left: calc(var(--vw) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-160vw, 0, 0); }
 .veh__body { position: relative; transform-origin: 50% 100%; will-change: transform; }
 .veh__idle { position: relative; animation: idle 0.17s ease-in-out infinite alternate; }
 .veh__pic { display: block; width: 100%; height: auto; }
@@ -81,7 +84,7 @@ ul { padding: 0; list-style: none; }
 .dust i:nth-child(5) { animation-delay: -0.58s; width: 30px; height: 30px; }
 @keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(-240px, -70px, 0) scale(3); opacity: 0; } }
 /* the trailer: Covefar's own platform. It waits parked, the five drive up onto it and it leaves with them */
-.rig { --rw: max(min(150vw, 1300px), 82vw); position: absolute; left: 50%; bottom: 29%; width: var(--rw); margin-left: calc(var(--rw) * -0.32); z-index: 4; will-change: transform; transform: translate3d(140vw, 0, 0); }
+.rig { --rw: max(min(150vw, 1300px, 190svh), 82vw); position: absolute; left: 50%; bottom: 29%; width: var(--rw); margin-left: calc(var(--rw) * -0.32); z-index: 4; will-change: transform; transform: translate3d(140vw, 0, 0); }
 .rig__t { display: block; width: 100%; height: auto; }
 .mini { position: absolute; left: 0; top: 0; height: auto; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
 .hint { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 28px; height: 44px; margin-left: -14px; border: 2px solid var(--ink); border-radius: 14px; z-index: 31; will-change: opacity; }
@@ -148,11 +151,16 @@ body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .sit
 .site__lead { margin-top: 20px; font-size: 18px; line-height: 1.45; max-width: 46ch; }
 .site__more { margin-top: 12px; color: var(--muted); max-width: 62ch; }
 .site__art { display: block; width: min(100%, 460px); height: auto; margin: 20px auto 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink); font-size: 15px; font-weight: 500; text-decoration: none; transition: transform 160ms var(--ease-out); }
+/* the ranges, always one tap away: the row steps aside while you read down and comes back as soon as you scroll up */
+.site__nav { position: sticky; top: 56px; z-index: 19; margin-top: 20px; background: var(--bg); border-bottom: 1px solid var(--line); transition: transform 260ms var(--ease-out); }
+body.nav-away .site__nav { transform: translateY(-100%); }
+.chips { position: relative; display: flex; gap: 8px; margin-inline: calc(var(--gut) * -1); padding: 8px var(--gut); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink); font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration: none; transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
 .chip:active { transform: scale(0.97); }
+.chip[aria-current] { background: var(--ink); color: var(--bg); }
 /* a range: its name, what it is, the shop's own words about it, then every model with its photograph and price */
-.fam { padding-top: 64px; scroll-margin-top: 56px; }
+.fam { padding-top: 64px; scroll-margin-top: 48px; }
 .fam__head { display: grid; gap: 20px; }
 .fam__head h3 { font-size: clamp(44px, 13vw, 84px); line-height: 0.92; font-weight: 600; font-stretch: 75%; letter-spacing: -0.01em; text-transform: uppercase; }
 .fam__kind { margin-top: 8px; font-size: 17px; font-weight: 500; color: var(--accent); }
@@ -175,7 +183,7 @@ body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .sit
 .model:active .model__pic, .shot:active { transform: scale(0.97); }
 .shots { gap: 12px; }
 .shot { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface); transition: transform 160ms var(--ease-out); }
-.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
 .site__note { margin-top: 48px; font-size: 14px; color: var(--muted); max-width: 70ch; }
 .site__end { margin-block: 56px 72px; padding-top: 32px; border-top: 1px solid var(--line); }
 .site__end h3 { font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.02em; }
@@ -206,6 +214,8 @@ html:has(.sheet[open]) { overflow: hidden; }
 .sheet__desc { margin-top: 14px; color: var(--muted); max-width: 62ch; }
 .sheet__desc:empty { display: none; }
 .sheet__acts { display: grid; gap: 10px; margin-top: 22px; }
+.sheet__also { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.sheet__also a { color: var(--ink); text-underline-offset: 3px; }
 
 /* the phone's action bar */
 .bar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
@@ -223,18 +233,14 @@ html:has(.sheet[open]) { overflow: hidden; }
   .veh { bottom: 26%; }
   .rig { bottom: 24%; }
   .choose { padding: 76px 40px 32px; }
-  .choose__row { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(100%, 1320px); margin-inline: auto; align-items: center; }
-  .opt { grid-template-columns: none; grid-template-rows: minmax(0, 46svh) auto; justify-items: center; gap: 20px; border-bottom: 0; }
-  .opt__car { width: 100%; }
-  .opt__txt { justify-items: center; text-align: center; }
   .section { padding-block: 112px; scroll-margin-top: 64px; }
   .site__top { height: 64px; }
+  .site__nav { top: 64px; margin-top: 40px; }
   .site__hero { padding-block: 64px 16px; }
   .site__hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); column-gap: 56px; align-items: center; }
   .site__hero .wrap > * { grid-column: 1; }
   .site__hero .site__art { grid-column: 2; grid-row: 1 / 4; width: 100%; margin: 0; }
-  .site__hero .chips { grid-column: 1 / -1; margin-top: 40px; }
-  .fam { padding-top: 104px; scroll-margin-top: 64px; }
+  .fam { padding-top: 104px; scroll-margin-top: 40px; }
   .fam__head--photo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 56px; align-items: end; }
   .models, .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 20px; }
   .shots { gap: 20px; }
@@ -247,6 +253,9 @@ html:has(.sheet[open]) { overflow: hidden; }
   .sheet__pic { align-self: stretch; display: grid; align-items: center; }
   .sheet__pic img { max-height: calc(100svh - 80px); }
   .sheet__body { padding: 56px 40px 40px; }
+  .visit { grid-template-columns: repeat(2, 1fr); gap: 40px 32px; }
+}
+@media (min-width: 1024px) {
   .visit { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 1100px) {
@@ -258,11 +267,27 @@ html:has(.sheet[open]) { overflow: hidden; }
   .grp[style] .models { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
   .grp[style] .grp__p:empty { display: block; }
 }
+/* the three choices side by side: wide screens, and a phone held on its side */
+@media (min-width: 760px), (orientation: landscape) and (max-height: 500px) {
+  .choose__row { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(100%, 1320px); margin-inline: auto; align-items: center; }
+  .opt { grid-template-columns: none; grid-template-rows: minmax(0, min(46svh, 100svh - 270px)) auto; justify-items: center; gap: 20px; border-bottom: 0; }
+  .opt__car { width: 100%; }
+  .opt__txt { justify-items: center; text-align: center; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .veh, .rig { bottom: 22%; }
+  .choose { padding: 12px 24px 10px; }
+  .choose__h { font-size: 24px; }
+  .opt { grid-template-rows: minmax(0, calc(100svh - 150px)) auto; gap: 8px; }
+  .opt__txt { gap: 3px; }
+  .opt__name { font-size: 24px; }
+  .opt__line { font-size: 13px; }
+}
 /* reduced motion: no pinned scroll; the last frame stands still */
 @media (prefers-reduced-motion: reduce) {
   .intro { height: auto; }
   .stage { position: relative; }
-  .btn, .chip, .top, .top nav, .top__tel, .bar, .opt__car, .model__pic, .shot, .sheet, .sheet::backdrop { transition: none; }
+  .btn, .chip, .site__nav, .top, .top nav, .top__tel, .bar, .opt__car, .model__pic, .shot, .sheet, .sheet::backdrop { transition: none; }
   .lane, .hint { display: none; }
   .veh__idle, .dust i, .hint::after { animation: none; }
   .site.is-in { animation: none; }
@@ -291,11 +316,11 @@ html:has(.sheet[open]) { overflow: hidden; }
         <div class="floor"><div class="floor__plane" data-floor></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
         <!-- gen:veh -->
-        <div class="veh" data-veh="0" data-r="0.0696" style="--w:104vw;--wmax:820px"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"><span class="wh" style="left:33.04%;top:60.43%;width:13.93%;transform:scaleX(0.511)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:5.78%;top:58.77%;width:8.59%;transform:scaleX(0.414)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="1" data-r="0.0658" style="--w:92vw;--wmax:700px"><img class="veh__ghost" data-ghost src="img/intro/sportsman-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="684" height="429" alt="" decoding="async"><span class="wh" style="left:35.96%;top:64.1%;width:13.16%;transform:scaleX(0.6)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:9.8%;top:62.47%;width:9.94%;transform:scaleX(0.471)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="2" data-r="0.0833" style="--w:106vw;--wmax:840px"><img class="veh__ghost" data-ghost src="img/intro/zforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/zforce-r.webp" width="900" height="629" alt="" decoding="async"><span class="wh" style="left:43.89%;top:67.25%;width:16.67%;transform:scaleX(0.653)"><img data-wh src="img/intro/zforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:0.0%;top:60.57%;width:9.78%;transform:scaleX(0.591)"><img data-wh src="img/intro/zforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="3" data-r="0.1122" style="--w:88vw;--wmax:680px"><img class="veh__ghost" data-ghost src="img/intro/cforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/cforce-r.webp" width="820" height="706" alt="" decoding="async"><span class="wh" style="left:31.59%;top:63.6%;width:22.44%;transform:scaleX(0.641)"><img data-wh src="img/intro/cforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.98%;top:55.1%;width:16.59%;transform:scaleX(0.529)"><img data-wh src="img/intro/cforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px"><img class="veh__ghost" data-ghost src="img/intro/moto-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/moto-r.webp" width="401" height="363" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="0" data-r="0.0696" style="--w:104vw;--wmax:820px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"><span class="wh" style="left:33.04%;top:60.43%;width:13.93%;transform:scaleX(0.511)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:5.78%;top:58.77%;width:8.59%;transform:scaleX(0.414)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="1" data-r="0.0658" style="--w:92vw;--wmax:700px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/sportsman-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="684" height="429" alt="" decoding="async"><span class="wh" style="left:35.96%;top:64.1%;width:13.16%;transform:scaleX(0.6)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:9.8%;top:62.47%;width:9.94%;transform:scaleX(0.471)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="2" data-r="0.0833" style="--w:106vw;--wmax:840px;--wh:86svh"><img class="veh__ghost" data-ghost src="img/intro/zforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/zforce-r.webp" width="900" height="629" alt="" decoding="async"><span class="wh" style="left:43.89%;top:67.25%;width:16.67%;transform:scaleX(0.653)"><img data-wh src="img/intro/zforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:0.0%;top:60.57%;width:9.78%;transform:scaleX(0.591)"><img data-wh src="img/intro/zforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="3" data-r="0.1122" style="--w:88vw;--wmax:680px;--wh:70svh"><img class="veh__ghost" data-ghost src="img/intro/cforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/cforce-r.webp" width="820" height="706" alt="" decoding="async"><span class="wh" style="left:31.59%;top:63.6%;width:22.44%;transform:scaleX(0.641)"><img data-wh src="img/intro/cforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.98%;top:55.1%;width:16.59%;transform:scaleX(0.529)"><img data-wh src="img/intro/cforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px;--wh:66svh"><img class="veh__ghost" data-ghost src="img/intro/moto-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/moto-r.webp" width="401" height="363" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <!-- /gen:veh -->
         <!-- gen:rig -->
         <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.8" data-ar="0.6252" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.6" data-ar="0.6272" style="width:20%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.41" data-ar="0.6989" style="width:27%;z-index:7" src="img/intro/zforce-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="19" data-s="0.21" data-ar="0.861" style="width:19%;z-index:6" src="img/intro/cforce-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.05" data-ar="0.9052" style="width:15.5%;z-index:5" src="img/intro/moto-r.webp" alt="" decoding="async"></div>
@@ -359,9 +384,9 @@ html:has(.sheet[open]) { overflow: hidden; }
         <p class="site__lead">Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.</p>
         <p class="site__more">Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.</p>
         <img class="site__art" src="img/intro/rzr.webp" width="675" height="422" alt="Polaris RZR XP" decoding="async">
-        <nav class="chips" aria-label="Gamas de Polaris"><a class="chip" data-jump href="#p-sportsman">Sportsman</a><a class="chip" data-jump href="#p-rzr">RZR</a><a class="chip" data-jump href="#p-ranger">Ranger</a><a class="chip" data-jump href="#p-general">General</a></nav>
       </div>
     </div>
+    <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de Polaris"><a class="chip" data-jump href="#p-sportsman">Sportsman</a><a class="chip" data-jump href="#p-rzr">RZR</a><a class="chip" data-jump href="#p-ranger">Ranger</a><a class="chip" data-jump href="#p-general">General</a></nav></div></div>
     <div class="wrap">
       <div class="fams">
         <section class="fam" id="p-sportsman" aria-labelledby="p-sportsman-h">
@@ -421,9 +446,9 @@ html:has(.sheet[open]) { overflow: hidden; }
         <h2 class="site__title" id="cfmoto-h">CFMOTO</h2>
         <p class="site__lead">Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.</p>
         <img class="site__art" src="img/intro/zforce.webp" width="900" height="629" alt="CFMOTO ZFORCE 950" decoding="async">
-        <nav class="chips" aria-label="Gamas de CFMOTO"><a class="chip" data-jump href="#c-cforce">Quads</a><a class="chip" data-jump href="#c-uforce">UFORCE</a><a class="chip" data-jump href="#c-zforce">ZFORCE</a><a class="chip" data-jump href="#c-motos">Motos</a></nav>
       </div>
     </div>
+    <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de CFMOTO"><a class="chip" data-jump href="#c-cforce">Quads</a><a class="chip" data-jump href="#c-uforce">UFORCE</a><a class="chip" data-jump href="#c-zforce">ZFORCE</a><a class="chip" data-jump href="#c-motos">Motos</a></nav></div></div>
     <div class="wrap">
       <div class="fams">
         <section class="fam" id="c-cforce" aria-labelledby="c-cforce-h">
@@ -476,9 +501,9 @@ html:has(.sheet[open]) { overflow: hidden; }
         <p class="site__lead">Siempre dispuestos a cubrir las necesidades y demandas de nuestros clientes también poseemos la distribución de enganches y remolques para automóviles. Desde remolques para caballos a portabicicletas o portaesquís.</p>
         <p class="site__more">No dude en contactarnos o pasar por nuestras instalaciones para conocer nuestro completo catálogo y recibir toda la información. Le atenderemos siempre con el compromiso de calidad y servicio al cliente que nos caracteriza.</p>
         <img class="site__art" src="img/intro/remolque.webp" width="700" height="520" alt="Remolque para caballos" decoding="async">
-        <nav class="chips" aria-label="Gamas de Remolques"><a class="chip" data-jump href="#r-caballos">Para caballos</a><a class="chip" data-jump href="#r-ganadero">Ganaderos</a><a class="chip" data-jump href="#r-perros">Para perros</a><a class="chip" data-jump href="#r-carga">De carga</a><a class="chip" data-jump href="#r-plataformas">Plataformas</a><a class="chip" data-jump href="#r-motos">Para motos</a><a class="chip" data-jump href="#r-enganches">Enganches</a></nav>
       </div>
     </div>
+    <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de Remolques"><a class="chip" data-jump href="#r-caballos">Para caballos</a><a class="chip" data-jump href="#r-ganadero">Ganaderos</a><a class="chip" data-jump href="#r-perros">Para perros</a><a class="chip" data-jump href="#r-carga">De carga</a><a class="chip" data-jump href="#r-plataformas">Plataformas</a><a class="chip" data-jump href="#r-motos">Para motos</a><a class="chip" data-jump href="#r-enganches">Enganches</a></nav></div></div>
     <div class="wrap">
       <div class="fams">
         <section class="fam fam--shots" id="r-caballos" aria-labelledby="r-caballos-h">
@@ -537,6 +562,7 @@ html:has(.sheet[open]) { overflow: hidden; }
     <p class="sheet__price" data-sheet-price></p>
     <p class="sheet__desc" data-sheet-desc></p>
     <div class="sheet__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-sheet-mail href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a></div>
+    <p class="sheet__also">O ven a verlo: <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, Teruel</a>. Correo: contacta@covefar.com</p>
   </div>
 </dialog>
 
@@ -566,7 +592,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   var floor = document.querySelector('[data-floor]');
   var wind = document.querySelector('[data-wind]'), near = document.querySelector('[data-near]');
   var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
-  var wide = window.matchMedia('(min-width: 760px)');
+  var wide = window.matchMedia('(min-width: 760px), (orientation: landscape) and (max-height: 500px)');
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
@@ -635,7 +661,8 @@ html:has(.sheet[open]) { overflow: hidden; }
       m.el.style.transform = 'translate3d(' + (X - w / 2).toFixed(1) + 'px,' + (Y - h + settle).toFixed(1) + 'px,0) rotate(' + (-climb * 9).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
       load += (1 - ramp) * Math.sin(Math.PI * span(lin, 0.55, 1));   // the trailer dips as each one comes aboard
     });
-    rig.style.transform = 'translate3d(' + (140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0)';
+    var tug = Math.sin(Math.PI * span(p, 0.845, 0.885)) * 0.7;   // it rocks back a touch as it pulls away
+    rig.style.transform = 'translate3d(' + (140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0) rotate(' + (-tug).toFixed(2) + 'deg)';
     // then the three choices come down from above and land, one per catalogue
     var show = p >= 0.895;
     choose.style.visibility = show ? 'visible' : 'hidden';
@@ -682,14 +709,20 @@ html:has(.sheet[open]) { overflow: hidden; }
   var home = document.getElementById('home');
   var views = [].slice.call(document.querySelectorAll('[data-site-view]'));
   function isSite(id) { return views.some(function (v) { return v.id === id; }); }
+  var themeMeta = document.querySelector('meta[name="theme-color"]'), homeTitle = document.title, current = '';
   function go(id, push) {
     var site = isSite(id) ? id : '';
+    current = site;
     if (site) document.body.setAttribute('data-site', site); else document.body.removeAttribute('data-site');
     home.hidden = !!site;
     views.forEach(function (v) {
       v.hidden = v.id !== site;
       v.classList.toggle('is-in', v.id === site);
     });
+    // the browser's own bar and the tab's name follow the catalogue that is open
+    themeMeta.setAttribute('content', site ? getComputedStyle(document.body).getPropertyValue('--head').trim() || '#ffffff' : '#ffffff');
+    document.title = site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle;
+    document.body.classList.remove('nav-away');
     if (site) { document.body.classList.remove('is-intro'); window.scrollTo(0, 0); }
     else {
       var el = document.getElementById(id);
@@ -735,9 +768,33 @@ html:has(.sheet[open]) { overflow: hidden; }
     }
     go(id, true);
   });
+  // the row of ranges: out of the way on the way down, back on the way up, and the range on screen is marked
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) < 8) return;
+    document.body.classList.toggle('nav-away', y > lastY && y > 420);
+    lastY = y;
+  }, { passive: true });
+  if ('IntersectionObserver' in window) {
+    var chipFor = {};
+    all('.chip[data-jump]').forEach(function (c) { chipFor[c.getAttribute('href').slice(1)] = c; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var c = e.isIntersecting && chipFor[e.target.id];
+        if (!c || c.hasAttribute('aria-current')) return;
+        var row = c.parentNode;
+        all('[aria-current]', row).forEach(function (o) { o.removeAttribute('aria-current'); });
+        c.setAttribute('aria-current', 'true');
+        row.scrollTo({ left: c.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    all('.fam').forEach(function (f) { spy.observe(f); });
+  }
+
   window.addEventListener('popstate', function () {
     if (skipPop) { skipPop = false; return; }
-    if (sheet.open) { sheet.close(); return; }
+    if (sheet.open) { sheet.close(); if ((isSite(location.hash.slice(1)) ? location.hash.slice(1) : '') === current) return; }
     go(location.hash.slice(1) || 'top', false);
   });
   if (isSite(location.hash.slice(1))) go(location.hash.slice(1), false);

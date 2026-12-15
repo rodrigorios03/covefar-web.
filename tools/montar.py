@@ -22,7 +22,7 @@ def veh(i, name, w, wmax):
         for n, k in enumerate(d['wheels'], 1))
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
-    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px">'
+    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
             f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{name}-r.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}</div></div>'
             f'{DUST}</div>')
@@ -99,9 +99,9 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
         <h2 class="site__title" id="{sid}-h">{E(title)}</h2>
         <p class="site__lead">{E(lead)}</p>{mo}
         {art}
-        <nav class="chips" aria-label="Gamas de {E(mark)}">{ch}</nav>
       </div>
     </div>
+    <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de {E(mark)}">{ch}</nav></div></div>
     <div class="wrap">
       <div class="fams">
 {chr(10).join(fams)}
@@ -219,6 +219,19 @@ def remolques():
         [('r-' + k, t) for k, t, _ in R_CATS] + [('r-enganches', 'Enganches')], fams,
         'Los remolques van con precio a medida: pídelo en la tienda o por teléfono. Las fotos están hechas en la tienda.',
         [('polaris', 'Polaris'), ('cfmoto', 'CFMOTO')])
+
+# --- el icono de la pestaña y del móvil: el emblema de Covefar sobre blanco
+def icons():
+    logo = Image.open(os.path.join(ROOT, 'img/logo.png')).convert('RGBA')
+    for name, side, pad, round_ in [('favicon.png', 64, 7, True), ('icono-180.png', 180, 30, False)]:
+        im = Image.new('RGBA', (side * 4, side * 4), (255, 255, 255, 0 if round_ else 255))
+        if round_:
+            from PIL import ImageDraw
+            ImageDraw.Draw(im).ellipse([0, 0, side * 4 - 1, side * 4 - 1], fill=(255, 255, 255, 255))
+        g = logo.copy(); g.thumbnail(((side - 2 * pad) * 4, (side - 2 * pad) * 4), Image.LANCZOS)
+        im.alpha_composite(g, ((im.width - g.width) // 2, (im.height - g.height) // 2))
+        im.resize((side, side), Image.LANCZOS).save(os.path.join(ROOT, 'img', name), optimize=True)
+icons()
 
 BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
