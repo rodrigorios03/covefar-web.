@@ -6,7 +6,7 @@
 <meta name="description" content="Quads y buggys Polaris y CFMOTO, motos CFMOTO y remolques, con sus precios, en la tienda de Covefar de la carretera de Alcañiz de Teruel.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Covefar: quads, buggys, motos y remolques en Teruel">
-<meta property="og:description" content="Polaris y CFMOTO en la carretera de Alcañiz 65 de Teruel. Quads desde 7.490 €.">
+<meta property="og:description" content="Polaris y CFMOTO en la carretera de Alcañiz 65 de Teruel. Quads desde 4.290 €.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -43,7 +43,17 @@
 <style>
   .offer .visit { margin-top: var(--s-7); }
   .visit__address > a { display: inline-flex; align-items: center; min-height: 44px; }
-  @media (min-width: 1024px) { #gama .rows > li { padding-block: var(--s-5); } #gama .rows > li:first-child { padding-top: 0; } }
+  @media (min-width: 1024px) { #cfmoto .rows > li, #polaris .rows > li { padding-block: var(--s-5); } #cfmoto .rows > li:first-child, #polaris .rows > li:first-child { padding-top: 0; } }
+  /* the chooser: three linked tiles on the surface ground, the name set large */
+  .pick { display: flex; flex-direction: column; gap: var(--s-3); min-height: 420px; padding: var(--s-6); background: var(--g-alt, var(--p-surface)); border-radius: var(--r-lg); color: var(--ink); text-decoration: none; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .pick__name { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  .pick__line { font-size: var(--t-body); line-height: 1.5; max-width: 28ch; }
+  .pick > .link { margin-top: auto; align-self: flex-start; }
+  .pick:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) { .pick:hover { transform: translateY(-2px); } }
+  @media (prefers-reduced-motion: reduce) { .pick { transition: none; } }
+  @media (max-width: 1023px) { .pick { min-height: 0; padding: var(--s-5); } }
+  @media (min-width: 640px) and (max-width: 1023px) { .picks { grid-template-columns: repeat(3, minmax(0, 1fr)); } .picks > .span-4 { grid-column: auto; } .pick { min-height: 320px; } }
   @media (max-width: 639px) { .offer .rows > li { padding-block: var(--s-2); } .offer .rows > li:first-child { padding-top: 0; } .offer .grid { row-gap: var(--s-5); } .offer .visit { margin-top: var(--s-5); } .offer .visit__cols { row-gap: var(--s-4); } .offer .section-head--split { margin-bottom: var(--s-5); } }
   @media (min-width: 640px) and (max-width: 1023px) {
     .offer .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -66,9 +76,8 @@
     <a class="skip-link" href="#top">Saltar al contenido</a>
     <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Covefar</a>
     <nav class="nav__links" aria-label="Principal">
-      <div class="nav__item"><a class="nav__link" href="#quads">Quads</a></div>
-      <div class="nav__item"><a class="nav__link" href="#buggys">Buggys</a></div>
-      <div class="nav__item"><a class="nav__link" href="#motos">Motos</a></div>
+      <div class="nav__item"><a class="nav__link" href="#cfmoto">CFMOTO</a></div>
+      <div class="nav__item"><a class="nav__link" href="#polaris">Polaris</a></div>
       <div class="nav__item"><a class="nav__link" href="#remolques">Remolques</a></div>
       <div class="nav__item"><a class="nav__link" href="#visit">Tienda</a></div>
     </nav>
@@ -86,7 +95,7 @@
     <div class="wrap"><div class="hero-text hero__in">
       <div>
         <h1 id="hero-h">Quads, buggys, motos y remolques en Teruel</h1>
-        <p class="hero__lead">Polaris y CFMOTO en la tienda de Covefar de la carretera de Alcañiz. Quads desde 7.490 € y motos desde 2.995 €. Abrimos de lunes a sábado.</p>
+        <p class="hero__lead">Polaris y CFMOTO en la tienda de Covefar de la carretera de Alcañiz. Quads desde 4.290 € y motos desde 2.995 €. Abrimos de lunes a sábado.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#visit">Cómo llegar</a></div>
       </div>
       <dl class="hero__facts">
@@ -98,90 +107,131 @@
     </div></div>
   </section>
 
-  <section class="section statement mo-wh" id="tienda" data-moment="word-highlight" aria-label="La tienda" data-moment-mounted="1">
+  <section class="section" id="elige" style="--h: 1; --hm: 1" aria-labelledby="elige-h">
     <div class="wrap">
-      <p class="t-label">La tienda</p>
-      <p class="mo-wh__text" aria-label="Estamos en Teruel desde febrero de 2006. Ven a la carretera de Alcañiz, cuéntanos para qué quieres el quad, el buggy, la moto o el remolque, y te preparamos el presupuesto del modelo que encaja."><span class="mo-w" aria-hidden="true"><span class="mo-i">Estamos</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">en</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">Teruel</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">desde</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">febrero</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">de</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">2006.</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">Ven</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">a</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">la</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">carretera</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">de</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">Alcañiz,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">cuéntanos</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">para</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">qué</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">quieres</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">quad,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">buggy,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">la</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">moto</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">o</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">remolque,</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">y</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">te</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">preparamos</span></span> <strong><span class="mo-w" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">presupuesto</span></span></strong> <span class="mo-w" aria-hidden="true"><span class="mo-i">del</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">modelo</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">que</span></span> <span class="mo-w" aria-hidden="true"><span class="mo-i">encaja.</span></span></p>
+      <div class="section-head"><h2 id="elige-h">Elige catálogo</h2></div>
+      <div class="grid picks">
+        <a class="pick span-4" href="#cfmoto"><span class="pick__name">CFMOTO</span><span class="pick__line">Quads, buggys y motos. Desde 2.995 €.</span><span class="link">Ver catálogo CFMOTO</span></a>
+        <a class="pick span-4" href="#polaris"><span class="pick__name">Polaris</span><span class="pick__line">Quads Sportsman y buggys RZR y Ranger. Desde 4.290 €.</span><span class="link">Ver catálogo Polaris</span></a>
+        <a class="pick span-4" href="#remolques"><span class="pick__name">Remolques</span><span class="pick__line">Para caballos, ganado, carga, motos y perros.</span><span class="link">Ver remolques</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="section offer" id="gama" style="--h: 1; --hm: 2" aria-labelledby="gama-h">
+  <section class="section offer" id="cfmoto" style="--h: 1; --hm: 2" aria-labelledby="cfmoto-h">
     <div class="wrap">
       <div class="section-head--split">
-        <div><h2 id="gama-h">Quads y buggys con precios</h2><p>Polaris y CFMOTO. Precios desde, con IVA, sin matriculación.</p></div>
+        <div><h2 id="cfmoto-h">Catálogo CFMOTO</h2><p>Precios desde, con IVA y transporte a la península, sin matriculación.</p></div>
       </div>
       <div class="grid grid--top">
-        <div class="span-4" id="quads">
+        <div class="span-4">
           <p class="t-label">Quads</p>
           <ul class="rows">
-            <li><span class="rows__name">Polaris Sportsman 600</span><span class="rows__value">7.490 €</span></li>
-            <li><span class="rows__name">CFMOTO C4</span><span class="rows__value">7.495 €</span></li>
-            <li><span class="rows__name">Polaris Sportsman 600 EPS</span><span class="rows__value">8.490 €</span></li>
-            <li><span class="rows__name">CFMOTO CFORCE 625</span><span class="rows__value">8.894 €</span></li>
-            <li><span class="rows__name">CFMOTO CFORCE 850 Touring</span><span class="rows__value">12.896 €</span></li>
-            <li><span class="rows__name">Polaris Sportsman XP 1000 S</span><span class="rows__value">19.999 €</span></li>
+            <li><span class="rows__name">C4</span><span class="rows__value">7.495 €</span></li>
+            <li><span class="rows__name">C5</span><span class="rows__value">8.395 €</span></li>
+            <li><span class="rows__name">CFORCE 625</span><span class="rows__value">8.894 €</span></li>
+            <li><span class="rows__name">CFORCE 850 Touring</span><span class="rows__value">12.896 €</span></li>
+            <li><span class="rows__name">CFORCE 1000 Touring</span><span class="rows__value">14.653 €</span></li>
+            <li><span class="rows__name">CFORCE 1000 Overland</span><span class="rows__value">16.038 €</span></li>
           </ul>
         </div>
-        <div class="span-4" id="buggys">
-          <p class="t-label">Buggys deportivos</p>
+        <div class="span-4">
+          <p class="t-label">Buggys</p>
           <ul class="rows">
-            <li><span class="rows__name">CFMOTO ZFORCE 950</span><span class="rows__value">16.995 €</span></li>
-            <li><span class="rows__name">CFMOTO Z10 Basic</span><span class="rows__value">24.495 €</span></li>
-            <li><span class="rows__name">Polaris RZR XP 1000 Sport</span><span class="rows__value">24.990 €</span></li>
-            <li><span class="rows__name">CFMOTO Z10 Turbo</span><span class="rows__value">27.495 €</span></li>
-            <li><span class="rows__name">Polaris RZR XP 4 1000</span><span class="rows__value">27.690 €</span></li>
-            <li><span class="rows__name">Polaris RZR Pro XP</span><span class="rows__value">39.290 €</span></li>
+            <li><span class="rows__name">UFORCE 600</span><span class="rows__value">11.995 €</span></li>
+            <li><span class="rows__name">ZFORCE 950</span><span class="rows__value">16.995 €</span></li>
+            <li><span class="rows__name">UFORCE 1000 XL</span><span class="rows__value">18.495 €</span></li>
+            <li><span class="rows__name">U10 Pro</span><span class="rows__value">19.995 €</span></li>
+            <li><span class="rows__name">Z10 Basic</span><span class="rows__value">24.495 €</span></li>
+            <li><span class="rows__name">Z10 Turbo</span><span class="rows__value">27.495 €</span></li>
           </ul>
         </div>
-        <div class="span-4" id="trabajo">
-          <p class="t-label">Buggys de trabajo</p>
+        <div class="span-4">
+          <p class="t-label">Motos</p>
           <ul class="rows">
-            <li><span class="rows__name">CFMOTO UFORCE 600</span><span class="rows__value">11.995 €</span></li>
-            <li><span class="rows__name">Polaris Ranger 500</span><span class="rows__value">12.990 €</span></li>
-            <li><span class="rows__name">CFMOTO UFORCE 1000 XL</span><span class="rows__value">18.495 €</span></li>
-            <li><span class="rows__name">CFMOTO U10 Pro</span><span class="rows__value">19.995 €</span></li>
-            <li><span class="rows__name">Polaris Ranger 1000 EPS</span><span class="rows__value">20.990 €</span></li>
-            <li><span class="rows__name">Polaris Ranger Crew 1000</span><span class="rows__value">24.999 €</span></li>
+            <li><span class="rows__name">125NK</span><span class="rows__value">2.995 €</span></li>
+            <li><span class="rows__name">250 Dual</span><span class="rows__value">2.995 €</span></li>
+            <li><span class="rows__name">450MT</span><span class="rows__value">5.995 €</span></li>
+            <li><span class="rows__name">700MT</span><span class="rows__value">6.195 €</span></li>
+            <li><span class="rows__name">675NK</span><span class="rows__value">6.495 €</span></li>
+            <li><span class="rows__name">800NK</span><span class="rows__value">7.495 €</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section offer" id="motos-remolques" style="--h: 1; --hm: 2" aria-labelledby="motos-h">
+  <section class="section offer" id="polaris" style="--h: 1; --hm: 2" aria-labelledby="polaris-h">
     <div class="wrap">
       <div class="section-head--split">
-        <div><h2 id="motos-h">Motos CFMOTO y remolques</h2><p>También montamos enganches, portabicicletas y portaesquís.</p></div>
+        <div><h2 id="polaris-h">Catálogo Polaris</h2><p>Covefar es distribuidor oficial de Polaris. Precios desde, con IVA, sin matriculación.</p></div>
       </div>
       <div class="grid grid--top">
-        <div class="span-4" id="motos">
-          <p class="t-label">Motos trail</p>
+        <div class="span-4">
+          <p class="t-label">Quads Sportsman</p>
           <ul class="rows">
-            <li><span class="rows__name">CFMOTO 250 Dual</span><span class="rows__value">2.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 450MT</span><span class="rows__value">5.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 700MT</span><span class="rows__value">6.195 €</span></li>
-            <li><span class="rows__name">CFMOTO 800MT-X</span><span class="rows__value">7.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 1000MT-X</span><span class="rows__value">9.990 €</span></li>
+            <li><span class="rows__name">Sportsman 110</span><span class="rows__value">4.290 €</span></li>
+            <li><span class="rows__name">Sportsman 600</span><span class="rows__value">7.490 €</span></li>
+            <li><span class="rows__name">Sportsman 600 EPS</span><span class="rows__value">8.490 €</span></li>
+            <li><span class="rows__name">Sportsman 600 EPS 2UP</span><span class="rows__value">9.090 €</span></li>
+            <li><span class="rows__name">Sportsman Touring 600</span><span class="rows__value">14.690 €</span></li>
+            <li><span class="rows__name">Sportsman XP 1000 2UP</span><span class="rows__value">19.999 €</span></li>
           </ul>
         </div>
-        <div class="span-4" id="carretera">
-          <p class="t-label">Motos de carretera</p>
+        <div class="span-4">
+          <p class="t-label">Buggys deportivos RZR</p>
           <ul class="rows">
-            <li><span class="rows__name">CFMOTO 125NK</span><span class="rows__value">2.995 €</span></li>
-            <li><span class="rows__name">CFMOTO 450CL-C Bobber</span><span class="rows__value">6.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 675NK</span><span class="rows__value">6.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 675SR-R</span><span class="rows__value">7.495 €</span></li>
-            <li><span class="rows__name">CFMOTO 800NK</span><span class="rows__value">7.495 €</span></li>
+            <li><span class="rows__name">RZR 200 EFI</span><span class="rows__value">6.890 €</span></li>
+            <li><span class="rows__name">RZR XP 1000 Sport</span><span class="rows__value">24.990 €</span></li>
+            <li><span class="rows__name">RZR XP 4 1000</span><span class="rows__value">27.690 €</span></li>
+            <li><span class="rows__name">RZR Pro XP</span><span class="rows__value">39.290 €</span></li>
+            <li><span class="rows__name">RZR Pro XP 4</span><span class="rows__value">42.290 €</span></li>
+            <li><span class="rows__name">RZR Pro R</span><span class="rows__value">50.990 €</span></li>
           </ul>
         </div>
-        <div class="span-4" id="remolques">
-          <p class="t-label">Remolques</p>
+        <div class="span-4">
+          <p class="t-label">Buggys de trabajo Ranger</p>
           <ul class="rows">
-            <li><span class="rows__name">Para caballos</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Ganaderos</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">De carga y plataformas</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Para motos y quads</span><span class="rows__value">A consultar</span></li>
-            <li><span class="rows__name">Para perros</span><span class="rows__value">A consultar</span></li>
+            <li><span class="rows__name">Ranger 500</span><span class="rows__value">12.990 €</span></li>
+            <li><span class="rows__name">Ranger 600</span><span class="rows__value">15.990 €</span></li>
+            <li><span class="rows__name">Ranger 1000 EPS</span><span class="rows__value">20.990 €</span></li>
+            <li><span class="rows__name">Ranger Crew 1000</span><span class="rows__value">24.999 €</span></li>
+            <li><span class="rows__name">Ranger XP 1000 Premium</span><span class="rows__value">26.990 €</span></li>
+            <li><span class="rows__name">Ranger Diesel</span><span class="rows__value">27.490 €</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section offer" id="remolques" style="--h: 1; --hm: 2" aria-labelledby="remolques-h">
+    <div class="wrap">
+      <div class="section-head--split">
+        <div><h2 id="remolques-h">Remolques y enganches</h2><p>Pide el precio en la tienda o por teléfono.</p></div>
+      </div>
+      <div class="grid grid--top">
+        <div class="span-4">
+          <p class="t-label">Para animales</p>
+          <ul class="rows">
+            <li><span class="rows__name">Remolques para caballos</span></li>
+            <li><span class="rows__name">Remolques ganaderos</span></li>
+            <li><span class="rows__name">Remolques para perros</span></li>
+          </ul>
+        </div>
+        <div class="span-4">
+          <p class="t-label">Para carga</p>
+          <ul class="rows">
+            <li><span class="rows__name">Remolques de carga</span></li>
+            <li><span class="rows__name">Plataformas</span></li>
+            <li><span class="rows__name">Remolques para motos y quads</span></li>
+          </ul>
+        </div>
+        <div class="span-4">
+          <p class="t-label">Para el coche</p>
+          <ul class="rows">
+            <li><span class="rows__name">Enganches</span></li>
+            <li><span class="rows__name">Portabicicletas</span></li>
+            <li><span class="rows__name">Portaesquís</span></li>
           </ul>
         </div>
       </div>
@@ -210,6 +260,13 @@
       </div>
     </div>
   </section>
+
+  <section class="section statement mo-wh" id="tienda" data-moment="word-highlight" aria-label="La tienda" data-moment-mounted="1">
+    <div class="wrap">
+      <p class="t-label">La tienda</p>
+      <p class="mo-wh__text" aria-label="Estamos en Teruel desde febrero de 2006. Ven a la carretera de Alcañiz, cuéntanos para qué quieres el quad, el buggy, la moto o el remolque, y te preparamos el presupuesto del modelo que encaja."><span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Estamos</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">en</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Teruel</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">desde</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">febrero</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">de</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">2006.</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Ven</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">a</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">la</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">carretera</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">de</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">Alcañiz,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">cuéntanos</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">para</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">qué</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">quieres</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">quad,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">buggy,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">la</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">moto</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">o</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">remolque,</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">y</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">te</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">preparamos</span></span> <strong><span class="mo-w is-on" aria-hidden="true"><span class="mo-i">el</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">presupuesto</span></span></strong> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">del</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">modelo</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">que</span></span> <span class="mo-w is-on" aria-hidden="true"><span class="mo-i">encaja.</span></span></p>
+    </div>
+  </section>
 </main>
 
 <footer class="footer closing" id="contact" aria-labelledby="close-h">
@@ -226,7 +283,7 @@
           <a class="nav__logo" href="#top"><span class="mark" data-mark="leaf" aria-hidden="true"></span>Covefar</a>
           <p class="footer__lede">Quads, buggys, motos y remolques en la carretera de Alcañiz 65, Teruel.</p>
         </div>
-        <div class="span-2 start-7 footer__col"><h3>Gama</h3><ul><li><a href="#quads">Quads</a></li><li><a href="#buggys">Buggys</a></li><li><a href="#motos">Motos</a></li><li><a href="#remolques">Remolques</a></li></ul></div>
+        <div class="span-2 start-7 footer__col"><h3>Catálogos</h3><ul><li><a href="#cfmoto">CFMOTO</a></li><li><a href="#polaris">Polaris</a></li><li><a href="#remolques">Remolques</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Tienda</h3><ul><li><a href="#visit">Dirección y horario</a></li><li><a href="#tienda">Sobre Covefar</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Redes</h3><ul><li><a href="https://www.facebook.com/CovefarTeruel/">Facebook</a></li><li><a href="https://www.instagram.com/covefar.teruel/">Instagram</a></li></ul></div>
       </div>

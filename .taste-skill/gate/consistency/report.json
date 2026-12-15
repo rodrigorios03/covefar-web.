@@ -1,24 +1,64 @@
 {
  "page": "/home/claude/covefar-web/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-15T07:51:47.473Z",
+ "at": "2026-12-15T07:55:48.308Z",
  "out": "/home/claude/covefar-web/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 6,
+   "screens": 9,
    "held": 0,
    "errors": [],
    "findings": [
+    {
+     "check": "copy-headings",
+     "sev": "FAIL",
+     "sel": "h2#elige-h",
+     "text": "Elige catálogo",
+     "msg": "\"Elige catálogo\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Catálogo CFMOTO\")",
+     "stop": 1,
+     "crop": "1440-03-copy-headings.jpg",
+     "fix": "name the thing in every heading: the product, a part, the place or a section noun"
+    },
+    {
+     "check": "hole",
+     "sev": "FAIL",
+     "sel": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(1)",
+     "text": "CFMOTO Quads, buggys y motos. Desde 2.995 €. Ver",
+     "msg": "an empty band 256px tall across the card (61% of its height), with content above and below it",
+     "stop": 1,
+     "crop": "1440-04-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
+    },
+    {
+     "check": "hole",
+     "sev": "FAIL",
+     "sel": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(2)",
+     "text": "Polaris Quads Sportsman y buggys RZR y Ranger. D",
+     "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+     "stop": 1,
+     "crop": "1440-05-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
+    },
+    {
+     "check": "hole",
+     "sev": "FAIL",
+     "sel": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3)",
+     "text": "Remolques Para caballos, ganado, carga, motos y ",
+     "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+     "stop": 1,
+     "crop": "1440-06-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
+    },
     {
      "check": "postcode",
      "sev": "FAIL",
      "sel": "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address",
      "text": "44003 Teruel",
-     "stop": 4,
+     "stop": 5,
      "msg": "a postcode with its town: \"44003 Teruel\"; with the street it points at one building, which the brief does not give",
-     "crop": "1440-03-postcode.jpg",
+     "crop": "1440-10-postcode.jpg",
      "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)"
     },
     {
@@ -26,10 +66,20 @@
      "sev": "FAIL",
      "sel": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a",
      "text": "tel:+34978221367",
-     "stop": 4,
+     "stop": 5,
      "msg": "a tel: link calls a number in a real dialable format: \"tel:+34978221367\"; a visitor can dial it and reach a stranger (and 2 more like it: div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, nav.actionbar > a.btn.btn--secondary)",
-     "crop": "1440-04-phone-number.jpg",
+     "crop": "1440-11-phone-number.jpg",
      "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
+    },
+    {
+     "check": "scroll-reveal",
+     "sev": "WARN",
+     "sel": "section#tienda > div.wrap > p.mo-wh__text",
+     "text": "Estamos en Teruel desde febrero de 2006. Ven a l",
+     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+     "stop": 6,
+     "crop": "1440-12-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
      "check": "copy-buttons",
@@ -51,6 +101,26 @@
      "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close"
     },
     {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main#top > section.hero.hero--statement / section#elige",
+     "text": "",
+     "stop": 1,
+     "msg": "187px between these sections, -53% against the median 401px of gaps at a change of ground",
+     "crop": "1440-07-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "main#top > section.hero.hero--statement / section#elige",
+     "text": "",
+     "stop": 1,
+     "msg": "uneven space at the edge of a band: 120px outside its edge, 67px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+     "crop": "1440-08-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
      "check": "nav-labels",
      "sev": "WARN",
      "sel": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo",
@@ -61,13 +131,23 @@
      "fix": "name each nav link after the heading of the section it opens"
     },
     {
+     "check": "nav-current",
+     "sev": "WARN",
+     "sel": "header.nav.nav--split",
+     "text": "",
+     "stop": 1,
+     "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+     "crop": "1440-09-nav-current.jpg",
+     "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls"
+    },
+    {
      "check": "empty-area",
      "sev": "WARN",
      "sel": "footer#contact",
      "text": "Ven a ver las máquinas a la tienda",
-     "msg": "39% of the section is empty: 272px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 5,
-     "crop": "1440-05-empty-area.jpg",
+     "msg": "44% of the section is empty: 304px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 7,
+     "crop": "1440-13-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
     {
@@ -75,20 +155,47 @@
      "sev": "WARN",
      "sel": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "cómo llegar",
-     "stop": 7,
+     "stop": 11,
      "msg": "\"cómo llegar\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
-     "crop": "1440-06-action-repeat.jpg",
+     "crop": "1440-14-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
+    },
+    {
+     "check": "section-height",
+     "sev": "WARN",
+     "sel": "main#top",
+     "text": "",
+     "msg": "the page is 7 screens long (6300px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+     "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+     "rule": "SR-2 T-total"
     },
     {
      "check": "section-air",
      "sev": "WARN",
-     "sel": "section#gama",
-     "text": "Quads y buggys con preciosPolaris y CFMO",
-     "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+     "sel": "section#remolques",
+     "text": "Remolques y enganchesPide el precio en l",
+     "msg": "the content fills 49% of the section's height (441 of 900px): 55% or more (40% WARN) (SR-3)",
      "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
      "rule": "SR-3 T-fill",
      "crop": "1440-rhythm-01-section-air.jpg"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "section#cfmoto",
+     "text": "Catálogo CFMOTOPrecios desde, con IVA y ",
+     "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+     "rule": "SR-3 T-fill"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "section#polaris",
+     "text": "Catálogo PolarisCovefar es distribuidor ",
+     "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+     "rule": "SR-3 T-fill"
     }
    ],
    "glAsked": 0
@@ -96,29 +203,39 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 9,
+   "screens": 12,
    "held": 0,
    "errors": [],
    "findings": [
     {
-     "check": "scroll-reveal",
+     "check": "button-styles",
      "sev": "FAIL",
-     "sel": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary",
-     "text": "Llamar a la tienda",
-     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 7,
-     "crop": "390-04-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+     "sel": "(the page)",
+     "text": "",
+     "stop": 0,
+     "msg": "3 button styles on the page: square, fill #ffffff x1 (\"Cómo llegar\"); square, fill #1c5868 x2 (\"Cómo llegar\"); square, fill #dedad3 x1 (\"Llamar\")",
+     "crop": "390-01-button-styles.jpg",
+     "fix": "one primary and one secondary button: one shape, one height per size, one label size"
     },
     {
-     "check": "scroll-reveal",
+     "check": "contrast",
      "sev": "FAIL",
-     "sel": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a",
-     "text": "Dirección y horario",
-     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 7,
-     "crop": "390-05-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+     "sel": "div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) > span.link",
+     "text": "Ver remolques",
+     "stop": 1,
+     "msg": "body text over a effect reads at 2.5:1 at its worst tenth (needs 4.5:1)",
+     "crop": "390-02-contrast.jpg",
+     "fix": "put the text on a calm part of the picture, or on a solid panel"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "FAIL",
+     "sel": "section#elige / section#cfmoto",
+     "text": "",
+     "stop": 2,
+     "msg": "211px between these sections, -72% against the median 749px",
+     "crop": "390-03-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "phone-number",
@@ -129,34 +246,44 @@
      "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
     },
     {
+     "check": "scroll-reveal",
+     "sev": "WARN",
+     "sel": "section#tienda > div.wrap > p.mo-wh__text",
+     "text": "Estamos en Teruel desde febrero de 2006. Ven a l",
+     "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+     "stop": 9,
+     "crop": "390-10-scroll-reveal.jpg",
+     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
+    },
+    {
      "check": "cta",
      "sev": "WARN",
-     "sel": "section#gama",
-     "text": "Quads y buggys con precios",
+     "sel": "section#cfmoto",
+     "text": "Catálogo CFMOTO",
      "msg": "a section over 1.5 screens long with no link or button in it",
      "stop": 3,
-     "crop": "390-01-cta.jpg",
+     "crop": "390-04-cta.jpg",
      "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
     },
     {
-     "check": "section-gaps",
+     "check": "cta",
      "sev": "WARN",
-     "sel": "section#gama / section#motos-remolques",
-     "text": "",
-     "stop": 11,
-     "msg": "749px between these sections, +34% against the median 558px",
-     "crop": "390-06-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "sel": "section#polaris",
+     "text": "Catálogo Polaris",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 5,
+     "crop": "390-06-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
     },
     {
-     "check": "section-gaps",
+     "check": "hole",
      "sev": "WARN",
-     "sel": "section#motos-remolques / footer#contact",
-     "text": "",
-     "stop": 12,
-     "msg": "367px between these sections, -34% against the median 558px of gaps at a change of ground",
-     "crop": "390-07-section-gaps.jpg",
-     "fix": "use one gap between sections (all within 25% of each other)"
+     "sel": "section#remolques",
+     "text": "Remolques y enganches",
+     "msg": "an empty hole 176x280px inside the section (33% of the screen's height), with content above and below it",
+     "stop": 7,
+     "crop": "390-08-hole.jpg",
+     "fix": "close the empty space: move the content together, or give the space the visual it lacks"
     },
     {
      "check": "orphan",
@@ -164,18 +291,28 @@
      "sel": "div.visit__cols > div.visit__col:nth-of-type(2) > dl.hours > dd:nth-of-type(1)",
      "text": "9:00 a 14:00 y 16:00 a 19:00",
      "msg": "its last line holds only \"19:00\"",
-     "stop": 6,
-     "crop": "390-03-orphan.jpg",
+     "stop": 8,
+     "crop": "390-09-orphan.jpg",
      "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word"
     },
     {
      "check": "empty-area",
      "sev": "WARN",
-     "sel": "section#gama",
-     "text": "Quads y buggys con precios",
+     "sel": "section#cfmoto",
+     "text": "Catálogo CFMOTO",
      "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
      "stop": 4,
-     "crop": "390-02-empty-area.jpg",
+     "crop": "390-05-empty-area.jpg",
+     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
+    },
+    {
+     "check": "empty-area",
+     "sev": "WARN",
+     "sel": "section#polaris",
+     "text": "Catálogo Polaris",
+     "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 6,
+     "crop": "390-07-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
@@ -195,7 +332,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 10,
+  "screens": 14,
   "quick": true
  },
  "sweep": {
@@ -216,8 +353,8 @@
   "findings": []
  },
  "counts": {
-  "FAIL": 5,
-  "WARN": 11
+  "FAIL": 10,
+  "WARN": 20
  },
  "checks": {
   "assets": "PASS",
@@ -244,7 +381,7 @@
   "fold-cut": "PASS",
   "marquee": "PASS",
   "scroll-linked": "not checked",
-  "scroll-reveal": "FAIL",
+  "scroll-reveal": "WARN",
   "pinned": "PASS",
   "loop-pause": "not checked",
   "reduced-motion": "not checked",
@@ -261,7 +398,7 @@
   "ui-fit": "PASS",
   "ui-centre": "PASS",
   "dark-ground": "PASS",
-  "button-styles": "PASS",
+  "button-styles": "FAIL",
   "button-shape": "PASS",
   "same-action": "PASS",
   "button-picture": "PASS",
@@ -269,7 +406,7 @@
   "pricing-tiers": "PASS",
   "copy-headline": "PASS",
   "copy-fact": "PASS",
-  "copy-headings": "PASS",
+  "copy-headings": "FAIL",
   "copy-buttons": "WARN",
   "copy-actions": "WARN",
   "heading-scale": "PASS",
@@ -280,13 +417,13 @@
   "right-edge": "PASS",
   "centre-axis": "PASS",
   "tilt": "PASS",
-  "contrast": "PASS",
+  "contrast": "FAIL",
   "text-contrast": "PASS",
   "body-size": "PASS",
   "busy-ground": "PASS",
-  "section-gaps": "WARN",
+  "section-gaps": "FAIL",
   "proximity": "PASS",
-  "hole": "PASS",
+  "hole": "FAIL",
   "links": "PASS",
   "forms": "not checked",
   "photo-upscale": "PASS",
@@ -306,7 +443,7 @@
   "fade-cut": "PASS",
   "photo-weight": "PASS",
   "copy-length": "PASS",
-  "nav-current": "PASS",
+  "nav-current": "WARN",
   "progress-bar": "PASS",
   "photo-repeat": "PASS",
   "button-contrast": "PASS",
@@ -333,7 +470,7 @@
   "company-number": "PASS",
   "phone-number": "FAIL",
   "hero-screen": "PASS",
-  "section-height": "PASS",
+  "section-height": "WARN",
   "section-air": "WARN",
   "one-section": "PASS",
   "one-heading": "PASS",

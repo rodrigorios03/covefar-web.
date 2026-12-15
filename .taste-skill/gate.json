@@ -1,9 +1,9 @@
 {
  "start": "2026-12-15T07:50:13.378Z",
- "round": 2,
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "fail",
+ "status": "open",
  "history": [
   {
    "at": "2026-12-15T07:51:37.663Z",
@@ -22,6 +22,15 @@
    "round": 2,
    "reused": false,
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-15T07:57:28.330Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 8,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
   }
  ],
  "max": 3,
@@ -37,14 +46,78 @@
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "447e2912aee85590:cea4f905",
+ "roundKey": "4c7c437ce34f7fd8:cea4f905",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "447e2912aee85590",
+ "fp": "4c7c437ce34f7fd8",
  "page": "index.html",
  "found": {
   "fails": [
+   {
+    "check": "copy-headings",
+    "where": "h2#elige-h \"Elige catálogo\"",
+    "msg": "\"Elige catálogo\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Catálogo CFMOTO\")",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "h2#elige-h \"Elige catálogo\""
+    ]
+   },
+   {
+    "check": "hole",
+    "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(1) \"CFMOTO Quads, buggys y motos. Desde 2.99\"",
+    "msg": "an empty band 256px tall across the card (61% of its height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hole"
+    ],
+    "wheres": [
+     "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(1) \"CFMOTO Quads, buggys y motos. Desde 2.99\""
+    ]
+   },
+   {
+    "check": "hole",
+    "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(2) \"Polaris Quads Sportsman y buggys RZR y R\"",
+    "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hole"
+    ],
+    "wheres": [
+     "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(2) \"Polaris Quads Sportsman y buggys RZR y R\""
+    ]
+   },
+   {
+    "check": "hole",
+    "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) \"Remolques Para caballos, ganado, carga, \"",
+    "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hole"
+    ],
+    "wheres": [
+     "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) \"Remolques Para caballos, ganado, carga, \""
+    ]
+   },
    {
     "check": "postcode",
     "where": "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address \"44003 Teruel\"",
@@ -78,35 +151,51 @@
     ]
    },
    {
-    "check": "scroll-reveal",
-    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "button-styles",
+    "where": "(the page)",
+    "msg": "3 button styles on the page: square, fill #ffffff x1 (\"Cómo llegar\"); square, fill #1c5868 x2 (\"Cómo llegar\"); square, fill #dedad3 x1 (\"Llamar\")",
+    "fix": "one primary and one secondary button: one shape, one height per size, one label size",
     "widths": [
      390
     ],
     "from": "consistency",
     "ids": [
-     "scroll-reveal"
+     "button-styles"
     ],
     "wheres": [
-     "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\""
+     "(the page)"
     ]
    },
    {
-    "check": "scroll-reveal",
-    "where": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "contrast",
+    "where": "div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) > span.link \"Ver remolques\"",
+    "msg": "body text over a effect reads at 2.5:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
     "widths": [
      390
     ],
     "from": "consistency",
     "ids": [
-     "scroll-reveal"
+     "contrast"
     ],
     "wheres": [
-     "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\""
+     "div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) > span.link \"Ver remolques\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#elige / section#cfmoto",
+    "msg": "211px between these sections, -72% against the median 749px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#elige / section#cfmoto"
     ]
    },
    {
@@ -124,9 +213,36 @@
     "wheres": [
      "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\""
     ]
+   },
+   {
+    "check": "sparse",
+    "where": "#remolques section.section.offer \"Remolques y enganchesPide el pre\"",
+    "msg": "its content fills 49% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     1440
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#remolques section.section.offer \"Remolques y enganchesPide el pre\""
+    ]
    }
   ],
   "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#tienda > div.wrap > p.mo-wh__text \"Estamos en Teruel desde febrero de 2006.\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
    {
     "check": "copy-buttons",
     "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Cómo llegar\"",
@@ -148,6 +264,16 @@
     "from": "consistency"
    },
    {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--statement / section#elige",
+    "msg": "187px between these sections, -53% against the median 401px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "nav-labels",
     "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Covefar\"",
     "msg": "\"Covefar\" opens a section headed \"Quads, buggys, motos y remolques en Teruel\"",
@@ -158,9 +284,19 @@
     "from": "consistency"
    },
    {
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "empty-area",
     "where": "footer#contact \"Ven a ver las máquinas a la tienda\"",
-    "msg": "39% of the section is empty: 272px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "msg": "44% of the section is empty: 304px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      1440
@@ -178,8 +314,38 @@
     "from": "consistency"
    },
    {
+    "check": "section-height",
+    "where": "main#top",
+    "msg": "the page is 7 screens long (6300px on a 900px screen): a place page runs 3 to 6 screens (over 7 FAIL) (SR-2)",
+    "fix": "keep a place page at 3 to 6 screens: merge a short block into the section above, or cut a section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "section-air",
-    "where": "section#gama \"Quads y buggys con preciosPolaris y CFMO\"",
+    "where": "section#remolques \"Remolques y enganchesPide el precio en l\"",
+    "msg": "the content fills 49% of the section's height (441 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#cfmoto \"Catálogo CFMOTOPrecios desde, con IVA y \"",
+    "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#polaris \"Catálogo PolarisCovefar es distribuidor \"",
     "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
     "widths": [
@@ -189,7 +355,7 @@
    },
    {
     "check": "cta",
-    "where": "section#gama \"Quads y buggys con precios\"",
+    "where": "section#cfmoto \"Catálogo CFMOTO\"",
     "msg": "a section over 1.5 screens long with no link or button in it",
     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
@@ -198,20 +364,20 @@
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#gama / section#motos-remolques",
-    "msg": "749px between these sections, +34% against the median 558px",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "cta",
+    "where": "section#polaris \"Catálogo Polaris\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "section-gaps",
-    "where": "section#motos-remolques / footer#contact",
-    "msg": "367px between these sections, -34% against the median 558px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
+    "check": "hole",
+    "where": "section#remolques \"Remolques y enganches\"",
+    "msg": "an empty hole 176x280px inside the section (33% of the screen's height), with content above and below it",
+    "fix": "close the empty space: move the content together, or give the space the visual it lacks",
     "widths": [
      390
     ],
@@ -229,7 +395,17 @@
    },
    {
     "check": "empty-area",
-    "where": "section#gama \"Quads y buggys con precios\"",
+    "where": "section#cfmoto \"Catálogo CFMOTO\"",
+    "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#polaris \"Catálogo Polaris\"",
     "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
@@ -240,41 +416,137 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 80,
+   "consistency": 97,
    "layout": 3
   }
  },
  "open": [
   {
-   "check": "scroll-reveal",
-   "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "check": "copy-headings",
+   "where": "h2#elige-h \"Elige catálogo\"",
+   "msg": "\"Elige catálogo\" names no product, part, place or section (2 headings like it; at most one brand line per page) (and 1 more like it: \"Catálogo CFMOTO\")",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
    "widths": [
-    390
+    1440
    ],
    "from": "consistency",
    "ids": [
-    "scroll-reveal"
+    "copy-headings"
    ],
    "wheres": [
-    "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\""
+    "h2#elige-h \"Elige catálogo\""
    ]
   },
   {
-   "check": "scroll-reveal",
-   "where": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+   "check": "hole",
+   "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(1) \"CFMOTO Quads, buggys y motos. Desde 2.99\"",
+   "msg": "an empty band 256px tall across the card (61% of its height), with content above and below it",
+   "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hole"
+   ],
+   "wheres": [
+    "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(1) \"CFMOTO Quads, buggys y motos. Desde 2.99\""
+   ]
+  },
+  {
+   "check": "hole",
+   "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(2) \"Polaris Quads Sportsman y buggys RZR y R\"",
+   "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+   "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hole"
+   ],
+   "wheres": [
+    "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(2) \"Polaris Quads Sportsman y buggys RZR y R\""
+   ]
+  },
+  {
+   "check": "hole",
+   "where": "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) \"Remolques Para caballos, ganado, carga, \"",
+   "msg": "an empty band 232px tall across the card (55% of its height), with content above and below it",
+   "fix": "close the empty space: move the content together, or give the space the visual it lacks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hole"
+   ],
+   "wheres": [
+    "section#elige > div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) \"Remolques Para caballos, ganado, carga, \""
+   ]
+  },
+  {
+   "check": "button-styles",
+   "where": "(the page)",
+   "msg": "3 button styles on the page: square, fill #ffffff x1 (\"Cómo llegar\"); square, fill #1c5868 x2 (\"Cómo llegar\"); square, fill #dedad3 x1 (\"Llamar\")",
+   "fix": "one primary and one secondary button: one shape, one height per size, one label size",
    "widths": [
     390
    ],
    "from": "consistency",
    "ids": [
-    "scroll-reveal"
+    "button-styles"
    ],
    "wheres": [
-    "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a \"Dirección y horario\""
+    "(the page)"
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) > span.link \"Ver remolques\"",
+   "msg": "body text over a effect reads at 2.5:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.picks > a.pick.span-4:nth-of-type(3) > span.link \"Ver remolques\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#elige / section#cfmoto",
+   "msg": "211px between these sections, -72% against the median 749px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#elige / section#cfmoto"
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#remolques section.section.offer \"Remolques y enganchesPide el pre\"",
+   "msg": "its content fills 49% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    1440
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#remolques section.section.offer \"Remolques y enganchesPide el pre\""
    ]
   }
  ],
@@ -331,6 +603,7 @@
    "reason": "978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."
   }
  ],
- "warnCount": 11,
- "at": "2026-12-15T07:53:10.723Z"
+ "warnCount": 18,
+ "at": "2026-12-15T07:57:28.330Z",
+ "openTold": true
 }
