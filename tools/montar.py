@@ -90,7 +90,7 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
     return f"""  <article class="site" id="{sid}" data-site-view data-brand="{E(mark)}" hidden aria-labelledby="{sid}-h">
     <header class="site__top">
       <div class="wrap">
-        <a class="site__back" href="#elige">{BACK}Covefar</a>
+        <a class="site__back" href="#elige" aria-label="Volver a Covefar">{BACK}<img class="logo__mark" src="img/logo.png" width="235" height="256" alt="">Covefar</a>
         <span class="site__mark" aria-hidden="true">{E(mark)}</span>
       </div>
     </header>

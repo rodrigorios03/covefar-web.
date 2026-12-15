@@ -34,7 +34,7 @@ ul { padding: 0; list-style: none; }
 .top { position: fixed; inset: 0 0 auto 0; z-index: 20; height: 56px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 20px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
-.logo img { display: block; width: auto; height: 30px; }
+.logo__mark { flex: none; display: block; width: auto; height: 30px; }
 .top nav { display: none; gap: 28px; }
 .top nav a { font-size: 15px; font-weight: 500; text-decoration: none; padding-block: 12px; }
 .top__tel { font-size: 15px; font-weight: 500; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-variant-numeric: tabular-nums; }
@@ -88,8 +88,13 @@ ul { padding: 0; list-style: none; }
 .hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: var(--earth); animation: hint 1.5s var(--ease-out) infinite; }
 @keyframes hint { from { transform: translateY(0); opacity: 1; } 70%, to { transform: translateY(16px); opacity: 0; } }
 /* nothing but the animation until the chooser: the header and the phone bar wait off screen */
-.top, .bar { transition: transform 260ms var(--ease-out); }
-body.is-intro .top { transform: translateY(-100%); }
+/* the logo stays in its corner the whole time; over the animation the rest of the header steps back */
+.top { transition: background-color 260ms var(--ease-out), border-color 260ms var(--ease-out); }
+.top nav, .top__tel { transition: opacity 260ms var(--ease-out), visibility 260ms; }
+.bar { transition: transform 260ms var(--ease-out); }
+body.is-intro .top { background-color: transparent; border-bottom-color: transparent; pointer-events: none; }
+body.is-intro .top .logo { pointer-events: auto; }
+body.is-intro .top nav, body.is-intro .top__tel { opacity: 0; visibility: hidden; }
 body.is-intro .bar { transform: translateY(100%); }
 
 /* sections */
@@ -99,7 +104,7 @@ body.is-intro .bar { transform: translateY(100%); }
 
 /* chooser: the last frame of the animation. One real vehicle per catalogue comes down from above and lands in its place */
 .intro__end { position: absolute; left: 0; right: 0; bottom: 0; height: 100svh; pointer-events: none; }
-.choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 20px 16px 12px; visibility: hidden; }
+.choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 60px 16px 12px; visibility: hidden; }
 .choose__h { padding-top: 4px; text-align: center; font-size: clamp(26px, 6.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
 .choose__row { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; }
 .opt { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); align-items: center; gap: 14px; min-height: 0; text-decoration: none; border-bottom: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
@@ -131,7 +136,10 @@ body[data-site="remolques"] { --bg: #f3f1ea; --ink: #17150f; --muted: #5a564a; -
 body[data-site] .top { display: none; }
 .site__top { position: sticky; top: 0; z-index: 20; height: 56px; background: var(--head); color: var(--head-ink); border-bottom: 1px solid var(--line); }
 .site__top .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.site__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 12px; font-size: 15px; font-weight: 500; text-decoration: none; }
+.site__back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-right: 12px; font-size: 18px; font-weight: 500; letter-spacing: -0.02em; text-decoration: none; }
+.site__back .logo__mark { height: 26px; margin-left: 2px; }
+/* the emblem is black: on the dark headers it is turned to white */
+body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .site__back .logo__mark { filter: invert(1); }
 .site__back svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .site__mark { font-size: 20px; font-weight: 600; font-stretch: 75%; letter-spacing: 0.04em; text-transform: uppercase; }
 .site__hero { padding-block: 36px 8px; }
@@ -214,7 +222,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   .bar { display: none; }
   .veh { bottom: 26%; }
   .rig { bottom: 24%; }
-  .choose { padding: 40px 40px 32px; }
+  .choose { padding: 76px 40px 32px; }
   .choose__row { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(100%, 1320px); margin-inline: auto; align-items: center; }
   .opt { grid-template-columns: none; grid-template-rows: minmax(0, 46svh) auto; justify-items: center; gap: 20px; border-bottom: 0; }
   .opt__car { width: 100%; }
@@ -254,7 +262,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .intro { height: auto; }
   .stage { position: relative; }
-  .btn, .chip, .top, .bar, .opt__car, .model__pic, .shot, .sheet, .sheet::backdrop { transition: none; }
+  .btn, .chip, .top, .top nav, .top__tel, .bar, .opt__car, .model__pic, .shot, .sheet, .sheet::backdrop { transition: none; }
   .lane, .hint { display: none; }
   .veh__idle, .dust i, .hint::after { animation: none; }
   .site.is-in { animation: none; }
@@ -265,7 +273,7 @@ html:has(.sheet[open]) { overflow: hidden; }
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="img/logo.png" width="235" height="256" alt="">Covefar</a>
+    <a class="logo" href="#top"><img class="logo__mark" src="img/logo.png" width="235" height="256" alt="">Covefar</a>
     <nav aria-label="Principal">
       <a href="#cfmoto">CFMOTO</a><a href="#polaris">Polaris</a><a href="#remolques">Remolques</a><a href="#tienda">Tienda</a>
     </nav>
@@ -341,7 +349,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   <article class="site" id="polaris" data-site-view data-brand="Polaris" hidden aria-labelledby="polaris-h">
     <header class="site__top">
       <div class="wrap">
-        <a class="site__back" href="#elige"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Covefar</a>
+        <a class="site__back" href="#elige" aria-label="Volver a Covefar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg><img class="logo__mark" src="img/logo.png" width="235" height="256" alt="">Covefar</a>
         <span class="site__mark" aria-hidden="true">Polaris</span>
       </div>
     </header>
@@ -404,7 +412,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   <article class="site" id="cfmoto" data-site-view data-brand="CFMOTO" hidden aria-labelledby="cfmoto-h">
     <header class="site__top">
       <div class="wrap">
-        <a class="site__back" href="#elige"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Covefar</a>
+        <a class="site__back" href="#elige" aria-label="Volver a Covefar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg><img class="logo__mark" src="img/logo.png" width="235" height="256" alt="">Covefar</a>
         <span class="site__mark" aria-hidden="true">CFMOTO</span>
       </div>
     </header>
@@ -458,7 +466,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   <article class="site" id="remolques" data-site-view data-brand="Remolques" hidden aria-labelledby="remolques-h">
     <header class="site__top">
       <div class="wrap">
-        <a class="site__back" href="#elige"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>Covefar</a>
+        <a class="site__back" href="#elige" aria-label="Volver a Covefar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg><img class="logo__mark" src="img/logo.png" width="235" height="256" alt="">Covefar</a>
         <span class="site__mark" aria-hidden="true">Remolques</span>
       </div>
     </header>
