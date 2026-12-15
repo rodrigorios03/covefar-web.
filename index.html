@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Web de Covefar, tienda de Teruel que vende quads, buggys y motos de Polaris y CFMOTO y remolques. Empieza con una animación ligada al scroll en la que pasan fotos reales de buggys, quads y una moto de Polaris y CFMOTO. Después se elige catálogo entre Polaris, CFMOTO y Remolques, con fotos, modelos y precios, y los datos de la tienda.">
 <meta name="description" content="Quads y buggys Polaris y CFMOTO, motos CFMOTO y remolques, con sus precios, en la tienda de Covefar de la carretera de Alcañiz de Teruel.">
 <meta name="theme-color" content="#ffffff">
-<link rel="preload" as="image" href="img/intro/rzr.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/intro/rzr-r.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ ul { padding: 0; list-style: none; }
 .floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
 .floor__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: transform; }
 /* everything that streams past is a strip one pattern wider than the screen, slid with a transform */
-.loop { position: absolute; top: 0; bottom: 0; left: calc(var(--period) * -1); right: 0; background-repeat: repeat-x; background-size: var(--period) 100%; will-change: transform; }
+.loop { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--period) * -1); background-repeat: repeat-x; background-size: var(--period) 100%; will-change: transform; }
 .far { position: absolute; left: 0; right: 0; bottom: 60%; height: 70px; overflow: hidden; }
 .far .loop { --period: 900px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='70' viewBox='0 0 900 70'%3E%3Cpath d='M0 70V52l60-22 70 18 90-40 80 34 70-14 110-26 90 30 80-20 100 24 70-12 80 28v18z' fill='%23a8663c' fill-opacity='.16'/%3E%3Cpath d='M0 70V60l120-16 100 10 140-22 130 20 150-14 140 18 120-8v22z' fill='%23a8663c' fill-opacity='.14'/%3E%3C/svg%3E"); }
 .wind { position: absolute; inset: 12% 0 30% 0; opacity: 0; will-change: opacity; }
@@ -60,20 +60,29 @@ ul { padding: 0; list-style: none; }
 .wind .loop { background-image: linear-gradient(90deg, transparent 0, var(--c) 16%, transparent 34%); }
 .near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.6) 14px, rgba(168, 102, 60, 0.6) 40px, transparent 54px); }
-/* the vehicles: real cut-out photographs. Each one comes from far away on the right and leaves close to the eye on the left */
-.veh { position: absolute; left: 50%; bottom: 32%; width: min(var(--w), var(--wmax)); margin-left: calc(min(var(--w), var(--wmax)) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(160vw, 0, 0); }
+/* the vehicles: real cut-out photographs. Each one comes from far away on the left and leaves close to the eye on the right */
+.veh { position: absolute; left: 50%; bottom: 32%; width: min(var(--w), var(--wmax)); margin-left: calc(min(var(--w), var(--wmax)) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-160vw, 0, 0); }
 .veh__body { position: relative; transform-origin: 50% 100%; will-change: transform; }
-.veh__body img { display: block; width: 100%; height: auto; animation: idle 0.17s ease-in-out infinite alternate; }
+.veh__idle { position: relative; animation: idle 0.17s ease-in-out infinite alternate; }
+.veh__pic { display: block; width: 100%; height: auto; }
 @keyframes idle { from { transform: translateY(0); } to { transform: translateY(-1.3px); } }
+/* the wheels roll: each rim is its own round picture, turned by the script and squeezed back into the angle of the photograph */
+.wh { position: absolute; aspect-ratio: 1; pointer-events: none; }
+.wh img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+.wh img + img { opacity: 0; will-change: opacity; }
 /* the streak a fast vehicle leaves behind: the same photograph, smeared sideways */
-.veh__ghost, .opt__ghost { position: absolute; left: 0; bottom: 0; width: 125%; height: 100%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
-.dust { position: absolute; right: 12%; bottom: 3%; width: 1px; height: 1px; opacity: 0; will-change: opacity; }
-.dust i { position: absolute; left: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 102, 60, 0.5), rgba(168, 102, 60, 0)); animation: dust 0.7s linear infinite; }
+.veh__ghost { position: absolute; left: -25%; bottom: 0; width: 125%; height: 100%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+.dust { position: absolute; left: 12%; bottom: 3%; width: 1px; height: 1px; opacity: 0; will-change: opacity; }
+.dust i { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 102, 60, 0.5), rgba(168, 102, 60, 0)); animation: dust 0.7s linear infinite; }
 .dust i:nth-child(2) { animation-delay: -0.24s; width: 26px; height: 26px; }
 .dust i:nth-child(3) { animation-delay: -0.47s; width: 44px; height: 44px; }
 .dust i:nth-child(4) { animation-delay: -0.12s; width: 58px; height: 58px; }
 .dust i:nth-child(5) { animation-delay: -0.58s; width: 30px; height: 30px; }
-@keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(240px, -70px, 0) scale(3); opacity: 0; } }
+@keyframes dust { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(-240px, -70px, 0) scale(3); opacity: 0; } }
+/* the trailer: Covefar's own platform. It waits parked, the five drive up onto it and it leaves with them */
+.rig { --rw: max(min(150vw, 1300px), 82vw); position: absolute; left: 50%; bottom: 29%; width: var(--rw); margin-left: calc(var(--rw) * -0.32); z-index: 4; will-change: transform; transform: translate3d(140vw, 0, 0); }
+.rig__t { display: block; width: 100%; height: auto; }
+.mini { position: absolute; left: 0; top: 0; height: auto; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
 .hint { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 28px; height: 44px; margin-left: -14px; border: 2px solid var(--ink); border-radius: 14px; z-index: 31; will-change: opacity; }
 .hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: var(--earth); animation: hint 1.5s var(--ease-out) infinite; }
 @keyframes hint { from { transform: translateY(0); opacity: 1; } 70%, to { transform: translateY(16px); opacity: 0; } }
@@ -87,16 +96,15 @@ body.is-intro .bar { transform: translateY(100%); }
 .section > .wrap > h2 { font-size: clamp(28px, 6.4vw, 44px); line-height: 1.1; font-weight: 400; letter-spacing: -0.02em; }
 .section > .wrap > h2 + p { margin-top: 12px; color: var(--muted); max-width: 52ch; }
 
-/* chooser: the last frame of the animation. One real vehicle per catalogue drives in and parks */
+/* chooser: the last frame of the animation. One real vehicle per catalogue comes down from above and lands in its place */
 .intro__end { position: absolute; left: 0; right: 0; bottom: 0; height: 100svh; pointer-events: none; }
 .choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 20px 16px 12px; visibility: hidden; }
 .choose__h { padding-top: 4px; text-align: center; font-size: clamp(26px, 6.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
 .choose__row { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); min-height: 0; }
 .opt { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); align-items: center; gap: 14px; min-height: 0; text-decoration: none; border-bottom: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
 .opt:last-child { border-bottom: 0; }
-.opt__car { position: relative; display: block; height: 100%; min-height: 0; will-change: transform; transition: scale 160ms var(--ease-out); }
+.opt__car { position: relative; display: block; height: 100%; min-height: 0; transform-origin: 50% 100%; will-change: transform; transition: scale 160ms var(--ease-out); }
 .opt__img { position: absolute; left: 0; top: 6px; width: 100%; height: calc(100% - 12px); object-fit: contain; object-position: 50% 100%; }
-.opt__ghost { top: 6px; bottom: auto; height: calc(100% - 12px); object-fit: contain; object-position: 50% 100%; }
 .opt__txt { display: grid; justify-items: start; gap: 6px; opacity: var(--lab, 0); }
 .opt__name { padding-bottom: 5px; border-bottom: 3px solid var(--earth); font-size: clamp(24px, 7.4vw, 40px); line-height: 1; font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; }
 .opt__line { font-size: 14px; line-height: 1.3; color: var(--muted); }
@@ -173,6 +181,7 @@ body[data-site] .top { display: none; }
   .top { height: 64px; } .top nav { display: flex; }
   .bar { display: none; }
   .veh { bottom: 26%; }
+  .rig { bottom: 24%; }
   .choose { padding: 40px 40px 32px; }
   .choose__row { grid-template-rows: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; width: min(100%, 1320px); margin-inline: auto; align-items: center; }
   .opt { grid-template-columns: none; grid-template-rows: minmax(0, 46svh) auto; justify-items: center; gap: 20px; border-bottom: 0; }
@@ -196,7 +205,7 @@ body[data-site] .top { display: none; }
   .stage { position: relative; }
   .btn, .chip, .top, .bar, .opt__car { transition: none; }
   .lane, .hint { display: none; }
-  .veh__body img, .dust i, .hint::after { animation: none; }
+  .veh__idle, .dust i, .hint::after { animation: none; }
   .site.is-in { animation: none; }
 }
 </style>
@@ -276,20 +285,25 @@ body[data-site] .top { display: none; }
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="floor"><div class="floor__plane" data-floor></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
-        <div class="veh" data-veh="0" style="--w:104vw;--wmax:820px"><img class="veh__ghost" data-ghost src="img/intro/rzr-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/rzr.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="1" style="--w:92vw;--wmax:700px"><img class="veh__ghost" data-ghost src="img/intro/sportsman-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/sportsman.webp" width="684" height="429" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="2" style="--w:106vw;--wmax:840px"><img class="veh__ghost" data-ghost src="img/intro/zforce-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/zforce.webp" width="900" height="629" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="3" style="--w:88vw;--wmax:680px"><img class="veh__ghost" data-ghost src="img/intro/cforce-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/cforce.webp" width="820" height="706" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="4" style="--w:76vw;--wmax:560px"><img class="veh__ghost" data-ghost src="img/intro/moto-b.webp" alt="" decoding="async"><div class="veh__body" data-body><img src="img/intro/moto.webp" width="401" height="363" alt="" decoding="async"></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <!-- gen:veh -->
+        <div class="veh" data-veh="0" data-r="0.0696" style="--w:104vw;--wmax:820px"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"><span class="wh" style="left:33.04%;top:60.43%;width:13.93%;transform:scaleX(0.511)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:5.78%;top:58.77%;width:8.59%;transform:scaleX(0.414)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="1" data-r="0.0658" style="--w:92vw;--wmax:700px"><img class="veh__ghost" data-ghost src="img/intro/sportsman-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="684" height="429" alt="" decoding="async"><span class="wh" style="left:35.96%;top:64.1%;width:13.16%;transform:scaleX(0.6)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:9.8%;top:62.47%;width:9.94%;transform:scaleX(0.471)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="2" data-r="0.0833" style="--w:106vw;--wmax:840px"><img class="veh__ghost" data-ghost src="img/intro/zforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/zforce-r.webp" width="900" height="629" alt="" decoding="async"><span class="wh" style="left:43.89%;top:67.25%;width:16.67%;transform:scaleX(0.653)"><img data-wh src="img/intro/zforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:0.0%;top:60.57%;width:9.78%;transform:scaleX(0.591)"><img data-wh src="img/intro/zforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/zforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="3" data-r="0.1122" style="--w:88vw;--wmax:680px"><img class="veh__ghost" data-ghost src="img/intro/cforce-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/cforce-r.webp" width="820" height="706" alt="" decoding="async"><span class="wh" style="left:31.59%;top:63.6%;width:22.44%;transform:scaleX(0.641)"><img data-wh src="img/intro/cforce-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.98%;top:55.1%;width:16.59%;transform:scaleX(0.529)"><img data-wh src="img/intro/cforce-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/cforce-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px"><img class="veh__ghost" data-ghost src="img/intro/moto-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/moto-r.webp" width="401" height="363" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <!-- /gen:veh -->
+        <!-- gen:rig -->
+        <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.8" data-ar="0.6252" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.6" data-ar="0.6272" style="width:20%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.41" data-ar="0.6989" style="width:27%;z-index:7" src="img/intro/zforce-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="19" data-s="0.21" data-ar="0.861" style="width:19%;z-index:6" src="img/intro/cforce-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.05" data-ar="0.9052" style="width:15.5%;z-index:5" src="img/intro/moto-r.webp" alt="" decoding="async"></div>
+        <!-- /gen:rig -->
         <div class="near" data-near><div class="loop" data-loop="760" data-k="4.5"></div></div>
       </div>
       <div class="hint" data-hint aria-hidden="true"></div>
       <div class="choose" data-choose>
         <p class="choose__h" data-choose-h>Elige catálogo</p>
         <div class="choose__row">
-          <a class="opt" href="#polaris" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/rzr-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/rzr.webp" width="675" height="422" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Polaris</span><span class="opt__line">Buggys y quads</span></span></a>
-          <a class="opt" href="#cfmoto" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/zforce-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/zforce.webp" width="900" height="629" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">CFMOTO</span><span class="opt__line">Buggys, quads y motos</span></span></a>
-          <a class="opt" href="#remolques" data-opt><span class="opt__car" data-opt-car><img class="opt__ghost" data-opt-ghost src="img/intro/remolque-b.webp" alt="" decoding="async"><img class="opt__img" src="img/intro/remolque.webp" width="700" height="520" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Remolques</span><span class="opt__line">Y enganches</span></span></a>
+          <a class="opt" href="#polaris" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/rzr.webp" width="675" height="422" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Polaris</span><span class="opt__line">Buggys y quads</span></span></a>
+          <a class="opt" href="#cfmoto" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/zforce.webp" width="900" height="629" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">CFMOTO</span><span class="opt__line">Buggys, quads y motos</span></span></a>
+          <a class="opt" href="#remolques" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/remolque.webp" width="700" height="520" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Remolques</span><span class="opt__line">Y enganches</span></span></a>
         </div>
       </div>
     </div>
@@ -470,65 +484,109 @@ body[data-site] .top { display: none; }
   var intro = document.getElementById('intro');
   var lane = document.querySelector('[data-lane]'), hint = document.querySelector('[data-hint]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function parts(sel, a, b, c) {
-    return [].slice.call(document.querySelectorAll(sel)).map(function (el) {
-      return { el: el, body: el.querySelector(a), ghost: el.querySelector(b), dust: c ? el.querySelector(c) : null };
-    });
-  }
-  var vehs = parts('[data-veh]', '[data-body]', '[data-ghost]', '[data-dust]');
-  var opts = parts('[data-opt]', '[data-opt-car]', '[data-opt-ghost]');
-  var loops = [].slice.call(document.querySelectorAll('[data-loop]')).map(function (el) {
+  function all(sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); }
+  var vehs = all('[data-veh]').map(function (el) {
+    return { el: el, body: el.querySelector('[data-body]'), ghost: el.querySelector('[data-ghost]'), dust: el.querySelector('[data-dust]'),
+      wheels: all('[data-wh]', el), blurs: all('[data-whs]', el), r: +el.getAttribute('data-r') };
+  });
+  var rig = document.querySelector('[data-rig]'), deck = rig.getAttribute('data-deck').split(',').map(Number);
+  var minis = all('[data-mini]').map(function (el) {
+    return { el: el, w: +el.getAttribute('data-w') / 100, s: +el.getAttribute('data-s'), ar: +el.getAttribute('data-ar') };
+  });
+  var opts = all('[data-opt]').map(function (el) { return { el: el, car: el.querySelector('[data-opt-car]') }; });
+  var loops = all('[data-loop]').map(function (el) {
     return { el: el, period: +el.getAttribute('data-loop'), k: +el.getAttribute('data-k') };
   });
   var floor = document.querySelector('[data-floor]');
   var wind = document.querySelector('[data-wind]'), near = document.querySelector('[data-near]');
   var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
+  var wide = window.matchMedia('(min-width: 760px)');
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeIn(t) { return t * t * t; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
 
-  var N = vehs.length, RUN = 0.62;                 // the five vehicles share the first 62% of the scroll
+  var N = vehs.length, RUN = 0.60;                 // the five vehicles share the first 60% of the scroll
+  var STOP_A = 0.58, STOP_B = 0.66;                // here the road slows to a stop: the trailer is parked
   var vel = 0, lastP = null, running = false;
+  var size = null;
+  function measure() { size = { vw: window.innerWidth / 100, vh: window.innerHeight, rig: rig.offsetWidth, veh: vehs.map(function (v) { return v.el.offsetWidth; }) }; }
 
   function draw(p) {
-    var vh = window.innerHeight;
+    if (!size) measure();
+    var vw = size.vw, vh = size.vh;
     var speed = Math.min(1, Math.abs(vel) * 170);
     var dir = vel < 0 ? -1 : 1;
-    // each vehicle comes from far away on the right, small, and leaves close to the eye on the left, big
+    // the road: it runs with the scroll, then brakes to a stop where the trailer waits
+    var u0 = span(p, STOP_A, STOP_B);
+    var road = (Math.min(p, STOP_A) + (STOP_B - STOP_A) * (u0 - u0 * u0 / 2)) * (intro.offsetHeight - vh);
+    var moving = 1 - u0;
+    // each vehicle comes from far away on the left, small, and leaves close to the eye on the right, big
     vehs.forEach(function (v, i) {
       var c = RUN * (i + 0.5) / N, h = RUN / N * 0.8;   // each one enters while the one before is still leaving
       var t = i === 0 ? clamp((p + c + h) / (2 * (c + h))) : span(p, c - h, c + h);   // the Polaris buggy is already there when the page opens
       var u = 2 * t - 1;
-      var x = -150 * (0.3 * u * u * u + 0.7 * u);       // it keeps driving through the middle, it never parks
+      var x = 150 * (0.3 * u * u * u + 0.7 * u);        // it keeps driving through the middle, it never parks
       var sc = 0.5 + t;
       var y = (sc - 1) * 0.2 * vh;                  // further away sits higher, towards the horizon
       var on = t > 0 && t < 1;
       v.el.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       v.el.style.zIndex = Math.round(sc * 10);
-      // the body leans into its speed and squats on its suspension; a streak and dust trail behind it
-      v.body.style.transform = 'skewX(' + (dir * speed * 5).toFixed(2) + 'deg) rotate(' + Math.max(-2, Math.min(2, vel * 160)).toFixed(2) + 'deg) translate3d(0,' + (speed * 2.2).toFixed(1) + 'px,0)';
-      v.ghost.style.opacity = on ? (speed * 0.55).toFixed(3) : 0;
-      v.ghost.style.transform = 'translate3d(' + (dir * speed * 16 - (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
-      v.dust.style.opacity = on && dir > 0 ? speed.toFixed(3) : 0;
+      if (!on) { v.ghost.style.opacity = 0; v.dust.style.opacity = 0; return; }
+      // the body leans into its speed, squats and shakes on its suspension; a streak and dust trail behind it
+      var bump = (Math.sin(road * 0.043 + i * 2) * 1.7 + Math.sin(road * 0.117 + i) * 1.1) * (0.35 + 0.65 * speed);
+      v.body.style.transform = 'skewX(' + (-dir * speed * 5).toFixed(2) + 'deg) rotate(' + (Math.max(-2, Math.min(2, -vel * 160)) + Math.sin(road * 0.029 + i) * 0.5).toFixed(2) + 'deg) translate3d(0,' + (speed * 2.2 + bump).toFixed(1) + 'px,0)';
+      v.ghost.style.opacity = (speed * 0.55).toFixed(3);
+      v.ghost.style.transform = 'translate3d(' + (-dir * speed * 16 + (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
+      v.dust.style.opacity = dir > 0 ? speed.toFixed(3) : 0;
+      // the wheels roll over the ground that has passed under them; at speed the spokes melt into a blur
+      if (v.r) {
+        var rot = ((road * 1.6 + x * vw) / (v.r * size.veh[i] * sc) * 57.3 % 360).toFixed(1);
+        for (var k = 0; k < v.wheels.length; k++) {
+          v.wheels[k].style.transform = 'rotate(' + rot + 'deg)';
+          v.blurs[k].style.opacity = Math.min(1, speed * 1.5).toFixed(3);
+        }
+      }
     });
-    // then one vehicle per catalogue drives in from the right and parks in its place
-    choose.style.visibility = p < 0.64 ? 'hidden' : 'visible';
-    lane.style.opacity = (1 - span(p, 0.62, 0.70)).toFixed(3);
-    chooseH.style.opacity = span(p, 0.66, 0.72).toFixed(3);
+    // the trailer comes into view parked, the five drive up onto it from behind, and it leaves with them
+    var rw = size.rig, rh = rw * 219 / 879;
+    var leave = easeIn(span(p, 0.845, 0.915));
+    var load = 0;
+    minis.forEach(function (m, i) {
+      var a = 0.655 + i * 0.03, lin = span(p, a, a + 0.062);
+      if (lin <= 0) { m.el.style.visibility = 'hidden'; return; }
+      var q = -1.7 + (m.s + 1.7) * easeOut(lin);        // where it is along the deck: below 0 it is still on the ground behind
+      var ramp = smooth(clamp(-q / 0.3));               // 1 on the ground, 0 once it is up on the deck
+      var climb = Math.sin(Math.PI * clamp(-q / 0.3));
+      var X = (deck[0] + (deck[2] - deck[0]) * q) / 100 * rw;
+      var Y = (deck[1] + (deck[3] - deck[1]) * q) / 100 * rh + ramp * 0.36 * rh;
+      var sc = 0.8 + 0.2 * clamp(q) + Math.min(0, q) * 0.08;
+      var w = m.w * rw, h = w * m.ar;
+      var settle = lin < 1 ? Math.sin(road * 0 + lin * 40) * (1 - lin) * 1.2 : 0;
+      m.el.style.visibility = 'visible';
+      m.el.style.transform = 'translate3d(' + (X - w / 2).toFixed(1) + 'px,' + (Y - h + settle).toFixed(1) + 'px,0) rotate(' + (-climb * 9).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
+      load += (1 - ramp) * Math.sin(Math.PI * span(lin, 0.55, 1));   // the trailer dips as each one comes aboard
+    });
+    rig.style.transform = 'translate3d(' + (140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0)';
+    // then the three choices come down from above and land, one per catalogue
+    var show = p >= 0.895;
+    choose.style.visibility = show ? 'visible' : 'hidden';
+    lane.style.opacity = (1 - span(p, 0.90, 0.93)).toFixed(3);
+    chooseH.style.opacity = span(p, 0.965, 0.995).toFixed(3);
     opts.forEach(function (o, i) {
-      var a = 0.68 + i * 0.07, lin = span(p, a, a + 0.12), t = easeOut(lin);
-      o.body.style.transform = 'translate3d(' + ((1 - t) * 130).toFixed(2) + 'vw,0,0)';
-      o.ghost.style.opacity = lin > 0 && lin < 1 ? ((1 - t) * 0.7).toFixed(3) : 0;
-      o.ghost.style.transform = 'translate3d(' + ((1 - t) * 22).toFixed(1) + '%,0,0)';
-      o.el.style.setProperty('--lab', span(p, a + 0.09, a + 0.14).toFixed(3));
+      var k = wide.matches ? i : opts.length - 1 - i;   // on a phone the bottom one lands first, so they never cross
+      var lin = span(p, 0.90 + k * 0.02, 0.957 + k * 0.02), t = easeOut(lin);
+      var squash = Math.sin(Math.PI * span(lin, 0.6, 1)) * 0.07;   // it sinks on its suspension as it touches down
+      o.car.style.transform = 'translate3d(0,' + (-(1 - t) * 1.15 * vh).toFixed(1) + 'px,0) scale(' + ((0.5 + 0.5 * t) * (1 + squash * 0.5)).toFixed(3) + ',' + ((0.5 + 0.5 * t) * (1 - squash)).toFixed(3) + ')';
+      o.el.style.setProperty('--lab', span(p, 0.972, 0.998).toFixed(3));
     });
-    // every layer that streams past moves with the real distance scrolled
-    var d = p * (intro.offsetHeight - vh);
-    loops.forEach(function (l) { l.el.style.transform = 'translate3d(' + ((d * l.k) % l.period).toFixed(1) + 'px,0,0)'; });
-    floor.style.transform = 'rotateX(72deg) translate3d(' + ((d * 1.6) % 90).toFixed(1) + 'px,' + (-((d * 0.9) % 90)).toFixed(1) + 'px,0)';
-    wind.style.opacity = speed.toFixed(3);
-    near.style.opacity = (speed * 0.85).toFixed(3);
+    // every layer that streams past moves with the road
+    loops.forEach(function (l) { l.el.style.transform = 'translate3d(' + (-((road * l.k) % l.period)).toFixed(1) + 'px,0,0)'; });
+    floor.style.transform = 'rotateX(72deg) translate3d(' + (-((road * 1.6) % 90)).toFixed(1) + 'px,' + (-((road * 0.9) % 90)).toFixed(1) + 'px,0)';
+    wind.style.opacity = (speed * moving).toFixed(3);
+    near.style.opacity = (speed * moving * 0.85).toFixed(3);
     hint.style.opacity = (1 - span(p, 0.004, 0.03)).toFixed(3);
     document.body.classList.toggle('is-intro', intro.getBoundingClientRect().bottom > vh - 40 && !document.body.hasAttribute('data-site'));
   }
@@ -550,7 +608,7 @@ body[data-site] .top { display: none; }
   }
   function onScroll() { if (!running) { running = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function () { size = null; onScroll(); });
   if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
   draw(reduce.matches ? 1 : progress());
 
