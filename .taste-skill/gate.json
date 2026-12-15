@@ -1,34 +1,25 @@
 {
- "start": "2026-12-15T07:30:29.206Z",
- "round": 3,
+ "start": "2026-12-15T07:50:13.378Z",
+ "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "open",
+ "status": "fail",
  "history": [
   {
-   "at": "2026-12-15T07:33:28.463Z",
+   "at": "2026-12-15T07:51:37.663Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 8,
+   "fails": 4,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-15T07:35:30.519Z",
+   "at": "2026-12-15T07:53:10.722Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 3,
+   "fails": 2,
    "round": 2,
-   "reused": false,
-   "stopHookActive": false
-  },
-  {
-   "at": "2026-12-15T07:37:02.980Z",
-   "mode": "manual",
-   "status": "open",
-   "fails": 3,
-   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -39,18 +30,18 @@
   "url": null,
   "root": null,
   "kind": "place",
-  "category": "quads y buggys CFMOTO",
+  "category": "quads, buggys, motos y remolques",
   "primary": "Cómo llegar",
   "rounds": 3,
-  "start": "2026-12-15T07:30:29.206Z",
+  "start": "2026-12-15T07:50:13.378Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "0b23d7b480e67e2f:cea4f905",
+ "roundKey": "447e2912aee85590:cea4f905",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "0b23d7b480e67e2f",
+ "fp": "447e2912aee85590",
  "page": "index.html",
  "found": {
   "fails": [
@@ -84,22 +75,6 @@
     ],
     "wheres": [
      "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"tel:+34978221367\""
-    ]
-   },
-   {
-    "check": "scroll-reveal",
-    "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
-    "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-    "widths": [
-     390
-    ],
-    "from": "consistency",
-    "ids": [
-     "scroll-reveal"
-    ],
-    "wheres": [
-     "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\""
     ]
    },
    {
@@ -149,22 +124,6 @@
     "wheres": [
      "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\""
     ]
-   },
-   {
-    "check": "hero-lines",
-    "where": "section.hero h1",
-    "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 390, 3 at most",
-    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
-    "widths": [
-     390
-    ],
-    "from": "layout",
-    "ids": [
-     "hero-lines"
-    ],
-    "wheres": [
-     "section.hero h1"
-    ]
    }
   ],
   "warns": [
@@ -191,7 +150,7 @@
    {
     "check": "nav-labels",
     "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Covefar\"",
-    "msg": "\"Covefar\" opens a section headed \"Quads y buggys CFMOTO en Teruel\"",
+    "msg": "\"Covefar\" opens a section headed \"Quads, buggys, motos y remolques en Teruel\"",
     "fix": "name each nav link after the heading of the section it opens",
     "widths": [
      1440
@@ -200,8 +159,8 @@
    },
    {
     "check": "empty-area",
-    "where": "footer#contact \"Ven a ver los CFMOTO a la tienda\"",
-    "msg": "44% of the section is empty: 304px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+    "where": "footer#contact \"Ven a ver las máquinas a la tienda\"",
+    "msg": "39% of the section is empty: 272px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      1440
@@ -219,13 +178,42 @@
     "from": "consistency"
    },
    {
-    "check": "tap-size",
-    "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
-    "msg": "a 98x24px tap target: under the 44px a phone needs",
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "check": "section-air",
+    "where": "section#gama \"Quads y buggys con preciosPolaris y CFMO\"",
+    "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
     "widths": [
-     390,
-     320
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#gama \"Quads y buggys con precios\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#gama / section#motos-remolques",
+    "msg": "749px between these sections, +34% against the median 558px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#motos-remolques / footer#contact",
+    "msg": "367px between these sections, -34% against the median 558px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
     ],
     "from": "consistency"
    },
@@ -238,31 +226,25 @@
      390
     ],
     "from": "consistency"
+   },
+   {
+    "check": "empty-area",
+    "where": "section#gama \"Quads y buggys con precios\"",
+    "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 70,
+   "consistency": 80,
    "layout": 3
   }
  },
  "open": [
-  {
-   "check": "scroll-reveal",
-   "where": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\"",
-   "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-   "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
-   "widths": [
-    390
-   ],
-   "from": "consistency",
-   "ids": [
-    "scroll-reveal"
-   ],
-   "wheres": [
-    "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a \"978 22 13 67\""
-   ]
-  },
   {
    "check": "scroll-reveal",
    "where": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary \"Llamar a la tienda\"",
@@ -347,26 +329,8 @@
     "div.wrap > div.hero-text.hero__in > dl.hero__facts > div:nth-of-type(2) \"978 22 13 67\""
    ],
    "reason": "978 22 13 67 is the shop's real phone as published on the client's own site covefar.es."
-  },
-  {
-   "check": "hero-lines",
-   "where": "section.hero h1",
-   "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 390, 3 at most",
-   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
-   "widths": [
-    390
-   ],
-   "from": "layout",
-   "ids": [
-    "hero-lines"
-   ],
-   "wheres": [
-    "section.hero h1"
-   ],
-   "reason": "The h1 is final at 31 characters and takes 2 lines at 390; the stress test fills it to 54."
   }
  ],
- "warnCount": 7,
- "at": "2026-12-15T07:37:02.980Z",
- "openTold": true
+ "warnCount": 11,
+ "at": "2026-12-15T07:53:10.723Z"
 }

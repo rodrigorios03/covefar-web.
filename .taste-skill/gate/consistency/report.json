@@ -1,13 +1,13 @@
 {
  "page": "/home/claude/covefar-web/index.html",
  "url": "http://127.0.0.1:5200/index.html",
- "at": "2026-12-15T07:35:49.869Z",
+ "at": "2026-12-15T07:51:47.473Z",
  "out": "/home/claude/covefar-web/.taste-skill/gate/consistency",
  "widths": [
   {
    "width": 1440,
    "height": 900,
-   "screens": 5,
+   "screens": 6,
    "held": 0,
    "errors": [],
    "findings": [
@@ -16,7 +16,7 @@
      "sev": "FAIL",
      "sel": "div#visit > div.visit__cols > div.visit__col.stack-4:nth-of-type(1) > address.visit__address",
      "text": "44003 Teruel",
-     "stop": 3,
+     "stop": 4,
      "msg": "a postcode with its town: \"44003 Teruel\"; with the street it points at one building, which the brief does not give",
      "crop": "1440-03-postcode.jpg",
      "fix": "drop the postcode: the street and the district say where it is (copy.md, Address)"
@@ -26,7 +26,7 @@
      "sev": "FAIL",
      "sel": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a",
      "text": "tel:+34978221367",
-     "stop": 3,
+     "stop": 4,
      "msg": "a tel: link calls a number in a real dialable format: \"tel:+34978221367\"; a visitor can dial it and reach a stranger (and 2 more like it: div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, nav.actionbar > a.btn.btn--secondary)",
      "crop": "1440-04-phone-number.jpg",
      "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
@@ -55,7 +55,7 @@
      "sev": "WARN",
      "sel": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo",
      "text": "Covefar",
-     "msg": "\"Covefar\" opens a section headed \"Quads y buggys CFMOTO en Teruel\"",
+     "msg": "\"Covefar\" opens a section headed \"Quads, buggys, motos y remolques en Teruel\"",
      "stop": 0,
      "crop": "1440-02-nav-labels.jpg",
      "fix": "name each nav link after the heading of the section it opens"
@@ -64,9 +64,9 @@
      "check": "empty-area",
      "sev": "WARN",
      "sel": "footer#contact",
-     "text": "Ven a ver los CFMOTO a la tienda",
-     "msg": "44% of the section is empty: 304px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
-     "stop": 4,
+     "text": "Ven a ver las máquinas a la tienda",
+     "msg": "39% of the section is empty: 272px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 5,
      "crop": "1440-05-empty-area.jpg",
      "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     },
@@ -75,10 +75,20 @@
      "sev": "WARN",
      "sel": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary",
      "text": "cómo llegar",
-     "stop": 6,
+     "stop": 7,
      "msg": "\"cómo llegar\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
      "crop": "1440-06-action-repeat.jpg",
      "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once"
+    },
+    {
+     "check": "section-air",
+     "sev": "WARN",
+     "sel": "section#gama",
+     "text": "Quads y buggys con preciosPolaris y CFMO",
+     "msg": "the content fills 54.4% of the section's height (490 of 900px): 55% or more (40% WARN) (SR-3)",
+     "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+     "rule": "SR-3 T-fill",
+     "crop": "1440-rhythm-01-section-air.jpg"
     }
    ],
    "glAsked": 0
@@ -86,28 +96,18 @@
   {
    "width": 390,
    "height": 844,
-   "screens": 6,
+   "screens": 9,
    "held": 0,
    "errors": [],
    "findings": [
     {
      "check": "scroll-reveal",
      "sev": "FAIL",
-     "sel": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a",
-     "text": "978 22 13 67",
-     "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 4,
-     "crop": "390-01-scroll-reveal.jpg",
-     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
-    },
-    {
-     "check": "scroll-reveal",
-     "sev": "FAIL",
      "sel": "div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary",
      "text": "Llamar a la tienda",
      "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 4,
-     "crop": "390-02-scroll-reveal.jpg",
+     "stop": 7,
+     "crop": "390-04-scroll-reveal.jpg",
      "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
     {
@@ -116,7 +116,7 @@
      "sel": "div.span-2.footer__col:nth-of-type(3) > ul > li:nth-of-type(1) > a",
      "text": "Dirección y horario",
      "msg": "starts \"color\" (0.1 s) the moment it is scrolled into view (an IntersectionObserver)",
-     "stop": 5,
+     "stop": 7,
      "crop": "390-05-scroll-reveal.jpg",
      "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view"
     },
@@ -129,14 +129,34 @@
      "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number"
     },
     {
-     "check": "tap-size",
+     "check": "cta",
      "sev": "WARN",
-     "sel": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a",
-     "text": "978 22 13 67",
-     "msg": "a 98x24px tap target: under the 44px a phone needs",
-     "stop": 4,
-     "crop": "390-03-tap-size.jpg",
-     "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
+     "sel": "section#gama",
+     "text": "Quads y buggys con precios",
+     "msg": "a section over 1.5 screens long with no link or button in it",
+     "stop": 3,
+     "crop": "390-01-cta.jpg",
+     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#gama / section#motos-remolques",
+     "text": "",
+     "stop": 11,
+     "msg": "749px between these sections, +34% against the median 558px",
+     "crop": "390-06-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
+    },
+    {
+     "check": "section-gaps",
+     "sev": "WARN",
+     "sel": "section#motos-remolques / footer#contact",
+     "text": "",
+     "stop": 12,
+     "msg": "367px between these sections, -34% against the median 558px of gaps at a change of ground",
+     "crop": "390-07-section-gaps.jpg",
+     "fix": "use one gap between sections (all within 25% of each other)"
     },
     {
      "check": "orphan",
@@ -144,9 +164,19 @@
      "sel": "div.visit__cols > div.visit__col:nth-of-type(2) > dl.hours > dd:nth-of-type(1)",
      "text": "9:00 a 14:00 y 16:00 a 19:00",
      "msg": "its last line holds only \"19:00\"",
-     "stop": 4,
-     "crop": "390-04-orphan.jpg",
+     "stop": 6,
+     "crop": "390-03-orphan.jpg",
      "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word"
+    },
+    {
+     "check": "empty-area",
+     "sev": "WARN",
+     "sel": "section#gama",
+     "text": "Quads y buggys con precios",
+     "msg": "35% of the section is empty: 528px under its last (li:nth-of-type(6)), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+     "stop": 4,
+     "crop": "390-02-empty-area.jpg",
+     "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)"
     }
    ],
    "glAsked": 0
@@ -165,7 +195,7 @@
  ],
  "shaders": 0,
  "hidden": {
-  "screens": 8,
+  "screens": 10,
   "quick": true
  },
  "sweep": {
@@ -183,22 +213,11 @@
   "width": 320,
   "height": 640,
   "errors": [],
-  "findings": [
-   {
-    "check": "tap-size",
-    "sev": "WARN",
-    "sel": "div.visit__cols > div.visit__col.stack-4:nth-of-type(3) > p.visit__address > a",
-    "text": "978 22 13 67",
-    "msg": "a 98x24px tap target: under the 44px a phone needs",
-    "crop": "narrow-320-01-tap-size.jpg",
-    "width": 320,
-    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box"
-   }
-  ]
+  "findings": []
  },
  "counts": {
-  "FAIL": 6,
-  "WARN": 8
+  "FAIL": 5,
+  "WARN": 11
  },
  "checks": {
   "assets": "PASS",
@@ -219,7 +238,7 @@
   "hover-spill": "not checked",
   "overlap-text": "PASS",
   "collide": "PASS",
-  "tap-size": "WARN",
+  "tap-size": "PASS",
   "row-gap": "PASS",
   "cut-text": "PASS",
   "fold-cut": "PASS",
@@ -246,7 +265,7 @@
   "button-shape": "PASS",
   "same-action": "PASS",
   "button-picture": "PASS",
-  "cta": "PASS",
+  "cta": "WARN",
   "pricing-tiers": "PASS",
   "copy-headline": "PASS",
   "copy-fact": "PASS",
@@ -265,7 +284,7 @@
   "text-contrast": "PASS",
   "body-size": "PASS",
   "busy-ground": "PASS",
-  "section-gaps": "PASS",
+  "section-gaps": "WARN",
   "proximity": "PASS",
   "hole": "PASS",
   "links": "PASS",
@@ -315,7 +334,7 @@
   "phone-number": "FAIL",
   "hero-screen": "PASS",
   "section-height": "PASS",
-  "section-air": "PASS",
+  "section-air": "WARN",
   "one-section": "PASS",
   "one-heading": "PASS",
   "container-edges": "PASS",
