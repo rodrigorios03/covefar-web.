@@ -52,6 +52,26 @@ ul { padding: 0; list-style: none; }
 .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .lane { position: absolute; inset: 0; }
+/* the camera: everything in the scene sits inside it, so one transform pushes in, follows and shakes the whole picture */
+.cam { position: absolute; inset: 0; transform-origin: 50% 60%; will-change: transform; }
+/* a low sun behind the hills: it crosses the sky and goes down while the page is scrolled */
+.sky { position: absolute; inset: 0 0 60% 0; overflow: hidden; }
+.sun { position: absolute; left: 50%; bottom: 0; width: 84vmin; height: 84vmin; margin: 0 0 -42vmin -42vmin; border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 102, 60, 0.26), rgba(168, 102, 60, 0.12) 46%, rgba(168, 102, 60, 0)); will-change: transform; }
+.mid { position: absolute; left: 0; right: 0; bottom: 60%; height: 46px; overflow: hidden; }
+.mid .loop { --period: 1100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='46' viewBox='0 0 1100 46'%3E%3Cpath d='M0 46V34l90-16 60 10 110-24 80 20 120-12 90 16 130-26 100 22 110-14 90 18 120-10v22z' fill='%23a8663c' fill-opacity='.2'/%3E%3C/svg%3E"); }
+/* the name of whatever is passing, written huge on the horizon behind it */
+.cast { position: absolute; inset: 0 0 60% 0; pointer-events: none; }
+.name { position: absolute; left: -20vw; right: -20vw; bottom: var(--lift, 8svh); margin: 0; text-align: center; white-space: nowrap; font-size: min(calc(190vw / var(--n)), 26svh); line-height: 0.8; font-weight: 600; font-stretch: 75%; letter-spacing: -0.01em; text-transform: uppercase; color: rgba(168, 102, 60, 0.36); opacity: 0; will-change: transform, opacity; }
+/* out of focus, close to the lens: dark mounds that rush past in front of everything */
+.fg { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; }
+.fg .loop { --period: 1500px; background-image: radial-gradient(150px 100% at 210px 118%, rgba(92, 52, 28, 0.5), rgba(92, 52, 28, 0) 72%), radial-gradient(90px 62% at 640px 112%, rgba(92, 52, 28, 0.4), rgba(92, 52, 28, 0) 72%), radial-gradient(220px 84% at 1130px 124%, rgba(92, 52, 28, 0.46), rgba(92, 52, 28, 0) 72%); }
+.vig { position: absolute; inset: 0; z-index: 33; pointer-events: none; background: radial-gradient(125% 95% at 50% 54%, rgba(168, 102, 60, 0) 56%, rgba(168, 102, 60, 0.15) 100%); }
+/* the caption under each one, like the slate of a film: number and model */
+.slate { position: absolute; left: 0; right: 0; bottom: var(--slate, 17svh); z-index: 34; height: 20px; pointer-events: none; }
+.slate p { position: absolute; left: 0; right: 0; top: 0; margin: 0; text-align: center; white-space: nowrap; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0; will-change: transform, opacity; }
+.slate b { margin-right: 10px; font-weight: 600; color: var(--earth); font-variant-numeric: tabular-nums; }
+/* the cloud the trailer leaves behind: it sweeps the whole picture away and the choice lands on a clean page */
+.wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 170vw; z-index: 40; pointer-events: none; transform: translate3d(-171vw, 0, 0); will-change: transform; background: radial-gradient(16vw 30% at 72% 74%, rgba(244, 236, 229, 0.96), rgba(244, 236, 229, 0) 72%), radial-gradient(13vw 24% at 82% 58%, rgba(168, 102, 60, 0.2), rgba(168, 102, 60, 0) 72%), radial-gradient(15vw 26% at 90% 80%, rgba(168, 102, 60, 0.16), rgba(168, 102, 60, 0) 72%), linear-gradient(90deg, #fff 0, #fff 59%, rgba(255, 255, 255, 0.97) 64%, rgba(244, 236, 229, 0.9) 72%, rgba(168, 102, 60, 0.24) 86%, rgba(168, 102, 60, 0) 100%); }
 /* the ground: a plane tilted away from the eye; its lines run away behind the vehicles as they drive */
 .floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
 .floor__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: transform; }
@@ -231,6 +251,7 @@ html:has(.sheet[open]) { overflow: hidden; }
   .top { height: 64px; } .top nav { display: flex; }
   .bar { display: none; }
   .veh { bottom: 26%; }
+  .stage { --slate: 13svh; --lift: 5svh; }
   .rig { bottom: 24%; }
   .choose { padding: 76px 40px 32px; }
   .section { padding-block: 112px; scroll-margin-top: 64px; }
@@ -276,6 +297,9 @@ html:has(.sheet[open]) { overflow: hidden; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .veh, .rig { bottom: 22%; }
+  .stage { --slate: 8svh; --lift: 4svh; }
+  .name { left: 4vw; right: auto; text-align: left; transform-origin: 0 100%; }
+  .slate p { font-size: 11px; text-align: left; padding-left: 4vw; }
   .choose { padding: 12px 24px 10px; }
   .choose__h { font-size: 24px; }
   .opt { grid-template-rows: minmax(0, calc(100svh - 150px)) auto; gap: 8px; }
@@ -312,7 +336,13 @@ html:has(.sheet[open]) { overflow: hidden; }
     <div class="stage">
       <h1 class="sr" id="hero-h">Covefar: quads, buggys y motos de Polaris y CFMOTO, y remolques, en Teruel</h1>
       <div class="lane" data-lane aria-hidden="true">
+        <div class="cam" data-cam>
+        <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
+        <div class="mid"><div class="loop" data-loop="1100" data-k="0.3"></div></div>
+        <!-- gen:cast -->
+        <div class="cast"><p class="name" data-name style="--n:6"><span>RZR XP</span></p><p class="name" data-name style="--n:9"><span>Sportsman</span></p><p class="name" data-name style="--n:3"><span>Z10</span></p><p class="name" data-name style="--n:3"><span>C5</span></p><p class="name" data-name style="--n:8"><span>1000MT-X</span></p><p class="name" data-name-rig style="--n:9"><span>Remolques</span></p></div>
+        <!-- /gen:cast -->
         <div class="floor"><div class="floor__plane" data-floor></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
         <!-- gen:veh -->
@@ -326,6 +356,13 @@ html:has(.sheet[open]) { overflow: hidden; }
         <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.8" data-ar="0.6252" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.6" data-ar="0.6272" style="width:20%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.41" data-ar="0.6289" style="width:27%;z-index:7" src="img/intro/z10-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.21" data-ar="0.7512" style="width:20%;z-index:6" src="img/intro/c5-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.05" data-ar="0.9653" style="width:15.5%;z-index:5" src="img/intro/mt1000-r.webp" alt="" decoding="async"></div>
         <!-- /gen:rig -->
         <div class="near" data-near><div class="loop" data-loop="760" data-k="4.5"></div></div>
+        <div class="fg" data-fg><div class="loop" data-loop="1500" data-k="6.2"></div></div>
+        </div>
+        <div class="vig"></div>
+        <!-- gen:slate -->
+        <div class="slate"><p data-cap><b>01</b>Polaris RZR XP</p><p data-cap><b>02</b>Polaris Sportsman 600</p><p data-cap><b>03</b>CFMOTO Z10</p><p data-cap><b>04</b>CFMOTO C5</p><p data-cap><b>05</b>CFMOTO 1000MT-X</p><p data-cap-rig><b>06</b>Remolques y enganches</p></div>
+        <!-- /gen:slate -->
+        <div class="wipe" data-wipe></div>
       </div>
       <div class="hint" data-hint aria-hidden="true"></div>
       <div class="choose" data-choose>
@@ -592,7 +629,12 @@ html:has(.sheet[open]) { overflow: hidden; }
   var floor = document.querySelector('[data-floor]');
   var wind = document.querySelector('[data-wind]'), near = document.querySelector('[data-near]');
   var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
+  var fg = document.querySelector('[data-fg]'), cam = document.querySelector('[data-cam]'), sun = document.querySelector('[data-sun]'), wipe = document.querySelector('[data-wipe]');
+  var names = all('[data-name]'), caps = all('[data-cap]');
+  var nameRig = document.querySelector('[data-name-rig]'), capRig = document.querySelector('[data-cap-rig]');
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var wide = window.matchMedia('(min-width: 760px), (orientation: landscape) and (max-height: 500px)');
+  var low = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
 
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
@@ -602,15 +644,23 @@ html:has(.sheet[open]) { overflow: hidden; }
 
   var N = vehs.length, RUN = 0.60;                 // the five vehicles share the first 60% of the scroll
   var STOP_A = 0.58, STOP_B = 0.66;                // here the road slows to a stop: the trailer is parked
-  var vel = 0, lastP = null, running = false;
+  var vel = 0, pS = null, lastT = 0, running = false;
+  var boot = 1, bootAt = 0;                        // the opening shot: 0 while the first buggy is still driving in, 1 once it has arrived
   var size = null;
-  function measure() { size = { vw: window.innerWidth / 100, vh: window.innerHeight, rig: rig.offsetWidth, veh: vehs.map(function (v) { return v.el.offsetWidth; }) }; }
+  function fit() {
+    var all6 = names.concat([nameRig]), wide6 = all6.map(function (el) { el.style.fontSize = '100px'; return el.firstChild.offsetWidth; });
+    var room = low.matches ? 0.27 : 0.94;        // on a phone held sideways the name stands to the left of the vehicle, not behind it
+    all6.forEach(function (el, i) { if (wide6[i]) el.style.fontSize = Math.min(room * window.innerWidth * 100 / wide6[i], 0.26 * window.innerHeight).toFixed(1) + 'px'; });
+  }
+  function measure() { fit(); size = { vw: window.innerWidth / 100, vh: window.innerHeight, rig: rig.offsetWidth, veh: vehs.map(function (v) { return v.el.offsetWidth; }) }; }
 
   function draw(p) {
     if (!size) measure();
     var vw = size.vw, vh = size.vh;
-    var speed = Math.min(1, Math.abs(vel) * 170);
+    var arrive = 1 - boot;                          // what is left of the opening shot
+    var speed = Math.max(Math.min(1, Math.abs(vel) * 170), arrive * 0.9);
     var dir = vel < 0 ? -1 : 1;
+    var heroSum = 0, follow = 0;
     // the road: it runs with the scroll, then brakes to a stop where the trailer waits
     var u0 = span(p, STOP_A, STOP_B);
     var road = (Math.min(p, STOP_A) + (STOP_B - STOP_A) * (u0 - u0 * u0 / 2)) * (intro.offsetHeight - vh);
@@ -620,10 +670,18 @@ html:has(.sheet[open]) { overflow: hidden; }
       var c = RUN * (i + 0.5) / N, h = RUN / N * 0.8;   // each one enters while the one before is still leaving
       var t = i === 0 ? clamp((p + c + h) / (2 * (c + h))) : span(p, c - h, c + h);   // the Polaris buggy is already there when the page opens
       var u = 2 * t - 1;
-      var x = 150 * (0.3 * u * u * u + 0.7 * u);        // it keeps driving through the middle, it never parks
+      var x = 150 * (0.5 * u * u * u + 0.5 * u);        // it keeps driving through the middle, slower there so it can be looked at
+      if (i === 0) x -= arrive * arrive * 135;          // the first one drives in when the page opens
       var sc = 0.5 + t;
       var y = (sc - 1) * 0.2 * vh;                  // further away sits higher, towards the horizon
       var on = t > 0 && t < 1;
+      // its name stands on the horizon and drifts the other way, slower, like something far behind it; the caption follows
+      var seen = on ? smooth(span(t, 0.2, 0.42)) * (1 - smooth(span(t, 0.6, 0.8))) * (i === 0 ? boot : 1) : 0;
+      names[i].style.opacity = seen.toFixed(3);
+      names[i].style.transform = 'translate3d(' + (-u * 13 + (i === 0 ? arrive * 9 : 0)).toFixed(2) + 'vw,0,0) scale(' + (0.97 + 0.06 * t).toFixed(3) + ')';
+      caps[i].style.opacity = seen.toFixed(3);
+      caps[i].style.transform = 'translate3d(' + (u * 5).toFixed(2) + 'vw,' + ((1 - seen) * 8).toFixed(1) + 'px,0)';
+      if (on) { var hero = Math.pow(Math.sin(Math.PI * t), 2); heroSum += hero; follow += hero * u; }
       v.el.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       v.el.style.zIndex = Math.round(sc * 10);
       if (!on) { v.ghost.style.opacity = 0; v.dust.style.opacity = 0; return; }
@@ -645,6 +703,11 @@ html:has(.sheet[open]) { overflow: hidden; }
     // the trailer comes into view parked, the five drive up onto it from behind, and it leaves with them
     var rw = size.rig, rh = rw * 219 / 879;
     var leave = easeIn(span(p, 0.845, 0.915));
+    var parked = smooth(span(p, 0.655, 0.70)) * (1 - smooth(span(p, 0.835, 0.865)));
+    nameRig.style.opacity = parked.toFixed(3);
+    nameRig.style.transform = 'translate3d(' + ((0.75 - p) * 46).toFixed(2) + 'vw,0,0)';
+    capRig.style.opacity = parked.toFixed(3);
+    capRig.style.transform = 'translate3d(0,' + ((1 - parked) * 8).toFixed(1) + 'px,0)';
     var load = 0;
     minis.forEach(function (m, i) {
       var a = 0.655 + i * 0.03, lin = span(p, a, a + 0.062);
@@ -666,7 +729,17 @@ html:has(.sheet[open]) { overflow: hidden; }
     // then the three choices come down from above and land, one per catalogue
     var show = p >= 0.895;
     choose.style.visibility = show ? 'visible' : 'hidden';
-    lane.style.opacity = (1 - span(p, 0.90, 0.93)).toFixed(3);
+    // the cloud the trailer raises sweeps the picture away from behind it; what lands next lands on a clean page
+    var swept = smooth(span(p, 0.858, 0.915));
+    wipe.style.transform = 'translate3d(' + (-171 + 171 * swept).toFixed(2) + 'vw,0,0)';
+    lane.style.visibility = p > 0.93 ? 'hidden' : 'visible';
+    // the camera: it pushes in on each one as it crosses, leans after it, shakes with the speed, and closes in on the loading
+    var loading = smooth(span(p, 0.66, 0.845));
+    var zoom = 1 + 0.055 * clamp((heroSum - 0.6) / 0.4) * (1 - span(p, 0.56, 0.62)) + 0.06 * loading * (1 - leave) + 0.07 * arrive;
+    var panX = -follow * 1.8 * vw - leave * 9 * vw;
+    var shake = speed * moving;
+    cam.style.transform = 'translate3d(' + (panX + Math.sin(road * 0.071) * 1.5 * shake).toFixed(1) + 'px,' + (Math.sin(road * 0.113 + 1) * 1.9 * shake).toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ') rotate(' + (Math.sin(road * 0.037) * 0.14 * shake).toFixed(3) + 'deg)';
+    sun.style.transform = 'translate3d(' + ((20 - 44 * p) * vw).toFixed(1) + 'px,' + ((-0.11 + 0.34 * p) * vh).toFixed(1) + 'px,0)';
     chooseH.style.opacity = span(p, 0.965, 0.995).toFixed(3);
     opts.forEach(function (o, i) {
       var k = wide.matches ? i : opts.length - 1 - i;   // on a phone the bottom one lands first, so they never cross
@@ -680,6 +753,7 @@ html:has(.sheet[open]) { overflow: hidden; }
     floor.style.transform = 'rotateX(72deg) translate3d(' + (-((road * 1.6) % 90)).toFixed(1) + 'px,' + (-((road * 0.9) % 90)).toFixed(1) + 'px,0)';
     wind.style.opacity = (speed * moving).toFixed(3);
     near.style.opacity = (speed * moving * 0.85).toFixed(3);
+    fg.style.opacity = Math.min(1, speed * moving * 1.4).toFixed(3);
     hint.style.opacity = (1 - span(p, 0.004, 0.03)).toFixed(3);
     document.body.classList.toggle('is-intro', intro.getBoundingClientRect().bottom > vh - 40 && !document.body.hasAttribute('data-site'));
   }
@@ -690,20 +764,29 @@ html:has(.sheet[open]) { overflow: hidden; }
     return room > 0 ? clamp(-r.top / room) : 1;
   }
 
-  // one frame loop while the finger moves: it also lets the lean and the dust settle after the scroll stops
-  function frame() {
-    var p = reduce.matches ? 1 : progress();
-    if (lastP === null) lastP = p;
-    vel += ((p - lastP) - vel) * 0.3;
-    lastP = p;
-    draw(p);
-    if (Math.abs(vel) > 0.00002) requestAnimationFrame(frame); else { vel = 0; running = false; draw(p); }
+  // one frame loop while the finger moves. The picture follows the scroll with a little weight, like a camera on a
+  // fluid head: light under a finger, heavier under a mouse wheel, whose steps would otherwise show as jumps
+  function frame(now) {
+    var target = reduce.matches ? 1 : progress();
+    var dt = Math.min(64, now - (lastT || now)) || 16; lastT = now;
+    if (pS === null || Math.abs(target - pS) > 0.45 || reduce.matches) pS = target;   // a jump (a link, a reload) is a cut, not a pan
+    var prev = pS;
+    pS += (target - pS) * (1 - Math.exp(-dt / (fine.matches ? 105 : 34)));
+    if (Math.abs(target - pS) < 0.00003) pS = target;
+    vel += ((pS - prev) * 16 / dt - vel) * 0.3;
+    if (boot < 1) { boot = bootAt ? Math.min(1, 1 - Math.pow(1 - Math.min(1, (now - bootAt) / 1500), 3)) : 1; if (now - bootAt >= 1500) boot = 1; }
+    draw(pS);
+    if (Math.abs(vel) > 0.00002 || pS !== target || boot < 1) requestAnimationFrame(frame); else { vel = 0; running = false; lastT = 0; draw(pS); }
   }
   function onScroll() { if (!running) { running = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { size = null; onScroll(); });
   if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
-  draw(reduce.matches ? 1 : progress());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size = null; onScroll(); });
+  pS = reduce.matches ? 1 : progress();
+  // the opening shot plays once, only when the page opens at the very top
+  if (!reduce.matches && pS < 0.004 && !location.hash) { boot = 0; draw(pS); running = true; requestAnimationFrame(function (now) { bootAt = now; lastT = now; requestAnimationFrame(frame); }); }
+  else draw(pS);
 
   // the three catalogues open as their own site; the back button of the phone still works
   var home = document.getElementById('home');

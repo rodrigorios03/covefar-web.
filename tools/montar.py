@@ -41,6 +41,21 @@ def rig():
     return ''.join(out) + '</div>'
 
 
+# --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
+CAST = [('RZR XP', 'Polaris RZR XP'), ('Sportsman', 'Polaris Sportsman 600'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST_RIG = ('Remolques', 'Remolques y enganches')
+
+def cast():
+    rows = [f'<p class="name" data-name style="--n:{max(len(big), 3)}"><span>{big}</span></p>' for big, _ in CAST]
+    rows.append(f'<p class="name" data-name-rig style="--n:{len(CAST_RIG[0])}"><span>{CAST_RIG[0]}</span></p>')
+    return '        <div class="cast">' + ''.join(rows) + '</div>'
+
+def slate():
+    rows = [f'<p data-cap><b>{i:02d}</b>{small}</p>' for i, (_, small) in enumerate(CAST, 1)]
+    rows.append(f'<p data-cap-rig><b>{len(CAST) + 1:02d}</b>{CAST_RIG[1]}</p>')
+    return '        <div class="slate">' + ''.join(rows) + '</div>'
+
+
 # =====================================================================================
 # Los tres catálogos. El contenido es el de sus webs: covefar.es, polaristeruel.es (la web
 # oficial de Polaris de la tienda) y cfmoto.es. Aquí solo se decide cómo se ve.
@@ -237,6 +252,8 @@ BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
     'rig': rig(),
     'sites': '\n'.join([polaris(), cfmoto(), remolques()]),
+    'cast': cast(),
+    'slate': slate(),
 }
 path = os.path.join(ROOT, 'index.html')
 html = open(path, encoding='utf-8').read()
