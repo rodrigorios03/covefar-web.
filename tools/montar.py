@@ -75,10 +75,12 @@ def pic(src, alt='', cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<img{c} src="img/{src}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
 
-def model(name, price_html, src, desc='', tag='', say=''):
-    """Una ficha del catálogo: al tocarla se abre grande, con la descripción y los botones de contacto."""
+specs = J('specs')          # las especificaciones de cada modelo, de tools/specs.py
+def model(name, price_html, src, desc='', tag='', say='', spec=''):
+    """Una ficha del catálogo: al tocarla se abre grande, con la descripción, las especificaciones y los botones de contacto."""
     t = f'<span class="model__tag">{E(tag)}</span>' if tag else ''
     d = f' data-desc="{E(desc)}"' if desc else ''
+    if spec in specs: d += f' data-spec="{E(spec)}"'
     return (f'<li><button class="model" type="button" data-model data-name="{E(say or name)}"{d}>'
             f'<span class="model__pic">{pic(src)}{t}</span>'
             f'<span class="model__name">{E(name)}</span><span class="model__price">{price_html}</span></button></li>')
@@ -165,7 +167,7 @@ def polaris():
                 groups.append(cur)
             n = nice(m['name'])
             price = int(''.join(ch for ch in m['price'] if ch.isdigit()))
-            cur[2].append(model(n, f'Desde <b>{eur(price)}</b>', m['img'], m['desc'], say='Polaris ' + n))
+            cur[2].append(model(n, f'Desde <b>{eur(price)}</b>', m['img'], m['desc'], say='Polaris ' + n, spec='polaris:' + m['name']))
         body = '\n'.join(group(*g) for g in groups)
         fams.append(family('p-' + key, title, kind, text, body, pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris',
@@ -194,7 +196,7 @@ def cf_card(m):
     name = m['name'].upper().replace(' - ', '-')
     now = m['promo'] or m['pvp']
     price = (f'<s>{eur(m["pvp"])}</s> ' if m['promo'] else '') + f'<b>{eur(now)}</b>'
-    return model(name, price, m['img'], tag=('Carnet ' + m['lic']) if m['lic'] else '', say='CFMOTO ' + name)
+    return model(name, price, m['img'], tag=('Carnet ' + m['lic']) if m['lic'] else '', say='CFMOTO ' + name, spec='cfmoto:' + m['href'])
 def cfmoto():
     fams = []
     for key, title, kind, text in C_FAMS:
@@ -248,12 +250,18 @@ def icons():
         im.resize((side, side), Image.LANCZOS).save(os.path.join(ROOT, 'img', name), optimize=True)
 icons()
 
+def spec_data():
+    """Las especificaciones van una sola vez, como datos; la ficha las pinta al abrirse."""
+    out = {k: {'f': v['fig'], 'g': v['groups'], 'p': v['pdf'], 's': v['src']} for k, v in specs.items()}
+    return '<script type="application/json" id="specs">' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+
 BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
     'rig': rig(),
     'sites': '\n'.join([polaris(), cfmoto(), remolques()]),
     'cast': cast(),
     'slate': slate(),
+    'specs': spec_data(),
 }
 path = os.path.join(ROOT, 'index.html')
 html = open(path, encoding='utf-8').read()

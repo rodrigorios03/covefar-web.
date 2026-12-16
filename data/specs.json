@@ -1,0 +1,6663 @@
+{
+ "cfmoto:/moto/450cl-c-bobber": {
+  "fig": [
+   [
+    "Cilindrada",
+    "449 cc"
+   ],
+   [
+    "Potencia",
+    "42 CV"
+   ],
+   [
+    "Par motor",
+    "42 Nm"
+   ]
+  ],
+  "groups": [
+   [
+    "General",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2205x805x1110 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1485 mm"
+     ],
+     [
+      "Altura del asiento",
+      "715 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "160 mm"
+     ],
+     [
+      "Capacidad de combustible",
+      "12 L"
+     ],
+     [
+      "Peso en orden de marcha",
+      "177 kg"
+     ]
+    ]
+   ],
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bicilíndrico, refrigeración líquida, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "449 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "72 x 55.2 mm"
+     ],
+     [
+      "Potencia máxima",
+      "30 kW/8000 rpm"
+     ],
+     [
+      "Par máximo",
+      "42.2 Nm@6250 rpm"
+     ],
+     [
+      "Transmisión",
+      "Embrague multidisco en baño de aceite con sistema antirrebote"
+     ]
+    ]
+   ],
+   [
+    "Parte ciclo",
+    [
+     [
+      "Suspensión",
+      "D: horquilla telescópica invertida de Ø37 mm T: basculante de doble brazo"
+     ],
+     [
+      "Freno delantero",
+      "disco único de Ø320 mm con pinza radial J.Juan de 4 pistones"
+     ],
+     [
+      "Freno trasero",
+      "disco único de Ø220 mm con pinza J.Juan"
+     ],
+     [
+      "ABS",
+      "Estándar"
+     ],
+     [
+      "TCS",
+      "Estándar"
+     ],
+     [
+      "Llantas",
+      "D: MT 3.0 × 16 T: MT 3.5 × 16"
+     ],
+     [
+      "Neumáticos",
+      "D: 130/90-R16 M/C CST / T: 150/80-R16 M/C CST"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb91e7897ea19b6609d954_FICHA_450CL-C_Bobber.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/675sr-r": {
+  "fig": [
+   [
+    "Cilindrada",
+    "675 cc"
+   ],
+   [
+    "Potencia",
+    "90 CV"
+   ],
+   [
+    "Par motor",
+    "70 Nm"
+   ],
+   [
+    "Velocidad máx.",
+    "220 km/h"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "tricilíndrico en línea, 4 tiempos, refrigerado por líquido, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "675 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "72 mm x 55.2 mm"
+     ],
+     [
+      "Potencia máxima",
+      "90 CV a 11,000 rpm"
+     ],
+     [
+      "Par máximo",
+      "70 Nm a 8,250 rpm"
+     ],
+     [
+      "Suministro de combustible",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "6 velocidades, embrague asistido CF-SC antirrebote (slipper clutch), multidisco en baño de aceite"
+     ],
+     [
+      "Quickshifter",
+      "incluido de serie (solo para cambios ascendentes)"
+     ],
+     [
+      "TBOX",
+      "incluido, compatible con Motoplay"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x ancho x alto",
+      "2020 mm x 728 mm x 1105 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1400 mm"
+     ],
+     [
+      "Altura mínima al suelo",
+      "140 mm"
+     ],
+     [
+      "Peso en vacío",
+      "189 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "15 litros"
+     ],
+     [
+      "Altura del asiento",
+      "810 mm (opcional: 830 / 795 mm)"
+     ]
+    ]
+   ],
+   [
+    "Iluminación y colores",
+    [
+     [
+      "Iluminación",
+      "full LED"
+     ],
+     [
+      "Pantalla",
+      "pantalla 5\" TFT | CFMOTO Ride app"
+     ],
+     [
+      "Colores",
+      "Nebula Black | Nebula White"
+     ]
+    ]
+   ],
+   [
+    "Suspensión",
+    [
+     [
+      "Suspensión delantera",
+      "KYB barras invertidas de 41 mm totalmente ajustables"
+     ],
+     [
+      "Suspensión trasera",
+      "monoshock trasero ajustable en precarga y rebote"
+     ]
+    ]
+   ],
+   [
+    "Frenos y llantas",
+    [
+     [
+      "Freno delantero",
+      "disco doble de 300 mm, pinza de 4 pistones en anclaje radial J.Juan"
+     ],
+     [
+      "Freno trasero",
+      "disco trasero de 240 mm, pinza monopistón J.Juan"
+     ],
+     [
+      "ABS",
+      "ABS incluido"
+     ],
+     [
+      "Control de tracción",
+      "ajustable 2 niveles / desconectable"
+     ],
+     [
+      "Llanta delantera",
+      "120/70 R17 (SCT S3N) M/C 58W"
+     ],
+     [
+      "Llanta trasera",
+      "180/55 R17 (SCT S3N) M/C 73W"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a291346de18174416272bcf_FICHA_675SR_R.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/800mt-es": {
+  "fig": [
+   [
+    "Cilindrada",
+    "799 cc"
+   ],
+   [
+    "Potencia",
+    "91 CV"
+   ],
+   [
+    "Par motor",
+    "75 Nm"
+   ],
+   [
+    "Asiento",
+    "825 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bicilíndrico en línea, refrigeración líquida, EFI, 8 válvulas, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "799 cc"
+     ],
+     [
+      "Potencia",
+      "91 CV a 9x250 rpm"
+     ],
+     [
+      "Par motor",
+      "75 Nm a 8.000 rpm"
+     ],
+     [
+      "Embrague y cambio",
+      "Multidisco en baño de aceite / 6 velocidades"
+     ],
+     [
+      "Acelerador",
+      "Electrónico"
+     ],
+     [
+      "Modos de conducción",
+      "Sport / Rain / Off-Road"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2234 mm x 853 mm x 1277 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1531 mm"
+     ],
+     [
+      "Altura del asiento",
+      "825 mm"
+     ],
+     [
+      "Capacidad de depósito",
+      "19 L"
+     ],
+     [
+      "Consumo",
+      "5 L / 100 kms"
+     ],
+     [
+      "Peso",
+      "231 kg"
+     ]
+    ]
+   ],
+   [
+    "Parte ciclo",
+    [
+     [
+      "Suspensión delantera",
+      "Horquilla invertida de 41 mm ajustable electrónicamente"
+     ],
+     [
+      "Suspensión trasera",
+      "Monoamortiguador ajustable electrónicamente"
+     ],
+     [
+      "Frenos delanteros",
+      "Doble disco de 320 mm con pinzas radiales J.Juan"
+     ],
+     [
+      "Freno trasero",
+      "Disco de 260 mm con pinza J.Juan"
+     ],
+     [
+      "Rueda delantera",
+      "110/80 R19 Michelin Anakee"
+     ],
+     [
+      "Rueda trasera",
+      "150/70 R17 Michelin Anakee"
+     ]
+    ]
+   ],
+   [
+    "Electrónica",
+    [
+     [
+      "Luces",
+      "LED"
+     ],
+     [
+      "Instrumentación",
+      "Pantalla táctil de 8” compatible con CarPlay"
+     ],
+     [
+      "Conectividad",
+      "Doble toma USB y 12V"
+     ],
+     [
+      "Ayudas conducción",
+      "ABS desconectable, ABS en curva, control de tracción, radar de ángulo muerto, suspensiones electrónicas"
+     ]
+    ]
+   ],
+   [
+    "Colores",
+    [
+     [
+      "Colores disponibles",
+      "Neptune Blue / Glacier White"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6ae1f534317c3452880af1cc_FICHA_800MT-ES.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/800nk": {
+  "fig": [
+   [
+    "Cilindrada",
+    "799 cc"
+   ],
+   [
+    "Potencia",
+    "94 CV"
+   ],
+   [
+    "Par motor",
+    "79 Nm"
+   ],
+   [
+    "Peso",
+    "186 kg"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bi-cilíndrico en línea, 4 tiempos, DOHC, cigüeñal a 285º"
+     ],
+     [
+      "Cilindrada",
+      "799 cc"
+     ],
+     [
+      "Potencia máxima",
+      "70 kW (94 CV) a 9.250 rpm"
+     ],
+     [
+      "Par máximo",
+      "79 Nm a 8.000 rpm"
+     ],
+     [
+      "Alimentación",
+      "Inyección electrónica EFI"
+     ],
+     [
+      "Transmisión",
+      "Embrague multidisco húmedo, antirrebote"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2146 mm x 818 mm x 1137 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.465 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "186 kg"
+     ],
+     [
+      "Capacidad del depósito de combustible",
+      "15 litros"
+     ],
+     [
+      "Colores disponibles",
+      "Aerolite Grey, Nebula Black"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Freno delantero",
+      "Discos gemelos Ø320 mm, con pinza fija radial J.JUAN"
+     ],
+     [
+      "Freno trasero",
+      "Disco único de Ø260 mm, J.Juan"
+     ],
+     [
+      "Suspensión delantera",
+      "USD Ø43 mm, ajustable, KYB"
+     ],
+     [
+      "Suspensión trasera",
+      "Amortiguador Ø74 mm, alineación central, ajustable, KYB"
+     ],
+     [
+      "Neumático delantero",
+      "120/70 R17, MAXXIS (tubeless)"
+     ],
+     [
+      "Neumático trasero",
+      "180/55 R17, MAXXIS (tubeless)"
+     ]
+    ]
+   ],
+   [
+    "Inteligencia y conectividad",
+    [
+     [
+      "Pantalla",
+      "TFT curva de 5 pulgadas"
+     ],
+     [
+      "Iluminación",
+      "Full LED"
+     ],
+     [
+      "Sistea de llave",
+      "Mecánico"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69a03f12e8cad2b4f9437579_FICHA_800NK.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/1000mt-x": {
+  "fig": [
+   [
+    "Cilindrada",
+    "946 cc"
+   ],
+   [
+    "Potencia",
+    "113 CV"
+   ],
+   [
+    "Par motor",
+    "105 Nm"
+   ],
+   [
+    "Asiento",
+    "830/870 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bicilíndrico en línea, refrigeración líquida, EFI, 8 válvulas, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "946,2 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "92,5 × 70,4 mm"
+     ],
+     [
+      "Potencia máxima",
+      "113 CV a 8500 rpm"
+     ],
+     [
+      "Par motor máximo",
+      "105 N·m a 6250 rpm"
+     ],
+     [
+      "Relación de compresión",
+      "13,5:1"
+     ],
+     [
+      "Tipo de embrague",
+      "Multidisco en baño de aceite, antirrebote, 6 velocidades"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2288 x 945 x (1,426~1,476) mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1525 mm"
+     ],
+     [
+      "Altura del asiento",
+      "830 / 870 mm"
+     ],
+     [
+      "Capacidad del depósito",
+      "22,5 L"
+     ],
+     [
+      "Peso en vacío",
+      "222 kg"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Horquilla invertida de 48 mm, totalmente ajustable, KYB"
+     ],
+     [
+      "Suspensión trasera",
+      "Monoamortiguador, totalmente ajustable, KYB"
+     ],
+     [
+      "Recorrido suspensión delantera / trasera",
+      "230 mm/230 mm (asiento alto), 190 mm/190 mm (estándar)"
+     ],
+     [
+      "Freno delantero",
+      "Discos dobles de 320 mm, pinzas radiales, Brembo"
+     ],
+     [
+      "Freno trasero",
+      "Disco único de 260 mm, pinza de dos pistones, Brembo"
+     ],
+     [
+      "Llantas",
+      "De radios, 21 pulgadas delante / 18 pulgadas detrás"
+     ],
+     [
+      "Neumático delantero",
+      "90/90 R21, Pirelli STR"
+     ],
+     [
+      "Neumático trasero",
+      "150/70 R18, Pirelli STR"
+     ],
+     [
+      "ABS y CBS",
+      "ABS BOSCH y ABS en curva"
+     ],
+     [
+      "Control de tracción (TCS)",
+      "BOSCH TCS (ajustable en 3 modos)"
+     ]
+    ]
+   ],
+   [
+    "Colores",
+    [
+     [
+      "Colores disponibles",
+      "Gris Aerolito / Verde Táctico"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a955b673896f36247ab78dd_FICHA_1000MT_X.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/125nk": {
+  "fig": [
+   [
+    "Cilindrada",
+    "124 cc"
+   ],
+   [
+    "Potencia",
+    "15 CV"
+   ],
+   [
+    "Par motor",
+    "11 Nm"
+   ],
+   [
+    "Peso",
+    "142 kg"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Monocilíndrico, 4 tiempos, refrigerado por líquido, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "124 cc"
+     ],
+     [
+      "Potencia máxima",
+      "11 kW a 11.000 rpm"
+     ],
+     [
+      "Par máximo",
+      "11 Nm a 8.500 rpm"
+     ],
+     [
+      "Alimentación",
+      "Inyección electrónica Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "6 velocidades"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "1.990 mm x 800 mm x 1.065 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.360 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "142 kg"
+     ],
+     [
+      "Capacidad del depósito de combustible",
+      "12,5 litros"
+     ],
+     [
+      "Colores disponibles",
+      "Gem Black, Zephyr Blue"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Freno delantero",
+      "Disco de ⌀292 mm, pinza radial de cuatro pistones"
+     ],
+     [
+      "Freno trasero",
+      "Disco de ⌀220 mm, pinza flotante de un pistón"
+     ],
+     [
+      "Suspensión delantera",
+      "Horquilla invertida ⌀37 mm con precarga ajustable"
+     ],
+     [
+      "Suspensión trasera",
+      "Monoamortiguador"
+     ],
+     [
+      "Neumático delantero",
+      "110/70 R17"
+     ],
+     [
+      "Neumático trasero",
+      "140/60 R17"
+     ]
+    ]
+   ],
+   [
+    "Inteligencia y conectividad",
+    [
+     [
+      "Pantalla",
+      "TFT curva de 5 pulgadas a color"
+     ],
+     [
+      "Funciones inteligentes",
+      "Visualización de Google Maps para navegación"
+     ],
+     [
+      "Conectividad",
+      "Vinculación con la app CFMOTO RIDE para ajustar configuraciones del vehículo y monitorear el estado en tiempo real"
+     ],
+     [
+      "Sistema T-Box",
+      "Integrado, con capacidad de actualizaciones OTA (Over-The-Air)"
+     ],
+     [
+      "Puertos de carga",
+      "USB Tipo A y Tipo C"
+     ],
+     [
+      "Colores",
+      "Azul Atenas/Negro Nebulosa"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82641492a04291b23561_FICHA_125NK.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/250-dual": {
+  "fig": [
+   [
+    "Cilindrada",
+    "249 cc"
+   ],
+   [
+    "Potencia",
+    "24 CV"
+   ],
+   [
+    "Par motor",
+    "25 Nm"
+   ],
+   [
+    "Peso",
+    "154 kg"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Monocilíndrico en línea, 4 tiempos, refrigeración líquida, SOHC"
+     ],
+     [
+      "Potencia máxima",
+      "18 kW a 8000 rpm"
+     ],
+     [
+      "Par máximo",
+      "22.5 Nm a 7000 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "Embrague manual multidisco en baño de aceite"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2120 mm x 850 mm x 1225 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1415 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "154 kg"
+     ],
+     [
+      "Capacidad del depósito de combustible",
+      "13 litros"
+     ],
+     [
+      "Colores disponibles",
+      "Lime Green, Tundra Gray, Polar White"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Freno delantero",
+      "Disco único de Φ265 mm, pinza flotante de doble pistón"
+     ],
+     [
+      "Freno trasero",
+      "Disco único de Φ220 mm, pinza de un solo pistón"
+     ],
+     [
+      "Suspensión delantera",
+      "USD telescópica, YUAN"
+     ],
+     [
+      "Suspensión trasera",
+      "Monoamortiguador, YUAN"
+     ],
+     [
+      "Neumático delantero",
+      "80/100-21 M/C 51P"
+     ],
+     [
+      "Neumático trasero",
+      "120/80-18 M/C 62P"
+     ],
+     [
+      "ABS & CBS",
+      "ABS"
+     ]
+    ]
+   ],
+   [
+    "Inteligencia y conectividad",
+    [
+     [
+      "Pantalla",
+      "LCD"
+     ],
+     [
+      "Iluminación",
+      "Full LED"
+     ],
+     [
+      "Puertos de carga",
+      "USB Tipo A"
+     ],
+     [
+      "Llave",
+      "Mecánica"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a0702799c35fe13ca69faf3_FICHA_250DUAL.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/450mt": {
+  "fig": [
+   [
+    "Cilindrada",
+    "449 cc"
+   ],
+   [
+    "Par motor",
+    "42 Nm"
+   ],
+   [
+    "Potencia",
+    "42 CV"
+   ],
+   [
+    "Altura libre",
+    "220 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "2 cilindros, 4 tiempos en línea, refrigeración líquida, doble árbol de levas (DOHC), cigüeñal calado a 270°"
+     ],
+     [
+      "Cilindrada",
+      "449.5 cc"
+     ],
+     [
+      "Potencia máxima",
+      "43.5 hp @ 8500 rpm"
+     ],
+     [
+      "Par máximo",
+      "44 Nm @ 6250 rpm"
+     ],
+     [
+      "Embrague",
+      "Multidisco antirrebote"
+     ],
+     [
+      "Sistema de combustible",
+      "EFI BOSCH"
+     ],
+     [
+      "Relación de compresión",
+      "11.5:1"
+     ],
+     [
+      "Transmisión",
+      "Embrague deslizante CF-SC, 6 velocidades, húmedo, multidisco"
+     ],
+     [
+      "Tipo de acelerador",
+      "Acelerador mecánico"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2210 x 870 x 1390 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1505 mm"
+     ],
+     [
+      "Altura del asiento",
+      "800 mm / 820 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "220 mm"
+     ],
+     [
+      "Peso en vacío",
+      "175 kg (sin maletas)"
+     ],
+     [
+      "Capacidad de combustible",
+      "17.5 L"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Chasis",
+      "Ligero y resistente, orientado al uso mixto on/off-road"
+     ],
+     [
+      "Suspensión delantera",
+      "KYB invertida 41 mm, ajustable (compresión/amortiguación), 200 mm recorrido"
+     ],
+     [
+      "Suspensión trasera",
+      "KYB con bieletas, ajustable (precarga/compresión/rebote), 200 mm recorrido"
+     ],
+     [
+      "Freno delantero",
+      "Disco 320 mm, pinza 4 pistones J.Juan"
+     ],
+     [
+      "Freno trasero",
+      "Disco 240 mm, pinza 1 pistón J.Juan"
+     ],
+     [
+      "ABS",
+      "Bosch doble canal, ABS trasero desconectable"
+     ],
+     [
+      "Control de tracción (TCS)",
+      "Bosch"
+     ],
+     [
+      "Llantas",
+      "Aluminio con rayos de acero, tubeless"
+     ],
+     [
+      "Neumático delantero",
+      "90/90 R21 CST Ambro A4"
+     ],
+     [
+      "Neumático trasero",
+      "140/70 R18 CST Ambro A4"
+     ]
+    ]
+   ],
+   [
+    "Iluminación y colores",
+    [
+     [
+      "Pantalla",
+      "TFT 5” con Bluetooth"
+     ],
+     [
+      "",
+      "Conectividad Bluetooth y CFMOTO Ride App"
+     ],
+     [
+      "Iluminación",
+      "Full led ( Luz DRL, faro principal, direccionales y stop)"
+     ],
+     [
+      "Puerto de carga rapida",
+      "18w USB/ Tipo-C"
+     ],
+     [
+      "Colores",
+      "Azul Céfiro / Gris Tundra"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82562a6061a46bbdc3ea_FICHA_450MT.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/675nk": {
+  "fig": [
+   [
+    "Cilindrada",
+    "675 cc"
+   ],
+   [
+    "Potencia",
+    "90 CV"
+   ],
+   [
+    "Par motor",
+    "68 Nm"
+   ],
+   [
+    "Velocidad máx.",
+    "200 km/h"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Tri-cilíndrico en línea, 4 tiempos, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "675 cc"
+     ],
+     [
+      "Potencia máxima",
+      "66 kW (90 CV) a 11.000 rpm"
+     ],
+     [
+      "Par máximo",
+      "68 Nm a 8.250 rpm"
+     ],
+     [
+      "Alimentación",
+      "Inyección electrónica Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "Embrague asistido y antirrebote CF-SC, multidisco en baño de aceite, 6 velocidades"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2.020 mm × 849 mm × 1.155 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.400 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "189 kg"
+     ],
+     [
+      "Capacidad del depósito de combustible",
+      "15 litros"
+     ],
+     [
+      "Colores disponibles",
+      "Glacier White, Tundra Grey"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Freno delantero",
+      "Doble disco, pinza radial de cuatro pistones"
+     ],
+     [
+      "Freno trasero",
+      "Disco simple, pinza deslizante de un pistón"
+     ],
+     [
+      "Suspensión delantera",
+      "USD 41 mm, totalmente ajustable, KYB"
+     ],
+     [
+      "Suspensión trasera",
+      "Monoshock, ajuste de precarga y rebote, KYB"
+     ],
+     [
+      "Neumático delantero",
+      "120/70 R17 CST S3N"
+     ],
+     [
+      "Neumático trasero",
+      "180/55 R17 CST S3N"
+     ]
+    ]
+   ],
+   [
+    "Inteligencia y conectividad",
+    [
+     [
+      "Pantalla",
+      "TFT de 5 pulgadas a color"
+     ],
+     [
+      "Funciones inteligentes",
+      "Visualización de Google Maps para navegación"
+     ],
+     [
+      "Conectividad",
+      "Vinculación con la app CFMOTO RIDE para ajustar configuraciones del vehículo y monitorear el estado en tiempo real"
+     ],
+     [
+      "Sistema T-Box",
+      "Opcional, con capacidad de actualizaciones OTA (Over-The-Air)"
+     ],
+     [
+      "Puertos de carga",
+      "USB Tipo A y Tipo C"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/694550c37a9e973e6bdcd19a_FICHA_675NK.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/700mt": {
+  "fig": [
+   [
+    "Cilindrada",
+    "693 cc"
+   ],
+   [
+    "Potencia",
+    "67 CV"
+   ],
+   [
+    "Par motor",
+    "60 Nm"
+   ],
+   [
+    "Asiento",
+    "800 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "bicilíndrico en línea, 4 tiempos, refrigeración líquida, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "693 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "83 x 64 mm"
+     ],
+     [
+      "Potencia máxima",
+      "50 kW a 9.500 rpm"
+     ],
+     [
+      "Par máximo",
+      "60 Nm a 6.000 rpm"
+     ],
+     [
+      "Relación de compresión",
+      "11.6:1"
+     ],
+     [
+      "Embrague",
+      "multidisco húmedo con sistema antirrebote (slipper clutch)"
+     ],
+     [
+      "Emisiones",
+      "Euro V+"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2245 x 932 x 1435 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1445 mm"
+     ],
+     [
+      "Distancia mínima al suelo",
+      "170 mm"
+     ],
+     [
+      "Altura del asiento",
+      "800 mm (835 mm con accesorios)"
+     ],
+     [
+      "Peso en vacío",
+      "240 kg (258 kg con maletas)"
+     ],
+     [
+      "Capacidad del combustible",
+      "20 litros"
+     ]
+    ]
+   ],
+   [
+    "Tecnología y equipamiento",
+    [
+     [
+      "Pantalla",
+      "TFT de 5 pulgadas"
+     ],
+     [
+      "Conectividad",
+      "Bluetooth y app CFMOTO RIDE"
+     ],
+     [
+      "Iluminación",
+      "full LED"
+     ],
+     [
+      "Puertos de carga",
+      "USB tipo A y USB tipo C"
+     ],
+     [
+      "Embrague",
+      "multidisco húmedo con sistema antirrebote"
+     ],
+     [
+      "",
+      "Llave mecánica"
+     ],
+     [
+      "",
+      "Maletas y defensas (según versión)"
+     ],
+     [
+      "TBOX",
+      "opcional para conexión inteligente con el smartphone y consulta del estado del vehículo en tiempo real"
+     ]
+    ]
+   ],
+   [
+    "Suspensión y chasis",
+    [
+     [
+      "Freno delantero",
+      "doble disco de 320 mm con pinza radial de 4 pistones J.Juan"
+     ],
+     [
+      "Freno trasero",
+      "disco simple de 260 mm con pinza monopistón J.Juan"
+     ],
+     [
+      "Sistema de frenos",
+      "ABS de doble canal (trasero desconectable)"
+     ]
+    ]
+   ],
+   [
+    "Frenos y llantas",
+    [
+     [
+      "Freno delantero",
+      "doble disco de 120 mm con pinza radial de 2 pistones"
+     ],
+     [
+      "Freno trasero",
+      "disco simple de 260 mm con pinza monopistón"
+     ],
+     [
+      "Sistema de frenos",
+      "ABS de doble canal (trasero desconectable)"
+     ],
+     [
+      "Llanta delantera",
+      "120/70 ZR17"
+     ],
+     [
+      "Llanta trasera",
+      "160/60 ZR17"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68e8fadf5b98d5202f247598_FICHA_700MT.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/800mt-x": {
+  "fig": [
+   [
+    "Cilindrada",
+    "799 cc"
+   ],
+   [
+    "Potencia",
+    "95 CV"
+   ],
+   [
+    "Par motor",
+    "87 Nm"
+   ],
+   [
+    "Altura libre",
+    "240 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bicilíndrico en línea, refrigerado por líquido, inyección electrónica, 8 válvulas, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "799 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "88,0 × 65,7 mm"
+     ],
+     [
+      "Potencia máxima",
+      "70 kW a 8500 rpm"
+     ],
+     [
+      "Par motor máximo",
+      "87 N·m a 6750 rpm"
+     ],
+     [
+      "Relación de compresión",
+      "12,8:1"
+     ],
+     [
+      "Tipo de embrague",
+      "Multidisco en baño de aceite, antirrebote"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2288 x 945 x 1426 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1530 mm"
+     ],
+     [
+      "Altura del asiento",
+      "830 / 870 mm"
+     ],
+     [
+      "Capacidad del depósito",
+      "22,5 L (con posibilidad de añadir 8 L adicionales con depósito trasero opcional)"
+     ],
+     [
+      "Peso en orden de marcha",
+      "220 kg"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Horquilla invertida de 48 mm, totalmente ajustable, con amortiguación deportiva"
+     ],
+     [
+      "Suspensión trasera",
+      "Amortiguador central, totalmente ajustable, con amortiguación deportiva"
+     ],
+     [
+      "Recorrido suspensión delantera / trasera",
+      "230 / 230 mm"
+     ],
+     [
+      "Freno delantero",
+      "Doble disco de 320 mm, pinza radial"
+     ],
+     [
+      "Freno trasero",
+      "Disco simple de 260 mm, pinza de doble pistón"
+     ],
+     [
+      "Llantas",
+      "Radios centrales 21\" delante / 18\" detrás"
+     ],
+     [
+      "Neumático delantero",
+      "90/90 R21"
+     ],
+     [
+      "Neumático trasero",
+      "150/70 R18"
+     ],
+     [
+      "ABS y CBS",
+      "ABS recto y ABS en curva"
+     ],
+     [
+      "Control de tracción (TCS)",
+      "TCS"
+     ]
+    ]
+   ],
+   [
+    "Colores",
+    [
+     [
+      "Colores disponibles",
+      "Negro Nebulosa / Azul Zephyr"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69958ceb541ba4b874a4e774_FICHA_800MT_X.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/moto/800mt-explore": {
+  "fig": [
+   [
+    "Cilindrada",
+    "799 cc"
+   ],
+   [
+    "Par motor",
+    "75 Nm"
+   ],
+   [
+    "Potencia",
+    "91 CV"
+   ],
+   [
+    "Asiento",
+    "825 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Bicilíndrico en línea, refrigerado por líquido, inyección electrónica, ocho válvulas, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "799 cc"
+     ],
+     [
+      "Diámetro x carrera",
+      "88,0 × 65,7 mm"
+     ],
+     [
+      "Potencia",
+      "67 kW a 9250 rpm"
+     ],
+     [
+      "Par motor",
+      "75 N·m a 8000 rpm"
+     ],
+     [
+      "Relación de compresión",
+      "12,7:1"
+     ],
+     [
+      "Tipo de embrague",
+      "Multidisco en baño de aceite, antirrebote"
+     ],
+     [
+      "Acelerador",
+      "Electrónico"
+     ],
+     [
+      "Modos de conducción",
+      "Sport / Rain / Off-road / All-terrain"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones y peso",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2234 x 853 x 1475 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1531 mm"
+     ],
+     [
+      "Altura del asiento",
+      "825 mm"
+     ],
+     [
+      "Capacidad del depósito",
+      "19 L"
+     ],
+     [
+      "Peso en orden de marcha",
+      "231 kg (sin maletas laterales)"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Freno delantero",
+      "Doble disco, J.Juan, pinza radial fija, 320 mm"
+     ],
+     [
+      "Freno trasero",
+      "Disco simple, J.Juan, 260 mm"
+     ],
+     [
+      "ABS",
+      "ABS"
+     ],
+     [
+      "ABS en curva",
+      "ABS"
+     ],
+     [
+      "Llave",
+      "Llave mecánica plegable / ZADI con arranque sin llave"
+     ]
+    ]
+   ],
+   [
+    "Iluminación y electrónica",
+    [
+     [
+      "Faro delantero",
+      "LED (luz de cruce siempre encendida)"
+     ],
+     [
+      "Luz trasera",
+      "LED"
+     ],
+     [
+      "Intermitentes",
+      "LED"
+     ],
+     [
+      "Luz antiniebla",
+      "LED"
+     ],
+     [
+      "Generador",
+      "350 W"
+     ],
+     [
+      "Toma de carga",
+      "USB + 12V DC"
+     ]
+    ]
+   ],
+   [
+    "Pantalla y conectividad",
+    [
+     [
+      "Tablero",
+      "Pantalla táctil multimedia de 8” con Apple CarPlay y conectividad Bluetooth"
+     ]
+    ]
+   ],
+   [
+    "Colores",
+    [
+     [
+      "Colores disponibles",
+      "Negro Gema / Blanco Estrellado"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e824073bfb0dd8c10cd9b_FICHA_800MT_EXPLORER.pdf",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-1000-mv": {
+  "fig": [
+   [
+    "Cilindrada",
+    "963 cc"
+   ],
+   [
+    "Potencia",
+    "90 HP"
+   ],
+   [
+    "Peso",
+    "522 kg"
+   ],
+   [
+    "Depósito",
+    "26 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "V-Twin, 4 tiempos, refrigeración líquida, SOHC, 8 válvulas"
+     ],
+     [
+      "Cilindrada",
+      "963 cc"
+     ],
+     [
+      "Potencia máxima",
+      "90 hp"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT, P-R-N-H-L"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2491×1370×1390 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1480 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "334 mm"
+     ],
+     [
+      "Peso en vacío",
+      "522 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "195 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "26 L"
+     ],
+     [
+      "Colores",
+      "Granite Ridge, Twilight Blue"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/ Bloqueo del diferencial"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico en las cuatro ruedas + freno de estacionamiento"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre. Rear: Barra de torsión independiente"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguadores de gas Piggyback, compresión, extensión y precarga ajustables"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación, beadlock"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 30×9.00-R14. REAR: 30×11.00-R14"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-1000-touring": {
+  "fig": [
+   [
+    "Cilindrada",
+    "963 cc"
+   ],
+   [
+    "Potencia",
+    "90 HP"
+   ],
+   [
+    "Peso",
+    "472 kg"
+   ],
+   [
+    "Depósito",
+    "26 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "V-Twin, 4 tiempos, refrigeración líquida, SOHC, 8 válvulas"
+     ],
+     [
+      "Cilindrada",
+      "963 cc"
+     ],
+     [
+      "Potencia máxima",
+      "90 hp@7500 rpm"
+     ],
+     [
+      "Par máximo",
+      "88 Nm@5500 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Modos de Conducción",
+      "Sport / Normal / Work"
+     ],
+     [
+      "Transmisión",
+      "CVT, P-R-N-H-L"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2445×1282×1465 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1480 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "300 mm"
+     ],
+     [
+      "Peso en vacío",
+      "472 kg"
+     ],
+     [
+      "Capacidad de remolque",
+      "820 kg/ 800 kg EU"
+     ],
+     [
+      "Capacidad de carga",
+      "300 kg"
+     ],
+     [
+      "Cabestrante",
+      "1587 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "26 L"
+     ]
+    ]
+   ],
+   [
+    "Tecnología",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/Bloqueo del diferencial"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico en las cuatro ruedas + pinza de un solo pistón"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre, 230 mm / Rear: Barra de torsión independiente, 236 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguadores de gas Piggyback, compresión, extensión y precarga ajustables"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación o 14-pulgadas de aleación beadlock (Premium)"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 27×9.00-14 / REAR: 27×11.00-14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-1000-overland": {
+  "fig": [
+   [
+    "Cilindrada",
+    "963 cc"
+   ],
+   [
+    "Potencia",
+    "78 CV"
+   ],
+   [
+    "Peso",
+    "490 kg"
+   ],
+   [
+    "Asiento",
+    "585 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "963 cc"
+     ],
+     [
+      "Tipo",
+      "Bicilíndrico V-Twin, refrigerado por líquido, 4 tiempos, SOHC, 8 válvulas"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm × 61.5 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.6:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "78 cv / 7.000 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "78.6 Nm / 6.500 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+     ],
+     [
+      "Transmisión secundaria",
+      "CARDAN"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Dl.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Tr.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de aceite en espiral"
+     ],
+     [
+      "Frenos delanteros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Frenos traseros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 9.00-14"
+     ],
+     [
+      "Neumáticos traseros",
+      "26 x 11,00-14"
+     ],
+     [
+      "Llantas delanteras",
+      "14 x 7,0 / Beadlock"
+     ],
+     [
+      "Llantas traseras",
+      "14 x 8 / Beadlock"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2.310 x 1.264 x 1.420 mm"
+     ],
+     [
+      "Altura del asiento",
+      "585 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.480 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "300 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Depósito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacío",
+      "490 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "240 kg"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-850-touring": {
+  "fig": [
+   [
+    "Cilindrada",
+    "800 cc"
+   ],
+   [
+    "Potencia",
+    "65 CV"
+   ],
+   [
+    "Peso",
+    "480 kg"
+   ],
+   [
+    "Asiento",
+    "585 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "800 cc"
+     ],
+     [
+      "Tipo",
+      "Bicilíndrico V-Twin, refrigerado por líquido, 4 tiempos, SOHC, 8 válvulas"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm × 89.2 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.3:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "65 cv / 7.250 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "64 Nm / 6.550 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+     ],
+     [
+      "Conjunto",
+      "Integral 4x4 / Trasera 4x2"
+     ],
+     [
+      "Diferencial delantero",
+      "Blocante / Desconectable"
+     ],
+     [
+      "Embrague",
+      "Automático / Centrífugo"
+     ],
+     [
+      "Transmisión secundaria",
+      "CARDAN"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tipo",
+      "Tubo de acero"
+     ],
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Dl.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Tr.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de aceite en espiral. Radio de giro: 7.6 m"
+     ],
+     [
+      "Frenos delanteros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Frenos traseros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Freno Pedal",
+      "Freno combinado integral"
+     ],
+     [
+      "Freno Parking",
+      "Mecánico"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 9.00-14"
+     ],
+     [
+      "Neumáticos traseros",
+      "26 x 11,00-14"
+     ],
+     [
+      "Llantas delanteras",
+      "14 x 7,0"
+     ],
+     [
+      "Llantas traseras",
+      "14 x 8"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2445 x 1264 x 1450 mm"
+     ],
+     [
+      "Altura del asiento",
+      "585 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.480 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "285 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Deposito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacio",
+      "480 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "240 kg"
+     ]
+    ]
+   ],
+   [
+    "Equipamiento de serie",
+    [
+     [
+      "Equipamiento",
+      "Velocímetro digital multifunciones, reloj, velocidad y RPM en gráfico de barras y numérico, posición de marcha, indicador 4x2 y 4x4, testigos de iluminación y señalización, luces de temperatura/ motor, medidor electrónico de combustible, luz de nivel bajo de combustible y aceite del motor, tacómetro. Sistema de freno Parking de seguridad en el acelerador."
+     ],
+     [
+      "2º pasajero",
+      "Respaldo, asiento y asideras ergonómicos y reposapies."
+     ],
+     [
+      "Iluminación",
+      "Faros halógenos, señalización de tipo LED."
+     ],
+     [
+      "Electricidad",
+      "Tomas USB y de corriente 12V instalado en la parte posterior."
+     ]
+    ]
+   ],
+   [
+    "Accesorios opcionales",
+    [
+     [
+      "Equipamiento",
+      "EPS o dirección asistida. Suspensiones de Gas DNM. Bola de remolque y WINCH o cabestrante. Protecciones de bajos. Trapecios de aluminio. Llantas de aluminio cromadas y neumáticos más agresivos de tipo \"Big Horn\". Cubremanos específicos de gran resistencia. Protectores o aletines exteriores. Barras protectoras delanteras y traseras integradas."
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/c6-pro": {
+  "fig": [
+   [
+    "Cilindrada",
+    "647.1 cc"
+   ],
+   [
+    "Potencia",
+    "54 HP"
+   ],
+   [
+    "Peso",
+    "450 kg"
+   ],
+   [
+    "Depósito",
+    "24 L"
+   ]
+  ],
+  "groups": [
+   [
+    "General",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2295×1225×1297 mm - 2455×1240×1410 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1510 mm"
+     ],
+     [
+      "Altura del asiento",
+      "564 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "320 mm"
+     ],
+     [
+      "Diámetro mínimo de giro",
+      "3200 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "450 kg"
+     ],
+     [
+      "Capacidad de carga útil",
+      "330 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "24 L"
+     ],
+     [
+      "Capacidad de remolque",
+      "830 kg"
+     ]
+    ]
+   ],
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+     ],
+     [
+      "Cilindrada",
+      "647.1 cc"
+     ],
+     [
+      "Potencia máxima",
+      "54 HP@7500 rpm"
+     ],
+     [
+      "Par máximo",
+      "57 Nm@5000 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "OMNIDRIVE CVT"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Conducción",
+      "2WD/4WD/bloqueo del diferencial delantero"
+     ],
+     [
+      "Frenos",
+      "D: Discos hidráulicos de 214 mm. / T: Discos hidráulicos de 214 mm."
+     ],
+     [
+      "Suspensión",
+      "D: Suspensión independiente de doble brazo en «A» arqueado. / T: Suspensión independiente de doble brazo en «A» arqueado"
+     ],
+     [
+      "Recorrido de la suspensión",
+      "D: 245 mm; T: 265 mm"
+     ],
+     [
+      "Amortiguado",
+      "*(Opcional) amortiguadores de gas"
+     ],
+     [
+      "Llantas",
+      "Llantas de aluminio fundido de 14 pulgadas"
+     ],
+     [
+      "Neumáticos",
+      "D: 26×9.00-14. / T: 26×11.00-14."
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-625-touring": {
+  "fig": [
+   [
+    "Cilindrada",
+    "580 cc"
+   ],
+   [
+    "Potencia",
+    "45 CV"
+   ],
+   [
+    "Peso",
+    "400 kg"
+   ],
+   [
+    "Asiento",
+    "530 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "580 cc"
+     ],
+     [
+      "Tipo",
+      "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm × 89.2 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.3:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "45 cv / 6.500 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "49 Nm / 5.250 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+     ],
+     [
+      "Transmisión secundaria",
+      "CARDAN"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Dl.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Tr.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de aceite en espiral"
+     ],
+     [
+      "Frenos delanteros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Frenos traseros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8.00-12"
+     ],
+     [
+      "Neumáticos traseros",
+      "25 x 10.00-12"
+     ],
+     [
+      "Llantas delanteras",
+      "12 x 6.0"
+     ],
+     [
+      "Llantas traseras",
+      "12 x 7.5"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2.235 x 1.180 x 1.390 mm"
+     ],
+     [
+      "Altura del asiento",
+      "530 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.480 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "270 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Deposito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacio",
+      "400 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "230 kg"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/cforce-625": {
+  "fig": [
+   [
+    "Cilindrada",
+    "580 cc"
+   ],
+   [
+    "Potencia",
+    "41 CV"
+   ],
+   [
+    "Peso",
+    "336 kg"
+   ],
+   [
+    "Asiento",
+    "530 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "580 cc"
+     ],
+     [
+      "Tipo",
+      "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm × 89.2 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.3:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "41 cv / 6.750 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "49 Nm / 5.250 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+     ],
+     [
+      "Transmisión secundaria",
+      "CARDAN"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Dl.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Reglajes Tr.",
+      "Compresión y Extensión. Regulable"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de aceite en espiral"
+     ],
+     [
+      "Frenos delanteros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Frenos traseros",
+      "Disco. Hidráulicos"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8.00-12"
+     ],
+     [
+      "Neumáticos traseros",
+      "25 x 10.00-12"
+     ],
+     [
+      "Llantas delanteras",
+      "12 x 6.0"
+     ],
+     [
+      "Llantas traseras",
+      "12 x 7.5"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2.035 x 1.180 x 1.220 mm"
+     ],
+     [
+      "Altura del asiento",
+      "530 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.280 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "270 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Deposito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacio",
+      "336 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "240 kg"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/c5": {
+  "fig": [
+   [
+    "Cilindrada",
+    "498.6 cc"
+   ],
+   [
+    "Potencia",
+    "39 HP"
+   ],
+   [
+    "Peso",
+    "373–388 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ]
+  ],
+  "groups": [
+   [
+    "General",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2165×1175×1265 mm - 2355×1175×1360 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1290 mm - 1480 mm"
+     ],
+     [
+      "Altura del asiento",
+      "569 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "275 mm"
+     ],
+     [
+      "Radio mínimo de giro",
+      "2800 - 3250 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "373 kg - 388 kg"
+     ],
+     [
+      "Capacidad de carga útil",
+      "270 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "17 L"
+     ],
+     [
+      "Capacidad de remolque",
+      "612 kg"
+     ]
+    ]
+   ],
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+     ],
+     [
+      "Cilindrada",
+      "498.6 cc"
+     ],
+     [
+      "Potencia máxima",
+      "39 HP@7500 rpm"
+     ],
+     [
+      "Par máximo",
+      "43.5 Nm@5000 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Conducción",
+      "2WD/4WD/bloqueo del diferencial delantero"
+     ],
+     [
+      "Frenos",
+      "D: frenos de disco de 210 mm con pinza hidráulica. / T: frenos de disco de 210 mm con pinza hidráulica."
+     ],
+     [
+      "Suspensión",
+      "D: suspensión independiente con doble brazo en «A» arqueado. / T: suspensión independiente con doble brazo en «A»."
+     ],
+     [
+      "Recorrido de la suspensión",
+      "D: 210 mm; T: 235 mm"
+     ],
+     [
+      "Llantas",
+      "Llantas de acero de 12 pulgadas; opcionalmente, de aluminio fundido de 12 pulgadas."
+     ],
+     [
+      "Neumáticos",
+      "D: 25×8.00-12. / T: 25×10.00-12."
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/c4": {
+  "fig": [
+   [
+    "Cilindrada",
+    "408.8 cc"
+   ],
+   [
+    "Potencia",
+    "33 HP"
+   ],
+   [
+    "Peso",
+    "355 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ]
+  ],
+  "groups": [
+   [
+    "General",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2165×1175×1265 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1290 mm"
+     ],
+     [
+      "Altura del asiento",
+      "574 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "260 mm"
+     ],
+     [
+      "Diámetro mínimo de giro",
+      "2800 mm"
+     ],
+     [
+      "Peso en orden de marcha",
+      "355 kg"
+     ],
+     [
+      "Capacidad de carga útil",
+      "270 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "17 L"
+     ],
+     [
+      "Capacidad de remolque",
+      "612 kg"
+     ]
+    ]
+   ],
+   [
+    "Motor",
+    [
+     [
+      "Tipo de motor",
+      "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+     ],
+     [
+      "Cilindrada",
+      "408.8 cc"
+     ],
+     [
+      "Potencia máxima",
+      "33 HP@7750 rpm"
+     ],
+     [
+      "Par máximo",
+      "34.5 Nm@5500 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Conducción",
+      "2WD/4WD/bloqueo del diferencial delantero"
+     ],
+     [
+      "Frenos",
+      "D: frenos de disco de 210 mm con pinza hidráulica. / T: frenos de disco de 210 mm con pinza hidráulica"
+     ],
+     [
+      "Suspensión",
+      "D: suspensión independiente con doble brazo en «A» arqueado. / T: suspensión independiente con doble brazo en «A»."
+     ],
+     [
+      "Recorrido de la suspensión",
+      "D: 210 mm; T: 235 mm"
+     ],
+     [
+      "Amortiguado",
+      "NA Llantas: Llantas de acero de 12 pulgadas; *(Opcional) aluminio fundido de 12 pulgadas."
+     ],
+     [
+      "Neumáticos",
+      "D: 24×8.00-12, *(opcional) 25×8.00-12. / T: 24×10.00-12, *(opcional) 25×10.00-12."
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/z10-4-basic": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "154 CV"
+   ],
+   [
+    "Peso",
+    "1000 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "154 CV a 7750 rpm"
+     ],
+     [
+      "Par máximo",
+      "136 Nm a 7000 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "OmniDrive™ CVT P/R/N/H/L"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "4038x1626x1740 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "3276 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "356 mm"
+     ],
+     [
+      "Peso en vacío",
+      "1000 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "400 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Zephyr Blue"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD lock"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de gas con depósito piggyback ajustable"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/z10-basic": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "154 CV"
+   ],
+   [
+    "Peso",
+    "890 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "154 CV a 7750 rpm"
+     ],
+     [
+      "Par máximo",
+      "136 Nm a 7000 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "OmniDrive™ CVT P/R/N/H/L"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3276x1650x1740 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2515 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "356 mm"
+     ],
+     [
+      "Peso en vacío",
+      "890 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "295 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Zephyr Blue"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD lock"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de gas con depósito piggyback ajustable"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/z10": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "154 CV"
+   ],
+   [
+    "Peso",
+    "890 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "154 CV a 7750 rpm"
+     ],
+     [
+      "Par máximo",
+      "136 Nm a 7000 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "OmniDrive™ CVT P/R/N/H/L"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3276x1650x1740 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2515 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "356 mm"
+     ],
+     [
+      "Peso en vacío",
+      "890 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "295 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Lava Orange, Nebula Black"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD lock"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de gas con depósito piggyback ajustable FOX"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+     ],
+     [
+      "Asientos",
+      "Varían dependiendo el tipo de homologación, consultar."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/z10-4": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "154 CV"
+   ],
+   [
+    "Peso",
+    "1000 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "154 CV a 7750 rpm"
+     ],
+     [
+      "Par máximo",
+      "136 Nm a 7000 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "OmniDrive™ CVT P/R/N/H/L"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "4038x1626x1740 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "3276 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "356 mm"
+     ],
+     [
+      "Peso en vacío",
+      "1000 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "400 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Lava Orange, Nebula Black"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD lock"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas"
+     ],
+     [
+      "Suspensión",
+      "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de gas con depósito piggyback ajustable FOX"
+     ],
+     [
+      "Llantas",
+      "14-pulgadas de aleación"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+     ],
+     [
+      "Asientos",
+      "Varían dependiendo el tipo de homologación, consultar."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/zforce-950-sport": {
+  "fig": [
+   [
+    "Cilindrada",
+    "963 cc"
+   ],
+   [
+    "Potencia",
+    "85 HP"
+   ],
+   [
+    "Peso",
+    "675 kg"
+   ],
+   [
+    "Depósito",
+    "37 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "V-Twin,refrigeración líquida,4 tiempos"
+     ],
+     [
+      "Cilindrada",
+      "963 cc"
+     ],
+     [
+      "Diámetro x Carrera",
+      "91×74 mm"
+     ],
+     [
+      "Potencia Máx",
+      "85 hp@7500 rpm"
+     ],
+     [
+      "Par Máx",
+      "87N·m@5500 rpm"
+     ],
+     [
+      "Alimentación",
+      "BOSCH® EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT H/L/N/R/P"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3065 x 1524 x 1870 mm"
+     ],
+     [
+      "Distancia entre Ejes",
+      "2286 mm"
+     ],
+     [
+      "Altura del Suelo",
+      "305 mm"
+     ],
+     [
+      "Peso en Vacío",
+      "675 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "37 L"
+     ],
+     [
+      "Capacidad de Carga",
+      "150 kg"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas"
+     ],
+     [
+      "Suspensión",
+      "Delantera: Independiente de doble trapecio / Trasera: Independiente de doble trapecio + 'Toe link control'."
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador Piggyback con compresión ajustable en 3 posiciones."
+     ],
+     [
+      "Llantas",
+      "14 pulgadas"
+     ],
+     [
+      "Neumáticos",
+      "27 pulgadas"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/zforce-950-sport-4": {
+  "fig": [
+   [
+    "Cilindrada",
+    "963 cc"
+   ],
+   [
+    "Potencia",
+    "85 HP"
+   ],
+   [
+    "Peso",
+    "795 kg"
+   ],
+   [
+    "Depósito",
+    "37 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "V-Twin,refrigeración líquida,4 tiempos"
+     ],
+     [
+      "Cilindrada",
+      "963 cc"
+     ],
+     [
+      "Diámetro x Carrera",
+      "91×74 mm"
+     ],
+     [
+      "Potencia Máx",
+      "85 hp@7500 rpm"
+     ],
+     [
+      "Par Máx",
+      "86,5N·m@5500 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3827 x 1524 x 1880 mm"
+     ],
+     [
+      "Distancia entre Ejes",
+      "3048 mm"
+     ],
+     [
+      "Altura del Suelo",
+      "330 mm"
+     ],
+     [
+      "Peso en Vacío",
+      "795 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "37 L"
+     ],
+     [
+      "Capacidad de Carga",
+      "150 kg"
+     ]
+    ]
+   ],
+   [
+    "Chasis",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico de 4 ruedas, freno de estacionamiento"
+     ],
+     [
+      "Suspensión",
+      "Delantera: Independiente de doble trapecio / Trasera: Independiente de doble trapecio + 'Toe link control'."
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador Piggyback con compresión ajustable en 3 posiciones."
+     ],
+     [
+      "Llantas",
+      "14 pulgadas"
+     ],
+     [
+      "Neumáticos",
+      "27 pulgadas"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/u10-pro-xl": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "90 HP"
+   ],
+   [
+    "Peso",
+    "911 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "Triple-cylinder, 4-stroke, liquid-cooled, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "90 hp@7250 rpm"
+     ],
+     [
+      "Par máximo",
+      "94.5N.m@6500 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT, P-R-N-H-L"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3097×1645×1945 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2060 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "330 mm"
+     ],
+     [
+      "Peso en vacío",
+      "911 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "749 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Bordeaux Red, TT Camo, Forest Green"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Frenos",
+      "Front dual disc/rear single disc"
+     ],
+     [
+      "Suspensión frontal",
+      "High clearance double A-arm independent, 280 mm"
+     ],
+     [
+      "Suspensión trasera",
+      "Double A-arm independent, 260 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Front/Rear: Front/Rear: Spring pre-load adjustable, oil damped"
+     ],
+     [
+      "Llantas",
+      "14-inch alloy"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 29x 9 R14 y REAR: 29x 11 R14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/u6-ev": {
+  "fig": [
+   [
+    "Potencia",
+    "35 kW"
+   ],
+   [
+    "Peso",
+    "680 kg"
+   ],
+   [
+    "Altura libre",
+    "270 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "Motor síncrono de imanes permanentes"
+     ],
+     [
+      "Potencia máxima",
+      "35 kW"
+     ],
+     [
+      "Par máximo",
+      "74N.m"
+     ],
+     [
+      "Batería",
+      "LiNMC"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2925x1490x1950 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1950 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "270 mm"
+     ],
+     [
+      "Peso en vacío",
+      "680 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "460 kg"
+     ],
+     [
+      "Colores",
+      "Kanati Camo, Metallic Grey"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Llantas",
+      "12-inch alloy"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 25×8.00-R12. REAR: 25×10.00-R12"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/u10-pro": {
+  "fig": [
+   [
+    "Cilindrada",
+    "998 cc"
+   ],
+   [
+    "Potencia",
+    "90 HP"
+   ],
+   [
+    "Peso",
+    "911 kg"
+   ],
+   [
+    "Depósito",
+    "45 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "Tricilíndrico, 4 tiempos, refrigeración líquida, DOHC"
+     ],
+     [
+      "Cilindrada",
+      "998 cc"
+     ],
+     [
+      "Potencia máxima",
+      "90 hp@7250 rpm"
+     ],
+     [
+      "Par máximo",
+      "94.5N.m@6500 rpm"
+     ],
+     [
+      "Alimentación",
+      "Bosch EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT, P-R-N-H-L"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3097×1645×1945 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2060 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "330 mm"
+     ],
+     [
+      "Peso en vacío",
+      "911 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "749 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "45 L"
+     ],
+     [
+      "Colores",
+      "Bordeaux Red, TT Camo, Forest Green"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Frenos",
+      "Disco único delantero / disco único trasero"
+     ],
+     [
+      "Suspensión frontal",
+      "Suspensión independiente de doble brazo en A con gran altura libre, 280 mm"
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión independiente de doble brazo en A, 260 mm"
+     ],
+     [
+      "Amortiguadores",
+      "D: precarga del muelle ajustable. T: amortiguación hidráulica."
+     ],
+     [
+      "Llantas",
+      "Llanta de aleación de 14\""
+     ],
+     [
+      "Neumáticos",
+      "D: 29x 9 R14 T: 29x 11 R14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/uforce-1000-xl": {
+  "fig": [
+   [
+    "Cilindrada",
+    "962.6 cc"
+   ],
+   [
+    "Potencia",
+    "78 CV"
+   ],
+   [
+    "Peso",
+    "820 kg"
+   ],
+   [
+    "Asiento",
+    "445 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "962.6 cc"
+     ],
+     [
+      "Tipo",
+      "Bicilíndrico V-Twin, 4 tiempos, SOHC, 8 válvulas, refrigeración líquida"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm × 61.5 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.6:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "78 cv / 7.000 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "74 Nm / 6.500 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVTech – Automático P / R / N / H / L / 4X2 / 4X4"
+     ],
+     [
+      "Transmisión secundaria",
+      "CARDAN"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente, 230 mm de recorrido"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente, 230 mm de recorrido"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguadores de nitrógeno"
+     ],
+     [
+      "Frenos delanteros",
+      "CBS. Disco. Hidráulicos"
+     ],
+     [
+      "Frenos traseros",
+      "CBS. Disco. Hidráulicos"
+     ],
+     [
+      "Neumáticos delanteros",
+      "27 x 9.00-14"
+     ],
+     [
+      "Neumáticos traseros",
+      "27 x 11,00-14"
+     ],
+     [
+      "Llantas delanteras",
+      "14 x 7"
+     ],
+     [
+      "Llantas traseras",
+      "14 x 8"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3.770 x 1.615 x 1.850 mm"
+     ],
+     [
+      "Altura del asiento",
+      "445 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2.850 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "310 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Depósito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacío",
+      "820 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "800 kg"
+     ],
+     [
+      "Medidas caja trasera",
+      "356 L / 1.340 x 863 x 263 mm"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 3 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/uforce-800xl": {
+  "fig": [
+   [
+    "Cilindrada",
+    "800 cc"
+   ],
+   [
+    "Potencia",
+    "63.5 HP"
+   ],
+   [
+    "Peso",
+    "775 kg"
+   ],
+   [
+    "Depósito",
+    "40 L"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Motor",
+      "Motor bicilíndrico en V, de 4 tiempos, refrigeración líquida, 8 válvulas, SOHC"
+     ],
+     [
+      "Cilindrada",
+      "800 cc"
+     ],
+     [
+      "Potencia máxima",
+      "63.5 hp@7000 rpm"
+     ],
+     [
+      "Par máximo",
+      "69.8N.m@5500 rpm"
+     ],
+     [
+      "Alimentación",
+      "EFI"
+     ],
+     [
+      "Transmisión",
+      "CVT, P-R-N-H-L"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "3635×1525×2005 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "2770 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "300 mm"
+     ],
+     [
+      "Peso en vacío",
+      "775 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "620 kg"
+     ],
+     [
+      "Capacidad de combustible",
+      "40 L"
+     ],
+     [
+      "Colores",
+      "Nebula Black, Twilight Blue, TT Camo"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Tracción",
+      "2WD/4WD/4WD LOCK"
+     ],
+     [
+      "Frenos",
+      "Disco hidráulico con freno de mano"
+     ],
+     [
+      "Suspensión frontal",
+      "Suspensión independiente con brazos en A y gran altura libre al suelo, 225 mm"
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión independiente de doble brazo en A, 225 mm"
+     ],
+     [
+      "Amortiguadores",
+      "Precarga del muelle ajustable, con amortiguación hidráulica"
+     ],
+     [
+      "Neumáticos",
+      "FRONT: 27x 9.00-14 y REAR: 27x 11.00-14"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "cfmoto:/atv/uforce-600": {
+  "fig": [
+   [
+    "Cilindrada",
+    "580 cc"
+   ],
+   [
+    "Potencia",
+    "38 CV"
+   ],
+   [
+    "Peso",
+    "640 kg"
+   ],
+   [
+    "Asiento",
+    "445 mm"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor",
+    [
+     [
+      "Cilindrada",
+      "580 cc"
+     ],
+     [
+      "Tipo",
+      "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+     ],
+     [
+      "Diámetro x carrera",
+      "91 mm x 89.2 mm"
+     ],
+     [
+      "Relación de compresión",
+      "10.3:1"
+     ],
+     [
+      "Encendido",
+      "ECU"
+     ],
+     [
+      "Arranque",
+      "Eléctrico"
+     ],
+     [
+      "Alimentación",
+      "EFI BOSCH System"
+     ],
+     [
+      "Potencia máxima",
+      "38 cv / 6.800 rpm (OFF ROAD)"
+     ],
+     [
+      "Par máximo",
+      "43 Nm / 5.800 rpm"
+     ]
+    ]
+   ],
+   [
+    "Transmisión",
+    [
+     [
+      "Tipo",
+      "CVTech – Automático P / R / N / H / L / 4X2 / 4X4"
+     ]
+    ]
+   ],
+   [
+    "Bastidor",
+    [
+     [
+      "Suspensión delantera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Suspensión trasera",
+      "Dobles trapecios, suspensión independiente"
+     ],
+     [
+      "Amortiguadores",
+      "Amortiguador de aceite en espiral"
+     ],
+     [
+      "Frenos delanteros",
+      "CBS. 4 Discos hidráulicos de 210 mm"
+     ],
+     [
+      "Frenos traseros",
+      "CBS. 4 Discos hidráulicos de 210 mm"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8.00-12"
+     ],
+     [
+      "Neumáticos traseros",
+      "25 x 10.00-12"
+     ],
+     [
+      "Llantas delanteras",
+      "12 x 6,0"
+     ],
+     [
+      "Llantas traseras",
+      "14 x 7.5"
+     ]
+    ]
+   ],
+   [
+    "Medidas",
+    [
+     [
+      "Largo x Ancho x Alto",
+      "2.820 x 1.470 x 1.950 mm"
+     ],
+     [
+      "Altura del asiento",
+      "445 mm"
+     ],
+     [
+      "Distancia entre ejes",
+      "1.950 mm"
+     ],
+     [
+      "Altura libre al suelo",
+      "270 mm"
+     ],
+     [
+      "Tipo de combustible",
+      "Sin Plomo"
+     ],
+     [
+      "Deposito de Aceite",
+      "1 L"
+     ],
+     [
+      "Peso en vacio",
+      "640 kg"
+     ],
+     [
+      "Capacidad de carga",
+      "250 kg"
+     ],
+     [
+      "Medidas caja trasera",
+      "1.300 x 780 mm"
+     ]
+    ]
+   ],
+   [
+    "Homologación y garantía",
+    [
+     [
+      "Homologación",
+      "Homologación T-3 / Tractor – 2 plazas"
+     ],
+     [
+      "Garantía",
+      "3 años"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "cfmoto.es"
+ },
+ "polaris:SPORTSMAN 600": {
+  "fig": [
+   [
+    "Peso",
+    "332 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "No lo Equipa"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "332 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "357 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8-12 P373"
+     ],
+     [
+      "Neumáticos Traseros",
+      "25x10-12 P373"
+     ],
+     [
+      "Llantas",
+      "12\" Acero"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "No lo Equipa"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo Equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Soporte para cabrestante incluido."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS": {
+  "fig": [
+   [
+    "Peso",
+    "341 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "341 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "362 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8-12 P373"
+     ],
+     [
+      "Neumáticos Traseros",
+      "25x10-12 P373"
+     ],
+     [
+      "Llantas",
+      "12\" Acero"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero, soporte de montaje para cabrestante y protectores de juntas homocinéticas (CV)."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS 2 Up": {
+  "fig": [
+   [
+    "Peso",
+    "352 kg"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "352 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "41/82 kg"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 140 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "395.5 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8-12 P373"
+     ],
+     [
+      "Neumáticos Traseros",
+      "25x10-12 P373"
+     ],
+     [
+      "Llantas",
+      "12\" Acero"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín y asiento para pasajero"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo Equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero, soporte de montaje para cabrestante y protectores de juntas homocinéticas (CV)."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS Deluxe": {
+  "fig": [
+   [
+    "Peso",
+    "341 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "Sistema AWD/2WD/TURF bajo demanda con selección mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "341 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "362 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 4 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 8-14 CST"
+     ],
+     [
+      "Neumáticos Traseros",
+      "26 x 10-14 CST"
+     ],
+     [
+      "Llantas",
+      "14\" Aluminio"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo Equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero, soporte de montaje para cabrestante y protectores de juntas homocinéticas (CV)."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS Agri Pro": {
+  "fig": [
+   [
+    "Peso",
+    "373 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "373 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "377 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "25 x 8-12 P373"
+     ],
+     [
+      "Neumáticos Traseros",
+      "25x10-12 P373"
+     ],
+     [
+      "Llantas",
+      "12\" Acero"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "Limitación de velocidad y geocercas"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo Equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Parrilla portaequipajes delantera metálica y soporte de montaje para cabrestante"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS Black Edition": {
+  "fig": [
+   [
+    "Peso",
+    "371 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "371 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "375 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 8-14 CST"
+     ],
+     [
+      "Neumáticos Traseros",
+      "26 x 10-14 CST"
+     ],
+     [
+      "Llantas",
+      "14\" Aluminio"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®, compartimento trasero"
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "Cabrestante de 3.500 lb con cable de acero"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero, soporte de montaje para cabrestante"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS 2 Up Black Edition": {
+  "fig": [
+   [
+    "Peso",
+    "352 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "352 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 140 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "395.5 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 8-14 CST"
+     ],
+     [
+      "Neumáticos Traseros",
+      "26 x 10-14 CST"
+     ],
+     [
+      "Llantas",
+      "14\" Aluminio"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín y asiento para pasajero"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "Cabrestante de 3.500 lb con cable de acero"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero y trasero, soporte de montaje para cabrestante"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS Hunter Edition": {
+  "fig": [
+   [
+    "Peso",
+    "394 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD bajo demanda con activación mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "394 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "398 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 3 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 8-14 CST"
+     ],
+     [
+      "Neumáticos Traseros",
+      "26 x 10-14 CST"
+     ],
+     [
+      "Llantas",
+      "14\" Aluminio"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®."
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "No lo Equipa"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "Cabrestante de 3.500 lb con cable de acero"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero y trasero, soporte de montaje para cabrestante y parachoques delantero y trasero."
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:Sportsman 600 EPS SP": {
+  "fig": [
+   [
+    "Peso",
+    "377 kg"
+   ],
+   [
+    "Depósito",
+    "17 L"
+   ],
+   [
+    "Altura libre",
+    "29 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "Sistema AWD/2WD/TURF bajo demanda con selección mediante un solo botón."
+     ],
+     [
+      "Tipo Motor",
+      "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de combustible / 340 CCA"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+     ],
+     [
+      "Características de la transmisión",
+      "Incluye: sistema de freno motor (EBS), Control Activo de Descenso (ADC)"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "41/82 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "377 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "17 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "29 cm"
+     ],
+     [
+      "Tipo de enganche",
+      "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "210.8 x 121.9 x 119.4 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "220 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "128.3 cm"
+     ],
+     [
+      "Peso en vacío",
+      "381 kg"
+     ],
+     [
+      "Altura asiento",
+      "84.5 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Suspensión de doble brazo en A arqueado sellado con 22,6 cm de recorrido."
+     ],
+     [
+      "Suspensión trasera",
+      "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "Palanca única, disco hidráulico de 4 ruedas con freno trasero hidráulico de pie"
+     ],
+     [
+      "Freno de estacionamiento",
+      "Freno de mano / palanca bloqueable"
+     ],
+     [
+      "Neumáticos delanteros",
+      "26 x 8-14 CST"
+     ],
+     [
+      "Neumáticos Traseros",
+      "26 x 10-14 CST"
+     ],
+     [
+      "Llantas",
+      "14\" Aluminio"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "EPS Multi selección"
+     ],
+     [
+      "Iluminación",
+      "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+     ],
+     [
+      "Sistema de Carga",
+      "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®, compartimento trasero"
+     ],
+     [
+      "Tipo de asiento",
+      "Asiento tipo sillín"
+     ],
+     [
+      "Limitación de Velocidad",
+      "Limitador de velocidad ajustable."
+     ],
+     [
+      "Servicios conectados",
+      "No lo Equipa"
+     ],
+     [
+      "Pantalla táctil",
+      "No lo Equipa"
+     ],
+     [
+      "Seguridad",
+      "Equipado"
+     ],
+     [
+      "Control de la conducción",
+      "3 Modos de Conducción: Estándar / Trabajo / Performance"
+     ],
+     [
+      "Sistema Eléctrico",
+      "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+     ],
+     [
+      "Cabestrante",
+      "No lo Equipa"
+     ],
+     [
+      "Protección Vehículo",
+      "Extensor de portaequipajes delantero y trasero, soporte de montaje para cabrestante"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:RZR XP": {
+  "fig": [
+   [
+    "Cilindrada",
+    "999 cc"
+   ],
+   [
+    "Depósito",
+    "36 L"
+   ],
+   [
+    "Altura libre",
+    "35,5 cm"
+   ],
+   [
+    "Plazas",
+    "2"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Cilindrada (cc)",
+      "999 cc"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD Bajo Demanda de altas prestaciones"
+     ],
+     [
+      "Tipo Motor",
+      "Bicilíndrico 4 tiempos DOHC"
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de gasolina"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Automática PVT P/R/L/H"
+     ],
+     [
+      "Sistema de Freno Motor",
+      "No lo equipa"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Longitud/Anchura/Altura de la caja",
+      "72 x 57 x 17,8 cm"
+     ],
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "136 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "Cuadriciclo : 700,75 kg; Tractor : 719 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "36 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "35,5 cm"
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "303,5 x 162,6 x 180,6 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "600 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "2"
+     ],
+     [
+      "Distancia entre ejes",
+      "228,6 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Doble brazo A con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 16 in (40,6 cm) de recorrido de rueda"
+     ],
+     [
+      "Suspensión trasera",
+      "Brazo de suspensión con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 18 in (45,7 cm) de recorrido de rueda"
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "4 discos hidráulicos con pinzas de doble pistón los delanteros y pinzas de un pistón los traseros"
+     ],
+     [
+      "Freno de estacionamiento",
+      "De mano"
+     ],
+     [
+      "Neumáticos delanteros",
+      "29 x 9-14"
+     ],
+     [
+      "Neumáticos Traseros",
+      "29 x 11-14"
+     ],
+     [
+      "Llantas",
+      "Fundición de aluminio"
+     ],
+     [
+      "Amortiguadores delantera",
+      "Amortiguadores Walker Evans® Needle de 2\" con ajuste de 16 clics"
+     ],
+     [
+      "Amortiguadores trasera",
+      "Amortiguadores Walker Evans® Needle de 2,5\" con ajuste de 16 clics"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "Diales analógicos de doble barrido con centro de información para el conductor con pantalla LCD de 4\": Retroiluminación y luminosidad azul/roja seleccionable por el usuario, intervalos de servicio programables, velocímetro, tacómetro, odómetro, cuentakilómetros parcial, reloj, cuenta horas, indicador de marcha engranada, indicador de combustible, temperatura del refrigerante, voltímetro, indicador y códigos de servicio, luz recordatoria del cinturón de seguridad, indicador de marcha engranada, toma de CC. Asientos en color a juego, sistema de carga de 660 W, barra Pulse Bar de 6 posiciones, dirección inclinable, cinturones de seguridad retráctiles de 3 puntos, anilla de remolque delantera, parachoques delantero"
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "De serie"
+     ],
+     [
+      "Iluminación",
+      "LED blanco, corta / larga. LED rojo, luces piloto trasero / freno - con intermitentes integrados delante y detrás"
+     ],
+     [
+      "Sistema de Carga",
+      "Lock & Ride®"
+     ],
+     [
+      "Homologación",
+      "Tractor"
+     ],
+     [
+      "Tipo de asiento",
+      "Asientos mullidos envolventes con deslizador del asiento del conductor y cinturones de seguridad retráctiles de 3 puntos"
+     ],
+     [
+      "Tipo de Puerta",
+      "Puertas completas"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ },
+ "polaris:RZR XP 4": {
+  "fig": [
+   [
+    "Cilindrada",
+    "999 cc"
+   ],
+   [
+    "Depósito",
+    "40 L"
+   ],
+   [
+    "Altura libre",
+    "35,6 cm"
+   ],
+   [
+    "Plazas",
+    "4"
+   ]
+  ],
+  "groups": [
+   [
+    "Motor y transmisión",
+    [
+     [
+      "Refrigeración",
+      "Líquida"
+     ],
+     [
+      "Cilindrada (cc)",
+      "999 cc"
+     ],
+     [
+      "Tipo de sistema de transmisión",
+      "AWD/2WD Bajo Demanda de altas prestaciones"
+     ],
+     [
+      "Tipo Motor",
+      "Bicilíndrico 4 tiempos DOHC"
+     ],
+     [
+      "Sistema de Inyección",
+      "Inyección electrónica de gasolina"
+     ],
+     [
+      "Transmisión/Transmisión Final",
+      "Automática PVT P/R/L/H"
+     ],
+     [
+      "Sistema de Freno Motor",
+      "No lo equipa"
+     ]
+    ]
+   ],
+   [
+    "Dimensiones",
+    [
+     [
+      "Longitud/Anchura/Altura de la caja",
+      "72 x 57 x 17,8 cm"
+     ],
+     [
+      "Capacidad Baúl delantero/trasero o caja",
+      "136 kg"
+     ],
+     [
+      "Peso seco estimado",
+      "Cuadriciclo : 700,75 kg; Tractor : 719 kg"
+     ],
+     [
+      "Capacidad Combustible",
+      "40 L"
+     ],
+     [
+      "Distancia libre al suelo",
+      "35,6 cm"
+     ],
+     [
+      "Dimensiones totales del vehículo (LxAnxAl)",
+      "373,1 x 162,6 x 184,9 cm"
+     ],
+     [
+      "Capacidad de carga útil",
+      "600 kg"
+     ],
+     [
+      "Capacidad de pasajeros",
+      "4"
+     ],
+     [
+      "Distancia entre ejes",
+      "297,2 cm"
+     ]
+    ]
+   ],
+   [
+    "Suspensión / frenos / llantas",
+    [
+     [
+      "Suspensión delantera",
+      "Doble brazo A con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 16 in (40,6 cm) de recorrido de rueda"
+     ],
+     [
+      "Suspensión trasera",
+      "Brazo de suspensión con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 18 in (45,7 cm) de recorrido de rueda"
+     ],
+     [
+      "Frenos delanteros/traseros",
+      "4 discos hidráulicos con pinzas de doble pistón los delanteros y pinzas de un pistón los traseros"
+     ],
+     [
+      "Freno de estacionamiento",
+      "De mano"
+     ],
+     [
+      "Neumáticos delanteros",
+      "29 x 9-14"
+     ],
+     [
+      "Neumáticos Traseros",
+      "29 x 11-14"
+     ],
+     [
+      "Llantas",
+      "Fundición de aluminio"
+     ],
+     [
+      "Amortiguadores delantera",
+      "Amortiguadores Walker Evans® Needle de 2\" con ajuste de 16 clics"
+     ],
+     [
+      "Amortiguadores trasera",
+      "Amortiguadores Walker Evans® Needle de 2,5\" con ajuste de 16 clics"
+     ]
+    ]
+   ],
+   [
+    "Características",
+    [
+     [
+      "Instrumentación del Conductor",
+      "Diales analógicos de doble barrido con centro de información para el conductor con pantalla LCD de 4\": Retroiluminación y luminosidad azul/roja seleccionable por el usuario, intervalos de servicio programables, velocímetro, tacómetro, odómetro, cuentakilómetros parcial, reloj, cuenta horas, indicador de marcha engranada, indicador de combustible, temperatura del refrigerante, voltímetro, indicador y códigos de servicio, luz recordatoria del cinturón de seguridad, indicador de marcha engranada, toma de CC. Asientos en color a juego, sistema de carga de 660 W, barra Pulse Bar de 6 posiciones, dirección inclinable, cinturones de seguridad retráctiles de 3 puntos, anilla de remolque delantera, parachoques delantero"
+     ],
+     [
+      "Dirección asistida eléctrica",
+      "De serie"
+     ],
+     [
+      "Iluminación",
+      "LED blanco, corta / larga. LED rojo, luces piloto trasero / freno - con intermitentes integrados delante y detrás"
+     ],
+     [
+      "Sistema de Carga",
+      "Lock & Ride®"
+     ],
+     [
+      "Homologación",
+      "Tractor"
+     ],
+     [
+      "Tipo de asiento",
+      "Asientos mullidos envolventes con deslizador del asiento del conductor y cinturones de seguridad retráctiles de 3 puntos"
+     ],
+     [
+      "Tipo de Puerta",
+      "Puertas completas"
+     ]
+    ]
+   ]
+  ],
+  "pdf": "",
+  "src": "polaristeruel.es"
+ }
+}

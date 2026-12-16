@@ -35,3 +35,12 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 - Fotos nuevas de los remolques y de la tienda, si las de covefar.es se han quedado antiguas.
 - Aviso legal y política de privacidad.
+
+## Especificaciones de cada modelo
+
+Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de los botones de llamar y pedir presupuesto, la tabla completa en «Especificaciones».
+
+- Los datos están en `data/specs.json`. Los escribe `tools/specs.py` a partir de las fichas oficiales ya descargadas: `python3 -I tools/specs.py DIR_CFMOTO DIR_POLARIS "$PWD"`, y después `python3 -I tools/montar.py "$PWD"`.
+- CFMOTO: los 33 modelos, de la ficha de cada uno en cfmoto.es (16 de diciembre de 2026). Las motos enlazan además su ficha técnica en PDF.
+- Polaris: 11 de los 35 modelos (los nueve Sportsman 600 y los RZR XP y XP 4), de polaristeruel.es. Faltan los otros 24 porque polaristeruel.es y polaris.com rechazan ahora las descargas (error 403). Un modelo sin datos simplemente no muestra el apartado.
+- Se copia lo que dice el fabricante, con retoques de forma (unidades separadas, nombres de fila unificados). Dos correcciones: al U6 EV, que es eléctrico, se le quita la cilindrada que aparece por error en su web; y cuando Polaris da dos pesos según homologación, el peso se deja solo en la tabla.
