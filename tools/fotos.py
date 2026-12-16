@@ -101,10 +101,12 @@ for f in sorted(os.listdir(d)):
     rem.setdefault(cat, []).append({'img': fn, 'w': im.width, 'h': im.height})
 json.dump(rem, open(f'{REPO}/data/remolques.json', 'w'), ensure_ascii=False, indent=1)
 
-# --- la fachada de la tienda y las fotos de cada gama Polaris que ya usa covefar.es
+# --- la fachada de la tienda (covefar.es) y la foto actual de cada gama Polaris (polaristeruel.es, modelos 2027)
 im = Image.open(os.path.join(SRC, 'covefar/rem/perros_03.jpg')).convert('RGB'); total += save(im, f'{IMG}/tienda.webp', 72)
-for n in ['sportsman', 'rzr', 'ranger', 'general']:
-    im = Image.open(os.path.join(SRC, f'covefar/{n}.png')).convert('RGB')
-    w, h = im.size; ch = round(w * 0.72); top = round((h - ch) * 0.45)
-    total += save(im.crop((0, top, w, top + ch)), f'{IMG}/polaris/gama-{n}.webp', 74)
+GAMA = {'sportsman': 0.0, 'rzr': 0.46, 'ranger': 0.69, 'general': 0.56}   # dónde cae el recorte 3:2, de 0 (izquierda) a 1 (derecha)
+for n, fx in GAMA.items():
+    im = Image.open(os.path.join(SRC, f'polaris/img/gama_{n}.jpg')).convert('RGB')
+    w, h = im.size; cw = round(h * 1.5); left = round((w - cw) * fx)
+    im = im.crop((left, 0, left + cw, h)); im.thumbnail((960, 640), Image.LANCZOS)
+    total += save(im, f'{IMG}/polaris/gama-{n}-2027.webp', 78)
 print('total', round(total / 1024), 'KB')

@@ -20,8 +20,17 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 - `design-taste-frontend` (Taste Skill de Leonxlnx, MIT): https://github.com/Leonxlnx/taste-skill
 - Las 22 skills de Emil Kowalski (MIT): https://github.com/emilkowalski/skills
 
+## De dónde sale cada foto
+
+- Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
+- CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
+- Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
+
+## Confirmado por el cliente (16 de diciembre de 2026)
+
+- La tienda vende CFMOTO, los precios valen y el horario se queda como está.
+
 ## Pendiente del cliente
 
-- Confirmar precios (Polaris: precios "desde" de polaristeruel.es; CFMOTO: cfmoto.es; diciembre de 2026).
-- Confirmar el horario (covefar.es y polaristeruel.es no dicen lo mismo) y que la tienda vende CFMOTO.
+- Fotos nuevas de los remolques y de la tienda, si las de covefar.es se han quedado antiguas.
 - Aviso legal y política de privacidad.

@@ -152,7 +152,7 @@ def polaris():
             price = int(''.join(ch for ch in m['price'] if ch.isdigit()))
             cur[2].append(model(n, f'Desde <b>{eur(price)}</b>', m['img'], m['desc'], say='Polaris ' + n))
         body = '\n'.join(group(*g) for g in groups)
-        fams.append(family('p-' + key, title, kind, text, body, pic(f'polaris/gama-{key}.webp', f'Polaris {title} en marcha')))
+        fams.append(family('p-' + key, title, kind, text, body, pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris',
         'Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.',
         'Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.',
