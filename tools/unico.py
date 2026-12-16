@@ -1,4 +1,4 @@
-"""Crea un único HTML con las fotos incrustadas, para abrirlo o enviarlo sin la carpeta img/.
+"""Crea un único HTML con las fotos y los vídeos incrustados, para abrirlo o enviarlo sin las carpetas img/ y video/.
 
 Uso: python3 tools/unico.py index.html salida.html
 """
@@ -16,6 +16,7 @@ def data(path):
     return cache[path]
 
 html = re.sub(r'(src|href)="(img/[^"]+)"', lambda m: f'{m.group(1)}="{data(m.group(2))}"', html)
+html = re.sub(r'data-film="(video/[^"]+)"', lambda m: f'data-film="{data(m.group(1))}"', html)
 html = re.sub(r'url\((img/[^)]+)\)', lambda m: f'url({data(m.group(1))})', html)
 open(out, 'w', encoding='utf-8').write(html)
-print(len(cache), 'imágenes incrustadas,', round(len(html) / 1024), 'KB')
+print(len(cache), 'archivos incrustados,', round(len(html) / 1024), 'KB')

@@ -44,3 +44,13 @@ Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de
 - CFMOTO: los 33 modelos, de la ficha de cada uno en cfmoto.es (16 de diciembre de 2026). Las motos enlazan además su ficha técnica en PDF.
 - Polaris: los 35 modelos. Once (los nueve Sportsman 600 y los RZR XP y XP 4) salen de las fichas guardadas de polaristeruel.es. Los otros 24 se copiaron el 16 de diciembre de 2026 de polaris-spain.com, la web oficial de Polaris España, porque polaristeruel.es y polaris.com rechazaban las descargas (error 403). Están en `data/specs-polaris-es.json`, con la ficha, el acabado y el precio de cada uno: se eligió el acabado cuyo precio «desde» coincide con el del catálogo.
 - Se copia lo que dice el fabricante, con retoques de forma (unidades separadas, nombres de fila unificados). Correcciones: al U6 EV, que es eléctrico, se le quita la cilindrada que aparece por error en su web; al RZR Pro R se le quita «turboalimentado» del tipo de motor, porque es atmosférico (lo dice el texto de su propia ficha; el turbo es el Pro R Boost); se quita la fila de medidas de la caja cuando en la web de Polaris trae el dato de otra fila; y cuando Polaris da dos pesos según homologación, el peso se deja solo en la tabla.
+
+## Vídeos de los vehículos rodando
+
+Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
+
+- Los vídeos están en `video/<vehículo>.mp4` (rzr, sportsman, z10, c5, mt1000). Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
+- Los originales, los arranques y el script que los prepara están en la carpeta compartida del proyecto, `covefar-web/higgsfield/`.
+- `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
+- Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
+- Para probarlos en local hace falta servir la carpeta (`python3 -m http.server`), porque abriendo `index.html` como archivo el navegador no deja leer el vídeo desde WebGL. El HTML único sí funciona abierto como archivo.

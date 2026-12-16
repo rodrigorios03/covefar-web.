@@ -14,8 +14,12 @@ intro = J('intro')
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
+films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
 def veh(i, name, w, wmax):
     d = intro[name + '-r']
+    f = films.get(name)
+    # el vídeo ocupa la caja de la foto ampliada un 10 % por lado; se pinta en un canvas porque su transparencia va en la mitad de abajo
+    film = f'<canvas class="veh__film" data-film="video/{name}.mp4" width="{f["w"]}" height="{f["h"]}" aria-hidden="true"></canvas>' if f else ''
     wheels = ''.join(
         f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
         f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
@@ -24,7 +28,7 @@ def veh(i, name, w, wmax):
     prio = ' fetchpriority="high"' if i == 0 else ''
     return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
-            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{name}-r.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}</div></div>'
+            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{name}-r.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
             f'{DUST}</div>')
 
 # --- el remolque: la plataforma de Covefar y los cinco vehículos que se suben

@@ -95,6 +95,9 @@ ul { padding: 0; list-style: none; }
 .wh img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
 .wh img + img { opacity: 0; will-change: opacity; }
 /* the streak a fast vehicle leaves behind: the same photograph, smeared sideways */
+/* the film of the vehicle rolling: it lies exactly over the photograph and takes its place while the scene moves */
+.veh__film { position: absolute; left: -10%; top: -10%; width: 120%; height: auto; opacity: 0; pointer-events: none; will-change: opacity; }
+.veh.is-film .veh__pic, .veh.is-film .wh { visibility: hidden; }
 .veh__ghost { position: absolute; left: -25%; bottom: 0; width: 125%; height: 100%; opacity: 0; pointer-events: none; will-change: transform, opacity; }
 .dust { position: absolute; left: 12%; bottom: 3%; width: 1px; height: 1px; opacity: 0; will-change: opacity; }
 .dust i { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(closest-side, rgba(168, 102, 60, 0.5), rgba(168, 102, 60, 0)); animation: dust 0.7s linear infinite; }
@@ -374,11 +377,11 @@ html:has(.sheet[open]) { overflow: hidden; }
         <div class="floor"><div class="floor__plane" data-floor></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
         <!-- gen:veh -->
-        <div class="veh" data-veh="0" data-r="0.0696" style="--w:104vw;--wmax:820px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"><span class="wh" style="left:33.04%;top:60.43%;width:13.93%;transform:scaleX(0.511)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:5.78%;top:58.77%;width:8.59%;transform:scaleX(0.414)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="1" data-r="0.0658" style="--w:92vw;--wmax:700px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/sportsman-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="684" height="429" alt="" decoding="async"><span class="wh" style="left:35.96%;top:64.1%;width:13.16%;transform:scaleX(0.6)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:9.8%;top:62.47%;width:9.94%;transform:scaleX(0.471)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="2" data-r="0.0733" style="--w:108vw;--wmax:860px;--wh:95svh"><img class="veh__ghost" data-ghost src="img/intro/z10-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/z10-r.webp" width="900" height="566" alt="" decoding="async"><span class="wh" style="left:41.22%;top:63.96%;width:14.67%;transform:scaleX(0.636)"><img data-wh src="img/intro/z10-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.44%;top:54.77%;width:10.22%;transform:scaleX(0.457)"><img data-wh src="img/intro/z10-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="3" data-r="0.1" style="--w:90vw;--wmax:700px;--wh:80svh"><img class="veh__ghost" data-ghost src="img/intro/c5-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/c5-r.webp" width="820" height="616" alt="" decoding="async"><span class="wh" style="left:33.66%;top:62.5%;width:20.0%;transform:scaleX(0.598)"><img data-wh src="img/intro/c5-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-1.95%;top:52.76%;width:16.59%;transform:scaleX(0.471)"><img data-wh src="img/intro/c5-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px;--wh:62svh"><img class="veh__ghost" data-ghost src="img/intro/mt1000-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/mt1000-r.webp" width="403" height="389" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="0" data-r="0.0696" style="--w:104vw;--wmax:820px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="675" height="422" alt="" decoding="async" fetchpriority="high"><span class="wh" style="left:33.04%;top:60.43%;width:13.93%;transform:scaleX(0.511)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:5.78%;top:58.77%;width:8.59%;transform:scaleX(0.414)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/rzr.mp4" width="1040" height="650" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="1" data-r="0.0658" style="--w:92vw;--wmax:700px;--wh:96svh"><img class="veh__ghost" data-ghost src="img/intro/sportsman-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="684" height="429" alt="" decoding="async"><span class="wh" style="left:35.96%;top:64.1%;width:13.16%;transform:scaleX(0.6)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:9.8%;top:62.47%;width:9.94%;transform:scaleX(0.471)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/sportsman-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/sportsman.mp4" width="1040" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="2" data-r="0.0733" style="--w:108vw;--wmax:860px;--wh:95svh"><img class="veh__ghost" data-ghost src="img/intro/z10-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/z10-r.webp" width="900" height="566" alt="" decoding="async"><span class="wh" style="left:41.22%;top:63.96%;width:14.67%;transform:scaleX(0.636)"><img data-wh src="img/intro/z10-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.44%;top:54.77%;width:10.22%;transform:scaleX(0.457)"><img data-wh src="img/intro/z10-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/z10.mp4" width="1036" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="3" data-r="0.1" style="--w:90vw;--wmax:700px;--wh:80svh"><img class="veh__ghost" data-ghost src="img/intro/c5-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/c5-r.webp" width="820" height="616" alt="" decoding="async"><span class="wh" style="left:33.66%;top:62.5%;width:20.0%;transform:scaleX(0.598)"><img data-wh src="img/intro/c5-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-1.95%;top:52.76%;width:16.59%;transform:scaleX(0.471)"><img data-wh src="img/intro/c5-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/c5.mp4" width="868" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px;--wh:62svh"><img class="veh__ghost" data-ghost src="img/intro/mt1000-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/mt1000-r.webp" width="403" height="389" alt="" decoding="async"><canvas class="veh__film" data-film="video/mt1000.mp4" width="676" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <!-- /gen:veh -->
         <!-- gen:rig -->
         <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.8" data-ar="0.6252" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.6" data-ar="0.6272" style="width:20%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.41" data-ar="0.6289" style="width:27%;z-index:7" src="img/intro/z10-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.21" data-ar="0.7512" style="width:20%;z-index:6" src="img/intro/c5-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.05" data-ar="0.9653" style="width:15.5%;z-index:5" src="img/intro/mt1000-r.webp" alt="" decoding="async"></div>
@@ -654,6 +657,89 @@ html:has(.sheet[open]) { overflow: hidden; }
     return { el: el, body: el.querySelector('[data-body]'), ghost: el.querySelector('[data-ghost]'), dust: el.querySelector('[data-dust]'),
       wheels: all('[data-wh]', el), blurs: all('[data-whs]', el), r: +el.getAttribute('data-r') };
   });
+  // each vehicle has a short film of itself with the wheels turning. The file is two pictures stacked: colour on top, and below it
+  // the shape as a grey mask, because phones do not play transparent video. A small shader puts the two back together.
+  var films = vehs.map(function (v) {
+    var c = v.el.querySelector('[data-film]');
+    return c ? { c: c, v: v, state: 0, want: 0, show: 0 } : null;      // state: 0 not asked for, 1 loading, 2 ready, -1 given up
+  });
+  function giveUp(f) { f.state = -1; f.show = 0; f.c.style.opacity = 0; f.v.el.classList.remove('is-film'); try { f.el.pause(); } catch (e) {} }
+  function lens(f) {
+    var gl = null;
+    try { gl = f.c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false }); } catch (e) {}
+    if (!gl) return false;
+    function sh(type, src) { var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 q;void main(){q=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D t;varying vec2 q;void main(){vec3 c=texture2D(t,vec2(q.x,min(q.y*.5,.4992))).rgb;float a=texture2D(t,vec2(q.x,max(.5+q.y*.5,.5008))).r;gl_FragColor=vec4(min(c,vec3(a)),a);}'));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    var at = gl.getAttribLocation(pr, 'p');
+    gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    f.c.addEventListener('webglcontextlost', function () { giveUp(f); });
+    f.gl = gl;
+    return true;
+  }
+  function paint(f) {
+    if (f.at === f.el.currentTime) return true;         // the screen refreshes more often than the film has new pictures
+    try {
+      f.at = f.el.currentTime;
+      f.gl.texImage2D(f.gl.TEXTURE_2D, 0, f.gl.RGBA, f.gl.RGBA, f.gl.UNSIGNED_BYTE, f.el);
+      f.gl.drawArrays(f.gl.TRIANGLE_STRIP, 0, 4);
+      return true;
+    } catch (e) { giveUp(f); return false; }
+  }
+  // they are fetched one after another once the page has loaded; until then, and if anything fails, the photograph is what is seen
+  function fetchFilm(i) {
+    var f = films[i];
+    if (i >= films.length) return;
+    if (!f || f.state) return fetchFilm(i + 1);
+    f.state = 1;
+    var el = f.el = document.createElement('video'), src = f.c.getAttribute('data-film'), done = false;
+    el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'auto';
+    el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+    function settle(ok) {
+      if (done) return; done = true;
+      if (ok && lens(f) && paint(f)) { f.state = 2; if (!f.show) el.pause(); onScroll(); } else giveUp(f);
+      fetchFilm(i + 1);
+    }
+    try {
+      if (src.indexOf('data:') === 0) {       // the single-file copy of the page carries the films inside it
+        var bin = atob(src.slice(src.indexOf(',') + 1)), buf = new Uint8Array(bin.length);
+        for (var k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
+        src = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
+      }
+      el.addEventListener('playing', function () { settle(true); });
+      el.addEventListener('error', function () { settle(false); });
+      el.src = src;
+      var pr = el.play();
+      if (pr && pr.catch) pr.catch(function () { settle(false); });
+    } catch (e) { settle(false); }
+  }
+  // a film fades in over its photograph when its vehicle starts to move, and gives the photograph back when it stops
+  function reel(dt) {
+    var busy = false;
+    films.forEach(function (f) {
+      if (!f || f.state !== 2) return;
+      var to = f.want ? 1 : 0;
+      f.show += (to - f.show) * (1 - Math.exp(-dt / (to ? 80 : 200)));
+      if (Math.abs(to - f.show) < 0.004) f.show = to;
+      if (f.show > 0) {
+        if (f.el.paused) { var pr = f.el.play(); if (pr && pr.catch) pr.catch(function () { giveUp(f); }); }
+        if (!paint(f)) return;
+        busy = true;
+      } else if (!f.el.paused) f.el.pause();
+      f.c.style.opacity = f.show.toFixed(3);
+      f.v.el.classList.toggle('is-film', f.show === 1);
+    });
+    return busy;
+  }
   var rig = document.querySelector('[data-rig]'), deck = rig.getAttribute('data-deck').split(',').map(Number);
   var minis = all('[data-mini]').map(function (el) {
     return { el: el, w: +el.getAttribute('data-w') / 100, s: +el.getAttribute('data-s'), ar: +el.getAttribute('data-ar') };
@@ -720,11 +806,12 @@ html:has(.sheet[open]) { overflow: hidden; }
       if (on) { var hero = Math.pow(Math.sin(Math.PI * t), 2); heroSum += hero; follow += hero * u; }
       v.el.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       v.el.style.zIndex = Math.round(sc * 10);
+      if (films[i]) films[i].want = on && dir > 0 && speed * moving > 0.1;      // forwards only: backwards the turning wheels of the photograph do it
       if (!on) { v.ghost.style.opacity = 0; v.dust.style.opacity = 0; return; }
       // the body leans into its speed, squats and shakes on its suspension; a streak and dust trail behind it
       var bump = (Math.sin(road * 0.043 + i * 2) * 1.7 + Math.sin(road * 0.117 + i) * 1.1) * (0.35 + 0.65 * speed);
       v.body.style.transform = 'skewX(' + (-dir * speed * 5).toFixed(2) + 'deg) rotate(' + (Math.max(-2, Math.min(2, -vel * 160)) + Math.sin(road * 0.029 + i) * 0.5).toFixed(2) + 'deg) translate3d(0,' + (speed * 2.2 + bump).toFixed(1) + 'px,0)';
-      v.ghost.style.opacity = (speed * 0.55).toFixed(3);
+      v.ghost.style.opacity = (speed * 0.55 * (films[i] ? 1 - 0.7 * films[i].show : 1)).toFixed(3);   // the film brings its own blur, so the streak steps back
       v.ghost.style.transform = 'translate3d(' + (-dir * speed * 16 + (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
       v.dust.style.opacity = dir > 0 ? speed.toFixed(3) : 0;
       // the wheels roll over the ground that has passed under them; at speed the spokes melt into a blur
@@ -812,13 +899,16 @@ html:has(.sheet[open]) { overflow: hidden; }
     vel += ((pS - prev) * 16 / dt - vel) * 0.3;
     if (boot < 1) { boot = bootAt ? Math.min(1, 1 - Math.pow(1 - Math.min(1, (now - bootAt) / 1500), 3)) : 1; if (now - bootAt >= 1500) boot = 1; }
     draw(pS);
-    if (Math.abs(vel) > 0.00002 || pS !== target || boot < 1) requestAnimationFrame(frame); else { vel = 0; running = false; lastT = 0; draw(pS); }
+    var rolling = reel(dt);
+    if (Math.abs(vel) > 0.00002 || pS !== target || boot < 1 || rolling) requestAnimationFrame(frame); else { vel = 0; running = false; lastT = 0; draw(pS); }
   }
   function onScroll() { if (!running) { running = true; requestAnimationFrame(frame); } }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function () { size = null; onScroll(); });
   if (reduce.addEventListener) reduce.addEventListener('change', onScroll);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size = null; onScroll(); });
+  function films0() { if (!reduce.matches && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { fetchFilm(0); }, 500); }
+  if (document.readyState === 'complete') films0(); else window.addEventListener('load', films0);
   pS = reduce.matches ? 1 : progress();
   // the opening shot plays once, only when the page opens at the very top
   if (!reduce.matches && pS < 0.004 && !location.hash) { boot = 0; draw(pS); running = true; requestAnimationFrame(function (now) { bootAt = now; lastT = now; requestAnimationFrame(frame); }); }
