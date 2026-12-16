@@ -54,7 +54,7 @@ def clean(groups):
 FIG = [
     ('Cilindrada', r'cilindrada', r'[\d.,]+ ?cc'),
     ('Potencia',   r'^potencia', r'[\d.,]+ ?(?:CV|cv|HP|hp|kW)\b'),
-    ('Peso',       r'^peso', r'[\d.,]+ ?kg'),
+    ('Peso',       r'^peso', r'(?:\d{1,3}(?: \d{3})+|[\d.,]+) ?kg'),
     ('Depósito',   r'capacidad.*(combustible|dep[oó]sito)|^dep[oó]sito de (combustible|gasolina)', r'[\d.,]+ ?(?:[Ll]|litros)\b'),
     ('Asiento',    r'altura del asiento', r'[\d.,]+(?: ?/ ?[\d.,]+)? ?mm'),
     ('Altura libre', r'libre al suelo', r'[\d.,]+ ?(?:mm|cm)'),
@@ -150,6 +150,26 @@ for page, names in PAGES.items():
                   for t, l in zip(tabs, lists)]
         groups = clean(groups)
         specs['polaris:' + name] = {'fig': figures(groups), 'groups': groups, 'pdf': '', 'src': 'polaristeruel.es'}
+
+# --- Polaris, resto de la gama: tablas copiadas de polaris-spain.com (web oficial de Polaris España) el 16 de diciembre de 2026,
+#     porque polaristeruel.es rechazaba las descargas. Están en data/specs-polaris-es.json, con la ficha y el acabado de cada una.
+extra = os.path.join(ROOT, 'data', 'specs-polaris-es.json')
+if os.path.exists(extra):
+    for name, v in json.load(open(extra, encoding='utf-8')).items():
+        if 'polaris:' + name in specs: continue
+        groups = []
+        for title, rows in v['grupos']:
+            keep = []
+            for k, val in rows:
+                val = re.sub(r'(\d)[«»]', r'\1"', val.replace('\n', ' ')).strip()
+                val = re.sub(r'^\((?=[^)]*$)', '', val)                       # un paréntesis que se abre y no se cierra
+                if re.search(r'de la caja', k) and not re.search(r'\d\s*x\s*\d', val): continue   # en su web esa fila trae el dato de otra
+                if name == 'RZR PRO R' and k == 'Tipo Motor':
+                    val = val.replace(' turboalimentado', '')      # el Pro R es atmosférico (lo dice su propia ficha); el turbo es el Boost
+                keep.append([k, val])
+            groups.append([title.replace(' & ', ' y '), keep])
+        groups = clean(groups)
+        specs['polaris:' + name] = {'fig': figures(groups), 'groups': groups, 'pdf': '', 'src': 'polaris-spain.com'}
 
 json.dump(specs, open(os.path.join(ROOT, 'data', 'specs.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(len(specs), 'fichas con especificaciones;', sum(len(r) for v in specs.values() for _, r in v['groups']), 'datos')
