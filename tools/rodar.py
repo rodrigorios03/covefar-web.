@@ -3,8 +3,7 @@
 Uso: python3 tools/rodar.py <carpeta de descargas> <carpeta del repo>   (después de tools/fotos.py)
 
 Las fotos oficiales miran a la izquierda, así que se voltean. Al voltearlas los rótulos
-quedan al revés: los que están sobre un fondo liso se vuelven a girar en su sitio y el de
-la puerta del ZFORCE, que no admite ese arreglo, se borra. De cada rueda visible se saca
+quedan al revés: los que están sobre un fondo liso se vuelven a girar en su sitio. De cada rueda visible se saca
 la llanta "de frente" (un disco) para poder girarla en la página con una transformación.
 """
 import json, os, sys
@@ -51,16 +50,21 @@ def soften(a):
 FIX = {
     'rzr':    lambda a: flip_quad(flip_quad(a, [(154, 140.5), (222.5, 148), (222.5, 169.5), (154, 161)]), [(179, 256), (219, 261), (219, 274.5), (179, 269.5)]),
     'sportsman': lambda a: flip_quad(a, [(454, 133.5), (510, 133.5), (510, 144.5), (454, 144.5)]),
-    'cforce': lambda a: flip_quad(flip_quad(a, [(55, 240), (94, 264), (88, 274), (49, 250)]), [(283, 241), (319, 245), (319, 261.5), (283, 257.5)]),
-    'zforce': lambda a: flip_quad(erase_light(a, [(176, 234, 346, 316), (360, 212, 382, 234)], [(150, 190, 207, 249)]), [(708, 366), (774, 366), (774, 387), (708, 387)]),
+    'z10':    lambda a: flip_quad(flip_quad(a, [(259.8, 228.9), (339.4, 294.7), (329.2, 307.1), (249.6, 241.3)]),        # ZFORCE de la puerta
+                  [(158.5, 274.8), (206, 291.3), (206, 300.3), (158.5, 286.2)]),                                    # CFMOTO del estribo
+    'c5':     lambda a: flip_quad(flip_quad(flip_quad(flip_quad(a,
+                  [(637.5, 254), (702.5, 250), (702.5, 264.5), (637.5, 269.5)]),        # CFMOTO del frontal
+                  [(329.5, 153.7), (363.5, 157.2), (363.5, 173), (329.5, 169.5)]),      # C5 del guardabarros
+                  [(325, 181.5), (371, 185.6), (371, 193.5), (325, 189.6)]),            # CFORCE del lateral
+                  [(514.5, 101), (561.5, 101), (561.5, 109), (514.5, 109)]),            # CFORCE del manillar
 }
 # llantas visibles en la foto ya volteada: centro, semieje vertical, semieje horizontal
 WHEELS = {
     'rzr':       [(270, 302, 47, 24), (68, 277, 29, 12)],
     'sportsman': [(291, 320, 45, 27), (101, 302, 34, 16)],
-    'zforce':    [(470, 498, 75, 49), (44, 425, 44, 26)],
-    'cforce':    [(351, 541, 92, 59), (60, 457, 68, 36)],
-    'moto':      [],
+    'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
+    'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
+    'mt1000':    [],
 }
 meta = json.load(open(os.path.join(REPO, 'data/intro.json')))
 for name, wheels in WHEELS.items():
@@ -103,7 +107,7 @@ save(p, 'plataforma.webp', 82)
 meta['plataforma'] = {'w': p.width, 'h': p.height, 'alt': 'Plataforma portavehículos de Covefar',
                       'deck': [10, 16, 63, 33]}
 # en la página solo hacen falta las fotos volteadas; las originales de estas tres eran un paso intermedio
-for n in ['sportsman', 'cforce', 'moto']:
+for n in ['sportsman', 'c5', 'mt1000']:
     if os.path.exists(os.path.join(D, n + '.webp')): os.remove(os.path.join(D, n + '.webp'))
 json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w'), ensure_ascii=False, indent=1)
 print('ok', box)

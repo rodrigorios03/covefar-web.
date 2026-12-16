@@ -7,22 +7,22 @@
  "sportsman": {
   "w": 684,
   "h": 429,
-  "alt": "Polaris Sportsman"
+  "alt": "Polaris Sportsman 600"
  },
- "zforce": {
+ "z10": {
   "w": 900,
-  "h": 629,
-  "alt": "CFMOTO ZFORCE 950"
+  "h": 566,
+  "alt": "CFMOTO Z10"
  },
- "cforce": {
+ "c5": {
   "w": 820,
-  "h": 706,
-  "alt": "CFMOTO CFORCE 625"
+  "h": 616,
+  "alt": "CFMOTO C5"
  },
- "moto": {
-  "w": 401,
-  "h": 363,
-  "alt": "CFMOTO 450MT"
+ "mt1000": {
+  "w": 403,
+  "h": 389,
+  "alt": "CFMOTO 1000MT-X"
  },
  "remolque": {
   "w": 700,
@@ -53,7 +53,7 @@
  "sportsman-r": {
   "w": 684,
   "h": 429,
-  "alt": "Polaris Sportsman",
+  "alt": "Polaris Sportsman 600",
   "wheels": [
    {
     "l": 35.96,
@@ -71,52 +71,52 @@
    }
   ]
  },
- "zforce-r": {
+ "z10-r": {
   "w": 900,
-  "h": 629,
-  "alt": "CFMOTO ZFORCE 950",
+  "h": 566,
+  "alt": "CFMOTO Z10",
   "wheels": [
    {
-    "l": 43.89,
-    "t": 67.25,
-    "w": 16.67,
-    "sx": 0.653,
-    "r": 0.0833
+    "l": 41.22,
+    "t": 63.96,
+    "w": 14.67,
+    "sx": 0.636,
+    "r": 0.0733
    },
    {
-    "l": 0.0,
-    "t": 60.57,
-    "w": 9.78,
-    "sx": 0.591,
-    "r": 0.0489
+    "l": -0.44,
+    "t": 54.77,
+    "w": 10.22,
+    "sx": 0.457,
+    "r": 0.0511
    }
   ]
  },
- "cforce-r": {
+ "c5-r": {
   "w": 820,
-  "h": 706,
-  "alt": "CFMOTO CFORCE 625",
+  "h": 616,
+  "alt": "CFMOTO C5",
   "wheels": [
    {
-    "l": 31.59,
-    "t": 63.6,
-    "w": 22.44,
-    "sx": 0.641,
-    "r": 0.1122
+    "l": 33.66,
+    "t": 62.5,
+    "w": 20.0,
+    "sx": 0.598,
+    "r": 0.1
    },
    {
-    "l": -0.98,
-    "t": 55.1,
+    "l": -1.95,
+    "t": 52.76,
     "w": 16.59,
-    "sx": 0.529,
+    "sx": 0.471,
     "r": 0.0829
    }
   ]
  },
- "moto-r": {
-  "w": 401,
-  "h": 363,
-  "alt": "CFMOTO 450MT",
+ "mt1000-r": {
+  "w": 403,
+  "h": 389,
+  "alt": "CFMOTO 1000MT-X",
   "wheels": []
  },
  "plataforma": {

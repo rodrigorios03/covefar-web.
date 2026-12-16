@@ -42,10 +42,10 @@ total = 0
 # --- portada: los cinco vehículos que pasan y el remolque
 intro = {
     'rzr':       ('polaris/img/home_csm_cgi-emea-xp-1000-grey_add235f64b.webp', 900, 'Polaris RZR XP'),
-    'sportsman': ('polaris/img/home_csm_cgi-emea-spts-570-agri_e5bda273d0.webp', 900, 'Polaris Sportsman'),
-    'zforce':    ('cfmoto/img/atv_zforce-950-sport.webp', 900, 'CFMOTO ZFORCE 950'),
-    'cforce':    ('cfmoto/img/atv_cforce-625.webp', 820, 'CFMOTO CFORCE 625'),
-    'moto':      ('cfmoto/img/moto_450mt.webp', 640, 'CFMOTO 450MT'),
+    'sportsman': ('polaris/img/home_csm_cgi-emea-spts-570-agri_e5bda273d0.webp', 900, 'Polaris Sportsman 600'),   # el archivo se llama 570, pero es el mismo render que el Sportsman 600 de 2027
+    'z10':       ('cfmoto/img/atv_z10.webp', 900, 'CFMOTO Z10'),
+    'c5':        ('cfmoto/img/atv_c5.webp', 820, 'CFMOTO C5'),
+    'mt1000':    ('cfmoto/img/moto_1000mt-x.webp', 640, 'CFMOTO 1000MT-X'),
     'remolque':  ('covefar/cut/caballos_01.png', 760, 'Remolque para caballos'),
 }
 meta = {}

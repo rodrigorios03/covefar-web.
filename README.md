@@ -24,6 +24,7 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
+- Vehículos de la animación: Polaris RZR XP y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)

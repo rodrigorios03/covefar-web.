@@ -11,7 +11,7 @@ J = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json'), encoding='
 intro = J('intro')
 
 # --- portada: los cinco vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
-PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('zforce', 106, 840), ('cforce', 88, 680), ('moto', 76, 560)]
+PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
 def veh(i, name, w, wmax):
@@ -29,7 +29,7 @@ def veh(i, name, w, wmax):
 
 # --- el remolque: la plataforma de Covefar y los cinco vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.80), ('sportsman', 20, 0.60), ('zforce', 27, 0.41), ('cforce', 19, 0.21), ('moto', 15.5, 0.05)]
+LOAD = [('rzr', 27, 0.80), ('sportsman', 20, 0.60), ('z10', 27, 0.41), ('c5', 20, 0.21), ('mt1000', 15.5, 0.05)]
 
 def rig():
     p = intro['plataforma']
@@ -191,7 +191,7 @@ def cfmoto():
         fams.append(family('c-' + key, title, kind, text, body))
     return site('cfmoto', 'CFMOTO', 'CFMOTO',
         'Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.', '',
-        hero('zforce', 'CFMOTO ZFORCE 950'),
+        hero('z10', 'CFMOTO Z10'),
         [('c-cforce', 'Quads'), ('c-uforce', 'UFORCE'), ('c-zforce', 'ZFORCE'), ('c-motos', 'Motos')], fams,
         'Precios de cfmoto.es a diciembre de 2026: el de promoción cuando la hay, con el precio anterior tachado. Confirma el precio final y la disponibilidad en Covefar.',
         [('polaris', 'Polaris'), ('remolques', 'Remolques')])
