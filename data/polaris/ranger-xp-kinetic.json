@@ -1,0 +1,188 @@
+{
+  "nombre": "Ranger XP Kinetic",
+  "gama": "ranger/tres_plazas",
+  "precio": 39990,
+  "oferta": null,
+  "foto": "/img/polaris/kinetic-prem.webp",
+  "descripcion": "Haz más que nunca con una capacidad sin concesiones, una durabilidad inigualable y el rendimiento refinado de una motorización 100 % eléctrica.",
+  "visible": true,
+  "orden": 40,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "110 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "807,5 kg"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "355 mm"
+    },
+    {
+      "dato": "Plazas",
+      "valor": "3"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire y Agua"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Verdadera Tracción High Performance AWD/2WD/Versa Trac Modo Turf"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor de AC ( corriente alterna) con núcleo permanente"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Ion-Litio, 14.9 kWh Nominal"
+        },
+        {
+          "dato": "Potencia",
+          "valor": "110 CV (Máximo)"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Coronas dentadas sincronizadas H/L/N/P ( Marcha delanter/trasera electronica), Palieres"
+        },
+        {
+          "dato": "Par",
+          "valor": "189 Nm"
+        },
+        {
+          "dato": "Sistema de Freno Motor",
+          "valor": "Frenada Regenerativa"
+        },
+        {
+          "dato": "Cargador de Batería Incorporado",
+          "valor": "3 kW"
+        },
+        {
+          "dato": "Kit de Carga Incluido (EVSE)",
+          "valor": "Cargador de tipo 2, Combinado Nivel 1 / Nivel 2 Móvil"
+        },
+        {
+          "dato": "Distancia Estimada",
+          "valor": "70 km (*Estimada para el RANGER XP Kinetic de 3 asientos, viajando a 10 km/h con una carga de 113kgs)"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "93.3 x 137.8 x 31.75 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "N.D./ 567 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "807,5 kg *Estimación de Pre-produccióm. El peso del vehículo final puede variar ligeramente"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "355 mm"
+        },
+        {
+          "dato": "Capacidad de arrastre",
+          "valor": "1134 kg"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Estándar con Bola ECE R55"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "305 x 158 x 198 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "677 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "3"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "2060 mm"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "4,05 metros"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble trapecio en A con 254 mm de Recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Doble trapecio , IRS con 254 mm de Recorrido"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de Disco Hidráulico a las 4 ruedas con Pinzas de Doble Pistón"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Freno de Estacionamiento"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "29 x 9-14; Pro Armor X-Terrain"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "29 x 11-14; Pro Armor X-Terrain"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio 14\""
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Cuadro con dos indicadores analógicos, con centro de información para el conductor con pantalla LCD multicolor de 4\": con informacion de, uso de energía y regeneración %, estado de carga de la batería %, autonomía restante, evaluacion de carga, temperatura de la batería, temperatura del motor, voltaje de los accesorios, velocímetro, odómetro, cuentakilómetros, indicador de marcha, indicador de servicio y códigos, intervalos de servicio programables, recordatorio del cinturón de seguridad, iluminación de fondo y brillo seleccionables por el usuario, reloj, Asientos premium con respaldos contorneados y logo Polaris bordado, volante premium y detalles interiores, sistema eléctrico Polaris Pulse (6 posiciones) para accesorios, toma de corrientee DC, puerto USB doble, caja de carga con puerto SAE de 12 V con interruptor de encendido / apagado en el tablero"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "Estándar"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Ópticas LED Con Intermitentes Integrados, Acento Delantero de Luz LED Con Indicador de Carga, Dual LED Taillamps"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Lock & Ride"
+        },
+        {
+          "dato": "Homologación",
+          "valor": "Tractor"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com"
+}

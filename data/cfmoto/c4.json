@@ -1,0 +1,145 @@
+{
+  "nombre": "C4",
+  "gama": "cforce",
+  "precio": 7495,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-c4.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "408.8 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "33 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "355 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "17 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "General",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2165×1175×1265 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1290 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "574 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "260 mm"
+        },
+        {
+          "dato": "Diámetro mínimo de giro",
+          "valor": "2800 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "355 kg"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "270 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "17 L"
+        },
+        {
+          "dato": "Capacidad de remolque",
+          "valor": "612 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "408.8 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "33 HP@7750 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "34.5 Nm@5500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Conducción",
+          "valor": "2WD/4WD/bloqueo del diferencial delantero"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "D: frenos de disco de 210 mm con pinza hidráulica. / T: frenos de disco de 210 mm con pinza hidráulica"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "D: suspensión independiente con doble brazo en «A» arqueado. / T: suspensión independiente con doble brazo en «A»."
+        },
+        {
+          "dato": "Recorrido de la suspensión",
+          "valor": "D: 210 mm; T: 235 mm"
+        },
+        {
+          "dato": "Amortiguado",
+          "valor": "NA Llantas: Llantas de acero de 12 pulgadas; *(Opcional) aluminio fundido de 12 pulgadas."
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "D: 24×8.00-12, *(opcional) 25×8.00-12. / T: 24×10.00-12, *(opcional) 25×10.00-12."
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

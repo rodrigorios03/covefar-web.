@@ -1,0 +1,128 @@
+{
+  "nombre": "Z10-4 TURBO",
+  "gama": "zforce",
+  "precio": 30395,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-z10-4.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "998 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "154 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "1000 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "998 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "154 CV a 7750 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "136 Nm a 7000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "OmniDrive™ CVT P/R/N/H/L"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "4038x1626x1740 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "3276 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "356 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "1000 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "400 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "45 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Lava Orange, Nebula Black"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD lock"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico de 4 ruedas"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de gas con depósito piggyback ajustable FOX"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-pulgadas de aleación"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+        },
+        {
+          "dato": "Asientos",
+          "valor": "Varían dependiendo el tipo de homologación, consultar."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

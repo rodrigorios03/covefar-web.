@@ -1,5 +1,10 @@
 """Prepara las fotos de la web a partir de las descargas originales.
 
+HISTÓRICO. Sirvió para la primera carga del catálogo. Desde que la tienda edita la web con el editor
+(.pages.yml), los modelos viven en data/polaris/ y data/cfmoto/, un archivo por modelo, y este script
+ya no los escribe: deja data/cfmoto.json y data/polaris.json, que tools/montar.py no lee, y pisa
+data/remolques.json. No lo ejecutes sobre el repositorio sin adaptar antes esa parte.
+
 Uso: python3 tools/fotos.py <carpeta de descargas> <carpeta del repo>
 
 Orígenes (diciembre de 2026):

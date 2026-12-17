@@ -3,14 +3,45 @@
 Página estática: `index.html` + `img/`. Se abre con cualquier servidor estático.
 
 - La portada es una animación ligada al scroll con fotos reales: los vehículos pasan rodando, se suben al remolque y después se elige catálogo.
-- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/*.json`, con el contenido de covefar.es, la web oficial de Polaris de la tienda y cfmoto.es.
+- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde un editor con formularios.
 
-## Cómo se regenera
+## Cómo edita la tienda
 
-1. `python3 -I tools/fotos.py <descargas> "$PWD"`: prepara `img/` y `data/` a partir de las fotos descargadas.
-2. `python3 -I tools/rodar.py <descargas> "$PWD"`: voltea los vehículos de la portada y saca las llantas que giran.
-3. `python3 -I tools/montar.py "$PWD"`: rellena en `index.html` los bloques `<!-- gen:... -->` (vehículos de la portada y los tres catálogos).
-4. `python3 -I tools/unico.py index.html salida.html`: opcional, un único HTML con las imágenes dentro.
+La tienda cambia la web desde [Pages CMS](https://app.pagescms.org), un editor con formularios que guarda cada cambio como un commit en este repositorio. Lo que enseña el editor está definido en `.pages.yml`.
+
+| En el editor | Archivo | Qué se cambia |
+|---|---|---|
+| Polaris, CFMOTO | `data/polaris/*.json`, `data/cfmoto/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones |
+| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque |
+| Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
+| Textos de los catálogos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
+
+- Las fotos que sube la tienda van a `img/polaris/`, `img/cfmoto/` o `img/remolques/`.
+- El diseño, la animación de la portada, la dirección y el orden de las gamas no se tocan desde el editor.
+- Para añadir o quitar una gama o un grupo hay que cambiarlo en tres sitios: `.pages.yml` (el desplegable «Gama»), `tools/montar.py` (`P_FAMS` y `C_FAMS`) y `data/textos.json`.
+- `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
+
+Alta de alguien de la tienda: entrar en app.pagescms.org con la cuenta de GitHub dueña del repositorio, abrir el proyecto y, en «Collaborators», invitarle por correo. No necesita cuenta de GitHub.
+
+## Cómo se publica
+
+El alojamiento ejecuta `python3 tools/publicar.py` en cada commit de `main` y publica la carpeta `dist/`:
+
+1. Aligera las fotos nuevas del catálogo (lado mayor de 1400 px) y las deja derechas.
+2. Ejecuta `tools/montar.py`, que rellena en `index.html` los bloques `<!-- gen:... -->` y los datos de la tienda marcados con `<!--t:...-->`.
+3. Copia a `dist/` solo `index.html`, `img/` y `video/`.
+
+Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala. En Cloudflare Pages: orden de compilación `python3 tools/publicar.py`, carpeta de salida `dist`.
+
+El `index.html` del repositorio es a la vez la plantilla y el último resultado. Después de un cambio hecho desde el editor puede ir un paso por detrás de `data/` hasta que alguien vuelva a ejecutar `tools/montar.py`; lo publicado siempre sale de `data/`.
+
+## Cómo se regenera a mano
+
+1. `python3 -I tools/montar.py "$PWD"`: rellena `index.html` a partir de `data/`.
+2. `python3 -I tools/unico.py index.html salida.html`: opcional, un único HTML con las imágenes dentro.
+3. `python3 -I tools/rodar.py <descargas> "$PWD"`: solo si cambian los vehículos de la portada; los voltea y saca las llantas que giran.
+
+`tools/fotos.py` y `tools/specs.py` hicieron la primera carga del catálogo desde las webs oficiales. Quedan como registro: ya no se usan, porque escribirían encima de lo que edita la tienda.
 
 Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node tools/capturas-catalogos.mjs "$PWD/index.html" shots`.
 
@@ -40,7 +71,7 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de los botones de llamar y pedir presupuesto, la tabla completa en «Especificaciones».
 
-- Los datos están en `data/specs.json`. Los escribe `tools/specs.py` a partir de las fichas oficiales ya descargadas: `python3 -I tools/specs.py DIR_CFMOTO DIR_POLARIS "$PWD"`, y después `python3 -I tools/montar.py "$PWD"`.
+- Los datos están en el archivo de cada modelo (`data/polaris/*.json` y `data/cfmoto/*.json`, campos `cifras` y `especificaciones`) y se cambian desde el editor. La primera carga la hizo `tools/specs.py` a partir de las fichas oficiales.
 - CFMOTO: los 33 modelos, de la ficha de cada uno en cfmoto.es (16 de diciembre de 2026). Las motos enlazan además su ficha técnica en PDF.
 - Polaris: los 35 modelos. Once (los nueve Sportsman 600 y los RZR XP y XP 4) salen de las fichas guardadas de polaristeruel.es. Los otros 24 se copiaron el 16 de diciembre de 2026 de polaris-spain.com, la web oficial de Polaris España, porque polaristeruel.es y polaris.com rechazaban las descargas (error 403). Están en `data/specs-polaris-es.json`, con la ficha, el acabado y el precio de cada uno: se eligió el acabado cuyo precio «desde» coincide con el del catálogo.
 - Se copia lo que dice el fabricante, con retoques de forma (unidades separadas, nombres de fila unificados). Correcciones: al U6 EV, que es eléctrico, se le quita la cilindrada que aparece por error en su web; al RZR Pro R se le quita «turboalimentado» del tipo de motor, porque es atmosférico (lo dice el texto de su propia ficha; el turbo es el Pro R Boost); se quita la fila de medidas de la caja cuando en la web de Polaris trae el dato de otra fila; y cuando Polaris da dos pesos según homologación, el peso se deja solo en la tabla.

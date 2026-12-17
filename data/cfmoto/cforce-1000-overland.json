@@ -1,0 +1,186 @@
+{
+  "nombre": "CFORCE 1000 OVERLAND",
+  "gama": "cforce",
+  "precio": 16038,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-1000-overland.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "963 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "78 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "490 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "585 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "963 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Bicilíndrico V-Twin, refrigerado por líquido, 4 tiempos, SOHC, 8 válvulas"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm × 61.5 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10.6:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "78 cv / 7.000 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "78.6 Nm / 6.500 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+        },
+        {
+          "dato": "Transmisión secundaria",
+          "valor": "CARDAN"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Dl.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Tr.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 9.00-14"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "26 x 11,00-14"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "14 x 7,0 / Beadlock"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "14 x 8 / Beadlock"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.310 x 1.264 x 1.420 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "585 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.480 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "300 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Depósito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "490 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "240 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

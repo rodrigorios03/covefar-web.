@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Saca las especificaciones técnicas de las fichas oficiales ya descargadas y las deja en data/specs.json.
 
+HISTÓRICO. Sirvió para la primera carga. Ahora las especificaciones están dentro del archivo de cada modelo
+(data/polaris/*.json y data/cfmoto/*.json, campos «cifras» y «especificaciones») y las cambia la tienda desde
+el editor. tools/montar.py ya no lee data/specs.json, y este script necesita data/cfmoto.json y data/polaris.json,
+que ya no existen.
+
 - CFMOTO: cada ficha de cfmoto.es trae un bloque `const specs = ...` con grupos (# MOTOR, # DIMENSIONES...).
 - Polaris: cada ficha de polaristeruel.es trae una tabla por acabado, en el mismo orden que los acabados.
 

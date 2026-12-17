@@ -1,0 +1,96 @@
+{
+  "nombre": "U6 EV",
+  "gama": "uforce",
+  "precio": 18995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-u6-ev.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "35 kW"
+    },
+    {
+      "dato": "Peso",
+      "valor": "680 kg"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "270 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Motor síncrono de imanes permanentes"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "35 kW"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "74N.m"
+        },
+        {
+          "dato": "Batería",
+          "valor": "LiNMC"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2925x1490x1950 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1950 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "270 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "680 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "460 kg"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Kanati Camo, Metallic Grey"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "12-inch alloy"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 25×8.00-R12. REAR: 25×10.00-R12"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Rellena en index.html los bloques marcados con <!-- gen:NOMBRE --> ... <!-- /gen:NOMBRE -->
-a partir de data/*.json (lo que escriben fotos.py y rodar.py).
+a partir de data/ (el catálogo que edita la tienda y los datos de la portada).
 
 Uso: python3 -I tools/montar.py "$PWD"
 """
@@ -61,32 +61,119 @@ def slate():
 
 
 # =====================================================================================
-# Los tres catálogos. El contenido es el de sus webs: covefar.es, polaristeruel.es (la web
-# oficial de Polaris de la tienda) y cfmoto.es. Aquí solo se decide cómo se ve.
+# Los tres catálogos. Lo que cambia la tienda desde el editor (Pages CMS, ver .pages.yml)
+# está en data/: un archivo por modelo en data/polaris/ y data/cfmoto/, las fotos de los
+# remolques en data/remolques.json, los textos en data/textos.json y el teléfono, el correo
+# y el horario en data/tienda.json. Aquí solo se decide cómo se ve.
+#
+# Quien edita no ve este script: un dato raro o vacío no debe tumbar la web. Lo que no se
+# puede pintar se salta y se avisa por la salida de errores.
 # =====================================================================================
 from html import escape as E
 from PIL import Image
 
-TEL = '<a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a>'
+def aviso(t): print('AVISO:', t, file=sys.stderr)
+
+def num(v):
+    """Un precio escrito de cualquier manera (8990, 8990.0, «8.990 €») -> 8990. Vacío -> 0."""
+    if v is None or isinstance(v, bool): return 0
+    if isinstance(v, (int, float)): return int(v)
+    d = ''.join(c for c in str(v).split(',')[0] if c.isdigit())
+    return int(d) if d else 0
+
+def txt(v): return v.strip() if isinstance(v, str) else ''
+
+def modelos(marca):
+    """Los modelos de una marca que se enseñan: un archivo por modelo en data/<marca>/."""
+    out, d = [], os.path.join(ROOT, 'data', marca)
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.json'): continue
+        try:
+            m = json.load(open(os.path.join(d, f), encoding='utf-8'))
+        except ValueError as e:
+            aviso(f'data/{marca}/{f} no se puede leer: {e}'); continue
+        if not isinstance(m, dict) or m.get('visible') is False: continue
+        if not txt(m.get('nombre')):
+            aviso(f'data/{marca}/{f} no tiene nombre: no se enseña'); continue
+        m['_id'] = marca + '/' + f[:-5]
+        out.append(m)
+    return out
+
+def ahora(m): return num(m.get('oferta')) or num(m.get('precio'))
+def orden(m):
+    """Primero los que tienen número de orden; el resto, del más barato al más caro."""
+    o = m.get('orden')
+    return (o if isinstance(o, (int, float)) and not isinstance(o, bool) else 9999, ahora(m), m['nombre'])
+
+textos, tienda = J('textos'), J('tienda')
+def T(*path):
+    """Un texto de data/textos.json; si falta, cadena vacía."""
+    v = textos
+    for p in path:
+        v = v.get(p) if isinstance(v, dict) else None
+    return txt(v)
+
+# --- la tienda: teléfono, correo y horario
+TEL_TXT = txt(tienda.get('telefono')) or '978 22 13 67'
+_tel = ''.join(c for c in TEL_TXT if c.isdigit() or c == '+')
+TEL_HREF = _tel if _tel.startswith('+') else '+34' + _tel
+MAIL = txt(tienda.get('correo')) or 'contacta@covefar.com'
+HORAS = [(txt(h.get('dias')), txt(h.get('horas'))) for h in (tienda.get('horario') or []) if isinstance(h, dict) and txt(h.get('dias'))]
+def horario_frase():
+    """Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00."""
+    ps = [f'{d} de {h.replace(" y ", " y de ")}' for d, h in HORAS if h and h.lower() != 'cerrado']
+    ps = [p if i == 0 else p[0].lower() + p[1:] for i, p in enumerate(ps)]
+    return ', '.join(ps) + '.' if ps else ''
+
+TEL = f'<a class="btn btn--primary" href="tel:{TEL_HREF}">Llamar al {E(TEL_TXT)}</a>'
 MAPS = 'https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel'
 BACK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4"/></svg>'
 
 def eur(n): return f'{int(n):,}'.replace(',', '.') + '&nbsp;€'
+def precio(m, desde=''):
+    """El precio de la ficha: el de oferta con el anterior tachado, o «Consultar precio» si no hay ninguno."""
+    p, o = num(m.get('precio')), num(m.get('oferta'))
+    if not p and not o: return '<b>Consultar precio</b>'
+    if p and o and o < p: return f'{desde}<s>{eur(p)}</s> <b>{eur(o)}</b>'
+    return f'{desde}<b>{eur(o or p)}</b>'
+
+def foto(v):
+    """El editor guarda /img/polaris/x.webp; aquí se usa la ruta dentro de img/."""
+    if isinstance(v, dict): v = v.get('img')
+    v = txt(v).lstrip('/')
+    return v[4:] if v.startswith('img/') else v
 def size(src):
     with Image.open(os.path.join(ROOT, 'img', src)) as im: return im.size
 def pic(src, alt='', cls=''):
-    w, h = size(src)
+    if not src: return ''
+    try:
+        w, h = size(src)
+    except Exception as e:
+        aviso(f'la foto img/{src} no se puede abrir ({e.__class__.__name__}): se deja sin foto'); return ''
     c = f' class="{cls}"' if cls else ''
-    return f'<img{c} src="img/{src}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
+    return f'<img{c} src="img/{E(src)}" width="{w}" height="{h}" alt="{E(alt)}" loading="lazy" decoding="async">'
 
-specs = J('specs')          # las especificaciones de cada modelo, de tools/specs.py
+def filas(v, completas=False):
+    """Las filas dato/valor de una tabla. En la tabla completa vale una fila sin nombre (un extra suelto); en las cifras, no."""
+    rs = [[txt(r.get('dato')), txt(r.get('valor'))] for r in (v or []) if isinstance(r, dict)]
+    return [r for r in rs if r[1] and (r[0] or not completas)]
+specs = {}                  # las especificaciones de cada modelo que las tiene, por su identificador
+def ficha(m):
+    fig = filas(m.get('cifras'), completas=True)
+    groups = [[txt(g.get('grupo')), filas(g.get('filas'))] for g in (m.get('especificaciones') or []) if isinstance(g, dict)]
+    groups = [g for g in groups if g[1]]
+    if fig or groups:
+        specs[m['_id']] = {'f': fig, 'g': groups, 'p': txt(m.get('ficha_pdf')), 's': txt(m.get('fuente')) or 'el fabricante'}
+        return m['_id']
+    return ''
+
 def model(name, price_html, src, desc='', tag='', say='', spec=''):
     """Una ficha del catálogo: al tocarla se abre grande, con la descripción, las especificaciones y los botones de contacto."""
     t = f'<span class="model__tag">{E(tag)}</span>' if tag else ''
     d = f' data-desc="{E(desc)}"' if desc else ''
-    if spec in specs: d += f' data-spec="{E(spec)}"'
+    if spec: d += f' data-spec="{E(spec)}"'
     return (f'<li><button class="model" type="button" data-model data-name="{E(say or name)}"{d}>'
-            f'<span class="model__pic">{pic(src)}{t}</span>'
+            f'<span class="model__pic">{pic(src) or pic("logo.png")}{t}</span>'      # sin foto, el emblema de Covefar: la ficha necesita una imagen
             f'<span class="model__name">{E(name)}</span><span class="model__price">{price_html}</span></button></li>')
 
 def group(title, text, items):
@@ -127,11 +214,11 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
       <div class="fams">
 {chr(10).join(fams)}
       </div>
-      <p class="site__note">{note}</p>
+      <p class="site__note">{E(note)}</p>
       <div class="site__end">
         <h3>Pide presupuesto en la tienda</h3>
-        <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts">{TEL}<a class="btn" href="{MAPS}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20{E(mark)}">Escribir un correo</a></div>
+        <p>Ctra. Alcañiz 65, 44003 Teruel. {E(horario_frase())}</p>
+        <div class="site__acts">{TEL}<a class="btn" href="{MAPS}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:{E(MAIL)}?subject=Presupuesto%20{E(mark)}">Escribir un correo</a></div>
         <div class="site__others"><span class="label">Los otros catálogos</span>{ot}</div>
       </div>
     </div>
@@ -141,80 +228,58 @@ def hero(name, alt):
     d = intro[name]
     return f'<img class="site__art" src="img/intro/{name}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">'
 
-# --- Polaris -------------------------------------------------------------------------
-KEEP = {'RZR', 'EPS', 'EFI', 'XP', 'SP', 'ABS', 'ATV', 'ATVS', 'UTV', 'S', 'R'}
-def nice(name):
-    """SPORTSMAN 600 -> Sportsman 600, RZR PRO R -> RZR Pro R"""
-    return ' '.join(w.capitalize() if (w.isupper() and w.isalpha() and w not in KEEP) else w for w in name.split())
-def sentence(t):
-    """Los Títulos Con Mayúsculas De Su Web -> frase normal"""
-    out = []
-    for i, w in enumerate(t.split()):
-        core = w.strip('().,')
-        out.append(w if (core.upper() in KEEP and core.isupper()) or core in ('ATVs', 'Crew') else (w.capitalize() if i == 0 else w.lower()))
-    return ' '.join(out)
+def reparto(marca, fams):
+    """Reparte los modelos de una marca en sus gamas y grupos. El campo «gama» de cada modelo es
+    «gama» o «gama/grupo» (sportsman/touring, motos/trail). Devuelve {gama: {grupo: [modelos]}}."""
+    out = {k: {g: [] for g in gs} for k, _, _, gs in fams}
+    for m in modelos(marca):
+        k, _, g = txt(m.get('gama')).partition('/')
+        if k not in out:
+            aviso(f'data/{m["_id"]}.json: la gama «{m.get("gama")}» no existe: no se enseña'); continue
+        out[k].setdefault(g, []).append(m)      # un grupo que no está en la lista va al final, sin título
+    return {k: {g: sorted(ms, key=orden) for g, ms in gs.items()} for k, gs in out.items()}
 
-pol = J('polaris')
+# --- Polaris -------------------------------------------------------------------------
+# (gama, título, qué es, grupos en el orden en que salen). Los textos están en data/textos.json.
 P_FAMS = [
-    ('sportsman', 'Sportsman', 'Quads', 'El legendario comportamiento y manejabilidad del Sportsman te permitirán atacar las curvas más cerradas y dominar los terrenos más difíciles. La suspensión trasera independiente y el recorrido de suspensión de 9,25″, el mejor de la industria, te permitirá conducir con comodidad y confianza durante todo el día.'),
-    ('rzr', 'RZR', 'Buggys deportivos', 'Domina cualquier camino off-road y no teme a ningún terreno. Los RZR establecen el punto de referencia para la supremacía todo terreno y están diseñados para ofrecer un chasis equilibrado de manera óptima y la mejor combinación de potencia, suspensión y agilidad.'),
-    ('ranger', 'Ranger', 'Buggys de trabajo', 'El Ranger ofrece el mejor rendimiento de un side-by-side en su categoría, con un valor inmejorable. Este trabajador incansable está equipado con las características que necesitas para realizar el trabajo y con la comodidad que deseas para pasar un día entero en los caminos o alrededor de la propiedad.'),
-    ('general', 'General', 'Buggy de ocio y trabajo', 'El Polaris General es el vehículo deportivo utilitario más potente jamás construido, con 100 HP, líderes en la industria, y la mejor aceleración en su clase. Esta máquina de aventura todoterreno ofrece toda la potencia y prestaciones que necesitas para un día dominando las pistas.'),
+    ('sportsman', 'Sportsman', 'Quads', ['ocio_trabajo', 'deportivos', 'touring', 'especiales', 'infantiles']),
+    ('rzr', 'RZR', 'Buggys deportivos', ['sin_limites', 'todo_terreno', 'trail', 'cuatro_plazas', 'infantiles']),
+    ('ranger', 'Ranger', 'Buggys de trabajo', ['dos_plazas', 'tres_plazas', 'crew', 'infantiles']),
+    ('general', 'General', 'Buggy de ocio y trabajo', ['']),
 ]
 def polaris():
-    fams = []
-    for key, title, kind, text in P_FAMS:
-        groups, cur = [], None
-        for m in pol[key]['models']:
-            if m['group'] or cur is None:
-                cur = [sentence(m['group'][0]) if m['group'] else '', sentence(m['group'][1]) if m['group'] else '', []]
-                groups.append(cur)
-            n = nice(m['name'])
-            price = int(''.join(ch for ch in m['price'] if ch.isdigit()))
-            cur[2].append(model(n, f'Desde <b>{eur(price)}</b>', m['img'], m['desc'], say='Polaris ' + n, spec='polaris:' + m['name']))
-        body = '\n'.join(group(*g) for g in groups)
-        fams.append(family('p-' + key, title, kind, text, body, pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
-    return site('polaris', 'Polaris', 'Polaris',
-        'Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.',
-        'Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.',
+    fams, por = [], reparto('polaris', P_FAMS)
+    for key, title, kind, _ in P_FAMS:
+        body = []
+        for g, ms in por[key].items():
+            if not ms: continue
+            cards = [model(m['nombre'], precio(m, 'Desde '), foto(m.get('foto')), txt(m.get('descripcion')), say='Polaris ' + m['nombre'], spec=ficha(m)) for m in ms]
+            body.append(group(T('polaris', 'gamas', key, 'grupos', g, 'titulo'), T('polaris', 'gamas', key, 'grupos', g, 'texto'), cards))
+        fams.append(family('p-' + key, title, kind, T('polaris', 'gamas', key, 'texto'), '\n'.join(body), pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
+    return site('polaris', 'Polaris', 'Polaris', T('polaris', 'entrada'), T('polaris', 'mas'),
         hero('rzr', 'Polaris RZR XP'),
-        [('p-' + k, t) for k, t, _, _ in P_FAMS], fams,
-        'Precios «desde» de la web oficial de Polaris de la tienda, a diciembre de 2026. Confirma el precio final y la disponibilidad en Covefar.',
+        [('p-' + k, t) for k, t, _, _ in P_FAMS], fams, T('polaris', 'nota'),
         [('cfmoto', 'CFMOTO'), ('remolques', 'Remolques')])
 
 # --- CFMOTO --------------------------------------------------------------------------
-cf = J('cfmoto')
 C_FAMS = [
-    ('cforce', 'CFORCE', 'Quads', 'Ya sea como vehículo de diversión o como caballo de batalla, la gama de ATVs es rica en especificaciones, con una relación calidad-precio imbatible. Tenemos el ATV que se adapta a sus necesidades.'),
-    ('uforce', 'UFORCE', 'Buggys de trabajo', 'Los UFORCE demuestran en sus trabajos más exigentes que son una fuerza a tener en cuenta. Estas máquinas preparadas para el trabajo hacen frente a las condiciones más duras con una gran potencia y cada modelo viene cargado de confort y comodidad.'),
-    ('zforce', 'ZFORCE', 'Buggys deportivos', 'ZFORCE está diseñada para dominar senderos llenos de baches, dunas de arena movediza y terrenos que envían a los tímidos a casa antes de tiempo. Con un estilo renovado y un chasis totalmente nuevo, toda la gama ZFORCE está lista para tu próxima escapada a la aventura.'),
-    ('motos', 'Motos', 'Trail, naked, sport y classic', 'Ya sea para explorar el mundo, hacer un viaje por carretera, ir al trabajo o incluso recorrer los circuitos europeos, CFMOTO tiene la motocicleta adecuada para ti.'),
+    ('cforce', 'CFORCE', 'Quads', ['']),
+    ('uforce', 'UFORCE', 'Buggys de trabajo', ['']),
+    ('zforce', 'ZFORCE', 'Buggys deportivos', ['']),
+    ('motos', 'Motos', 'Trail, naked, sport y classic', ['trail', 'naked', 'sport', 'classic']),
 ]
-def cf_family(m):
-    if m['href'].startswith('/moto/'): return 'motos'
-    n = m['name'].upper()
-    if n.startswith('U'): return 'uforce'
-    if n.startswith('Z'): return 'zforce'
-    return 'cforce'
+C_GRUPOS = {'trail': 'Trail', 'naked': 'Naked', 'sport': 'Sport', 'classic': 'Classic'}
 def cf_card(m):
-    name = m['name'].upper().replace(' - ', '-')
-    now = m['promo'] or m['pvp']
-    price = (f'<s>{eur(m["pvp"])}</s> ' if m['promo'] else '') + f'<b>{eur(now)}</b>'
-    return model(name, price, m['img'], tag=('Carnet ' + m['lic']) if m['lic'] else '', say='CFMOTO ' + name, spec='cfmoto:' + m['href'])
+    lic = txt(m.get('carnet'))
+    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else '', say='CFMOTO ' + m['nombre'], spec=ficha(m))
 def cfmoto():
-    fams = []
-    for key, title, kind, text in C_FAMS:
-        ms = sorted([m for m in cf if cf_family(m) == key], key=lambda m: m['promo'] or m['pvp'])
-        if key == 'motos':
-            body = '\n'.join(group(lab, '', [cf_card(m) for m in ms if m['cat'].lower() == lab.lower()]) for lab in ['Trail', 'Naked', 'Sport', 'Classic'])
-        else:
-            body = group('', '', [cf_card(m) for m in ms])
-        fams.append(family('c-' + key, title, kind, text, body))
-    return site('cfmoto', 'CFMOTO', 'CFMOTO',
-        'Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.', '',
+    fams, por = [], reparto('cfmoto', C_FAMS)
+    for key, title, kind, _ in C_FAMS:
+        body = '\n'.join(group(C_GRUPOS.get(g, ''), '', [cf_card(m) for m in ms]) for g, ms in por[key].items() if ms)
+        fams.append(family('c-' + key, title, kind, T('cfmoto', 'gamas', key, 'texto'), body))
+    return site('cfmoto', 'CFMOTO', 'CFMOTO', T('cfmoto', 'entrada'), T('cfmoto', 'mas'),
         hero('z10', 'CFMOTO Z10'),
-        [('c-cforce', 'Quads'), ('c-uforce', 'UFORCE'), ('c-zforce', 'ZFORCE'), ('c-motos', 'Motos')], fams,
-        'Precios de cfmoto.es a diciembre de 2026: el de promoción cuando la hay, con el precio anterior tachado. Confirma el precio final y la disponibilidad en Covefar.',
+        [('c-cforce', 'Quads'), ('c-uforce', 'UFORCE'), ('c-zforce', 'ZFORCE'), ('c-motos', 'Motos')], fams, T('cfmoto', 'nota'),
         [('polaris', 'Polaris'), ('remolques', 'Remolques')])
 
 # --- Remolques -----------------------------------------------------------------------
@@ -222,23 +287,23 @@ rem = J('remolques')
 R_CATS = [('caballos', 'Para caballos', 'Remolque para caballos'), ('ganadero', 'Ganaderos', 'Remolque ganadero'), ('perros', 'Para perros', 'Remolque para perros'),
           ('carga', 'De carga', 'Remolque de carga'), ('plataformas', 'Plataformas', 'Plataforma'), ('motos', 'Para motos', 'Remolque para motos')]
 def remolques():
-    fams = []
+    fams, chips = [], []
     for key, title, one in R_CATS:
+        fotos = [p for p in (pic(foto(s), f'{one}, foto {n}') for n, s in enumerate(rem.get(key) or [], 1)) if p]
+        if not fotos: continue      # un tipo de remolque sin fotos no sale
+        chips.append(('r-' + key, title))
         shots = ''.join(
             f'<li><button class="shot" type="button" data-model data-name="{E(one)}" data-price="Precio a medida" data-desc="Dinos qué necesitas llevar y te preparamos el presupuesto de este remolque o de uno parecido.">'
-            f'{pic(s["img"], f"{one}, foto {n}")}</button></li>' for n, s in enumerate(rem[key], 1))
+            f'{p}</button></li>' for p in fotos)
         fams.append(f'        <section class="fam fam--shots" id="r-{key}" aria-labelledby="r-{key}-h">\n'
                     f'          <div class="fam__head"><div><h3 id="r-{key}-h">{E(title)}</h3></div></div>\n'
                     f'          <ul class="shots">{shots}</ul>\n        </section>')
     fams.append('        <section class="fam" id="r-enganches" aria-labelledby="r-enganches-h">\n'
                 '          <div class="fam__head"><div><h3 id="r-enganches-h">Enganches</h3><p class="fam__kind">Y portabicicletas y portaesquís</p>'
-                '<p class="fam__txt">También tenemos la distribución de enganches para automóviles, portabicicletas y portaesquís. Pregunta en la tienda por el de tu coche.</p></div></div>\n        </section>')
-    return site('remolques', 'Remolques', 'Remolques',
-        'Siempre dispuestos a cubrir las necesidades y demandas de nuestros clientes también poseemos la distribución de enganches y remolques para automóviles. Desde remolques para caballos a portabicicletas o portaesquís.',
-        'No dude en contactarnos o pasar por nuestras instalaciones para conocer nuestro completo catálogo y recibir toda la información. Le atenderemos siempre con el compromiso de calidad y servicio al cliente que nos caracteriza.',
+                f'<p class="fam__txt">{E(T("remolques", "enganches"))}</p></div></div>\n        </section>')
+    return site('remolques', 'Remolques', 'Remolques', T('remolques', 'entrada'), T('remolques', 'mas'),
         hero('remolque', 'Remolque para caballos'),
-        [('r-' + k, t) for k, t, _ in R_CATS] + [('r-enganches', 'Enganches')], fams,
-        'Los remolques van con precio a medida: pídelo en la tienda o por teléfono. Las fotos están hechas en la tienda.',
+        chips + [('r-enganches', 'Enganches')], fams, T('remolques', 'nota'),
         [('polaris', 'Polaris'), ('cfmoto', 'CFMOTO')])
 
 # --- el icono de la pestaña y del móvil: el emblema de Covefar sobre blanco
@@ -254,18 +319,26 @@ def icons():
         im.resize((side, side), Image.LANCZOS).save(os.path.join(ROOT, 'img', name), optimize=True)
 icons()
 
+SITES = '\n'.join([polaris(), cfmoto(), remolques()])      # antes que spec_data: al pintar cada ficha se apuntan sus especificaciones
 def spec_data():
     """Las especificaciones van una sola vez, como datos; la ficha las pinta al abrirse."""
-    out = {k: {'f': v['fig'], 'g': v['groups'], 'p': v['pdf'], 's': v['src']} for k, v in specs.items()}
-    return '<script type="application/json" id="specs">' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
+    return '<script type="application/json" id="specs">' + json.dumps(specs, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
 
 BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
     'rig': rig(),
-    'sites': '\n'.join([polaris(), cfmoto(), remolques()]),
+    'sites': SITES,
     'cast': cast(),
     'slate': slate(),
     'specs': spec_data(),
+}
+# Los datos de la tienda que están escritos en el propio index.html van entre <!--t:CLAVE--> y <!--/t-->
+INLINE = {
+    'tel': E(TEL_TXT),
+    'correo': E(MAIL),
+    'horario': ''.join(f'<dt>{E(d)}</dt><dd>{E(h)}</dd>' for d, h in HORAS),
+    'tienda-titulo': E(txt(tienda.get('titulo'))),
+    'tienda-texto': E(txt(tienda.get('texto'))),
 }
 path = os.path.join(ROOT, 'index.html')
 html = open(path, encoding='utf-8').read()
@@ -274,5 +347,9 @@ for name, body in BLOCKS.items():
     if not pat.search(html):
         sys.exit('falta el bloque gen:' + name)
     html = pat.sub(lambda m: m.group(1) + body + m.group(2), html)
+html = re.sub(r'(<!--t:([a-z-]+)-->).*?(<!--/t-->)',
+              lambda m: m.group(1) + INLINE[m.group(2)] + m.group(3) if INLINE.get(m.group(2)) else m.group(0), html, flags=re.S)
+html = re.sub(r'href="tel:[^"]*"', lambda m: f'href="tel:{TEL_HREF}"', html)
+html = re.sub(r'mailto:[^?"\'&<>\s]+', lambda m: 'mailto:' + MAIL, html)
 open(path, 'w', encoding='utf-8').write(html)
 print('ok', ', '.join(BLOCKS))

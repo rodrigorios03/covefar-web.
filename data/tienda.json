@@ -1,0 +1,20 @@
+{
+  "telefono": "978 22 13 67",
+  "correo": "contacta@covefar.com",
+  "horario": [
+    {
+      "dias": "Lunes a viernes",
+      "horas": "9:00 a 14:00 y 16:00 a 19:00"
+    },
+    {
+      "dias": "Sábado",
+      "horas": "10:00 a 14:00"
+    },
+    {
+      "dias": "Domingo",
+      "horas": "Cerrado"
+    }
+  ],
+  "titulo": "La tienda, en Teruel desde 2006",
+  "texto": "Somos distribuidor oficial de Polaris y tenemos varios modelos en la tienda para que los pruebes. Ven a la carretera de Alcañiz y te preparamos el presupuesto del quad, el buggy, la moto o el remolque que encaja."
+}

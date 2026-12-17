@@ -1,0 +1,186 @@
+{
+  "nombre": "CFORCE 625",
+  "gama": "cforce",
+  "precio": 9194,
+  "oferta": 8894,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-625.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "580 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "41 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "336 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "530 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "580 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm × 89.2 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10.3:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "41 cv / 6.750 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "49 Nm / 5.250 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+        },
+        {
+          "dato": "Transmisión secundaria",
+          "valor": "CARDAN"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Dl.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Tr.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "25 x 8.00-12"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "25 x 10.00-12"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "12 x 6.0"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "12 x 7.5"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.035 x 1.180 x 1.220 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "530 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.280 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "270 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Deposito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacio",
+          "valor": "336 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "240 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

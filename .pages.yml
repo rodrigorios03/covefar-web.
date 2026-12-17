@@ -1,0 +1,468 @@
+# El editor de la web para la tienda: Pages CMS (https://pagescms.org), que lee este archivo.
+# Quien edita entra en https://app.pagescms.org con su correo, cambia los formularios y guarda.
+# Cada guardado es un commit en este repositorio y el alojamiento vuelve a publicar la web sola.
+#
+# Lo que se edita está en data/ y lo pinta tools/montar.py. Si aquí se añade o se quita una gama
+# o un grupo, hay que hacerlo también en tools/montar.py (P_FAMS y C_FAMS) y en data/textos.json.
+
+media:
+  - name: polaris
+    label: Fotos de Polaris
+    input: img/polaris
+    output: /img/polaris
+    extensions: [jpg, jpeg, png, webp]
+  - name: cfmoto
+    label: Fotos de CFMOTO
+    input: img/cfmoto
+    output: /img/cfmoto
+    extensions: [jpg, jpeg, png, webp]
+  - name: remolques
+    label: Fotos de remolques
+    input: img/remolques
+    output: /img/remolques
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: polaris
+    label: Polaris
+    type: collection
+    path: data/polaris
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [nombre, gama, precio, oferta, visible]
+      primary: nombre
+      sort: [nombre, precio]
+      search: [nombre]
+      default:
+        sort: nombre
+        order: asc
+    fields:
+      - name: nombre
+        label: Nombre del modelo
+        type: string
+        required: true
+      - name: gama
+        label: Gama
+        description: "En qué parte del catálogo sale."
+        type: select
+        required: true
+        options:
+          values:
+            - { value: "sportsman/ocio_trabajo", label: "Sportsman · ATV de ocio y trabajo" }
+            - { value: "sportsman/deportivos", label: "Sportsman · Deportivos" }
+            - { value: "sportsman/touring", label: "Sportsman · Touring" }
+            - { value: "sportsman/especiales", label: "Sportsman · Ediciones especiales" }
+            - { value: "sportsman/infantiles", label: "Sportsman · Infantiles" }
+            - { value: "rzr/sin_limites", label: "RZR · Sin límites" }
+            - { value: "rzr/todo_terreno", label: "RZR · Todo terreno" }
+            - { value: "rzr/trail", label: "RZR · Trail" }
+            - { value: "rzr/cuatro_plazas", label: "RZR · 4 plazas" }
+            - { value: "rzr/infantiles", label: "RZR · Infantiles" }
+            - { value: "ranger/dos_plazas", label: "Ranger · 2 plazas" }
+            - { value: "ranger/tres_plazas", label: "Ranger · 3 plazas" }
+            - { value: "ranger/crew", label: "Ranger · Multipasajero (Crew)" }
+            - { value: "ranger/infantiles", label: "Ranger · Infantiles" }
+            - { value: "general", label: "General" }
+      - name: precio
+        label: Precio (€)
+        description: "Solo el número, sin puntos ni el símbolo del euro: 8990. Si lo dejas vacío sale «Consultar precio». En Polaris sale con «Desde» delante."
+        type: number
+      - name: oferta
+        label: Precio de oferta (€)
+        description: "Déjalo vacío si no hay oferta. Si lo rellenas, el precio normal sale tachado y este al lado."
+        type: number
+      - name: foto
+        label: Foto
+        description: "Mejor apaisada y con el vehículo entero. La web la ajusta sola."
+        type: image
+        options:
+          media: polaris
+      - name: descripcion
+        label: Descripción
+        description: "Opcional. Sale al abrir la ficha."
+        type: text
+      - name: visible
+        label: Se enseña en la web
+        description: "Apágalo para esconder el modelo sin borrarlo."
+        type: boolean
+        default: true
+      - name: orden
+        label: Orden dentro de su grupo
+        description: "Opcional. Con número, los más bajos salen primero. Vacío, se ordena por precio."
+        type: number
+      - name: cifras
+        label: Cifras principales
+        description: "Las tres o cuatro cifras que salen grandes al abrir la ficha. Por ejemplo: Potencia, 42 CV."
+        type: object
+        list:
+          max: 4
+        fields:
+          - { name: dato, label: Dato, type: string }
+          - { name: valor, label: Valor, type: string }
+      - name: especificaciones
+        label: Especificaciones
+        description: "La tabla completa, por apartados (Motor, Dimensiones...). Cada apartado tiene sus filas."
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: grupo, label: Apartado, type: string }
+          - name: filas
+            label: Filas
+            type: object
+            list: true
+            fields:
+              - { name: dato, label: Dato, type: string }
+              - { name: valor, label: Valor, type: string }
+      - name: ficha_pdf
+        label: Enlace a la ficha técnica en PDF
+        description: "Opcional. La dirección completa, empezando por https://"
+        type: string
+      - name: fuente
+        label: De dónde salen los datos
+        description: "Sale al pie de las especificaciones. Por ejemplo: cfmoto.es"
+        type: string
+
+  - name: cfmoto
+    label: CFMOTO
+    type: collection
+    path: data/cfmoto
+    format: json
+    filename: "{primary}.json"
+    view:
+      fields: [nombre, gama, precio, oferta, visible]
+      primary: nombre
+      sort: [nombre, precio]
+      search: [nombre]
+      default:
+        sort: nombre
+        order: asc
+    fields:
+      - name: nombre
+        label: Nombre del modelo
+        type: string
+        required: true
+      - name: gama
+        label: Gama
+        description: "En qué parte del catálogo sale."
+        type: select
+        required: true
+        options:
+          values:
+            - { value: "cforce", label: "CFORCE · Quads" }
+            - { value: "uforce", label: "UFORCE · Buggys de trabajo" }
+            - { value: "zforce", label: "ZFORCE · Buggys deportivos" }
+            - { value: "motos/trail", label: "Motos · Trail" }
+            - { value: "motos/naked", label: "Motos · Naked" }
+            - { value: "motos/sport", label: "Motos · Sport" }
+            - { value: "motos/classic", label: "Motos · Classic" }
+      - name: carnet
+        label: Carnet (solo motos)
+        description: "Sale como etiqueta sobre la foto. En quads y buggys se deja vacío."
+        type: select
+        options:
+          values: [A, A1, A2]
+      - name: precio
+        label: Precio (€)
+        description: "Solo el número, sin puntos ni el símbolo del euro: 8990. Si lo dejas vacío sale «Consultar precio»."
+        type: number
+      - name: oferta
+        label: Precio de oferta (€)
+        description: "Déjalo vacío si no hay oferta. Si lo rellenas, el precio normal sale tachado y este al lado."
+        type: number
+      - name: foto
+        label: Foto
+        description: "Mejor apaisada y con el vehículo entero. La web la ajusta sola."
+        type: image
+        options:
+          media: cfmoto
+      - name: descripcion
+        label: Descripción
+        description: "Opcional. Sale al abrir la ficha."
+        type: text
+      - name: visible
+        label: Se enseña en la web
+        description: "Apágalo para esconder el modelo sin borrarlo."
+        type: boolean
+        default: true
+      - name: orden
+        label: Orden dentro de su grupo
+        description: "Opcional. Con número, los más bajos salen primero. Vacío, se ordena por precio."
+        type: number
+      - name: cifras
+        label: Cifras principales
+        description: "Las tres o cuatro cifras que salen grandes al abrir la ficha. Por ejemplo: Potencia, 42 CV."
+        type: object
+        list:
+          max: 4
+        fields:
+          - { name: dato, label: Dato, type: string }
+          - { name: valor, label: Valor, type: string }
+      - name: especificaciones
+        label: Especificaciones
+        description: "La tabla completa, por apartados (Motor, Dimensiones...). Cada apartado tiene sus filas."
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - { name: grupo, label: Apartado, type: string }
+          - name: filas
+            label: Filas
+            type: object
+            list: true
+            fields:
+              - { name: dato, label: Dato, type: string }
+              - { name: valor, label: Valor, type: string }
+      - name: ficha_pdf
+        label: Enlace a la ficha técnica en PDF
+        description: "Opcional. La dirección completa, empezando por https://"
+        type: string
+      - name: fuente
+        label: De dónde salen los datos
+        description: "Sale al pie de las especificaciones. Por ejemplo: cfmoto.es"
+        type: string
+
+  - name: remolques
+    label: Remolques
+    type: file
+    path: data/remolques.json
+    format: json
+    fields:
+      - name: caballos
+        label: Para caballos
+        type: image
+        options:
+          media: remolques
+          multiple: true
+      - name: ganadero
+        label: Ganaderos
+        type: image
+        options:
+          media: remolques
+          multiple: true
+      - name: perros
+        label: Para perros
+        type: image
+        options:
+          media: remolques
+          multiple: true
+      - name: carga
+        label: De carga
+        type: image
+        options:
+          media: remolques
+          multiple: true
+      - name: plataformas
+        label: Plataformas
+        type: image
+        options:
+          media: remolques
+          multiple: true
+      - name: motos
+        label: Para motos
+        type: image
+        options:
+          media: remolques
+          multiple: true
+
+  - name: tienda
+    label: Tienda y horario
+    type: file
+    path: data/tienda.json
+    format: json
+    fields:
+      - name: telefono
+        label: Teléfono
+        description: "Tal como se lee en la web: 978 22 13 67"
+        type: string
+      - name: correo
+        label: Correo
+        type: string
+      - name: horario
+        label: Horario
+        description: "Una línea por tramo. En las horas, escribe «Cerrado» los días que no se abre."
+        type: object
+        list: true
+        fields:
+          - { name: dias, label: Días, type: string }
+          - { name: horas, label: Horas, type: string }
+      - name: titulo
+        label: Título del apartado de la tienda
+        type: string
+      - name: texto
+        label: Texto del apartado de la tienda
+        type: text
+
+  - name: textos
+    label: Textos de los catálogos
+    type: file
+    path: data/textos.json
+    format: json
+    fields:
+      - name: polaris
+        label: Polaris
+        type: object
+        fields:
+          - { name: entrada, label: "Texto de entrada", type: text }
+          - { name: mas, label: "Segundo párrafo", type: text, description: "Opcional." }
+          - { name: nota, label: "Nota sobre los precios", type: text, description: "Sale al final del catálogo." }
+          - name: gamas
+            label: Gamas
+            type: object
+            fields:
+              - name: sportsman
+                label: Sportsman
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+                  - name: grupos
+                    label: Grupos
+                    type: object
+                    fields:
+                      - name: ocio_trabajo
+                        label: "ATV de ocio y trabajo"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: deportivos
+                        label: "Deportivos"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: touring
+                        label: "Touring"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: especiales
+                        label: "Ediciones especiales"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: infantiles
+                        label: "Infantiles"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+              - name: rzr
+                label: RZR
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+                  - name: grupos
+                    label: Grupos
+                    type: object
+                    fields:
+                      - name: sin_limites
+                        label: "Sin límites"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: todo_terreno
+                        label: "Todo terreno"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: trail
+                        label: "Trail"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: cuatro_plazas
+                        label: "4 plazas"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: infantiles
+                        label: "Infantiles"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+              - name: ranger
+                label: Ranger
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+                  - name: grupos
+                    label: Grupos
+                    type: object
+                    fields:
+                      - name: dos_plazas
+                        label: "2 plazas"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: tres_plazas
+                        label: "3 plazas"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: crew
+                        label: "Multipasajero (Crew)"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+                      - name: infantiles
+                        label: "Infantiles"
+                        type: object
+                        fields:
+                          - { name: titulo, label: Título, type: string }
+                          - { name: texto, label: Frase, type: string }
+              - name: general
+                label: General
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+      - name: cfmoto
+        label: CFMOTO
+        type: object
+        fields:
+          - { name: entrada, label: "Texto de entrada", type: text }
+          - { name: mas, label: "Segundo párrafo", type: text, description: "Opcional." }
+          - { name: nota, label: "Nota sobre los precios", type: text, description: "Sale al final del catálogo." }
+          - name: gamas
+            label: Gamas
+            type: object
+            fields:
+              - name: cforce
+                label: CFORCE
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+              - name: uforce
+                label: UFORCE
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+              - name: zforce
+                label: ZFORCE
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+              - name: motos
+                label: Motos
+                type: object
+                fields:
+                  - { name: texto, label: "Texto de la gama", type: text }
+      - name: remolques
+        label: Remolques
+        type: object
+        fields:
+          - { name: entrada, label: "Texto de entrada", type: text }
+          - { name: mas, label: "Segundo párrafo", type: text, description: "Opcional." }
+          - { name: nota, label: "Nota sobre los precios", type: text, description: "Sale al final del catálogo." }
+          - { name: enganches, label: "Texto de los enganches", type: text }
