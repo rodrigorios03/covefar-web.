@@ -50,7 +50,7 @@ total = 0
 intro = {
     'rzr':       ('polaris/img/home_csm_cgi-emea-xp-1000-grey_add235f64b.webp', 900, 'Polaris RZR XP'),
     'sportsman': ('polaris/img/home_csm_cgi-emea-spts-570-agri_e5bda273d0.webp', 900, 'Polaris Sportsman 600'),   # el archivo se llama 570, pero es el mismo render que el Sportsman 600 de 2027
-    'z10':       ('cfmoto/img/atv_z10.webp', 900, 'CFMOTO Z10'),
+    'u10':       ('cfmoto/img/menu_u10-xl-pro.webp', 1040, 'CFMOTO U10 XL PRO'),     # el recorte del menú de cfmoto.es (el buggy de seis plazas)
     'c5':        ('cfmoto/img/atv_c5.webp', 820, 'CFMOTO C5'),
     'mt1000':    ('cfmoto/img/moto_1000mt-x.webp', 640, 'CFMOTO 1000MT-X'),
     'remolque':  ('covefar/cut/caballos_01.png', 760, 'Remolque para caballos'),

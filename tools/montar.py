@@ -11,7 +11,7 @@ J = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json'), encoding='
 intro = J('intro')
 
 # --- portada: los vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
-PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
+PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 90, 700), ('mt1000', 76, 560)]
 PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
@@ -40,7 +40,7 @@ def veh(i, name, w, wmax):
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('z10', 27, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
+LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('u10', 29, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
 LOAD += [('talaria', 13, 0.03)]
 
 def rig():
@@ -54,7 +54,7 @@ def rig():
 
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
-CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('U10 XL PRO', 'CFMOTO U10 XL PRO'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
 CAST += [('Talaria', 'Talaria eléctricas')]       # de Talaria se anuncia la marca, no el modelo
 CAST_RIG = ('Remolques', 'Remolques y enganches')
 
@@ -321,7 +321,7 @@ def cfmoto():
         body = '\n'.join(group(grupo_titulo('cfmoto', key, g) if g else '', T('cfmoto', 'gamas', key, 'grupos', g, 'texto'), [cf_card(m) for m in ms]) for g, ms in por[key].items() if ms)
         fams.append(family('c-' + key, title, kind, T('cfmoto', 'gamas', key, 'texto'), body))
     return site('cfmoto', 'CFMOTO', 'CFMOTO', T('cfmoto', 'entrada'), T('cfmoto', 'mas'),
-        hero('z10', 'CFMOTO Z10'),
+        hero('u10', 'CFMOTO U10 XL PRO'),
         [('c-' + k, 'Quads' if k == 'cforce' else t) for k, t, _, _ in C_FAMS], fams, T('cfmoto', 'nota'))
 
 # --- Talaria -------------------------------------------------------------------------
@@ -367,7 +367,7 @@ def remolques():
 
 # --- «Elige catálogo»: el último plano de la animación, con un vehículo por catálogo
 # el último dato es la escala de la foto dentro de su hueco: una moto llena el hueco a lo alto y, sin reducir, sale más grande que un buggy
-CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr', 1), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'z10', 1),
+CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr', 1), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'u10', 1),
           ('talaria', 'Talaria', 'Motos eléctricas', 'talaria', 0.7), ('remolques', 'Remolques', 'Y enganches', 'remolque', 0.92)]
 def choose():
     rows = []
