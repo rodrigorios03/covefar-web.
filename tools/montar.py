@@ -25,7 +25,7 @@ def veh(i, name, w, wmax):
         f'<span class="tr" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;--k:{t["k"]}">'
         f'<i data-tr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
         f'<img data-trs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
-        for n, k in enumerate(d['wheels'], 1) for t in [k.get('tread')] if t) + ''.join(
+        for n, t in enumerate(d.get('treads', []), 1)) + ''.join(
         f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
         f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
         for n, k in enumerate(d['wheels'], 1))
@@ -260,11 +260,11 @@ def hero(name, alt):
     src, cls = d.get('src', name), ' scene__veh--right' if d.get('right') else ''      # una foto que ya mira a la derecha llega desde el otro lado
     if r.get('wheels'):
         big = r['wheels'][0]['w']
-        turn = lambda k: round(-2.2 * 360 * big / k["w"])
-        wheels = ''.join(
-            f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]};--from:{round(turn(k) / t["tau"] * t["k"])}">'
+        treads = r.get('treads', [])
+        wheels = ''.join(           # cada neumático da las mismas vueltas que su llanta: más cuanto más pequeño se ve
+            f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]};--from:{round(-2.2 * 360 * treads[0]["r"] / t["r"] / t["tau"] * t["k"])}">'
             f'<i style="background-image:url(img/intro/{name}-t{n}.webp)"></i><img src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
-            for n, k in enumerate(r['wheels'], 1) for t in [k.get('tread')] if t) + ''.join(
+            for n, t in enumerate(treads, 1)) + ''.join(
             f'<span class="wh" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
             f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
             for n, k in enumerate(r['wheels'], 1))
