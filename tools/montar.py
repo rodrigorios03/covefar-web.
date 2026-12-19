@@ -20,7 +20,11 @@ def veh(i, name, w, wmax):
     f = films.get(name)
     # el vídeo ocupa la caja de la foto ampliada un 10 % por lado; se pinta en un canvas porque su transparencia va en la mitad de abajo
     film = f'<canvas class="veh__film" data-film="video/{name}.mp4" width="{f["w"]}" height="{f["h"]}" aria-hidden="true"></canvas>' if f else ''
-    wheels = ''.join(
+    wheels = ''.join(           # la banda de rodadura (una tira de fotogramas) va debajo del disco de su rueda
+        f'<span class="tr" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;--k:{t["k"]}">'
+        f'<i data-tr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
+        f'<img data-trs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
+        for n, k in enumerate(d['wheels'], 1) for t in [k.get('tread')] if t) + ''.join(
         f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
         f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
         for n, k in enumerate(d['wheels'], 1))
@@ -33,7 +37,7 @@ def veh(i, name, w, wmax):
 
 # --- el remolque: la plataforma de Covefar y los cinco vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.80), ('sportsman', 20, 0.60), ('z10', 27, 0.41), ('c5', 20, 0.21), ('mt1000', 15.5, 0.05)]
+LOAD = [('rzr', 27, 0.80), ('sportsman', 21, 0.60), ('z10', 27, 0.41), ('c5', 20, 0.21), ('mt1000', 15.5, 0.05)]
 
 def rig():
     p = intro['plataforma']
@@ -46,7 +50,7 @@ def rig():
 
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
-CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman 600'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
 CAST_RIG = ('Remolques', 'Remolques y enganches')
 
 def cast():
@@ -249,7 +253,11 @@ def hero(name, alt):
     wheels, dust = '', ''
     if r.get('wheels'):
         big = r['wheels'][0]['w']
+        turn = lambda k: round(-2.2 * 360 * big / k["w"])
         wheels = ''.join(
+            f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]};--from:{round(turn(k) / t["tau"] * t["k"])}">'
+            f'<i style="background-image:url(img/intro/{name}-t{n}.webp)"></i><img src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
+            for n, k in enumerate(r['wheels'], 1) for t in [k.get('tread')] if t) + ''.join(
             f'<span class="wh" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
             f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
             for n, k in enumerate(r['wheels'], 1))
