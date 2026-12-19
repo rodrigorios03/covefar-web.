@@ -179,14 +179,21 @@ def linea(pts, step=0.12):
 
 NEUMATICOS = {
     'rzr': [dict(c=(393, 439), q=0.476, prof=hombro(135, 144, 16, 70), tau=17.5),            # sobre 1028 px de ancho
-            dict(c=(101.5, 383.5), q=0.30, prof=hombro(84, 89.5, 8, 52), tau=17.5)],
+            dict(c=(101.5, 383.5), q=0.30, prof=hombro(84, 89.5, 8, 52), tau=17.5),
+            # la delantera del otro lado: se ve por dentro, con el morro y los brazos de la suspensión por delante
+            dict(c=(812, 407), q=0.70, prof=linea([(0, 55), (0, 98), (5, 108), (16, 114), (45, 114), (52, 109)]), tau=17.5,
+                 hide=[[(700, 270), (800, 270), (800, 295), (810, 306.7), (810, 436.7), (736.7, 436.7), (700, 430)]])],
     # Sportsman XP 1000 S: la delantera de cerca, la trasera (el guardabarros le tapa la esquina de arriba) y la delantera
     # del otro lado, que se ve por dentro y con los brazos de la suspensión por delante a la izquierda
     'sportsman': [dict(c=(410, 430), q=0.51, prof=linea([(0, 82), (-5, 105), (-6.5, 128), (0, 140), (12, 144), (60, 144), (68, 140), (74, 131)]), tau=30.25,
                        hide=[[(473, 262), (496, 299), (518, 331), (535, 370), (546, 410), (548, 445), (542, 478), (528, 512), (506, 543), (480, 562), (455, 573), (455, 600), (610, 600), (610, 262)]]),
                   dict(c=(131, 409), q=0.42, prof=linea([(0, 70), (-8, 88), (-10, 105), (-4, 116), (11, 121), (70, 121), (84, 114)]), tau=33.75,
                        hide=[[(203, 262), (205, 287), (219, 366), (251, 394), (300, 386), (300, 262)]]),
-                  dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158))],
+                  dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158)),
+                  # la trasera del otro lado: asoma un trozo de su huella entre la delantera de cerca y los bajos
+                  dict(c=(495, 400), q=0.48, prof=linea([(0, 64), (-12, 80), (-15, 97), (-7, 105), (5, 108), (42, 108), (50, 104)]), tau=33.75, arc=(-10, 95),
+                       hide=[[(430, 300), (518, 331), (535, 370), (546, 410), (548, 445), (542, 478), (528, 512), (506, 543), (480, 562), (455, 573), (430, 580)],
+                             [(540, 300), (700, 300), (700, 418), (598, 418), (590, 412), (548, 412)]])],
     # CFORCE C5: la delantera de cerca, la trasera y la delantera del otro lado. A la trasera la tapa el estribo y a la delantera del otro lado, el parachoques. En esta última no hay
     # disco que gire (se ve por dentro), así que el perfil arranca en la llanta y lleva también el flanco
     'c5': [dict(c=(357, 465), q=0.59, prof=hombro(134, 148, 12, 65), tau=12.1),
