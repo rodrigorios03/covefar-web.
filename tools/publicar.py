@@ -59,7 +59,7 @@ if os.path.isdir(DIST): shutil.rmtree(DIST)
 os.makedirs(DIST)
 shutil.copy2(os.path.join(ROOT, 'index.html'), DIST)
 for d in ('img', 'video', 'editar'):
-    shutil.copytree(os.path.join(ROOT, d), os.path.join(DIST, d))
+    if os.path.isdir(os.path.join(ROOT, d)): shutil.copytree(os.path.join(ROOT, d), os.path.join(DIST, d))      # video/ no existe mientras ningún vehículo lleve vídeo
 # el editor mira este archivo para saber cuándo se ha publicado lo que acaba de guardar
 commit = os.environ.get('CF_PAGES_COMMIT_SHA', '')
 if not commit:
