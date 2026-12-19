@@ -12,7 +12,7 @@ intro = J('intro')
 
 # --- portada: los vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
-PARADE += [('talaria', 72, 540)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
+PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
 films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
@@ -41,7 +41,7 @@ def veh(i, name, w, wmax):
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
 LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('z10', 27, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
-LOAD += [('talaria', 14.5, 0.03)]
+LOAD += [('talaria', 13, 0.03)]
 
 def rig():
     p = intro['plataforma']
@@ -366,13 +366,14 @@ def remolques():
         chips + [('r-enganches', 'Enganches')], fams, T('remolques', 'nota'))
 
 # --- «Elige catálogo»: el último plano de la animación, con un vehículo por catálogo
-CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr'), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'z10'),
-          ('talaria', 'Talaria', 'Motos eléctricas', 'talaria'), ('remolques', 'Remolques', 'Y enganches', 'remolque')]
+# el último dato es la escala de la foto dentro de su hueco: una moto llena el hueco a lo alto y, sin reducir, sale más grande que un buggy
+CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr', 1), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'z10', 1),
+          ('talaria', 'Talaria', 'Motos eléctricas', 'talaria', 0.7), ('remolques', 'Remolques', 'Y enganches', 'remolque', 0.92)]
 def choose():
     rows = []
-    for sid, name, line, pic_ in CHOOSE:
+    for sid, name, line, pic_, k in CHOOSE:
         d = intro[pic_]
-        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/{pic_}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
+        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img"{f' style="--k:{k}"' if k != 1 else ''} src="img/intro/{pic_}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
                     f'<span class="opt__txt"><span class="opt__name">{name}</span><span class="opt__line">{line}</span></span></a>')
     return '\n'.join(rows)
 
