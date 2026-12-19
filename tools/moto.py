@@ -1,0 +1,202 @@
+"""Prepara la foto de una moto de radios para la animación: la Talaria Komodo y la CFMOTO 1000MT-X, en tres cuartos.
+
+Uso: python3 -I tools/moto.py <talaria|mt1000> <foto recortada> <carpeta del repo>
+La foto recortada de la Talaria sale de tools/recortar.py sobre la foto oficial (talariaiberia.eu, «komodo_l3e_4.png»,
+2666 × 1774); la de la 1000MT-X es la que ya está en la animación, img/intro/mt1000-r.webp.
+
+En un coche o un quad la rueda es un disco opaco que se pinta encima de la foto y se gira (tools/rodar.py). En una moto
+no vale: la rueda es de radios, se ve a través de ella, y la tapan la horquilla o el basculante. Aquí se hace al revés:
+  - de la foto se quita lo que gira (los radios y el disco de freno, lo que queda dentro de la llanta) y se deja lo que
+    está quieto y lo tapa, que es todo lo grueso: la horquilla, el buje, el basculante, la cadena y su guía;
+  - la rueda que gira va DEBAJO de la foto («under» en data/intro.json). Donde algo quieto la tapaba se rellena con lo
+    que hay en ese mismo radio a otros ángulos, para que al girar no aparezca la horquilla dando vueltas.
+La llanta y el neumático se quedan quietos: son negros y redondos, no se nota, y así nada baila si la elipse no es exacta.
+
+La foto oficial ya mira a la derecha, así que la de la animación (-r) es la foto tal cual. La que mira a la izquierda
+(«Elige catálogo» y la portada del catálogo) es su espejo, con los dos rótulos que se leen vueltos a girar.
+"""
+import json, os, sys
+import cv2, numpy as np
+from PIL import Image
+
+QUE, CUT, REPO = sys.argv[1], sys.argv[2], sys.argv[3]
+D = os.path.join(REPO, 'img/intro')
+K = 12                        # fotogramas de cada neumático, como en tools/rodar.py
+# De cada moto, sobre su foto recortada de «base» px de ancho:
+#   ruedas: centro y semiejes de la elipse del borde interior de la llanta (lo que gira queda dentro); dark: qué es «oscuro»
+#     para contar como quieto (None: todo lo grueso, del color que sea); k: el grosor a partir del cual algo es quieto (los
+#     radios, finos, no llegan); R: el radio del neumático, con el que rueda. En una foto pequeña eso no distingue un radio de
+#     lo demás, y lo quieto se da a mano: fijo, los polígonos de lo que tapa la rueda, y quita, los de lo quieto que se ve
+#     por detrás entre los radios (se borra de la foto y la rueda lo rellena). quieta: de esa rueda solo gira el neumático.
+#   gomas: el neumático de cada rueda, que gira aparte (ver banda): «dentro» y «fuera» son dos elipses (cx, cy, rx, ry), el
+#     borde de la goma con la llanta y su silueta; tau, cada cuántos grados se repite el dibujo de los tacos; hide, los
+#     polígonos de lo que tapa la goma por delante (horquilla, basculante, chasis).
+#   rotulos: los que se leen (TL, TR, BR, BL sobre la foto sin voltear), para girarlos en la foto que mira a la izquierda.
+#   hecha: la foto ya es la de la animación (-r): solo se sacan las ruedas, no se rehace ni se voltea.
+MOTOS = {
+    'talaria': dict(alt='Talaria Komodo L3e', ancho=820, base=1643, mini=420, elige=640,      # la foto entera solo se usa pequeña: en el remolque y en «Elige catálogo»
+        ruedas=[dict(c=(1322, 1181), rx=224, ry=284, dark=95, k=7, R=354),        # delantera: el disco de freno, plateado, gira con los radios
+                dict(c=(282, 1096), rx=156, ry=201, dark=None, k=13, R=291)],      # trasera: casi todo lo tapan el basculante, la corona y la cadena
+        gomas=[dict(dentro=(1321, 1173, 256, 308), fuera=(1327, 1163.5, 300, 363.5), tau=13.6,
+                    hide=[[(1086, 826), (1100, 818), (1140, 818), (1162, 845), (1180, 890), (1192, 940), (1212, 1000), (1235, 1060), (1150, 1060), (1138, 1000), (1118, 958), (1100, 905), (1086, 870)],
+                          [(1150, 760), (1262, 760), (1262, 803), (1240, 810), (1215, 818), (1192, 829), (1172, 842), (1150, 842)]]),
+               dict(dentro=(275.5, 1081, 172, 234), fuera=(295, 1080.5, 235, 302.5), tau=16,
+                    hide=[[(446, 770), (620, 770), (620, 1106), (520, 1106), (498, 1100), (482, 1100), (478, 1132), (448, 1132), (445, 1100), (430, 1104), (380, 1104), (380, 925), (425, 925), (440, 905), (450, 840)],
+                          [(104, 950), (200, 932), (200, 975), (150, 975), (104, 956)]])],
+        rotulos=[[(654, 606), (709, 580), (711, 594), (656, 621)], [(875, 880), (947.5, 876), (946, 895), (874, 897.5)]]),      # TALARIA del chasis y KOMODO del cubrecárter
+    'mt1000': dict(alt='CFMOTO 1000MT-X', ancho=403, base=403, hecha=True,
+        ruedas=[dict(c=(324.5, 291), rx=49.5, ry=62, R=86.5,           # delantera: quieta la horquilla con su pinza; la otra barra, que se ve entre los radios, se borra
+                     fijo=[[(272, 222), (310, 222), (312, 247), (319, 252), (320, 285), (305, 291), (304, 308), (272, 310)]],
+                     quita=[[(311, 222), (330, 222), (339, 254), (321, 256)]]),
+                dict(c=(72, 269), rx=37, ry=46, R=68, quieta=True)],       # trasera: el basculante y la corona la tapan casi entera; solo gira su neumático
+        gomas=[dict(dentro=(324.5, 291, 57, 71), fuera=(329.5, 290.5, 72.5, 86.5), tau=14,
+                    hide=[[(265, 221), (274, 207), (291, 207), (293, 228), (302, 250), (277, 258)]]),
+               dict(dentro=(73, 271, 45, 56), fuera=(73, 271, 55, 68), tau=14,
+                    hide=[[(79, 185), (160, 185), (160, 284), (79, 284)], [(20, 239.5), (40, 239.5), (40, 244), (20, 244)]])]),
+}
+M = MOTOS[QUE]
+NAME, ALT, ANCHO, BASE, RUEDAS = QUE, M['alt'], M['ancho'], M['base'], M['ruedas']
+
+el = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
+def save(a, name, q=84): Image.fromarray(a).save(os.path.join(D, name), 'WEBP', quality=q, method=6)
+
+def quieto(a, w, f):
+    """Lo que tapa la rueda o está quieto detrás de ella: lo que aguanta una apertura mayor que el grosor de un radio."""
+    H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    (cx, cy), rx, ry = (w['c'][0] * f, w['c'][1] * f), w['rx'] * f, w['ry'] * f
+    dentro = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 < 1.06 ** 2
+    if 'fijo' in w:                 # foto pequeña: lo quieto se da a mano, y «quita» es lo quieto de detrás, que se borra
+        poli = lambda ps: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.int32(np.round(np.float32(p) * f)) for p in ps], 1).astype(bool) if ps else np.zeros((H, W), bool)
+        return poli(w['fijo']) & dentro, dentro, poli(w.get('quita', [])) & dentro
+    solido = a[..., 3] > 127
+    if w['dark']: solido &= a[..., :3].max(-1) < w['dark']
+    m = cv2.morphologyEx(solido.astype(np.uint8), cv2.MORPH_OPEN, el(int(w['k'] * f) | 1))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_AREA] < 500 * f * f: m[lab == i] = 0
+    return cv2.dilate(m, el(int(9 * f) | 1)).astype(bool) & dentro, dentro, np.zeros((H, W), bool)
+
+def disco(a, fijo, w, f, S):
+    """La rueda de frente (un disco de S px) y su versión borrosa. Devuelve también la caja que ocupa en la foto."""
+    (cx, cy), q, ra = (w['c'][0] * f, w['c'][1] * f), w['rx'] / w['ry'], w['ry'] * f * 1.07
+    k = 2 * ra / S
+    M = np.float32([[k * q, 0, cx - S / 2 * k * q], [0, k, cy - S / 2 * k]])            # del disco a la foto
+    warp = lambda src, inter: cv2.warpAffine(src, M, (S, S), flags=inter | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_CONSTANT)
+    pre = a.astype(np.float32); pre[..., :3] *= pre[..., 3:] / 255                        # color premultiplicado, para girar y mezclar sin halos
+    d = warp(pre, cv2.INTER_AREA if k > 1 else cv2.INTER_CUBIC); o = warp(fijo.astype(np.float32), cv2.INTER_LINEAR)
+    out, falta = d.copy(), o > 0.3
+    giro = lambda img, t: cv2.warpAffine(img, cv2.getRotationMatrix2D((S / 2 - 0.5, S / 2 - 0.5), t, 1), (S, S), flags=cv2.INTER_LINEAR)
+    for t in [s * g for g in range(180, 0, -15) for s in (1, -1)]:           # lo más parecido es lo de enfrente; luego, cada 15 grados
+        if not falta.any(): break
+        dr, orr = giro(d, t), giro(o, t)
+        ok = falta & (orr < 0.05)
+        out[ok] = dr[ok]; falta &= ~ok
+    yy, xx = np.mgrid[0:S, 0:S]; r = np.hypot(xx - S / 2 + 0.5, yy - S / 2 + 0.5) / (S / 2)
+    out *= np.clip((1 - r) * S / 2 / 1.5, 0, 1)[..., None]
+    acc = np.zeros_like(out)
+    for t in range(0, 360, 4): acc += giro(out, t)
+    def fin(p):
+        p = p.copy(); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3)
+        return p.clip(0, 255).astype(np.uint8)
+    return fin(out), fin(acc / 90), (cx, cy, ra, q)
+
+def girar_rotulo(a, quad):
+    q = np.float32(quad); w = int(max(q[1][0] - q[0][0], q[2][0] - q[3][0]) * 4); h = int(max(q[3][1] - q[0][1], q[2][1] - q[1][1]) * 4)
+    rect = np.float32([[0, 0], [w, 0], [w, h], [0, h]])
+    patch = cv2.warpPerspective(a, cv2.getPerspectiveTransform(q, rect), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)[:, ::-1]
+    back = cv2.warpPerspective(np.ascontiguousarray(patch), cv2.getPerspectiveTransform(rect, q), (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    m = np.zeros(a.shape[:2], np.uint8); cv2.fillConvexPoly(m, np.int32(np.round(q)), 255)
+    m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (3, 3), 0)[..., None] / 255.0
+    out = (a * (1 - m) + back * m).astype(np.uint8); out[..., 3] = a[..., 3]
+    return out
+
+def suaviza(a):
+    """La sombra del suelo viene cortada en seco por el borde de la foto: se funde hacia abajo y hacia los lados."""
+    H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    g = np.clip((H - 1 - yy) / (H * 0.05), 0, 1) * np.clip(xx / (W * 0.06), 0, 1) * np.clip((W - 1 - xx) / (W * 0.06), 0, 1)
+    al = a[..., 3].astype(np.float32); a = a.copy(); a[..., 3] = np.where(al < 235, al * g, al).astype(np.uint8)
+    return a
+
+def banda(a, g, f):
+    """El neumático de una moto: la franja entre dos elipses. Cada punto de la goma es (ángulo, sitio entre las dos elipses);
+    girar la rueda es correr el ángulo, y como los tacos se repiten cada tau bastan K pasos, cada uno fundiendo dos copias
+    (una adelantada y otra atrasada un taco) para que el bucle cierre. Devuelve (caja, fotogramas, borroso)."""
+    H, W = a.shape[:2]
+    e1, e2 = np.float32(g['dentro']) * f, np.float32(g['fuera']) * f; tau = np.radians(g['tau'])
+    x0, x1 = max(0, int(e2[0] - e2[2]) - 2), min(W, int(e2[0] + e2[2]) + 3); y0, y1 = max(0, int(e2[1] - e2[3]) - 2), min(H, int(e2[1] + e2[3]) + 3)
+    yy, xx = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    elipse = lambda s: [e1[i] + (e2[i] - e1[i]) * s for i in range(4)]
+    def fuera(s): cx, cy, rx, ry = elipse(s); return ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 > 1
+    lo, hi = np.zeros_like(xx), np.ones_like(xx)
+    for _ in range(16):                                    # entre qué dos elipses cae cada píxel
+        mid = (lo + hi) / 2; o = fuera(mid); lo, hi = np.where(o, mid, lo), np.where(o, hi, mid)
+    s = (lo + hi) / 2; m = fuera(0.0) & ~fuera(1.0)
+    cx, cy, rx, ry = elipse(s); th = np.arctan2((yy - cy) / ry, (xx - cx) / rx)
+    free = np.ones((H, W), np.float32)                     # lo que tapa la rueda por delante ni se pinta ni se copia
+    for poly in g.get('hide', []): cv2.fillPoly(free, [np.int32(np.round(np.float32(poly) * f))], 0)
+    free = cv2.GaussianBlur(cv2.erode(free, np.ones((3, 3), np.uint8)), (0, 0), 1.0)
+    src = a.astype(np.float32); here = src[y0:y1, x0:x1]; libre = free[y0:y1, x0:x1]
+    solida = lambda al: np.clip((al - 150) / 80, 0, 1)      # la sombra del suelo no es goma
+    def look(t):
+        sx, sy = (cx + rx * np.cos(t)).astype(np.float32), (cy + ry * np.sin(t)).astype(np.float32)
+        px = cv2.remap(src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        return px[..., :3], solida(px[..., 3]) * cv2.remap(free, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    borde = cv2.GaussianBlur(cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 0.7)
+    alpha = borde * m * solida(here[..., 3]) * libre
+    def paint(shifts, weights):
+        acc = np.zeros(here.shape[:2] + (3,), np.float32); tot = np.zeros(here.shape[:2], np.float32)
+        for sft, w in zip(shifts, weights):
+            c, v = look(th - sft); acc += c * (v * w)[..., None]; tot += v * w
+        keep = np.clip(tot / 0.25, 0, 1)[..., None]                       # donde no hay de dónde copiar, se queda la foto
+        return np.dstack([acc / np.maximum(tot, 1e-4)[..., None] * keep + here[..., :3] * (1 - keep), alpha * 255]).clip(0, 255).astype(np.uint8)
+    frames = [paint([k / K * tau, k / K * tau - tau], [1 - k / K, k / K]) if k else paint([0.0], [1.0]) for k in range(K)]
+    sh = np.linspace(-tau, tau, 30)
+    ys, xs = np.nonzero(alpha > 0.02); bx = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)        # se recorta a lo que se pinta
+    corta = lambda im: im[bx[1]:bx[3], bx[0]:bx[2]]
+    return (x0 + bx[0], y0 + bx[1], x0 + bx[2], y0 + bx[3]), [corta(fr) for fr in frames], corta(paint(sh, 1 - np.abs(sh) / tau * 0.7))
+
+a = np.array(Image.open(CUT).convert('RGBA'))
+if not M.get('hecha'): a = suaviza(a)
+f = a.shape[1] / BASE
+H0, W0 = a.shape[:2]; alto = round(H0 * ANCHO / W0)
+chico = lambda img, ancho=ANCHO: img if ancho == W0 else np.array(Image.fromarray(img).resize((ancho, round(H0 * ancho / W0)), Image.LANCZOS))
+
+hueco, ruedas = np.zeros((H0, W0), np.float32), []
+for w in RUEDAS:
+    if w.get('quieta'): continue
+    i = len(ruedas) + 1
+    fijo, dentro, quita = quieto(a, w, f)
+    S = int(min(300, max(160, w['ry'] * f * 1.07 * 2 * ANCHO / W0))) // 2 * 2
+    d, borroso, (cx, cy, ra, q) = disco(a, fijo | quita, w, f, S)
+    save(d, f'{NAME}-w{i}.webp', 80); save(borroso, f'{NAME}-w{i}s.webp', 60)
+    hueco = np.maximum(hueco, (dentro & ~fijo).astype(np.float32))
+    ruedas.append({'l': round((cx - ra) / W0 * 100, 2), 't': round((cy - ra) / H0 * 100, 2), 'w': round(2 * ra / W0 * 100, 2), 'sx': round(q, 3), 'r': round(w['R'] * f / W0, 4)})
+sin = a.copy(); sin[..., 3] = (sin[..., 3] * (1 - cv2.GaussianBlur(hueco, (0, 0), 1.0 * f))).astype(np.uint8)       # la foto sin lo que gira
+
+# los neumáticos, sobre la foto al tamaño de la animación: una tira de K fotogramas por rueda, que va encima de la foto
+gomas, ch = [], chico(a)
+for i, (g, w) in enumerate(zip(M.get('gomas', []), RUEDAS), 1):
+    (x0, y0, x1, y1), frames, fast = banda(ch, g, ANCHO / BASE)
+    x0, y0, x1, y1 = int(x0), int(y0), int(x1), int(y1)
+    strip = np.zeros((y1 - y0, (x1 - x0) * K, 4), np.uint8)
+    for n, fr in enumerate(frames): strip[:, n * (x1 - x0):(n + 1) * (x1 - x0)] = fr
+    save(strip, f'{NAME}-t{i}.webp', 80); save(fast, f'{NAME}-t{i}s.webp', 70)
+    gomas.append({'l': round(x0 / ANCHO * 100, 2), 't': round(y0 / alto * 100, 2), 'w': round((x1 - x0) / ANCHO * 100, 2), 'h': round((y1 - y0) / alto * 100, 2),
+                  'k': K, 'tau': g['tau'], 'r': round(w['R'] / BASE, 4)})
+
+save(chico(sin), f'{NAME}-r-u.webp', 78)
+meta = json.load(open(os.path.join(REPO, 'data/intro.json'), encoding='utf-8'))
+if not M.get('hecha'):
+    save(chico(a, M['mini']), f'{NAME}-r.webp', 80)
+    g = Image.fromarray(a).resize((320, round(H0 * 320 / W0)), Image.LANCZOS); gw, gh = g.size
+    g.resize((max(8, gw // 14), gh), Image.BILINEAR).resize((round(gw * 1.25), gh), Image.BILINEAR).save(os.path.join(D, f'{NAME}-r-b.webp'), 'WEBP', quality=40, method=6)
+    def espejo(img):
+        m = np.ascontiguousarray(img[:, ::-1])
+        for (tl, tr, br, bl) in M.get('rotulos', []):
+            m = girar_rotulo(m, [(W0 - 1 - x * f, y * f) for x, y in (tr, tl, bl, br)])
+        return m
+    save(chico(espejo(a), M['elige']), f'{NAME}.webp', 80); save(chico(espejo(sin)), f'{NAME}-u.webp', 78)
+    meta[NAME] = {'w': ANCHO, 'h': alto, 'alt': ALT}
+meta[NAME + '-r'] = {'w': ANCHO, 'h': alto, 'alt': ALT, 'wheels': ruedas, **({'treads': gomas} if gomas else {}), 'under': True}
+json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('ok', NAME, ANCHO, alto, ruedas, gomas)

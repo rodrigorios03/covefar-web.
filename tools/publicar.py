@@ -23,7 +23,7 @@ except ImportError:      # en el alojamiento Pillow no viene puesto: se instala 
 
 LADO = 1400              # lado mayor, en píxeles, de una foto del catálogo
 PESO = 450 * 1024        # por encima de este peso se vuelve a guardar aunque no sea grande
-CARPETAS = ['polaris', 'cfmoto', 'remolques']    # las carpetas de fotos que toca el editor
+CARPETAS = ['polaris', 'cfmoto', 'talaria', 'remolques']    # las carpetas de fotos que toca el editor
 
 def aligerar(path):
     """Reduce una foto demasiado grande y la deja derecha, en su mismo archivo y formato."""
@@ -59,7 +59,7 @@ if os.path.isdir(DIST): shutil.rmtree(DIST)
 os.makedirs(DIST)
 shutil.copy2(os.path.join(ROOT, 'index.html'), DIST)
 for d in ('img', 'video', 'editar'):
-    shutil.copytree(os.path.join(ROOT, d), os.path.join(DIST, d))
+    if os.path.isdir(os.path.join(ROOT, d)): shutil.copytree(os.path.join(ROOT, d), os.path.join(DIST, d))      # video/ no existe mientras ningún vehículo lleve vídeo
 # el editor mira este archivo para saber cuándo se ha publicado lo que acaba de guardar
 commit = os.environ.get('CF_PAGES_COMMIT_SHA', '')
 if not commit:

@@ -1,0 +1,173 @@
+{
+  "nombre": "Komodo MX",
+  "gama": "komodo",
+  "precio": 6990,
+  "oferta": null,
+  "carnet": "",
+  "etiqueta": "Solo circuito",
+  "foto": "/img/talaria/komodo-mx.webp",
+  "descripcion": "La Komodo de circuito, sin homologar: toda la potencia, 3 kg menos y pantalla LCD. Para enduro, pistas MX y terrenos autorizados.",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "43,5 CV"
+    },
+    {
+      "dato": "Velocidad",
+      "valor": "115 km/h"
+    },
+    {
+      "dato": "Autonomía",
+      "valor": "115 km"
+    },
+    {
+      "dato": "Peso",
+      "valor": "95 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "IPM de imán permanente interno"
+        },
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Tensión nominal",
+          "valor": "97,2 V"
+        },
+        {
+          "dato": "Potencia nominal",
+          "valor": "6.000 W"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "32.000 W (43,5 CV)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "90 Nm"
+        },
+        {
+          "dato": "Par en rueda trasera",
+          "valor": "754 Nm (piñón 48T)"
+        },
+        {
+          "dato": "Regeneración",
+          "valor": "4 modos de regeneración ajustables"
+        }
+      ]
+    },
+    {
+      "grupo": "Batería y pantalla",
+      "filas": [
+        {
+          "dato": "Batería de litio",
+          "valor": "Iones de litio, 97,2 V 45 Ah"
+        },
+        {
+          "dato": "Tiempo de carga",
+          "valor": "2,5 horas"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "LCD digital"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Material del cuadro",
+          "valor": "Aleación de aluminio AL 6061 T4 y T6"
+        },
+        {
+          "dato": "Horquilla delantera",
+          "valor": "Recorrido de 250 mm, compresión y rebote regulables"
+        },
+        {
+          "dato": "Amortiguador",
+          "valor": "Talaria Factory 720 LBS, 320 mm, compresión y rebote regulables"
+        },
+        {
+          "dato": "Neumáticos (del./tras.)",
+          "valor": "70/100-21 / 90/100-18"
+        },
+        {
+          "dato": "Frenos (del./tras.)",
+          "valor": "Discos hidráulicos MX DOT 4"
+        }
+      ]
+    },
+    {
+      "grupo": "Prestaciones",
+      "filas": [
+        {
+          "dato": "Velocidad máxima",
+          "valor": "115 km/h"
+        },
+        {
+          "dato": "Autonomía",
+          "valor": "115 km"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Peso con batería",
+          "valor": "95 kg"
+        },
+        {
+          "dato": "Largo x ancho x alto",
+          "valor": "2200 x 810 x 1220 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "315 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1380 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "910 mm"
+        },
+        {
+          "dato": "Longitud del manillar",
+          "valor": "780 mm"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación",
+      "filas": [
+        {
+          "dato": "Versión",
+          "valor": "Sin homologar para carretera: se usa en circuito o en terrenos autorizados."
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Negro / Azul / Verde / Blanco"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
+  "fuente": "talariaiberia.eu"
+}

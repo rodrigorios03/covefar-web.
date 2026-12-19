@@ -1,9 +1,9 @@
-# Web de Covefar Teruel: Polaris, CFMOTO y remolques
+# Web de Covefar Teruel: Polaris, CFMOTO, Talaria y remolques
 
 Página estática: `index.html` + `img/`. Se abre con cualquier servidor estático.
 
 - La portada es una animación ligada al scroll con fotos reales: los vehículos pasan rodando, se suben al remolque y después se elige catálogo.
-- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
+- Los cuatro catálogos (Polaris, CFMOTO, Talaria y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
 
 ## Cómo edita la tienda
 
@@ -11,13 +11,13 @@ En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. P
 
 | En el editor | Archivo | Qué se cambia |
 |---|---|---|
-| CFMOTO, Polaris | `data/cfmoto/*.json`, `data/polaris/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
+| CFMOTO, Polaris, Talaria | `data/cfmoto/*.json`, `data/polaris/*.json`, `data/talaria/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
 | Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
 | Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
 | Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
 
 - `editar/index.html` es el editor: una página sola, sin dependencias. Reduce las fotos a 1400 px antes de subirlas.
-- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/` e `img/remolques/`.
+- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/`, `img/talaria/` e `img/remolques/`.
 - Las gamas y los grupos, y su orden, están en `data/estructura.json`. Lo leen `tools/montar.py` y el editor: para añadir una gama o un grupo basta con cambiarlo ahí.
 - El diseño, la animación de la portada y la dirección no se tocan desde el editor.
 - `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
@@ -63,11 +63,24 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
-- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman XP 1000 S (renders de prensa 2027 de Polaris) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
+- Talaria: talariaiberia.eu, las fotos de producto del importador oficial.
+- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman XP 1000 S (renders de prensa 2027 de Polaris), CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es) y Talaria Komodo L3e (talariaiberia.eu).
 - El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su foto es el render de prensa de Polaris (polaris-orv.media, «2027-RZR-ProRBoost-ULTRA-US-MatteBlackCrystal-cgi-3qfrontLeft», 1280 × 720 con transparencia), recortado a su caja. `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas. `tools/recortar.py` sirve para un render que venga sobre blanco, como los de polaristeruel.es.
 - El quad es el Sportsman XP 1000 S, el más caro del catálogo (20.490 €). Su foto es el render de prensa en tres cuartos, como el resto de vehículos (polaris-orv.media, «2027-ATV-Sportsman-XP1000S-T3a-CraterGray-cgi-3qFrontLeft», https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb42f4e270.png), recortado a su caja (1011 × 594). Para rehacerlo se guarda ese recorte como `img/intro/sportsman.webp`, se lanza `tools/rodar.py <descargas> "$PWD" sportsman` y se borra el recorte. Se probó antes la foto de perfil y no encajaba con los demás, que van todos en diagonal.
-- Las ruedas giran enteras, con su neumático. La llanta es un disco que se gira. El neumático no puede girar como un disco porque se ve en tres cuartos: `tools/rodar.py` lo trata como un cuerpo de revolución con las medidas de `NEUMATICOS` (centro, cuánto se aplasta el círculo, perfil de la goma y cada cuántos grados se repite el dibujo de los tacos) y saca una tira de 12 fotogramas (`img/intro/<vehículo>-t<n>.webp`) que cubren un paso de ese dibujo; la página enseña uno u otro según lo que ha girado la rueda, y a mucha velocidad funde la versión borrosa (`-t<n>s.webp`). En el RZR la tira es solo la banda de rodadura y el disco lleva la cara entera de la rueda; en el quad la tira lleva también el flanco. `hide` y `arc` dejan fuera lo que tapa la rueda por delante (un guardabarros, los brazos de la suspensión). La lista sale en `data/intro.json`, en `treads` de cada vehículo. La portada del catálogo usa la misma tira con una animación de CSS.
+- Las ruedas giran enteras, con su neumático. La llanta es un disco que se gira. El neumático no puede girar como un disco porque se ve en tres cuartos: `tools/rodar.py` lo trata como un cuerpo de revolución con las medidas de `NEUMATICOS` (centro, cuánto se aplasta el círculo, perfil de la goma y cada cuántos grados se repite el dibujo de los tacos) y saca una tira de 12 fotogramas (`img/intro/<vehículo>-t<n>.webp`) que cubren un paso de ese dibujo; la página enseña uno u otro según lo que ha girado la rueda, y a mucha velocidad funde la versión borrosa (`-t<n>s.webp`). En el RZR, el Z10 y el C5 la tira es solo la banda de rodadura y el disco lleva la cara entera de la rueda; en el Sportsman la tira lleva también el flanco. Del C5 no está en el repositorio la foto original (`c5.webp`): `rodar.py` parte entonces de la ya preparada (`c5-r.webp`) y solo saca las ruedas. `hide` y `arc` dejan fuera lo que tapa la rueda por delante (un guardabarros, los brazos de la suspensión). La lista sale en `data/intro.json`, en `treads` de cada vehículo. La portada del catálogo usa la misma tira con una animación de CSS.
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
+
+## Talaria, la cuarta marca (19 de diciembre de 2026)
+
+- Fuente: talariaiberia.eu, el importador oficial de Talaria para España (Euromoto Distribution). Seis modelos y nueve fichas, una por versión: Komodo L3e y MX, Sting PRO L1e y MX, Sting R L1e y L3e, xXx PRO L1e, XXX Mini PRO y Junior JR-16.
+- Precios: los de la tienda en línea del importador el 19 de diciembre de 2026, sin la gestión de la matriculación (que allí es un extra de 199 € en L1e y 250 € en L3e).
+- Especificaciones: las de las fichas técnicas oficiales en PDF (`Fichas_tecnicas_individuales_Talaria_A4.pdf`), que cada ficha enlaza. La limitación a 22 kW de la Komodo L3e sale de su página de producto. Donde la página y el PDF no coinciden (peso y autonomía de la XXX Mini PRO) se ha seguido el PDF.
+- La etiqueta de la foto es el carnet (`carnet`: AM en L1e, A1 en L3e) o, si no se matricula, el campo `etiqueta` del archivo del modelo («Solo circuito», «6 a 9 años»).
+- `tools/talaria.py <descargas> "$PWD"` hizo la primera carga: recorta las fotos oficiales, escribe `data/talaria/` y prepara la foto de la portada. Queda como registro.
+- En la animación pasa la Komodo L3e negra detrás de la 1000MT-X, con «TALARIA» en el horizonte en vez del nombre del modelo y el rótulo «Talaria eléctricas» debajo; el catálogo se titula igual, «Talaria eléctricas», y se sube la última al remolque. Es la foto oficial en tres cuartos (talariaiberia.eu, «komodo_l3e_4.png», 2666 × 1774 sobre blanco), como el resto de vehículos; la primera versión usaba la de perfil y la moto parecía ir de lado.
+- Para rehacerla: `python3 -I tools/recortar.py komodo_l3e_4.jpg corte.png 1` y `python3 -I tools/moto.py talaria corte.png "$PWD"`. Esa foto ya mira a la derecha, así que la de la animación es la foto tal cual, y la que mira a la izquierda («Elige catálogo» y la portada del catálogo) es su espejo, con los rótulos TALARIA y KOMODO vueltos a girar.
+- Las ruedas de una moto son de radios y las tapan la horquilla y el basculante, así que no valen los discos de `tools/rodar.py`. `tools/moto.py` quita de la foto lo que gira (radios y disco de freno, dentro de la llanta) y deja lo quieto; la rueda gira por debajo de la foto (`under` en `data/intro.json`, clase `wh--under`). La llanta no gira (es negra y no se nota), pero el neumático sí: es la franja entre dos elipses (`gomas` en `MOTOS`: el borde con la llanta y la silueta de la goma), y de ella sale una tira de 12 fotogramas como las de `rodar.py`, que va encima de la foto; `hide` deja fuera la horquilla, el basculante y el chasis. La CFMOTO 1000MT-X se hace con el mismo script (`python3 -I tools/moto.py mt1000 img/intro/mt1000-r.webp "$PWD"`): su foto es pequeña y lo quieto se da a mano (`fijo`, `quita`); de la rueda trasera, que va casi tapada, solo gira el neumático. Archivos: `talaria-r-u.webp` (animación, con hueco), `talaria-u.webp` (portada del catálogo, con hueco), `talaria-r.webp` (pequeña, subida al remolque), `talaria.webp` («Elige catálogo») y `talaria-w1`, `-w2` con sus versiones borrosas y `talaria-t1`, `-t2`, los neumáticos.
+- «Elige catálogo» sale de `CHOOSE` en `tools/montar.py` (bloque `gen:choose`) y los enlaces a «los otros catálogos», de `CATALOGOS`.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)
 
@@ -89,9 +102,9 @@ Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de
 
 ## Vídeos de los vehículos rodando
 
-Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
+Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su foto, que giran al milímetro con el deslizamiento (llanta y neumático), y `data/films.json` está vacío. Los vídeos del Z10, el C5 y la 1000MT-X se quitaron porque tapaban esas ruedas al deslizar deprisa. El mecanismo sigue en la página por si se vuelve a querer: mientras la escena avanza, un vehículo con vídeo se ve en un bucle corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
 
-- Los vídeos están en `video/<vehículo>.mp4` (z10, c5, mt1000) y se apuntan en `data/films.json`. El RZR Pro R Boost y el Sportsman XP 1000 S todavía no tienen vídeo: mientras tanto ruedan con las ruedas de la foto, como cualquier vehículo sin vídeo. Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
+- Un vídeo va en `video/<vehículo>.mp4` y se apunta en `data/films.json`. Eran bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
 - Los originales, los arranques y el script que los prepara están en la carpeta compartida del proyecto, `covefar-web/higgsfield/`.
 - `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
 - Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
@@ -99,7 +112,7 @@ Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto
 
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
-- La portada de Polaris, CFMOTO y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
+- La portada de Polaris, CFMOTO, Talaria y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
 - Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y en CFMOTO el ahorro de la promoción, que es la resta de los dos precios de cfmoto.es.
 - Los nombres de las gamas y las tarjetas aparecen al llegar a ellos. Sin JavaScript, con movimiento reducido o al imprimir se ven desde el principio.
 - En la tienda se marca la fila del horario que toca hoy, con la hora de Teruel. No dice «abierto» ni «cerrado», porque no sabe de festivos.

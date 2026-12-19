@@ -99,6 +99,35 @@
       }
     }
   },
+  "talaria": {
+    "entrada": "Motos eléctricas Talaria en Covefar. Toda la gama del importador oficial para España, con las versiones que se matriculan y las de circuito, y el precio de cada una.",
+    "mas": "Hay versiones L1e, que se matriculan como ciclomotor y se conducen con el carnet AM, versiones L3e, equivalentes a una 125 cc, y versiones MX para circuito y terrenos autorizados.",
+    "nota": "Precios de talariaiberia.eu, el importador oficial de Talaria para España, a diciembre de 2026, sin la gestión de la matriculación. Confirma el precio final y la disponibilidad en Covefar.",
+    "gamas": {
+      "komodo": {
+        "texto": "La Komodo ha llegado para romper las reglas: es la moto eléctrica más salvaje que Talaria ha creado hasta hoy, con lo último en potencia, electrónica y suspensión. Perfecta para enduro, pistas MX o caminos de tierra y, en versión L3e, lista para circular legalmente por la calle."
+      },
+      "sting": {
+        "texto": "La potencia de una moto eléctrica con la ligereza y las sensaciones de una bici eléctrica. Para la ciudad, el pueblo, la montaña y los circuitos de enduro y motocross, con cuadro de aleación ligera, batería extraíble y suspensiones de 200 mm de recorrido.",
+        "grupos": {
+          "pro": {
+            "titulo": "Sting PRO",
+            "texto": "Máximo rendimiento off-road: 72 V y 13,4 kW."
+          },
+          "r": {
+            "titulo": "Sting R",
+            "texto": "Versátil, para ciudad y montaña: 60 V, ciclomotor o 125 cc con ABS."
+          }
+        }
+      },
+      "xxx": {
+        "texto": "Compacta, dinámica y con personalidad propia. Diseño agresivo, respuesta eléctrica instantánea y la agilidad necesaria para los desplazamientos diarios y los momentos de ocio. La Mini PRO lleva esa misma esencia a un formato más pequeño, para pilotos jóvenes o de menor estatura."
+      },
+      "junior": {
+        "texto": "La puerta de entrada al mundo eléctrico para niños de 6 a 9 años: ligera, equilibrada y fácil de manejar, para ganar confianza desde el primer día."
+      }
+    }
+  },
   "remolques": {
     "entrada": "Siempre dispuestos a cubrir las necesidades y demandas de nuestros clientes también poseemos la distribución de enganches y remolques para automóviles. Desde remolques para caballos a portabicicletas o portaesquís.",
     "mas": "No dude en contactarnos o pasar por nuestras instalaciones para conocer nuestro completo catálogo y recibir toda la información. Le atenderemos siempre con el compromiso de calidad y servicio al cliente que nos caracteriza.",
