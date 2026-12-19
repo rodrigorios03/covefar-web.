@@ -180,16 +180,30 @@
   ]
  },
  "talaria": {
-  "w": 1100,
-  "h": 651,
-  "alt": "Talaria Komodo L3e",
-  "src": "talaria-r",
-  "right": true
+  "w": 820,
+  "h": 794,
+  "alt": "Talaria Komodo L3e"
  },
  "talaria-r": {
-  "w": 1100,
-  "h": 651,
+  "w": 820,
+  "h": 794,
   "alt": "Talaria Komodo L3e",
-  "wheels": []
+  "wheels": [
+   {
+    "l": 61.97,
+    "t": 55.16,
+    "w": 36.99,
+    "sx": 0.789,
+    "r": 0.2155
+   },
+   {
+    "l": 4.07,
+    "t": 55.4,
+    "w": 26.18,
+    "sx": 0.776,
+    "r": 0.1771
+   }
+  ],
+  "under": true
  }
 }

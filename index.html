@@ -94,6 +94,9 @@ ul { padding: 0; list-style: none; }
 .wh { position: absolute; aspect-ratio: 1; pointer-events: none; }
 .wh img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
 .wh img + img { opacity: 0; will-change: opacity; }
+/* a spoked motorbike wheel turns underneath its photograph, which has a hole where the spokes are (tools/moto.py) */
+.wh--under { z-index: -1; }
+.veh__idle, .scene__body { isolation: isolate; }
 /* the tread of a wheel seen at an angle cannot turn as a disc: it is a strip of frames, one step of the tyre pattern, shown one at a time */
 .tr { position: absolute; pointer-events: none; }
 .tr i, .tr img { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -142,13 +145,13 @@ body.is-intro .bar { transform: translateY(100%); }
 
 /* chooser: the last frame of the animation. One real vehicle per catalogue comes down from above and lands in its place */
 .intro__end { position: absolute; left: 0; right: 0; bottom: 0; height: 100svh; pointer-events: none; }
-.choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 60px 16px 12px; visibility: hidden; }
+.choose { position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 60px 20px 18px; visibility: hidden; }
 .choose__h { padding-top: 4px; text-align: center; font-size: clamp(26px, 6.4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; opacity: 0; }
 .choose__row { display: grid; grid-auto-rows: minmax(0, 1fr); min-height: 0; }
-.opt { display: grid; grid-template-columns: minmax(0, 58%) minmax(0, 1fr); align-items: center; gap: 14px; min-height: 0; text-decoration: none; border-bottom: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
+.opt { display: grid; grid-template-columns: minmax(0, 52%) minmax(0, 1fr); align-items: center; gap: 22px; min-height: 0; text-decoration: none; border-bottom: 1px solid var(--line); -webkit-tap-highlight-color: transparent; }
 .opt:last-child { border-bottom: 0; }
 .opt__car { position: relative; display: block; height: 100%; min-height: 0; transform-origin: 50% 100%; will-change: transform; transition: scale 160ms var(--ease-out); }
-.opt__img { position: absolute; left: 0; top: 6px; width: 100%; height: calc(100% - 12px); object-fit: contain; object-position: 50% 100%; }
+.opt__img { position: absolute; left: 0; top: 16px; width: 100%; height: calc(100% - 32px); object-fit: contain; object-position: 50% 100%; }
 .opt__txt { display: grid; justify-items: start; gap: 6px; min-width: 0; opacity: var(--lab, 0); }
 .opt__name { padding-bottom: 5px; border-bottom: 3px solid var(--earth); font-size: clamp(24px, 7.4vw, 40px); line-height: 1; font-weight: 600; font-stretch: 75%; letter-spacing: 0.03em; text-transform: uppercase; }
 .opt__line { font-size: 14px; line-height: 1.3; color: var(--muted); }
@@ -220,15 +223,6 @@ body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .sit
 @keyframes sun { from { transform: translateY(40%); opacity: 0; } }
 @keyframes arrive { from { transform: translate3d(34%, -17%, 0) scale(0.42); opacity: 0; } 22% { opacity: 1; } }
 @keyframes brake { 0%, 58% { transform: rotate(0); } 76% { transform: rotate(-1.3deg); } 100% { transform: rotate(0); } }
-/* a photograph that already looks to the right drives in from the other side */
-.scene__veh--right .dust { right: auto; left: 6%; }
-.scene__veh--right .dust i { left: auto; right: 0; }
-.site.is-in .scene__veh--right { animation-name: arrive-r; }
-.site.is-in .scene__veh--right .scene__body { animation-name: brake-r; }
-.site.is-in .scene__veh--right .dust i { animation-name: puff-r; }
-@keyframes arrive-r { from { transform: translate3d(-34%, -17%, 0) scale(0.42); opacity: 0; } 22% { opacity: 1; } }
-@keyframes brake-r { 0%, 58% { transform: rotate(0); } 76% { transform: rotate(1.3deg); } 100% { transform: rotate(0); } }
-@keyframes puff-r { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(-150px, -46px, 0) scale(3.2); opacity: 0; } }
 @keyframes roll { from { transform: rotate(var(--turn)); } }
 /* the frame of the tread is a whole number, so it steps from one picture to the next instead of sliding between them */
 @property --f { syntax: '<integer>'; inherits: false; initial-value: 0; }
@@ -416,10 +410,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 }
 /* the four choices side by side: wide screens, and a phone held on its side */
 @media (min-width: 760px), (orientation: landscape) and (max-height: 500px) {
-  .choose__row { grid-auto-rows: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.8vw, 24px); width: min(100%, 1480px); margin-inline: auto; align-items: center; }
+  .choose__row { grid-auto-rows: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 4vw, 72px); width: min(100%, 1360px); margin-inline: auto; align-items: center; }
   .opt__name { font-size: clamp(20px, 3.1vw, 40px); }
   .opt__line { font-size: clamp(12px, 1.5vw, 14px); }
-  .opt { grid-template-columns: none; grid-template-rows: minmax(0, min(46svh, 100svh - 270px)) auto; justify-items: center; gap: 20px; border-bottom: 0; }
+  .opt { grid-template-columns: none; grid-template-rows: minmax(0, min(34svh, 100svh - 300px)) auto; justify-items: center; gap: 24px; border-bottom: 0; }
+  .opt__img { top: 0; height: 100%; }
   .opt__car { width: 100%; }
   .opt__txt { justify-items: center; text-align: center; }
 }
@@ -488,10 +483,10 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="veh" data-veh="2" data-r="0.0733" style="--w:108vw;--wmax:860px;--wh:95svh"><img class="veh__ghost" data-ghost src="img/intro/z10-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/z10-r.webp" width="900" height="566" alt="" decoding="async"><span class="wh" style="left:41.22%;top:63.96%;width:14.67%;transform:scaleX(0.636)"><img data-wh src="img/intro/z10-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-0.44%;top:54.77%;width:10.22%;transform:scaleX(0.457)"><img data-wh src="img/intro/z10-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/z10-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/z10.mp4" width="1036" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="veh" data-veh="3" data-r="0.1" style="--w:90vw;--wmax:700px;--wh:80svh"><img class="veh__ghost" data-ghost src="img/intro/c5-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/c5-r.webp" width="820" height="616" alt="" decoding="async"><span class="wh" style="left:33.66%;top:62.5%;width:20.0%;transform:scaleX(0.598)"><img data-wh src="img/intro/c5-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:-1.95%;top:52.76%;width:16.59%;transform:scaleX(0.471)"><img data-wh src="img/intro/c5-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/c5-w2s.webp" alt="" decoding="async"></span><canvas class="veh__film" data-film="video/c5.mp4" width="868" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <div class="veh" data-veh="4" data-r="0" style="--w:76vw;--wmax:560px;--wh:62svh"><img class="veh__ghost" data-ghost src="img/intro/mt1000-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/mt1000-r.webp" width="403" height="389" alt="" decoding="async"><canvas class="veh__film" data-film="video/mt1000.mp4" width="676" height="652" aria-hidden="true"></canvas></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
-        <div class="veh" data-veh="5" data-r="0" style="--w:98vw;--wmax:740px;--wh:101svh"><img class="veh__ghost" data-ghost src="img/intro/talaria-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/talaria-r.webp" width="1100" height="651" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="veh" data-veh="5" data-r="0.2155" style="--w:72vw;--wmax:540px;--wh:62svh"><img class="veh__ghost" data-ghost src="img/intro/talaria-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/talaria-r-u.webp" width="820" height="794" alt="" decoding="async"><span class="wh wh--under" style="left:61.97%;top:55.16%;width:36.99%;transform:scaleX(0.789)"><img data-wh src="img/intro/talaria-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/talaria-w1s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:4.07%;top:55.4%;width:26.18%;transform:scaleX(0.776)"><img data-wh src="img/intro/talaria-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/talaria-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <!-- /gen:veh -->
         <!-- gen:rig -->
-        <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.84" data-ar="0.6265" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="21" data-s="0.66" data-ar="0.5875" style="width:21%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.49" data-ar="0.6289" style="width:27%;z-index:7" src="img/intro/z10-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.31" data-ar="0.7512" style="width:20%;z-index:6" src="img/intro/c5-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.17" data-ar="0.9653" style="width:15.5%;z-index:5" src="img/intro/mt1000-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="17" data-s="0.03" data-ar="0.5918" style="width:17%;z-index:4" src="img/intro/talaria-r.webp" alt="" decoding="async"></div>
+        <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="879" height="219" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.84" data-ar="0.6265" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="21" data-s="0.66" data-ar="0.5875" style="width:21%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.49" data-ar="0.6289" style="width:27%;z-index:7" src="img/intro/z10-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.31" data-ar="0.7512" style="width:20%;z-index:6" src="img/intro/c5-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.17" data-ar="0.9653" style="width:15.5%;z-index:5" src="img/intro/mt1000-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="14.5" data-s="0.03" data-ar="0.9683" style="width:14.5%;z-index:4" src="img/intro/talaria-r.webp" alt="" decoding="async"></div>
         <!-- /gen:rig -->
         <div class="near" data-near><div class="loop" data-loop="760" data-k="4.5"></div></div>
         <div class="fg" data-fg><div class="loop" data-loop="1500" data-k="6.2"></div></div>
@@ -509,7 +504,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
           <!-- gen:choose -->
           <a class="opt" href="#polaris" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/rzr.webp" width="1028" height="644" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Polaris</span><span class="opt__line">Buggys y quads</span></span></a>
           <a class="opt" href="#cfmoto" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/z10.webp" width="900" height="566" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">CFMOTO</span><span class="opt__line">Buggys, quads y motos</span></span></a>
-          <a class="opt" href="#talaria" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/talaria-r.webp" width="1100" height="651" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Talaria</span><span class="opt__line">Motos eléctricas</span></span></a>
+          <a class="opt" href="#talaria" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/talaria.webp" width="820" height="794" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Talaria</span><span class="opt__line">Motos eléctricas</span></span></a>
           <a class="opt" href="#remolques" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/remolque.webp" width="700" height="520" alt="" decoding="async"></span><span class="opt__txt"><span class="opt__name">Remolques</span><span class="opt__line">Y enganches</span></span></a>
           <!-- /gen:choose -->
         </div>
@@ -687,7 +682,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     </header>
     <div class="site__hero" style="--em:6.81">
       <div class="scene__sky"><span class="scene__sun"></span><div class="wrap"><h2 class="site__title" id="talaria-h"><span>Talaria eléctricas</span></h2></div></div>
-      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh scene__veh--right" style="--r:0.5918"><span class="scene__body"><img class="site__art" src="img/intro/talaria-r.webp" width="1100" height="651" alt="Moto eléctrica Talaria" decoding="async"></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
+      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.9683"><span class="scene__body"><img class="site__art" src="img/intro/talaria-u.webp" width="820" height="794" alt="Moto eléctrica Talaria" decoding="async"><span class="wh wh--under" style="left:1.04%;top:55.16%;width:36.99%;transform:scaleX(-0.789);--turn:-792deg"><img src="img/intro/talaria-w1.webp" alt="" decoding="async"><img src="img/intro/talaria-w1s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:69.75%;top:55.4%;width:26.18%;transform:scaleX(-0.776);--turn:-1119deg"><img src="img/intro/talaria-w2.webp" alt="" decoding="async"><img src="img/intro/talaria-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
       <div class="wrap site__intro">
         <p class="site__lead">Motos eléctricas Talaria en Covefar. Toda la gama del importador oficial para España, con las versiones que se matriculan y las de circuito, y el precio de cada una.</p>
         <p class="site__more">Hay versiones L1e, que se matriculan como ciclomotor y se conducen con el carnet AM, versiones L3e, equivalentes a una 125 cc, y versiones MX para circuito y terrenos autorizados.</p>

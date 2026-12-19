@@ -4,7 +4,7 @@
 Uso: python3 -I tools/talaria.py <carpeta de descargas> "$PWD"
 
 En la carpeta de descargas van las fotos de producto tal como las sirve talariaiberia.eu/cdn/shop/files/.
-Escribe img/talaria/*.webp, data/talaria/*.json y la foto de la Komodo para la portada (img/intro/talaria-r*.webp).
+Escribe img/talaria/*.webp y data/talaria/*.json. La foto de la animación la prepara tools/moto.py.
 
 Queda como registro, igual que tools/fotos.py y tools/specs.py: volver a ejecutarlo escribiría encima de lo que
 edita la tienda. Los precios son los de talariaiberia.eu el 19 de diciembre de 2026, sin la gestión de la
@@ -140,15 +140,5 @@ for slug, nombre, gama, precio, carnet, etiqueta, src, desc, cifras, esp in MODE
     with open(os.path.join(REPO, 'data/talaria', slug + '.json'), 'w', encoding='utf-8') as f:
         json.dump(m, f, ensure_ascii=False, indent=2); f.write('\n')
 
-# --- la portada: la Komodo L3e verde. La foto oficial ya mira a la derecha, así que no se voltea y sus rótulos se leen bien.
-# Las ruedas no giran sueltas como las de los buggys: en una moto de perfil la horquilla y el basculante las tapan.
-im = recorta('Komodo_L3e_green_wing_w.png', 'img/intro/talaria-r.webp', lado=1100, margen=0.004, q=84)
-W, H = im.size
-g = im.resize((320, round(H * 320 / W)), Image.LANCZOS); w, h = g.size
-g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR).save(os.path.join(REPO, 'img/intro/talaria-r-b.webp'), 'WEBP', quality=40, method=6)
-p = os.path.join(REPO, 'data/intro.json'); meta = json.load(open(p, encoding='utf-8'))
-alt = 'Talaria Komodo L3e'
-meta['talaria'] = {'w': W, 'h': H, 'alt': alt, 'src': 'talaria-r', 'right': True}      # la misma foto sirve para «Elige catálogo» y la portada del catálogo
-meta['talaria-r'] = {'w': W, 'h': H, 'alt': alt, 'wheels': []}
-json.dump(meta, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('ok', len(MODELOS), 'modelos;', 'portada', W, 'x', H)
+# La foto de la Komodo para la animación ya no sale de aquí: la prepara tools/moto.py (foto en tres cuartos y ruedas que giran).
+print('ok', len(MODELOS), 'modelos')

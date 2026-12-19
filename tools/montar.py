@@ -12,13 +12,15 @@ intro = J('intro')
 
 # --- portada: los vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
-PARADE += [('talaria', 98, 740)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
+PARADE += [('talaria', 72, 540)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
 films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
 def veh(i, name, w, wmax):
     d = intro[name + '-r']
     f = films.get(name)
+    # una moto de radios (tools/moto.py): la rueda gira por debajo de la foto, que lleva hueco donde van los radios
+    under, pic = (' wh--under', name + '-r-u') if d.get('under') else ('', name + '-r')
     # el vídeo ocupa la caja de la foto ampliada un 10 % por lado; se pinta en un canvas porque su transparencia va en la mitad de abajo
     film = f'<canvas class="veh__film" data-film="video/{name}.mp4" width="{f["w"]}" height="{f["h"]}" aria-hidden="true"></canvas>' if f else ''
     wheels = ''.join(           # la banda de rodadura (una tira de fotogramas) va debajo del disco de su rueda
@@ -26,20 +28,20 @@ def veh(i, name, w, wmax):
         f'<i data-tr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
         f'<img data-trs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
         for n, t in enumerate(d.get('treads', []), 1)) + ''.join(
-        f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
+        f'<span class="wh{under}" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
         f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
         for n, k in enumerate(d['wheels'], 1))
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
     return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
-            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{name}-r.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
+            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
             f'{DUST}</div>')
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
 LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('z10', 27, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
-LOAD += [('talaria', 17, 0.03)]
+LOAD += [('talaria', 14.5, 0.03)]
 
 def rig():
     p = intro['plataforma']
@@ -257,7 +259,7 @@ def hero(name, alt):
     recortaron de la foto dada la vuelta: aquí van en el lado contrario y otra vez dadas la vuelta, y giran solas al llegar."""
     d, r = intro[name], intro.get(name + '-r', {})
     wheels, dust = '', ''
-    src, cls = d.get('src', name), ' scene__veh--right' if d.get('right') else ''      # una foto que ya mira a la derecha llega desde el otro lado
+    under, src = (' wh--under', name + '-u') if r.get('under') else ('', name)      # moto de radios: las ruedas giran por debajo de la foto con hueco
     if r.get('wheels'):
         big = r['wheels'][0]['w']
         treads = r.get('treads', [])
@@ -265,12 +267,11 @@ def hero(name, alt):
             f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]};--from:{round(-2.2 * 360 * treads[0]["r"] / t["r"] / t["tau"] * t["k"])}">'
             f'<i style="background-image:url(img/intro/{name}-t{n}.webp)"></i><img src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
             for n, t in enumerate(treads, 1)) + ''.join(
-            f'<span class="wh" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
+            f'<span class="wh{under}" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
             f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
             for n, k in enumerate(r['wheels'], 1))
         dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
-    if not r.get('wheels') and d.get('right'): dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
-    return (f'<div class="scene__veh{cls}" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'
+    return (f'<div class="scene__veh" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'
             f'<img class="site__art" src="img/intro/{src}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">{wheels}</span>{dust}</div>')
 
 def reparto(marca, fams):
@@ -371,7 +372,7 @@ def choose():
     rows = []
     for sid, name, line, pic_ in CHOOSE:
         d = intro[pic_]
-        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/{d.get("src", pic_)}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
+        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/{pic_}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
                     f'<span class="opt__txt"><span class="opt__name">{name}</span><span class="opt__line">{line}</span></span></a>')
     return '\n'.join(rows)
 
