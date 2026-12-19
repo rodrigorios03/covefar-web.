@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editar la web de Covefar</title>
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f3f3f1; --card: #fff; --ink: #0a0a0a; --muted: #5c5c5c; --line: #dcdcd8; --earth: #a8663c; --bad: #b3261e; --ok: #1e6b3a;
+  --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.45 var(--font); padding-bottom: 96px; }
+h1, h2, h3, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.wrap { width: min(100% - 32px, 780px); margin-inline: auto; }
+.top { background: var(--ink); color: #fff; }
+.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+.top b { font-weight: 600; margin-right: auto; }
+.top a, .top button { color: #fff; background: none; border: 0; padding: 8px 4px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 12px 0; scrollbar-width: none; }
+.tabs button { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+h2 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+.hint { color: var(--muted); font-size: 14px; }
+label { display: block; font-weight: 600; font-size: 14px; margin: 16px 0 6px; }
+label small { display: block; font-weight: 400; color: var(--muted); }
+input[type=text], input[type=number], input[type=password], input[type=search], input[type=email], input[type=url], select, textarea {
+  width: 100%; border: 1px solid #b9b9b4; border-radius: 10px; padding: 11px 12px; background: #fff; min-height: 46px; }
+textarea { min-height: 92px; resize: vertical; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--earth); outline-offset: 2px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; text-decoration: none; }
+.btn--main { background: var(--ink); color: #fff; }
+.btn--bad { border-color: var(--bad); color: var(--bad); }
+.btn--small { min-height: 38px; padding: 6px 12px; font-weight: 400; border-color: #b9b9b4; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 2px; cursor: pointer; }
+.item:hover { background: #fafaf8; }
+.item img { width: 64px; height: 48px; object-fit: contain; background: var(--bg); border-radius: 8px; flex: none; }
+.item span { flex: 1; min-width: 0; }
+.item b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item small { color: var(--muted); }
+.item s { color: var(--muted); }
+.tag { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted); margin-left: 6px; }
+.photo { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.photo img { width: 168px; height: 126px; object-fit: contain; background: var(--bg); border-radius: 10px; border: 1px solid var(--line); }
+.check { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-top: 18px; }
+.check input { width: 22px; height: 22px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-bottom: 8px; }
+.x { width: 46px; min-height: 46px; border: 1px solid #b9b9b4; background: #fff; border-radius: 10px; cursor: pointer; }
+details { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 4px; }
+summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+.group { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: #fafaf8; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.shot { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--bg); }
+.shot div { display: flex; }
+.shot button { flex: 1; min-height: 40px; border: 0; border-top: 1px solid var(--line); background: #fff; cursor: pointer; }
+.shot button + button { border-left: 1px solid var(--line); }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 5; }
+.bar .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.bar .grow { margin-right: auto; }
+.toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); max-width: min(92vw, 560px); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 20; box-shadow: 0 8px 30px rgb(0 0 0 / .25); }
+.toast.is-bad { background: var(--bad); }
+.toast.is-ok { background: var(--ok); }
+.login { max-width: 420px; margin: 12vh auto 0; }
+.login img { width: 56px; height: auto; display: block; margin-bottom: 14px; }
+.err { color: var(--bad); margin-top: 10px; min-height: 1.4em; }
+.ask { border: 0; border-radius: 14px; padding: 22px; width: min(92vw, 420px); box-shadow: 0 12px 50px rgb(0 0 0 / .35); }
+.ask::backdrop { background: rgb(0 0 0 / .45); }
+.ask p { margin-bottom: 18px; }
+@media (max-width: 520px) { .two { grid-template-columns: 1fr; } .pair { grid-template-columns: 1fr 1fr 46px; } }
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">El editor necesita JavaScript.</p></noscript>
+<div id="app"></div>
+<script>
+(function () {
+  'use strict';
+  var API = '../api/', KEY = 'covefar-editor', app = document.getElementById('app');
+  var D = null;                 // lo que hay guardado: { base, polaris, cfmoto, remolques, tienda, textos, estructura }
+  var nuevas = {};              // fotos subidas en esta visita y aún sin publicar: ruta -> dirección local
+  var tab = 'cfmoto', sucio = false, vigia = 0;
+  var MARCAS = { cfmoto: 'CFMOTO', polaris: 'Polaris' };
+
+  // --- piezas pequeñas ---------------------------------------------------------------
+  function h(tag, attrs) {
+    var el = document.createElement(tag), i, k;
+    for (k in attrs || {}) {
+      if (attrs[k] == null || attrs[k] === false) continue;
+      if (k === 'class') el.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), attrs[k]);
+      else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden') el[k] = attrs[k];
+      else el.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    function mete(c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) c.forEach(mete);
+      else el.appendChild(c.nodeType ? c : document.createTextNode(c));
+    }
+    for (i = 2; i < arguments.length; i++) mete(arguments[i]);
+    return el;
+  }
+  function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
+  function num(v) { var n = parseInt(String(v == null ? '' : v).replace(/[^\d]/g, ''), 10); return isFinite(n) && n > 0 ? n : null; }
+  function txt(v) { return typeof v === 'string' ? v.trim() : ''; }
+  function slug(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'modelo'; }
+  function copia(o) { return JSON.parse(JSON.stringify(o)); }
+  function fotoUrl(ruta) { ruta = txt(ruta); return !ruta ? '../img/logo.png' : (nuevas[ruta] || '../' + ruta.replace(/^\/+/, '')); }
+  function sinFoto(e) { e.target.onerror = null; e.target.src = '../img/logo.png'; }
+
+  var toastT = 0;
+  function toast(msg, kind, keep) {
+    var old = document.querySelector('.toast'); if (old) old.remove();
+    clearTimeout(toastT);
+    if (!msg) return;
+    document.body.appendChild(h('div', { class: 'toast' + (kind ? ' is-' + kind : ''), role: 'status' }, msg));
+    if (!keep) toastT = setTimeout(function () { toast(''); }, 6000);
+  }
+
+  // --- hablar con el servidor --------------------------------------------------------
+  function olvidar() { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; }
+  var mem = null;       // la sesión, también en memoria por si el navegador no deja guardar nada
+  function token() { if (mem && mem.caduca * 1000 > Date.now()) return mem.token; try { var t = JSON.parse(localStorage.getItem(KEY)); return t && t.caduca * 1000 > Date.now() ? t.token : ''; } catch (e) { return ''; } }
+  function api(ruta, body) {
+    var opt = { method: body ? 'POST' : 'GET', headers: {}, cache: 'no-store' };
+    if (token()) opt.headers.authorization = 'Bearer ' + token();
+    if (body) { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); }
+    return fetch(API + ruta, opt).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && ruta !== 'entrar') { olvidar(); verEntrada('La sesión ha caducado. Vuelve a escribir la contraseña.'); throw new Error(''); }
+        if (!r.ok) throw new Error(j.error || 'Algo ha fallado. Prueba otra vez.');
+        return j;
+      });
+    }, function () { throw new Error('No hay conexión. Comprueba internet y prueba otra vez.'); });
+  }
+  function guardar(mensaje, cambios, despues) {
+    toast('Guardando…', '', true);
+    return api('guardar', { base: D.base, mensaje: mensaje, cambios: cambios }).then(function (r) {
+      D.base = r.base; sucio = false;
+      despues();
+      toast('Guardado. La web se actualiza sola en un par de minutos.', 'ok');
+      vigilar(r.base);
+    }).catch(function (e) { if (e.message) toast(e.message, 'bad', true); throw e; });
+  }
+  // Cuando el alojamiento termina de publicar, /version.txt trae el commit publicado
+  function vigilar(base) {
+    clearInterval(vigia);
+    var n = 0;
+    vigia = setInterval(function () {
+      if (++n > 40) return clearInterval(vigia);
+      fetch('../version.txt', { cache: 'no-store' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        if (t.trim() === base) { clearInterval(vigia); toast('Publicado: el cambio ya se ve en la web.', 'ok'); }
+      }).catch(function () {});
+    }, 15000);
+  }
+
+  // --- fotos: se reducen aquí, antes de subirlas ---------------------------------------
+  function prepararFoto(file) {
+    var alfa = /png|webp|gif/.test(file.type);
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () {
+      throw new Error('No se puede leer esa foto. Prueba con un JPG o un PNG.');
+    }).then(function (bmp) {
+      var k = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+      var c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      function blob(cv, type, q) { return new Promise(function (ok) { cv.toBlob(ok, type, q); }); }
+      return blob(c, 'image/webp', 0.85).then(function (b) {
+        if (b && b.type === 'image/webp') return { ext: 'webp', blob: b };
+        if (alfa) return blob(c, 'image/png').then(function (p) { return { ext: 'png', blob: p }; });
+        var w = document.createElement('canvas'); w.width = c.width; w.height = c.height;
+        var g = w.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, w.width, w.height); g.drawImage(c, 0, 0);
+        return blob(w, 'image/jpeg', 0.85).then(function (j) { return { ext: 'jpg', blob: j }; });
+      });
+    }).then(function (o) {
+      return new Promise(function (ok, ko) {
+        var fr = new FileReader();
+        fr.onload = function () { ok({ ext: o.ext, base64: String(fr.result).split(',')[1], url: URL.createObjectURL(o.blob) }); };
+        fr.onerror = function () { ko(new Error('No se puede leer esa foto.')); };
+        fr.readAsDataURL(o.blob);
+      });
+    });
+  }
+  function sello() { return Date.now().toString(36); }
+
+  // --- entrada ------------------------------------------------------------------------
+  function verEntrada(msg) {
+    D = null;
+    var clave = h('input', { type: 'password', id: 'clave', autocomplete: 'current-password', autocapitalize: 'characters', spellcheck: 'false' });
+    var err = h('p', { class: 'err', role: 'alert' }, msg || '');
+    var boton = h('button', { class: 'btn btn--main', type: 'submit' }, 'Entrar');
+    var form = h('form', { class: 'card login', onsubmit: function (e) {
+      e.preventDefault(); err.textContent = ''; boton.disabled = true;
+      api('entrar', { clave: clave.value }).then(function (r) {
+        mem = r; try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} cargar();
+      }).catch(function (e2) { err.textContent = e2.message; boton.disabled = false; clave.select(); });
+    } },
+      h('img', { src: '../img/logo.png', alt: '' }),
+      h('h2', null, 'Editar la web de Covefar'),
+      h('p', { class: 'hint' }, 'Escribe la contraseña de la tienda. Da igual con guiones o sin ellos, en mayúsculas o en minúsculas.'),
+      h('label', { for: 'clave' }, 'Contraseña'), clave, err,
+      h('div', { class: 'row' }, boton, h('a', { class: 'btn', href: '../' }, 'Volver a la web')));
+    app.replaceChildren(h('div', { class: 'wrap' }, form));
+    clave.focus();
+  }
+  function cargar() {
+    app.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'card login' }, 'Cargando lo que hay publicado…')));
+    api('datos').then(function (d) { D = d; pintar(); }).catch(function (e) { if (e.message) verEntrada(e.message); });
+  }
+
+  // --- armazón --------------------------------------------------------------------------
+  var TABS = [['cfmoto', 'CFMOTO'], ['polaris', 'Polaris'], ['remolques', 'Remolques'], ['tienda', 'Tienda y horario'], ['textos', 'Textos']];
+  // Las preguntas se hacen dentro de la página: hay navegadores y marcos que no enseñan confirm()
+  function preguntar(texto, si, peligro) {
+    return new Promise(function (ok) {
+      var d = h('dialog', { class: 'ask' }), listo = false;
+      function fin(v) { if (listo) return; listo = true; d.close(); d.remove(); ok(v); }
+      var no = h('button', { class: 'btn', type: 'button', onclick: function () { fin(false); } }, 'Cancelar');
+      d.append(h('p', null, texto), h('div', { class: 'row' }, h('button', { class: 'btn ' + (peligro ? 'btn--bad' : 'btn--main'), type: 'button', onclick: function () { fin(true); } }, si), no));
+      d.addEventListener('cancel', function (e) { e.preventDefault(); fin(false); });
+      document.body.appendChild(d);
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      no.focus();
+    });
+  }
+  function salirSinGuardar() { return sucio ? preguntar('Hay cambios sin guardar. ¿Salir sin guardarlos?', 'Salir sin guardar', true) : Promise.resolve(true); }
+  function pintar(vista) {
+    sucio = false;
+    var cuerpo = vista || (tab === 'remolques' ? verRemolques() : tab === 'tienda' ? verTienda() : tab === 'textos' ? verTextos() : verLista(tab));
+    app.replaceChildren(
+      h('header', { class: 'top' }, h('div', { class: 'wrap' }, h('b', null, 'Covefar · Editar la web'),
+        h('a', { href: '../', target: '_blank', rel: 'noopener' }, 'Ver la web'),
+        h('button', { type: 'button', onclick: function () { salirSinGuardar().then(function (si) { if (si) { olvidar(); verEntrada(''); } }); } }, 'Salir'))),
+      h('div', { class: 'wrap' },
+        h('nav', { class: 'tabs', role: 'tablist', 'aria-label': 'Qué quieres cambiar' }, TABS.map(function (t) {
+          return h('button', { type: 'button', role: 'tab', 'aria-selected': String(t[0] === tab), onclick: function () { salirSinGuardar().then(function (si) { if (si) { tab = t[0]; pintar(); } }); } }, t[1]);
+        })),
+        cuerpo));
+    window.scrollTo(0, 0);
+  }
+  function marcar(el) { el.addEventListener('input', function () { sucio = true; }); return el; }
+  function campo(etq, ayuda, input) {
+    var id = 'c' + Math.random().toString(36).slice(2, 8); input.id = id;
+    return [h('label', { for: id }, etq, ayuda ? h('small', null, ayuda) : null), input];
+  }
+  function barra() { return h('div', { class: 'bar' }, h('div', { class: 'wrap' }, [].slice.call(arguments))); }
+
+  // --- gamas ------------------------------------------------------------------------------
+  function tituloGrupo(marca, gama, g) {
+    var t = (((((D.textos[marca] || {}).gamas || {})[gama] || {}).grupos || {})[g] || {}).titulo;
+    return txt(t) || (g.charAt(0).toUpperCase() + g.slice(1)).replace(/_/g, ' ');
+  }
+  function gamas(marca) {            // [valor, etiqueta] en el orden de la web
+    var out = [];
+    ((D.estructura[marca] || {}).gamas || []).forEach(function (g) {
+      if (g.grupos && g.grupos.length) g.grupos.forEach(function (x) { out.push([g.id + '/' + x, g.titulo + ' · ' + tituloGrupo(marca, g.id, x)]); });
+      else out.push([g.id, g.titulo + ' · ' + g.tipo]);
+    });
+    return out;
+  }
+
+  // --- lista de modelos ------------------------------------------------------------------
+  function precioTxt(m) {
+    var p = num(m.precio), o = num(m.oferta);
+    if (!p && !o) return [h('small', null, 'Consultar precio')];
+    if (p && o && o < p) return [h('small', null, h('s', null, eur(p)), ' ' + eur(o))];
+    return [h('small', null, eur(o || p))];
+  }
+  function verLista(marca) {
+    var busca = h('input', { type: 'search', placeholder: 'Buscar un modelo', 'aria-label': 'Buscar un modelo' });
+    var caja = h('div');
+    function lista() {
+      var q = busca.value.trim().toLowerCase(), ops = gamas(marca), porGama = {}, resto = [];
+      Object.keys(D[marca]).forEach(function (id) {
+        var m = D[marca][id];
+        if (q && txt(m.nombre).toLowerCase().indexOf(q) < 0) return;
+        (ops.some(function (o) { return o[0] === m.gama; }) ? (porGama[m.gama] = porGama[m.gama] || []) : resto).push(id);
+      });
+      var out = [];
+      function bloque(titulo, ids) {
+        if (!ids || !ids.length) return;
+        ids.sort(function (a, b) { return (num(D[marca][a].oferta) || num(D[marca][a].precio) || 0) - (num(D[marca][b].oferta) || num(D[marca][b].precio) || 0); });
+        out.push(h('h3', null, titulo), h('ul', { class: 'list' }, ids.map(function (id) {
+          var m = D[marca][id];
+          return h('li', null, h('button', { class: 'item', type: 'button', onclick: function () { pintar(verModelo(marca, id)); } },
+            h('img', { src: fotoUrl(m.foto), alt: '', loading: 'lazy', onerror: sinFoto }),
+            h('span', null, h('b', null, txt(m.nombre), m.visible === false ? h('span', { class: 'tag' }, 'Escondido') : null), precioTxt(m))));
+        })));
+      }
+      ops.forEach(function (o) { bloque(o[1], porGama[o[0]]); });
+      bloque('Sin gama: no salen en la web', resto);
+      if (!out.length) out.push(h('p', { class: 'hint' }, 'No hay modelos con ese nombre.'));
+      caja.replaceChildren.apply(caja, out);
+    }
+    busca.addEventListener('input', lista); lista();
+    return h('section', { class: 'card' },
+      h('h2', null, MARCAS[marca]),
+      h('p', { class: 'hint' }, 'Toca un modelo para cambiar su precio, su foto o sus datos.'),
+      h('div', { class: 'row', style: 'margin:14px 0 4px' }, busca),
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: function () { pintar(verModelo(marca, null)); } }, '+ Añadir un modelo')),
+      caja);
+  }
+
+  // --- un modelo ------------------------------------------------------------------------
+  function pares(lista, max, etqA, etqB) {       // filas dato / valor que se añaden y se quitan
+    var caja = h('div'), add = h('button', { class: 'btn btn--small', type: 'button' }, '+ Añadir fila');
+    function fila(d, v) {
+      var f = h('div', { class: 'pair' },
+        marcar(h('input', { type: 'text', value: d || '', placeholder: etqA, 'aria-label': etqA })),
+        marcar(h('input', { type: 'text', value: v || '', placeholder: etqB, 'aria-label': etqB })),
+        h('button', { class: 'x', type: 'button', 'aria-label': 'Quitar fila', onclick: function () { f.remove(); sucio = true; tope(); } }, '✕'));
+      caja.appendChild(f); tope();
+    }
+    function tope() { add.hidden = !!max && caja.children.length >= max; }
+    (lista || []).forEach(function (r) { fila(r && r.dato, r && r.valor); });
+    add.addEventListener('click', function () { fila('', ''); caja.lastChild.querySelector('input').focus(); });
+    tope();
+    return { el: h('div', null, caja, add), leer: function () {
+      return [].map.call(caja.children, function (f) { var i = f.querySelectorAll('input'); return { dato: i[0].value.trim(), valor: i[1].value.trim() }; })
+        .filter(function (r) { return r.valor; });
+    } };
+  }
+  function verModelo(marca, id) {
+    var nuevo = !id, m = nuevo ? { nombre: '', gama: gamas(marca)[0][0], precio: null, oferta: null, foto: '', descripcion: '', visible: true, orden: null, cifras: [], especificaciones: [], ficha_pdf: '', fuente: '' } : copia(D[marca][id]);
+    var fotoNueva = null;
+    var nombre = marcar(h('input', { type: 'text', value: txt(m.nombre), required: true, maxlength: '80' }));
+    var ops = gamas(marca);
+    if (m.gama && !ops.some(function (o) { return o[0] === m.gama; })) ops.push([m.gama, 'Sin gama (no sale en la web)']);
+    var gama = marcar(h('select', null, ops.map(function (o) { return h('option', { value: o[0], selected: o[0] === m.gama }, o[1]); })));
+    var precio = marcar(h('input', { type: 'text', inputmode: 'numeric', value: num(m.precio) || '' }));
+    var oferta = marcar(h('input', { type: 'text', inputmode: 'numeric', value: num(m.oferta) || '' }));
+    var carnet = marca === 'cfmoto' ? marcar(h('select', null, [['', 'Ninguno (quads y buggys)'], ['A', 'A'], ['A1', 'A1'], ['A2', 'A2']].map(function (o) { return h('option', { value: o[0], selected: o[0] === txt(m.carnet) }, o[1]); }))) : null;
+    var img = h('img', { src: fotoUrl(m.foto), alt: 'Foto actual', onerror: sinFoto });
+    var archivo = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: function () {
+      if (!archivo.files[0]) return;
+      toast('Preparando la foto…', '', true);
+      prepararFoto(archivo.files[0]).then(function (f) { fotoNueva = f; img.src = f.url; sucio = true; toast(''); }).catch(function (e) { toast(e.message, 'bad'); });
+    } });
+    var desc = marcar(h('textarea', { maxlength: '900' })); desc.value = txt(m.descripcion);
+    var visible = marcar(h('input', { type: 'checkbox', checked: m.visible !== false }));
+    var cifras = pares(m.cifras, 4, 'Dato (Potencia)', 'Valor (42 CV)');
+    var grupos = h('div');
+    function grupo(g) {
+      var titulo = marcar(h('input', { type: 'text', value: txt(g && g.grupo), placeholder: 'Apartado (Motor, Dimensiones…)', 'aria-label': 'Nombre del apartado' }));
+      var filas = pares(g && g.filas, 0, 'Dato', 'Valor');
+      var caja = h('div', { class: 'group' }, h('div', { class: 'pair', style: 'grid-template-columns:1fr auto' }, titulo,
+        h('button', { class: 'btn btn--small btn--bad', type: 'button', onclick: function () { preguntar('¿Quitar este apartado entero?', 'Quitar', true).then(function (si) { if (si) { caja.remove(); sucio = true; } }); } }, 'Quitar apartado')), filas.el);
+      caja.leer = function () { return { grupo: titulo.value.trim(), filas: filas.leer() }; };
+      grupos.appendChild(caja);
+    }
+    (m.especificaciones || []).forEach(grupo);
+    var orden = marcar(h('input', { type: 'text', inputmode: 'numeric', value: typeof m.orden === 'number' ? m.orden : '' }));
+    var pdf = marcar(h('input', { type: 'url', value: txt(m.ficha_pdf), placeholder: 'https://' }));
+    var fuente = marcar(h('input', { type: 'text', value: txt(m.fuente) }));
+
+    function salvar(e) {
+      e.preventDefault();
+      var n = nombre.value.trim();
+      if (!n) { toast('Falta el nombre del modelo.', 'bad'); nombre.focus(); return; }
+      var p = num(precio.value), o = num(oferta.value);
+      if (p && o && o >= p) { toast('El precio de oferta tiene que ser más bajo que el precio normal.', 'bad'); oferta.focus(); return; }
+      var s = id;
+      if (nuevo) { s = slug(n); for (var k = 2; D[marca][s]; k++) s = slug(n) + '-' + k; }
+      m.nombre = n; m.gama = gama.value; m.precio = p; m.oferta = o;
+      if (carnet) m.carnet = carnet.value;
+      m.descripcion = desc.value.trim(); m.visible = visible.checked;
+      m.orden = orden.value.trim() === '' ? null : (parseInt(orden.value, 10) || null);
+      m.cifras = cifras.leer().filter(function (r) { return r.dato; });
+      m.especificaciones = [].map.call(grupos.children, function (g) { return g.leer(); }).filter(function (g) { return g.filas.length; });
+      m.ficha_pdf = /^https?:\/\//i.test(pdf.value.trim()) ? pdf.value.trim() : ''; m.fuente = fuente.value.trim();
+      var cambios = [];
+      if (fotoNueva) {
+        var ruta = 'img/' + marca + '/' + s + '-' + sello() + '.' + fotoNueva.ext;
+        cambios.push({ ruta: ruta, base64: fotoNueva.base64 }); m.foto = '/' + ruta; nuevas['/' + ruta] = fotoNueva.url;
+      }
+      cambios.push({ ruta: 'data/' + marca + '/' + s + '.json', json: m });
+      botones(true);
+      guardar((nuevo ? 'añade ' : '') + n + ' (' + MARCAS[marca] + ')', cambios, function () { D[marca][s] = m; pintar(); }).catch(function () { botones(false); });
+    }
+    function borrar() {
+      preguntar('¿Borrar ' + txt(m.nombre) + ' de la web? Si solo quieres esconderlo, apaga «Se enseña en la web».', 'Borrar', true).then(function (si) {
+        if (!si) return;
+        botones(true);
+        guardar('borra ' + txt(m.nombre) + ' (' + MARCAS[marca] + ')', [{ ruta: 'data/' + marca + '/' + id + '.json', borrar: true }], function () { delete D[marca][id]; pintar(); }).catch(function () { botones(false); });
+      });
+    }
+    var bGuardar = h('button', { class: 'btn btn--main', type: 'submit' }, 'Guardar y publicar');
+    var bBorrar = nuevo ? null : h('button', { class: 'btn btn--bad', type: 'button', onclick: borrar }, 'Borrar');
+    function botones(off) { bGuardar.disabled = off; if (bBorrar) bBorrar.disabled = off; }
+    return h('form', { onsubmit: salvar, novalidate: true },
+      h('section', { class: 'card' },
+        h('button', { class: 'btn btn--small', type: 'button', onclick: function () { salirSinGuardar().then(function (si) { if (si) pintar(); }); } }, '← Volver a ' + MARCAS[marca]),
+        h('h2', { style: 'margin-top:14px' }, nuevo ? 'Modelo nuevo' : txt(m.nombre)),
+        campo('Nombre del modelo', '', nombre),
+        campo('Gama', 'En qué parte del catálogo sale.', gama),
+        h('div', { class: 'two' },
+          h('div', null, campo('Precio (€)', marca === 'polaris' ? 'Sale con «Desde» delante. Vacío: «Consultar precio».' : 'Vacío: «Consultar precio».', precio)),
+          h('div', null, campo('Precio de oferta (€)', 'Vacío si no hay oferta. El normal sale tachado.', oferta))),
+        carnet ? campo('Carnet', 'Solo en motos: sale como etiqueta sobre la foto.', carnet) : null,
+        h('label', null, 'Foto', h('small', null, 'Mejor apaisada y con el vehículo entero.')),
+        h('div', { class: 'photo' }, img, archivo, h('button', { class: 'btn', type: 'button', onclick: function () { archivo.click(); } }, 'Cambiar la foto')),
+        campo('Descripción', 'Opcional. Se lee al abrir la ficha.', desc),
+        h('label', { class: 'check' }, visible, 'Se enseña en la web'),
+        h('details', null, h('summary', null, 'Cifras y especificaciones'),
+          h('h3', { style: 'margin-top:4px' }, 'Cifras principales (hasta 4)'), cifras.el,
+          h('h3', null, 'Tabla de especificaciones'), grupos,
+          h('button', { class: 'btn btn--small', type: 'button', onclick: function () { grupo(null); sucio = true; } }, '+ Añadir un apartado')),
+        h('details', null, h('summary', null, 'Más opciones'),
+          campo('Orden dentro de su grupo', 'Con número, los más bajos salen primero. Vacío: se ordena por precio.', orden),
+          campo('Enlace a la ficha técnica en PDF', 'Opcional.', pdf),
+          campo('De dónde salen los datos', 'Sale al pie de las especificaciones. Por ejemplo: cfmoto.es', fuente))),
+      barra(bGuardar, h('span', { class: 'grow' }), bBorrar));
+  }
+
+  // --- remolques --------------------------------------------------------------------------
+  function verRemolques() {
+    var R = copia(D.remolques), subir = {}, secciones = [];
+    ((D.estructura.remolques || {}).tipos || []).forEach(function (t) {
+      var lista = (R[t.id] = (R[t.id] || []).map(function (f) { return typeof f === 'string' ? f : (f && f.img ? '/img/' + f.img : ''); }).filter(Boolean));
+      var caja = h('div', { class: 'shots' });
+      function pinta() {
+        caja.replaceChildren.apply(caja, lista.map(function (ruta, i) {
+          function mover(d) { return function () { var j = i + d; if (j < 0 || j >= lista.length) return; lista.splice(j, 0, lista.splice(i, 1)[0]); sucio = true; pinta(); }; }
+          return h('div', { class: 'shot' }, h('img', { src: fotoUrl(ruta), alt: t.uno + ', foto ' + (i + 1), loading: 'lazy', onerror: sinFoto }),
+            h('div', null, h('button', { type: 'button', 'aria-label': 'Mover antes', onclick: mover(-1) }, '←'),
+              h('button', { type: 'button', 'aria-label': 'Mover después', onclick: mover(1) }, '→'),
+              h('button', { type: 'button', 'aria-label': 'Quitar foto', onclick: function () { lista.splice(i, 1); sucio = true; pinta(); } }, '✕')));
+        }));
+        if (!lista.length) caja.appendChild(h('p', { class: 'hint' }, 'Sin fotos: este tipo no sale en la web.'));
+      }
+      var archivo = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: function () {
+        var fs = [].slice.call(archivo.files); if (!fs.length) return;
+        toast('Preparando las fotos…', '', true);
+        fs.reduce(function (p, f, n) {
+          return p.then(function () { return prepararFoto(f); }).then(function (o) {
+            var ruta = '/img/remolques/' + t.id + '-' + sello() + n + '.' + o.ext;
+            subir[ruta] = o.base64; nuevas[ruta] = o.url; lista.push(ruta);
+          });
+        }, Promise.resolve()).then(function () { sucio = true; toast(''); pinta(); }).catch(function (e) { toast(e.message, 'bad'); pinta(); });
+        archivo.value = '';
+      } });
+      pinta();
+      secciones.push(h('section', { class: 'card' }, h('h2', null, t.titulo), h('div', { style: 'margin:12px 0' }, caja), archivo,
+        h('button', { class: 'btn', type: 'button', onclick: function () { archivo.click(); } }, '+ Añadir fotos')));
+    });
+    var b = h('button', { class: 'btn btn--main', type: 'button', onclick: function () {
+      var cambios = [];
+      Object.keys(subir).forEach(function (ruta) {      // solo las fotos nuevas que siguen puestas
+        if (Object.keys(R).some(function (k) { return Array.isArray(R[k]) && R[k].indexOf(ruta) >= 0; })) cambios.push({ ruta: ruta.slice(1), base64: subir[ruta] });
+      });
+      cambios.push({ ruta: 'data/remolques.json', json: R });
+      b.disabled = true;
+      guardar('fotos de remolques', cambios, function () { D.remolques = R; pintar(); }).catch(function () { b.disabled = false; });
+    } }, 'Guardar y publicar');
+    return h('div', null, h('p', { class: 'hint', style: 'margin-bottom:12px' }, 'Las fotos de cada tipo de remolque. Con las flechas cambias el orden.'), secciones, barra(b));
+  }
+
+  // --- tienda y horario ---------------------------------------------------------------
+  function verTienda() {
+    var t = copia(D.tienda);
+    var tel = marcar(h('input', { type: 'text', inputmode: 'tel', value: txt(t.telefono) }));
+    var mail = marcar(h('input', { type: 'email', value: txt(t.correo) }));
+    var horas = pares((t.horario || []).map(function (x) { return { dato: x.dias, valor: x.horas }; }), 7, 'Días (Lunes a viernes)', 'Horas (9:00 a 14:00) o Cerrado');
+    var titulo = marcar(h('input', { type: 'text', value: txt(t.titulo) }));
+    var texto = marcar(h('textarea')); texto.value = txt(t.texto);
+    var b = h('button', { class: 'btn btn--main', type: 'submit' }, 'Guardar y publicar');
+    return h('form', { novalidate: true, onsubmit: function (e) {
+      e.preventDefault();
+      if (tel.value.replace(/\D/g, '').length < 9) { toast('El teléfono no parece completo.', 'bad'); tel.focus(); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim())) { toast('El correo no parece bien escrito.', 'bad'); mail.focus(); return; }
+      var hs = horas.leer().filter(function (r) { return r.dato; });
+      if (!hs.length) { toast('Pon al menos una línea de horario.', 'bad'); return; }
+      t.telefono = tel.value.trim(); t.correo = mail.value.trim(); t.titulo = titulo.value.trim(); t.texto = texto.value.trim();
+      t.horario = hs.map(function (r) { return { dias: r.dato, horas: r.valor }; });
+      b.disabled = true;
+      guardar('tienda y horario', [{ ruta: 'data/tienda.json', json: t }], function () { D.tienda = t; pintar(); }).catch(function () { b.disabled = false; });
+    } },
+      h('section', { class: 'card' }, h('h2', null, 'Tienda y horario'),
+        h('div', { class: 'two' }, h('div', null, campo('Teléfono', 'Tal como se lee: 978 22 13 67', tel)), h('div', null, campo('Correo', '', mail))),
+        h('label', null, 'Horario', h('small', null, 'Una línea por tramo. Escribe «Cerrado» en las horas del día que no se abre.')), horas.el,
+        campo('Título del apartado de la tienda', '', titulo), campo('Texto del apartado de la tienda', '', texto)),
+      barra(b));
+  }
+
+  // --- textos ---------------------------------------------------------------------------
+  function verTextos() {
+    var T = copia(D.textos), lecturas = [];
+    function area(obj, k, etq, ayuda, corto) {
+      var el = marcar(corto ? h('input', { type: 'text', value: txt(obj[k]) }) : h('textarea'));
+      if (!corto) el.value = txt(obj[k]);
+      lecturas.push(function () { obj[k] = el.value.trim(); });
+      return campo(etq, ayuda, el);
+    }
+    function marca(id, nombre) {
+      var t = (T[id] = T[id] || {}), out = [h('h2', null, nombre),
+        area(t, 'entrada', 'Texto de entrada', ''), area(t, 'mas', 'Segundo párrafo', 'Opcional.'), area(t, 'nota', 'Nota al final del catálogo', 'Por ejemplo, de cuándo son los precios.')];
+      if (id === 'remolques') out.push(area(t, 'enganches', 'Texto de los enganches', ''));
+      ((D.estructura[id] || {}).gamas || []).forEach(function (g) {
+        t.gamas = t.gamas || {}; var tg = (t.gamas[g.id] = t.gamas[g.id] || {});
+        var dentro = [area(tg, 'texto', 'Texto de la gama', '')];
+        (g.grupos || []).forEach(function (x) {
+          tg.grupos = tg.grupos || {}; var gr = (tg.grupos[x] = tg.grupos[x] || {});
+          if (!txt(gr.titulo)) gr.titulo = tituloGrupo(id, g.id, x);
+          dentro.push(h('div', { class: 'group', style: 'margin-top:14px' }, area(gr, 'titulo', 'Grupo', '', true), area(gr, 'texto', 'Frase del grupo', 'Opcional.', true)));
+        });
+        out.push(h('details', null, h('summary', null, g.titulo), dentro));
+      });
+      return h('section', { class: 'card' }, out);
+    }
+    var b = h('button', { class: 'btn btn--main', type: 'submit' }, 'Guardar y publicar');
+    return h('form', { novalidate: true, onsubmit: function (e) {
+      e.preventDefault(); lecturas.forEach(function (f) { f(); });
+      b.disabled = true;
+      guardar('textos de los catálogos', [{ ruta: 'data/textos.json', json: T }], function () { D.textos = T; pintar(); }).catch(function () { b.disabled = false; });
+    } }, marca('cfmoto', 'CFMOTO'), marca('polaris', 'Polaris'), marca('remolques', 'Remolques'), barra(b));
+  }
+
+  window.addEventListener('beforeunload', function (e) { if (sucio) { e.preventDefault(); e.returnValue = ''; } });
+  if (token()) cargar(); else verEntrada('');
+})();
+</script>
+</body>
+</html>

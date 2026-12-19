@@ -1,0 +1,53 @@
+{
+  "caballos": [
+    "/img/remolques/caballos_00.webp",
+    "/img/remolques/caballos_01.webp",
+    "/img/remolques/caballos_02.webp",
+    "/img/remolques/caballos_03.webp"
+  ],
+  "carga": [
+    "/img/remolques/carga_00.webp",
+    "/img/remolques/carga_01.webp",
+    "/img/remolques/carga_02.webp",
+    "/img/remolques/carga_03.webp",
+    "/img/remolques/carga_04.webp",
+    "/img/remolques/carga_05.webp",
+    "/img/remolques/carga_06.webp",
+    "/img/remolques/carga_07.webp",
+    "/img/remolques/carga_08.webp",
+    "/img/remolques/carga_09.webp",
+    "/img/remolques/carga_10.webp",
+    "/img/remolques/carga_11.webp",
+    "/img/remolques/carga_12.webp",
+    "/img/remolques/carga_13.webp"
+  ],
+  "ganadero": [
+    "/img/remolques/ganadero_00.webp",
+    "/img/remolques/ganadero_01.webp",
+    "/img/remolques/ganadero_02.webp",
+    "/img/remolques/ganadero_03.webp",
+    "/img/remolques/ganadero_04.webp"
+  ],
+  "motos": [
+    "/img/remolques/motos_00.webp",
+    "/img/remolques/motos_01.webp",
+    "/img/remolques/motos_02.webp",
+    "/img/remolques/motos_03.webp"
+  ],
+  "perros": [
+    "/img/remolques/perros_00.webp",
+    "/img/remolques/perros_01.webp",
+    "/img/remolques/perros_02.webp",
+    "/img/remolques/perros_03.webp",
+    "/img/remolques/perros_04.webp",
+    "/img/remolques/perros_05.webp",
+    "/img/remolques/perros_06.webp",
+    "/img/remolques/perros_07.webp"
+  ],
+  "plataformas": [
+    "/img/remolques/plataformas_00.webp",
+    "/img/remolques/plataformas_01.webp",
+    "/img/remolques/plataformas_02.webp",
+    "/img/remolques/plataformas_03.webp"
+  ]
+}

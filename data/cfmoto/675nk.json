@@ -1,0 +1,141 @@
+{
+  "nombre": "675NK",
+  "gama": "motos/naked",
+  "precio": 6495,
+  "oferta": null,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-675nk.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "675 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "68 Nm"
+    },
+    {
+      "dato": "Velocidad máx.",
+      "valor": "200 km/h"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Tri-cilíndrico en línea, 4 tiempos, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "675 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "66 kW (90 CV) a 11.000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "68 Nm a 8.250 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Inyección electrónica Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "Embrague asistido y antirrebote CF-SC, multidisco en baño de aceite, 6 velocidades"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.020 mm × 849 mm × 1.155 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.400 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "189 kg"
+        },
+        {
+          "dato": "Capacidad del depósito de combustible",
+          "valor": "15 litros"
+        },
+        {
+          "dato": "Colores disponibles",
+          "valor": "Glacier White, Tundra Grey"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "Doble disco, pinza radial de cuatro pistones"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco simple, pinza deslizante de un pistón"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "USD 41 mm, totalmente ajustable, KYB"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Monoshock, ajuste de precarga y rebote, KYB"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "120/70 R17 CST S3N"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "180/55 R17 CST S3N"
+        }
+      ]
+    },
+    {
+      "grupo": "Inteligencia y conectividad",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "TFT de 5 pulgadas a color"
+        },
+        {
+          "dato": "Funciones inteligentes",
+          "valor": "Visualización de Google Maps para navegación"
+        },
+        {
+          "dato": "Conectividad",
+          "valor": "Vinculación con la app CFMOTO RIDE para ajustar configuraciones del vehículo y monitorear el estado en tiempo real"
+        },
+        {
+          "dato": "Sistema T-Box",
+          "valor": "Opcional, con capacidad de actualizaciones OTA (Over-The-Air)"
+        },
+        {
+          "dato": "Puertos de carga",
+          "valor": "USB Tipo A y Tipo C"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/694550c37a9e973e6bdcd19a_FICHA_675NK.pdf",
+  "fuente": "cfmoto.es"
+}

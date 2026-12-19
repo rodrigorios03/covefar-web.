@@ -1,0 +1,144 @@
+{
+  "nombre": "Sportsman 110 EFI",
+  "gama": "sportsman/infantiles",
+  "precio": 4290,
+  "oferta": null,
+  "foto": "/img/polaris/spt-110-blue.webp",
+  "descripcion": "Inicia a los más jóvenes en la legendaria conducción y manejabilidad de Sportsman. Equipado con un motor EFI de 112 cc, sistemas de seguridad esenciales y capacidad de carga en los portaequipajes, para pilotos a partir de 10 años, siempre bajo la supervisión de un adulto.",
+  "visible": true,
+  "orden": 20,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "112 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "131 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "7.7 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "8.9 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "112 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "2WD"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "4 tiempos, monocilíndrico"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección Electrónica de Combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "PVT Automático F/N/R; Cadena"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Peso seco estimado",
+          "valor": "131 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "7.7 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "8.9 cm"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "155.6 x 93.3 x 97.8 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "81.7 kg"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "68.6 cm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "105.4 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Simple Trapecio 127 mm recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Basculante, recorrido 152 mm"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Freno Tambor a las 4 ruedas"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Maneta delantera bloqueable"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "19 x 7-8; Duro"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "18 x 9.5-8; Duro"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Acero estampado"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Luz N/R"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Luces delanteras dobles, luz de freno / luz traseras individuales"
+        },
+        {
+          "dato": "Otras características estándar",
+          "valor": "Bandera de Seguridad, Limitador de velocidad ajustable."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com"
+}

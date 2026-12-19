@@ -1,0 +1,145 @@
+{
+  "nombre": "1000MT-X",
+  "gama": "motos/trail",
+  "precio": 9990,
+  "oferta": null,
+  "carnet": "A",
+  "foto": "/img/cfmoto/moto-1000mt-x.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "946 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "113 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "105 Nm"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "830/870 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bicilíndrico en línea, refrigeración líquida, EFI, 8 válvulas, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "946,2 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "92,5 × 70,4 mm"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "113 CV a 8500 rpm"
+        },
+        {
+          "dato": "Par motor máximo",
+          "valor": "105 N·m a 6250 rpm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "13,5:1"
+        },
+        {
+          "dato": "Tipo de embrague",
+          "valor": "Multidisco en baño de aceite, antirrebote, 6 velocidades"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2288 x 945 x (1,426~1,476) mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1525 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "830 / 870 mm"
+        },
+        {
+          "dato": "Capacidad del depósito",
+          "valor": "22,5 L"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "222 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Horquilla invertida de 48 mm, totalmente ajustable, KYB"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Monoamortiguador, totalmente ajustable, KYB"
+        },
+        {
+          "dato": "Recorrido suspensión delantera / trasera",
+          "valor": "230 mm/230 mm (asiento alto), 190 mm/190 mm (estándar)"
+        },
+        {
+          "dato": "Freno delantero",
+          "valor": "Discos dobles de 320 mm, pinzas radiales, Brembo"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco único de 260 mm, pinza de dos pistones, Brembo"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "De radios, 21 pulgadas delante / 18 pulgadas detrás"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "90/90 R21, Pirelli STR"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "150/70 R18, Pirelli STR"
+        },
+        {
+          "dato": "ABS y CBS",
+          "valor": "ABS BOSCH y ABS en curva"
+        },
+        {
+          "dato": "Control de tracción (TCS)",
+          "valor": "BOSCH TCS (ajustable en 3 modos)"
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Gris Aerolito / Verde Táctico"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a955b673896f36247ab78dd_FICHA_1000MT_X.pdf",
+  "fuente": "cfmoto.es"
+}

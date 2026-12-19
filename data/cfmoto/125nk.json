@@ -1,0 +1,145 @@
+{
+  "nombre": "125NK",
+  "gama": "motos/naked",
+  "precio": 3895,
+  "oferta": 2995,
+  "carnet": "A1",
+  "foto": "/img/cfmoto/moto-125nk.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "124 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "15 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "11 Nm"
+    },
+    {
+      "dato": "Peso",
+      "valor": "142 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Monocilíndrico, 4 tiempos, refrigerado por líquido, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "124 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "11 kW a 11.000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "11 Nm a 8.500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Inyección electrónica Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "6 velocidades"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "1.990 mm x 800 mm x 1.065 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.360 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "142 kg"
+        },
+        {
+          "dato": "Capacidad del depósito de combustible",
+          "valor": "12,5 litros"
+        },
+        {
+          "dato": "Colores disponibles",
+          "valor": "Gem Black, Zephyr Blue"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "Disco de ⌀292 mm, pinza radial de cuatro pistones"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco de ⌀220 mm, pinza flotante de un pistón"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Horquilla invertida ⌀37 mm con precarga ajustable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Monoamortiguador"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "110/70 R17"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "140/60 R17"
+        }
+      ]
+    },
+    {
+      "grupo": "Inteligencia y conectividad",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "TFT curva de 5 pulgadas a color"
+        },
+        {
+          "dato": "Funciones inteligentes",
+          "valor": "Visualización de Google Maps para navegación"
+        },
+        {
+          "dato": "Conectividad",
+          "valor": "Vinculación con la app CFMOTO RIDE para ajustar configuraciones del vehículo y monitorear el estado en tiempo real"
+        },
+        {
+          "dato": "Sistema T-Box",
+          "valor": "Integrado, con capacidad de actualizaciones OTA (Over-The-Air)"
+        },
+        {
+          "dato": "Puertos de carga",
+          "valor": "USB Tipo A y Tipo C"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Azul Atenas/Negro Nebulosa"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82641492a04291b23561_FICHA_125NK.pdf",
+  "fuente": "cfmoto.es"
+}

@@ -1,0 +1,124 @@
+{
+  "nombre": "UFORCE 800XL",
+  "gama": "uforce",
+  "precio": 16995,
+  "oferta": 15995,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-uforce-800xl.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "800 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "63.5 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "775 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "40 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Motor bicilíndrico en V, de 4 tiempos, refrigeración líquida, 8 válvulas, SOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "800 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "63.5 hp@7000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "69.8N.m@5500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT, P-R-N-H-L"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "3635×1525×2005 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "2770 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "300 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "775 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "620 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "40 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Nebula Black, Twilight Blue, TT Camo"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico con freno de mano"
+        },
+        {
+          "dato": "Suspensión frontal",
+          "valor": "Suspensión independiente con brazos en A y gran altura libre al suelo, 225 mm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión independiente de doble brazo en A, 225 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Precarga del muelle ajustable, con amortiguación hidráulica"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 27x 9.00-14 y REAR: 27x 11.00-14"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

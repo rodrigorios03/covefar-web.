@@ -1,0 +1,152 @@
+{
+  "nombre": "RZR 200 EFI",
+  "gama": "rzr/infantiles",
+  "precio": 6890,
+  "oferta": null,
+  "foto": "/img/polaris/rzr-200-gray.webp",
+  "descripcion": "Confianza para los más jóvenes gracias a unas prestaciones adaptadas a ellos. Tranquilidad para los adultos con sistemas de seguridad líderes en el sector.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "180 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "334 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "9.5 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "25.4 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire y Aceite"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "180 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "2 WD, Cadena"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "4 tiempos, monocilíndrico"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección Electrónica de Combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "PVT Automático F/N/R; Cadena"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "41.9 x 48.3 x 10.1 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "22.7 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "334 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "9.5 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "25.4 cm"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "225.6 x 121.9 x 151.2 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "170 kg"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "165.1 cm"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "62.1 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble Trapecio en A con 178 mm de recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión Trasera Independiente con 177 mm de recorrido"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Freno Tambor a las 4 ruedas"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "De Accionamiento Manual"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "24 x 8 - 12 CST"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "24 x 10 - 12 CST"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Acero estampado"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Velocímetro Digital con Indicador de Marcha, Odómetro, Parcial, Voltage, Temperatura del Motor, Intervalo Horas Motor, Velocidad, Revoluciones, Ride Command Infantil (velocidad ajustable, geofencing y aviso de casco)."
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Luces Diurnas LED, Luz de Freno/Trasera"
+        },
+        {
+          "dato": "Otras características estándar",
+          "valor": "Cinturón de seguridad, banderín de señalización, redes de seguridad, barras protectoras, Ride Control infantil (pin para arrancar el vehículo, velocidad ajustable, geofencing)."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com"
+}

@@ -1,0 +1,114 @@
+{
+  "polaris": {
+    "gamas": [
+      {
+        "id": "sportsman",
+        "titulo": "Sportsman",
+        "tipo": "Quads",
+        "grupos": [
+          "ocio_trabajo",
+          "deportivos",
+          "touring",
+          "especiales",
+          "infantiles"
+        ]
+      },
+      {
+        "id": "rzr",
+        "titulo": "RZR",
+        "tipo": "Buggys deportivos",
+        "grupos": [
+          "sin_limites",
+          "todo_terreno",
+          "trail",
+          "cuatro_plazas",
+          "infantiles"
+        ]
+      },
+      {
+        "id": "ranger",
+        "titulo": "Ranger",
+        "tipo": "Buggys de trabajo",
+        "grupos": [
+          "dos_plazas",
+          "tres_plazas",
+          "crew",
+          "infantiles"
+        ]
+      },
+      {
+        "id": "general",
+        "titulo": "General",
+        "tipo": "Buggy de ocio y trabajo",
+        "grupos": []
+      }
+    ]
+  },
+  "cfmoto": {
+    "gamas": [
+      {
+        "id": "cforce",
+        "titulo": "CFORCE",
+        "tipo": "Quads",
+        "grupos": []
+      },
+      {
+        "id": "uforce",
+        "titulo": "UFORCE",
+        "tipo": "Buggys de trabajo",
+        "grupos": []
+      },
+      {
+        "id": "zforce",
+        "titulo": "ZFORCE",
+        "tipo": "Buggys deportivos",
+        "grupos": []
+      },
+      {
+        "id": "motos",
+        "titulo": "Motos",
+        "tipo": "Trail, naked, sport y classic",
+        "grupos": [
+          "trail",
+          "naked",
+          "sport",
+          "classic"
+        ]
+      }
+    ]
+  },
+  "remolques": {
+    "tipos": [
+      {
+        "id": "caballos",
+        "titulo": "Para caballos",
+        "uno": "Remolque para caballos"
+      },
+      {
+        "id": "ganadero",
+        "titulo": "Ganaderos",
+        "uno": "Remolque ganadero"
+      },
+      {
+        "id": "perros",
+        "titulo": "Para perros",
+        "uno": "Remolque para perros"
+      },
+      {
+        "id": "carga",
+        "titulo": "De carga",
+        "uno": "Remolque de carga"
+      },
+      {
+        "id": "plataformas",
+        "titulo": "Plataformas",
+        "uno": "Plataforma"
+      },
+      {
+        "id": "motos",
+        "titulo": "Para motos",
+        "uno": "Remolque para motos"
+      }
+    ]
+  }
+}

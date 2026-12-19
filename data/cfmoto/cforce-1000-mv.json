@@ -1,0 +1,133 @@
+{
+  "nombre": "CFORCE 1000 MV",
+  "gama": "cforce",
+  "precio": 16598,
+  "oferta": 14798,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-1000-mv.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "963 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "522 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "26 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "V-Twin, 4 tiempos, refrigeración líquida, SOHC, 8 válvulas"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "963 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "90 hp"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT, P-R-N-H-L"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2491×1370×1390 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1480 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "334 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "522 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "195 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "26 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Granite Ridge, Twilight Blue"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/ Bloqueo del diferencial"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico en las cuatro ruedas + freno de estacionamiento"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Front: Trapecio independiente de gran altura libre. Rear: Barra de torsión independiente"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguadores de gas Piggyback, compresión, extensión y precarga ajustables"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-pulgadas de aleación, beadlock"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 30×9.00-R14. REAR: 30×11.00-R14"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

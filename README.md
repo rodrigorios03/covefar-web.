@@ -1,6 +1,57 @@
-# Web de Covefar Teruel: quads y buggys CFMOTO
+# Web de Covefar Teruel: Polaris, CFMOTO y remolques
 
-Página estática (`index.html` + `assets/`). Se abre con cualquier servidor estático.
+Página estática: `index.html` + `img/`. Se abre con cualquier servidor estático.
+
+- La portada es una animación ligada al scroll con fotos reales: los vehículos pasan rodando, se suben al remolque y después se elige catálogo.
+- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
+
+## Cómo edita la tienda
+
+En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. Pide una contraseña, la única que hay: no existen cuentas ni forma de crearlas. Dentro, la tienda cambia formularios y pulsa «Guardar y publicar».
+
+| En el editor | Archivo | Qué se cambia |
+|---|---|---|
+| CFMOTO, Polaris | `data/cfmoto/*.json`, `data/polaris/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
+| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
+| Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
+| Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
+
+- `editar/index.html` es el editor: una página sola, sin dependencias. Reduce las fotos a 1400 px antes de subirlas.
+- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/` e `img/remolques/`.
+- Las gamas y los grupos, y su orden, están en `data/estructura.json`. Lo leen `tools/montar.py` y el editor: para añadir una gama o un grupo basta con cambiarlo ahí.
+- El diseño, la animación de la portada y la dirección no se tocan desde el editor.
+- `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
+- Si alguien cambia el repositorio mientras la tienda tiene el editor abierto, el editor avisa y pide recargar en vez de pisar el cambio.
+
+## Cómo se publica
+
+En Cloudflare Pages, con el repositorio conectado:
+
+- Orden de compilación: `python3 tools/publicar.py`. Carpeta de salida: `dist`.
+- Variables secretas del proyecto: `CLAVE_EDITOR` (la contraseña del editor, de 12 caracteres o más) y `GITHUB_TOKEN` (un token de GitHub con permiso de lectura y escritura en «Contents» de este repositorio). Sin ellas la web funciona y el editor dice que no está configurado.
+- Para cambiar la contraseña se cambia `CLAVE_EDITOR` y se vuelve a desplegar; las sesiones abiertas dejan de valer.
+
+`tools/publicar.py` se ejecuta en cada commit de `main`:
+
+1. Aligera las fotos nuevas del catálogo (lado mayor de 1400 px) y las deja derechas.
+2. Ejecuta `tools/montar.py`, que rellena en `index.html` los bloques `<!-- gen:... -->` y los datos de la tienda marcados con `<!--t:...-->`.
+3. Copia a `dist/` solo `index.html`, `img/`, `video/` y `editar/`, y apunta en `version.txt` el commit publicado, que es lo que mira el editor para decir «Publicado».
+
+Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala.
+
+El `index.html` del repositorio es a la vez la plantilla y el último resultado. Después de un cambio hecho desde el editor puede ir un paso por detrás de `data/` hasta que alguien vuelva a ejecutar `tools/montar.py`; lo publicado siempre sale de `data/`.
+
+Para probar el editor en local: `python3 tools/publicar.py` y `npx wrangler pages dev dist --binding CLAVE_EDITOR=... --binding GITHUB_TOKEN=...`.
+
+## Cómo se regenera a mano
+
+1. `python3 -I tools/montar.py "$PWD"`: rellena `index.html` a partir de `data/`.
+2. `python3 -I tools/unico.py index.html salida.html`: opcional, un único HTML con las imágenes dentro.
+3. `python3 -I tools/rodar.py <descargas> "$PWD"`: solo si cambian los vehículos de la portada; los voltea y saca las llantas que giran.
+
+`tools/fotos.py` y `tools/specs.py` hicieron la primera carga del catálogo desde las webs oficiales. Quedan como registro: ya no se usan, porque escribirían encima de lo que edita la tienda.
+
+Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node tools/capturas-catalogos.mjs "$PWD/index.html" shots`.
 
 ## Skills de diseño instaladas en `.claude/skills/`
 
@@ -8,8 +59,44 @@ Página estática (`index.html` + `assets/`). Se abre con cualquier servidor est
 - `design-taste-frontend` (Taste Skill de Leonxlnx, MIT): https://github.com/Leonxlnx/taste-skill
 - Las 22 skills de Emil Kowalski (MIT): https://github.com/emilkowalski/skills
 
+## De dónde sale cada foto
+
+- Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
+- CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
+- Vehículos de la animación: Polaris RZR XP y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
+- Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
+
+## Confirmado por el cliente (16 de diciembre de 2026)
+
+- La tienda vende CFMOTO, los precios valen y el horario se queda como está.
+
 ## Pendiente del cliente
 
-- Logo de Covefar y fotos propias (fachada, quads y buggys CFMOTO).
-- Confirmar precios (tomados de cfmoto.es, PVP "desde", diciembre de 2026).
+- Fotos nuevas de los remolques y de la tienda, si las de covefar.es se han quedado antiguas.
 - Aviso legal y política de privacidad.
+
+## Especificaciones de cada modelo
+
+Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de los botones de llamar y pedir presupuesto, la tabla completa en «Especificaciones».
+
+- Los datos están en el archivo de cada modelo (`data/polaris/*.json` y `data/cfmoto/*.json`, campos `cifras` y `especificaciones`) y se cambian desde el editor. La primera carga la hizo `tools/specs.py` a partir de las fichas oficiales.
+- CFMOTO: los 33 modelos, de la ficha de cada uno en cfmoto.es (16 de diciembre de 2026). Las motos enlazan además su ficha técnica en PDF.
+- Polaris: los 35 modelos. Once (los nueve Sportsman 600 y los RZR XP y XP 4) salen de las fichas guardadas de polaristeruel.es. Los otros 24 se copiaron el 16 de diciembre de 2026 de polaris-spain.com, la web oficial de Polaris España, porque polaristeruel.es y polaris.com rechazaban las descargas (error 403). Están en `data/specs-polaris-es.json`, con la ficha, el acabado y el precio de cada uno: se eligió el acabado cuyo precio «desde» coincide con el del catálogo.
+- Se copia lo que dice el fabricante, con retoques de forma (unidades separadas, nombres de fila unificados). Correcciones: al U6 EV, que es eléctrico, se le quita la cilindrada que aparece por error en su web; al RZR Pro R se le quita «turboalimentado» del tipo de motor, porque es atmosférico (lo dice el texto de su propia ficha; el turbo es el Pro R Boost); se quita la fila de medidas de la caja cuando en la web de Polaris trae el dato de otra fila; y cuando Polaris da dos pesos según homologación, el peso se deja solo en la tabla.
+
+## Vídeos de los vehículos rodando
+
+Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
+
+- Los vídeos están en `video/<vehículo>.mp4` (rzr, sportsman, z10, c5, mt1000). Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
+- Los originales, los arranques y el script que los prepara están en la carpeta compartida del proyecto, `covefar-web/higgsfield/`.
+- `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
+- Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
+- Para probarlos en local hace falta servir la carpeta (`python3 -m http.server`), porque abriendo `index.html` como archivo el navegador no deja leer el vídeo desde WebGL. El HTML único sí funciona abierto como archivo.
+
+## Portada de cada catálogo y fichas (18 de diciembre de 2026)
+
+- La portada de Polaris, CFMOTO y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
+- Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y en CFMOTO el ahorro de la promoción, que es la resta de los dos precios de cfmoto.es.
+- Los nombres de las gamas y las tarjetas aparecen al llegar a ellos. Sin JavaScript, con movimiento reducido o al imprimir se ven desde el principio.
+- En la tienda se marca la fila del horario que toca hoy, con la hora de Teruel. No dice «abierto» ni «cerrado», porque no sabe de festivos.

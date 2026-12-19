@@ -1,0 +1,128 @@
+{
+  "nombre": "U10 XL PRO",
+  "gama": "uforce",
+  "precio": 20995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-u10-pro-xl.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "998 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "911 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Triple-cylinder, 4-stroke, liquid-cooled, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "998 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "90 hp@7250 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "94.5N.m@6500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT, P-R-N-H-L"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "3097×1645×1945 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "2060 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "330 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "911 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "749 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "45 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Bordeaux Red, TT Camo, Forest Green"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Front dual disc/rear single disc"
+        },
+        {
+          "dato": "Suspensión frontal",
+          "valor": "High clearance double A-arm independent, 280 mm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Double A-arm independent, 260 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Front/Rear: Front/Rear: Spring pre-load adjustable, oil damped"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-inch alloy"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 29x 9 R14 y REAR: 29x 11 R14"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

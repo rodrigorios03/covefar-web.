@@ -1,0 +1,128 @@
+{
+  "nombre": "U10 PRO & HIGHLAND",
+  "gama": "uforce",
+  "precio": 19995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-u10-pro.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "998 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "911 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Tricilíndrico, 4 tiempos, refrigeración líquida, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "998 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "90 hp@7250 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "94.5N.m@6500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT, P-R-N-H-L"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "3097×1645×1945 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "2060 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "330 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "911 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "749 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "45 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Bordeaux Red, TT Camo, Forest Green"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco único delantero / disco único trasero"
+        },
+        {
+          "dato": "Suspensión frontal",
+          "valor": "Suspensión independiente de doble brazo en A con gran altura libre, 280 mm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión independiente de doble brazo en A, 260 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "D: precarga del muelle ajustable. T: amortiguación hidráulica."
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Llanta de aleación de 14\""
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "D: 29x 9 R14 T: 29x 11 R14"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}
