@@ -129,5 +129,18 @@
    63,
    33
   ]
+ },
+ "talaria": {
+  "w": 1100,
+  "h": 651,
+  "alt": "Talaria Komodo L3e",
+  "src": "talaria-r",
+  "right": true
+ },
+ "talaria-r": {
+  "w": 1100,
+  "h": 651,
+  "alt": "Talaria Komodo L3e",
+  "wheels": []
  }
 }

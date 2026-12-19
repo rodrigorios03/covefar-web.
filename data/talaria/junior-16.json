@@ -1,0 +1,137 @@
+{
+  "nombre": "Junior JR-16",
+  "gama": "junior",
+  "precio": 1300,
+  "oferta": null,
+  "carnet": "",
+  "etiqueta": "6 a 9 años",
+  "foto": "/img/talaria/junior-16.webp",
+  "descripcion": "La primera moto eléctrica de los futuros pilotos, para niños de 6 a 9 años. Arranque por botón, acelerador de puño y dos modos que eligen los padres: 10 km/h para los primeros metros y 16 km/h cuando ya domina el terreno. El sillín se regula en altura e inclinación. Para recintos privados y circuitos, sin carnet.",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "720 W"
+    },
+    {
+      "dato": "Velocidad",
+      "valor": "16 km/h"
+    },
+    {
+      "dato": "Autonomía",
+      "valor": "25 km"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "50–57 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Tensión nominal",
+          "valor": "22,14 V"
+        },
+        {
+          "dato": "Potencia nominal",
+          "valor": "360 W"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "720 W (pico)"
+        },
+        {
+          "dato": "Modos de conducción",
+          "valor": "2 modos: 10 km/h y 16 km/h"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Por botón"
+        },
+        {
+          "dato": "Acelerador",
+          "valor": "De puño"
+        }
+      ]
+    },
+    {
+      "grupo": "Batería y pantalla",
+      "filas": [
+        {
+          "dato": "Batería",
+          "valor": "Litio, 22,14 V 10 Ah"
+        },
+        {
+          "dato": "Tiempo de carga",
+          "valor": "1,4 horas (aprox.)"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Horquilla delantera",
+          "valor": "Con suspensión"
+        },
+        {
+          "dato": "Freno",
+          "valor": "De disco"
+        },
+        {
+          "dato": "Neumáticos (del./tras.)",
+          "valor": "2.40-16 / 2.40-16"
+        }
+      ]
+    },
+    {
+      "grupo": "Prestaciones",
+      "filas": [
+        {
+          "dato": "Velocidad máxima",
+          "valor": "16 km/h"
+        },
+        {
+          "dato": "Autonomía",
+          "valor": "Hasta 25 km"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Altura del asiento",
+          "valor": "50–57 cm, regulable en altura e inclinación"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación",
+      "filas": [
+        {
+          "dato": "Versión",
+          "valor": "Edad recomendada: de 6 a 9 años. Uso recreativo en recintos privados y circuitos; no requiere permiso de conducir."
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Naranja"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
+  "fuente": "talariaiberia.eu"
+}

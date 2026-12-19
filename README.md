@@ -1,9 +1,9 @@
-# Web de Covefar Teruel: Polaris, CFMOTO y remolques
+# Web de Covefar Teruel: Polaris, CFMOTO, Talaria y remolques
 
 Página estática: `index.html` + `img/`. Se abre con cualquier servidor estático.
 
 - La portada es una animación ligada al scroll con fotos reales: los vehículos pasan rodando, se suben al remolque y después se elige catálogo.
-- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
+- Los cuatro catálogos (Polaris, CFMOTO, Talaria y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
 
 ## Cómo edita la tienda
 
@@ -11,13 +11,13 @@ En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. P
 
 | En el editor | Archivo | Qué se cambia |
 |---|---|---|
-| CFMOTO, Polaris | `data/cfmoto/*.json`, `data/polaris/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
+| CFMOTO, Polaris, Talaria | `data/cfmoto/*.json`, `data/polaris/*.json`, `data/talaria/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
 | Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
 | Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
 | Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
 
 - `editar/index.html` es el editor: una página sola, sin dependencias. Reduce las fotos a 1400 px antes de subirlas.
-- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/` e `img/remolques/`.
+- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/`, `img/talaria/` e `img/remolques/`.
 - Las gamas y los grupos, y su orden, están en `data/estructura.json`. Lo leen `tools/montar.py` y el editor: para añadir una gama o un grupo basta con cambiarlo ahí.
 - El diseño, la animación de la portada y la dirección no se tocan desde el editor.
 - `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
@@ -63,9 +63,20 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
-- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
+- Talaria: talariaiberia.eu, las fotos de producto del importador oficial.
+- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman 600 (renders 2027 de polaristeruel.es), CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es) y Talaria Komodo L3e (talariaiberia.eu).
 - El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su foto es el render de prensa de Polaris (polaris-orv.media, «2027-RZR-ProRBoost-ULTRA-US-MatteBlackCrystal-cgi-3qfrontLeft», 1280 × 720 con transparencia), recortado a su caja. `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas. `tools/recortar.py` sirve para un render que venga sobre blanco, como los de polaristeruel.es.
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
+
+## Talaria, la cuarta marca (19 de diciembre de 2026)
+
+- Fuente: talariaiberia.eu, el importador oficial de Talaria para España (Euromoto Distribution). Seis modelos y nueve fichas, una por versión: Komodo L3e y MX, Sting PRO L1e y MX, Sting R L1e y L3e, xXx PRO L1e, XXX Mini PRO y Junior JR-16.
+- Precios: los de la tienda en línea del importador el 19 de diciembre de 2026, sin la gestión de la matriculación (que allí es un extra de 199 € en L1e y 250 € en L3e).
+- Especificaciones: las de las fichas técnicas oficiales en PDF (`Fichas_tecnicas_individuales_Talaria_A4.pdf`), que cada ficha enlaza. La limitación a 22 kW de la Komodo L3e sale de su página de producto. Donde la página y el PDF no coinciden (peso y autonomía de la XXX Mini PRO) se ha seguido el PDF.
+- La etiqueta de la foto es el carnet (`carnet`: AM en L1e, A1 en L3e) o, si no se matricula, el campo `etiqueta` del archivo del modelo («Solo circuito», «6 a 9 años»).
+- `tools/talaria.py <descargas> "$PWD"` hizo la primera carga: recorta las fotos oficiales, escribe `data/talaria/` y prepara la foto de la portada. Queda como registro.
+- En la animación pasa la Komodo L3e verde detrás de la 1000MT-X, con «TALARIA» en el horizonte en vez del nombre del modelo, y se sube la última al remolque. Su foto oficial ya mira a la derecha, así que no se voltea; por eso en la portada de su catálogo llega desde la izquierda (`right` en `data/intro.json`). No tiene ruedas que giren sueltas (en una moto de perfil la horquilla y el basculante las tapan) ni vídeo todavía.
+- «Elige catálogo» sale de `CHOOSE` en `tools/montar.py` (bloque `gen:choose`) y los enlaces a «los otros catálogos», de `CATALOGOS`.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)
 
@@ -97,7 +108,7 @@ Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto
 
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
-- La portada de Polaris, CFMOTO y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
+- La portada de Polaris, CFMOTO, Talaria y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
 - Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y en CFMOTO el ahorro de la promoción, que es la resta de los dos precios de cfmoto.es.
 - Los nombres de las gamas y las tarjetas aparecen al llegar a ellos. Sin JavaScript, con movimiento reducido o al imprimir se ven desde el principio.
 - En la tienda se marca la fila del horario que toca hoy, con la hora de Teruel. No dice «abierto» ni «cerrado», porque no sabe de festivos.

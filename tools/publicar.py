@@ -23,7 +23,7 @@ except ImportError:      # en el alojamiento Pillow no viene puesto: se instala 
 
 LADO = 1400              # lado mayor, en píxeles, de una foto del catálogo
 PESO = 450 * 1024        # por encima de este peso se vuelve a guardar aunque no sea grande
-CARPETAS = ['polaris', 'cfmoto', 'remolques']    # las carpetas de fotos que toca el editor
+CARPETAS = ['polaris', 'cfmoto', 'talaria', 'remolques']    # las carpetas de fotos que toca el editor
 
 def aligerar(path):
     """Reduce una foto demasiado grande y la deja derecha, en su mismo archivo y formato."""

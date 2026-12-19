@@ -27,7 +27,7 @@ J = lambda *p: json.load(open(os.path.join(ROOT, 'data', *p), encoding='utf-8'))
 def modelos(marca):
     d = os.path.join(ROOT, 'data', marca)
     return {f[:-5]: J(marca, f) for f in sorted(os.listdir(d)) if f.endswith('.json')}
-datos = {'base': 'prueba', 'polaris': modelos('polaris'), 'cfmoto': modelos('cfmoto'), 'remolques': J('remolques.json'),
+datos = {'base': 'prueba', 'polaris': modelos('polaris'), 'cfmoto': modelos('cfmoto'), 'talaria': modelos('talaria'), 'remolques': J('remolques.json'),
          'tienda': J('tienda.json'), 'textos': J('textos.json'), 'estructura': J('estructura.json')}
 json.dump(datos, open(os.path.join(OUT, 'editar', 'datos-prueba.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 
@@ -65,7 +65,7 @@ s = re.sub(r'(<meta name="claude:search" content="[^"]*)(">)', lambda m: m.group
 open(web, 'w', encoding='utf-8').write(s)
 
 # --- el editor: un servidor de mentira dentro de la propia página
-EDITOR = '''<meta name="claude:search" content="Editor de prueba de la web de Covefar. Pide una contraseña y deja cambiar precios, fotos, horario y textos de los catálogos de Polaris, CFMOTO y remolques con formularios. Es una demostración: nada se guarda.">
+EDITOR = '''<meta name="claude:search" content="Editor de prueba de la web de Covefar. Pide una contraseña y deja cambiar precios, fotos, horario y textos de los catálogos de Polaris, CFMOTO, Talaria y remolques con formularios. Es una demostración: nada se guarda.">
 <style>.prueba { background: #a8663c; color: #fff; text-align: center; padding: 8px 16px; font-size: 14px; }</style>
 <script>
 // Vista de prueba (artefacto): no hay servidor. Estas respuestas sustituyen a /api/ y no guardan nada.
@@ -109,7 +109,7 @@ EDITOR = '''<meta name="claude:search" content="Editor de prueba de la web de Co
     if (ruta === 'datos') return datos().then(function (d) { return responde(d); });
     if (ruta === 'guardar') return datos().then(function (d) {
       (cuerpo.cambios || []).forEach(function (c) {        // el cambio se queda en esta pantalla
-        var m = /^data\\/(polaris|cfmoto)\\/(.+)\\.json$/.exec(c.ruta), suelto = /^data\\/(remolques|tienda|textos)\\.json$/.exec(c.ruta);
+        var m = /^data\\/(polaris|cfmoto|talaria)\\/(.+)\\.json$/.exec(c.ruta), suelto = /^data\\/(remolques|tienda|textos)\\.json$/.exec(c.ruta);
         if (m && c.borrar) delete d[m[1]][m[2]]; else if (m) d[m[1]][m[2]] = c.json; else if (suelto) d[suelto[1]] = c.json;
       });
       return espera(500).then(function () { return responde({ ok: true, base: 'prueba' }); });

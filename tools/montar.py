@@ -10,8 +10,9 @@ ROOT = sys.argv[1]
 J = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json'), encoding='utf-8'))
 intro = J('intro')
 
-# --- portada: los cinco vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
+# --- portada: los vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('z10', 108, 860), ('c5', 90, 700), ('mt1000', 76, 560)]
+PARADE += [('talaria', 98, 740)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
 films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
@@ -31,9 +32,10 @@ def veh(i, name, w, wmax):
             f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{name}-r.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
             f'{DUST}</div>')
 
-# --- el remolque: la plataforma de Covefar y los cinco vehículos que se suben
+# --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.80), ('sportsman', 20, 0.60), ('z10', 27, 0.41), ('c5', 20, 0.21), ('mt1000', 15.5, 0.05)]
+LOAD = [('rzr', 27, 0.84), ('sportsman', 20, 0.66), ('z10', 27, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
+LOAD += [('talaria', 17, 0.03)]
 
 def rig():
     p = intro['plataforma']
@@ -47,6 +49,7 @@ def rig():
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
 CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman 600'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST += [('Talaria', 'Motos eléctricas Talaria')]       # de Talaria se anuncia la marca, no el modelo
 CAST_RIG = ('Remolques', 'Remolques y enganches')
 
 def cast():
@@ -168,17 +171,17 @@ def ficha(m):
     return ''
 
 GO = '<span class="model__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></span>'
-def brief2(spec):
+def brief2(spec, keys=('Cilindrada', 'Potencia', 'Peso')):
     """Las dos cifras que se leen solas en la tarjeta (cilindrada, potencia o peso), de las mismas especificaciones de la ficha."""
     fig = dict(map(tuple, specs[spec]['f'])) if spec in specs else {}
-    return [fig[k] for k in ('Cilindrada', 'Potencia', 'Peso') if k in fig and len(fig[k]) < 12][:2]
-def model(name, price_html, src, desc='', tag='', say='', spec='', off=''):
+    return [fig[k] for k in keys if k in fig and len(fig[k]) < 12][:2]
+def model(name, price_html, src, desc='', tag='', say='', spec='', off='', keys=None):
     """Una ficha del catálogo: al tocarla se abre grande, con la descripción, las especificaciones y los botones de contacto."""
     t = f'<span class="model__tag">{E(tag)}</span>' if tag else ''
     if off: t += f'<span class="model__off">{off}</span>'
     d = f' data-desc="{E(desc)}"' if desc else ''
     if spec: d += f' data-spec="{E(spec)}"'
-    two = ' · '.join(brief2(spec))
+    two = ' · '.join(brief2(spec, keys) if keys else brief2(spec))
     k = f'<span class="model__keys">{E(two)}</span>' if two else ''
     return (f'<li><button class="model" type="button" data-model data-name="{E(say or name)}"{d}>'
             f'<span class="model__pic">{pic(src) or pic("logo.png")}{t}{GO}</span>'      # sin foto, el emblema de Covefar: la ficha necesita una imagen
@@ -200,7 +203,8 @@ def family(fid, title, kind, text, body, photo=''):
             f'          <div class="{cls}" data-rv><div><h3 id="{fid}-h"><span>{E(title)}</span></h3><p class="fam__kind">{E(kind)} <span class="fam__n">{n} modelo{"s" if n != 1 else ""}</span></p><p class="fam__txt">{E(text)}</p></div>{ph}</div>\n'
             f'          <div class="grps">\n{body}\n          </div>\n        </section>')
 
-def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_html=None):
+def site(sid, mark, title, lead, more, art, chips, fams, note):
+    others = [(i, t) for i, t in CATALOGOS if i != sid]
     ch = ''.join(f'<a class="chip" data-jump href="#{i}">{E(t)}</a>' for i, t in chips)
     ot = ''.join(f'<a class="next" href="#{i}">{t}{NEXT}</a>' for i, t in others)
     mo = f'\n        <p class="site__more">{E(more)}</p>' if more else ''
@@ -238,8 +242,10 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
   </article>"""
 
 NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'
+# los cuatro catálogos, en el orden en que se eligen: cada uno enlaza a los otros tres
+CATALOGOS = [('polaris', 'Polaris'), ('cfmoto', 'CFMOTO'), ('talaria', 'Talaria'), ('remolques', 'Remolques')]
 # el ancho de cada título en la letra estrecha, en em: con él el nombre ocupa justo el ancho de la pantalla
-EM = {'Polaris': 2.84, 'CFMOTO': 2.89, 'Remolques': 4.15}
+EM = {'Polaris': 2.84, 'CFMOTO': 2.89, 'Talaria': 2.75, 'Remolques': 4.15}
 
 def hero(name, alt):
     """La portada del catálogo: el vehículo llega rodando desde el fondo y frena en su sitio, sobre el suelo de la animación.
@@ -247,6 +253,7 @@ def hero(name, alt):
     recortaron de la foto dada la vuelta: aquí van en el lado contrario y otra vez dadas la vuelta, y giran solas al llegar."""
     d, r = intro[name], intro.get(name + '-r', {})
     wheels, dust = '', ''
+    src, cls = d.get('src', name), ' scene__veh--right' if d.get('right') else ''      # una foto que ya mira a la derecha llega desde el otro lado
     if r.get('wheels'):
         big = r['wheels'][0]['w']
         wheels = ''.join(
@@ -254,8 +261,9 @@ def hero(name, alt):
             f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
             for n, k in enumerate(r['wheels'], 1))
         dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
-    return (f'<div class="scene__veh" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'
-            f'<img class="site__art" src="img/intro/{name}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">{wheels}</span>{dust}</div>')
+    if not r.get('wheels') and d.get('right'): dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
+    return (f'<div class="scene__veh{cls}" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'
+            f'<img class="site__art" src="img/intro/{src}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">{wheels}</span>{dust}</div>')
 
 def reparto(marca, fams):
     """Reparte los modelos de una marca en sus gamas y grupos. El campo «gama» de cada modelo es
@@ -289,8 +297,7 @@ def polaris():
         fams.append(family('p-' + key, title, kind, T('polaris', 'gamas', key, 'texto'), '\n'.join(body), pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris', T('polaris', 'entrada'), T('polaris', 'mas'),
         hero('rzr', 'Polaris RZR Pro R Boost'),
-        [('p-' + k, t) for k, t, _, _ in P_FAMS], fams, T('polaris', 'nota'),
-        [('cfmoto', 'CFMOTO'), ('remolques', 'Remolques')])
+        [('p-' + k, t) for k, t, _, _ in P_FAMS], fams, T('polaris', 'nota'))
 
 # --- CFMOTO --------------------------------------------------------------------------
 C_FAMS = fams_de('cfmoto')
@@ -306,8 +313,26 @@ def cfmoto():
         fams.append(family('c-' + key, title, kind, T('cfmoto', 'gamas', key, 'texto'), body))
     return site('cfmoto', 'CFMOTO', 'CFMOTO', T('cfmoto', 'entrada'), T('cfmoto', 'mas'),
         hero('z10', 'CFMOTO Z10'),
-        [('c-' + k, 'Quads' if k == 'cforce' else t) for k, t, _, _ in C_FAMS], fams, T('cfmoto', 'nota'),
-        [('polaris', 'Polaris'), ('remolques', 'Remolques')])
+        [('c-' + k, 'Quads' if k == 'cforce' else t) for k, t, _, _ in C_FAMS], fams, T('cfmoto', 'nota'))
+
+# --- Talaria -------------------------------------------------------------------------
+# Motos eléctricas. Cada versión de un modelo (matriculable o de circuito) es una ficha con su precio.
+T_FAMS = fams_de('talaria')
+def tal_card(m):
+    lic = txt(m.get('carnet'))
+    p, o = num(m.get('precio')), num(m.get('oferta'))
+    off = f'−{eur(p - o)}' if o and o < p else ''
+    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else txt(m.get('etiqueta')), say='Talaria ' + m['nombre'], spec=ficha(m), off=off,
+                 keys=('Potencia', 'Autonomía', 'Velocidad', 'Peso'))
+def talaria():
+    fams, chips, por = [], [], reparto('talaria', T_FAMS)
+    for key, title, kind, _ in T_FAMS:
+        body = '\n'.join(group(grupo_titulo('talaria', key, g) if g else '', T('talaria', 'gamas', key, 'grupos', g, 'texto'), [tal_card(m) for m in ms]) for g, ms in por[key].items() if ms)
+        if not body: continue       # una gama sin modelos no sale
+        chips.append(('t-' + key, title))
+        fams.append(family('t-' + key, title, kind, T('talaria', 'gamas', key, 'texto'), body))
+    return site('talaria', 'Talaria', 'Talaria', T('talaria', 'entrada'), T('talaria', 'mas'),
+        hero('talaria', 'Moto eléctrica Talaria'), chips, fams, T('talaria', 'nota'))
 
 # --- Remolques -----------------------------------------------------------------------
 rem = J('remolques')
@@ -329,8 +354,18 @@ def remolques():
                 f'<p class="fam__txt">{E(T("remolques", "enganches"))}</p></div></div>\n        </section>')
     return site('remolques', 'Remolques', 'Remolques', T('remolques', 'entrada'), T('remolques', 'mas'),
         hero('remolque', 'Remolque para caballos'),
-        chips + [('r-enganches', 'Enganches')], fams, T('remolques', 'nota'),
-        [('polaris', 'Polaris'), ('cfmoto', 'CFMOTO')])
+        chips + [('r-enganches', 'Enganches')], fams, T('remolques', 'nota'))
+
+# --- «Elige catálogo»: el último plano de la animación, con un vehículo por catálogo
+CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr'), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'z10'),
+          ('talaria', 'Talaria', 'Motos eléctricas', 'talaria'), ('remolques', 'Remolques', 'Y enganches', 'remolque')]
+def choose():
+    rows = []
+    for sid, name, line, pic_ in CHOOSE:
+        d = intro[pic_]
+        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img" src="img/intro/{d.get("src", pic_)}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
+                    f'<span class="opt__txt"><span class="opt__name">{name}</span><span class="opt__line">{line}</span></span></a>')
+    return '\n'.join(rows)
 
 # --- el icono de la pestaña y del móvil: el emblema de Covefar sobre blanco
 def icons():
@@ -345,7 +380,7 @@ def icons():
         im.resize((side, side), Image.LANCZOS).save(os.path.join(ROOT, 'img', name), optimize=True)
 icons()
 
-SITES = '\n'.join([polaris(), cfmoto(), remolques()])      # antes que spec_data: al pintar cada ficha se apuntan sus especificaciones
+SITES = '\n'.join([polaris(), cfmoto(), talaria(), remolques()])      # antes que spec_data: al pintar cada ficha se apuntan sus especificaciones
 def spec_data():
     """Las especificaciones van una sola vez, como datos; la ficha las pinta al abrirse."""
     return '<script type="application/json" id="specs">' + json.dumps(specs, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + '</script>'
@@ -353,6 +388,7 @@ def spec_data():
 BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
     'rig': rig(),
+    'choose': choose(),
     'sites': SITES,
     'cast': cast(),
     'slate': slate(),

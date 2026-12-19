@@ -20,8 +20,8 @@ const MAX_FOTO = 4 * 1024 * 1024;        // y de una foto, ya reducida por el ed
 const MAX_CAMBIOS = 40;
 
 // Lo único que el editor puede escribir o borrar
-const RE_MODELO = /^data\/(polaris|cfmoto)\/[a-z0-9][a-z0-9-]{0,80}\.json$/;
-const RE_FOTO = /^img\/(polaris|cfmoto|remolques)\/[a-z0-9][a-z0-9-]{0,100}\.(jpg|png|webp)$/;
+const RE_MODELO = /^data\/(polaris|cfmoto|talaria)\/[a-z0-9][a-z0-9-]{0,80}\.json$/;
+const RE_FOTO = /^img\/(polaris|cfmoto|talaria|remolques)\/[a-z0-9][a-z0-9-]{0,100}\.(jpg|png|webp)$/;
 const SUELTOS = ['data/remolques.json', 'data/tienda.json', 'data/textos.json'];
 
 const enc = new TextEncoder();
@@ -66,11 +66,12 @@ async function github(env, query, variables) {
 
 const ARBOL = '{ ... on Tree { entries { name object { ... on Blob { text } } } } }';
 const TEXTO = '{ ... on Blob { text } }';
-const LEER = `query($owner: String!, $name: String!, $ref: String!, $pol: String!, $cf: String!, $rem: String!, $tie: String!, $tex: String!, $est: String!) {
+const LEER = `query($owner: String!, $name: String!, $ref: String!, $pol: String!, $cf: String!, $tal: String!, $rem: String!, $tie: String!, $tex: String!, $est: String!) {
   repository(owner: $owner, name: $name) {
     ref(qualifiedName: $ref) { target { oid } }
     polaris: object(expression: $pol) ${ARBOL}
     cfmoto: object(expression: $cf) ${ARBOL}
+    talaria: object(expression: $tal) ${ARBOL}
     remolques: object(expression: $rem) ${TEXTO}
     tienda: object(expression: $tie) ${TEXTO}
     textos: object(expression: $tex) ${TEXTO}
@@ -89,7 +90,7 @@ function repo(env) {
 async function datos(env) {
   const r = repo(env), en = (p) => r.rama + ':' + p;
   const d = (await github(env, LEER, {
-    owner: r.owner, name: r.name, ref: r.ref, pol: en('data/polaris'), cf: en('data/cfmoto'),
+    owner: r.owner, name: r.name, ref: r.ref, pol: en('data/polaris'), cf: en('data/cfmoto'), tal: en('data/talaria'),
     rem: en('data/remolques.json'), tie: en('data/tienda.json'), tex: en('data/textos.json'), est: en('data/estructura.json'),
   })).repository;
   if (!d || !d.ref) throw new Error('no se encuentra la rama ' + r.rama);
@@ -105,7 +106,7 @@ async function datos(env) {
   };
   return {
     base: d.ref.target.oid,
-    polaris: modelos(d.polaris), cfmoto: modelos(d.cfmoto),
+    polaris: modelos(d.polaris), cfmoto: modelos(d.cfmoto), talaria: modelos(d.talaria),
     remolques: (d.remolques && leer(d.remolques)) || {}, tienda: (d.tienda && leer(d.tienda)) || {},
     textos: (d.textos && leer(d.textos)) || {}, estructura: (d.estructura && leer(d.estructura)) || {},
   };
