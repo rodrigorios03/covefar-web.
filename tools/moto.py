@@ -52,7 +52,7 @@ MOTOS = {
                           [(104, 950), (200, 932), (200, 975), (150, 975), (104, 956)]])],
         rotulos=[[(654, 606), (709, 580), (711, 594), (656, 621)], [(875, 880), (947.5, 876), (946, 895), (874, 897.5)]]),      # TALARIA del chasis y KOMODO del cubrecárter
     # CFMOTO 450MT: el recorte del menú de cfmoto.es (405 px, mira a la izquierda), ampliado al doble para medir y girar más fino
-    'mt450': dict(alt='CFMOTO 450MT', ancho=560, base=808, mini=420, espejo=True,
+    'mt450': dict(alt='CFMOTO 450MT', ancho=820, base=808, mini=420, espejo=True,
         ruedas=[dict(c=(652, 544), rx=100, ry=128, R=165, media=True,          # delantera: quieta la barra de la horquilla de este lado; lo demás gira
                      fijo=[[(530, 384.5), (603.8, 384.5), (609, 422.4), (612, 453.4), (623, 463.8), (628, 488), (634, 512), (640, 532.8), (640, 553.4), (628, 560.3),
                             (603.8, 558.6), (590, 550), (588.3, 532.8), (572.8, 522.4), (559, 501.7), (548.6, 463.8), (530, 455)]]),

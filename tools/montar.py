@@ -15,6 +15,11 @@ PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 9
 PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
+def suelo(name):
+    """Lo que le sobra a la foto por debajo de las ruedas (sombra), como parte de su alto: con eso todos pisan la misma línea."""
+    d = intro[name + '-r']
+    return max(0.0, 1 - max((t['t'] + t['h']) for t in d['treads']) / 100) if d.get('treads') else 0.0
+
 films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
 def veh(i, name, w, wmax):
     d = intro[name + '-r']
@@ -33,7 +38,7 @@ def veh(i, name, w, wmax):
         for n, k in enumerate(d['wheels'], 1))
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
-    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh">'
+    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
             f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
             f'{DUST}</div>')
@@ -49,7 +54,7 @@ def rig():
            f'<img class="rig__t" src="img/intro/plataforma.webp" width="{p["w"]}" height="{p["h"]}" alt="" decoding="async">']
     for i, (name, w, s) in enumerate(LOAD):
         d = intro[name + '-r']
-        out.append(f'<img class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" style="width:{w}%;z-index:{9 - i}" src="img/intro/{name}-r.webp" alt="" decoding="async">')
+        out.append(f'<img class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" style="width:{w}%;z-index:{9 - i}" src="img/intro/{name}-r.webp" alt="" decoding="async">')
     return ''.join(out) + '</div>'
 
 
@@ -369,11 +374,19 @@ def remolques():
 # el último dato es la escala de la foto dentro de su hueco: una moto llena el hueco a lo alto y, sin reducir, sale más grande que un buggy
 CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr', 1), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'u10', 1),
           ('talaria', 'Talaria', 'Motos eléctricas', 'talaria', 0.7), ('remolques', 'Remolques', 'Y enganches', 'remolque', 0.92)]
+def hueco(pic_):
+    """Lo que sobra por debajo en una foto sin ruedas medidas (el remolque): las filas de abajo casi vacías, como parte del alto."""
+    al = Image.open(os.path.join(ROOT, 'img/intro', pic_ + '.webp')).convert('RGBA').getchannel('A').point(lambda v: 255 if v > 128 else 0)
+    box = al.getbbox()
+    return 1 - box[3] / al.height if box else 0.0
+
 def choose():
     rows = []
     for sid, name, line, pic_, k in CHOOSE:
         d = intro[pic_]
-        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img"{f' style="--k:{k}"' if k != 1 else ''} src="img/intro/{pic_}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
+        g = suelo(pic_) if pic_ + '-r' in intro else hueco(pic_)
+        st = f'--ar:{round(d["w"] / d["h"], 3)};--g:{round(g, 4)}' + (f';--k:{k}' if k != 1 else '')
+        rows.append(f'          <a class="opt" href="#{sid}" data-opt><span class="opt__car" data-opt-car><img class="opt__img" style="{st}" src="img/intro/{pic_}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"></span>'
                     f'<span class="opt__txt"><span class="opt__name">{name}</span><span class="opt__line">{line}</span></span></a>')
     return '\n'.join(rows)
 
