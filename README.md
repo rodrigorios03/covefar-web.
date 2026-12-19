@@ -47,7 +47,7 @@ Para probar el editor en local: `python3 tools/publicar.py` y `npx wrangler page
 
 1. `python3 -I tools/montar.py "$PWD"`: rellena `index.html` a partir de `data/`.
 2. `python3 -I tools/unico.py index.html salida.html`: opcional, un único HTML con las imágenes dentro.
-3. `python3 -I tools/rodar.py <descargas> "$PWD"`: solo si cambian los vehículos de la portada; los voltea y saca las llantas que giran.
+3. `python3 -I tools/rodar.py <descargas> "$PWD"`: solo si cambian los vehículos de la portada; los voltea y saca las ruedas que giran.
 
 `tools/fotos.py` y `tools/specs.py` hicieron la primera carga del catálogo desde las webs oficiales. Quedan como registro: ya no se usan, porque escribirían encima de lo que edita la tienda.
 
@@ -64,8 +64,10 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
 - Talaria: talariaiberia.eu, las fotos de producto del importador oficial.
-- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman 600 (renders 2027 de polaristeruel.es), CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es) y Talaria Komodo L3e (talariaiberia.eu).
+- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman XP 1000 S (renders de prensa 2027 de Polaris), CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es) y Talaria Komodo L3e (talariaiberia.eu).
 - El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su foto es el render de prensa de Polaris (polaris-orv.media, «2027-RZR-ProRBoost-ULTRA-US-MatteBlackCrystal-cgi-3qfrontLeft», 1280 × 720 con transparencia), recortado a su caja. `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas. `tools/recortar.py` sirve para un render que venga sobre blanco, como los de polaristeruel.es.
+- El quad es el Sportsman XP 1000 S, el más caro del catálogo (20.490 €). Su foto es el render de prensa de perfil (polaris-orv.media, «2027-ATV-Sportsman-XP1000S-T3a-CraterGray-cgi-leftProfile», https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb456c6ef1.png), recortado a su caja (990 × 549). Para rehacerlo se guarda ese recorte como `img/intro/sportsman.webp`, se lanza `tools/rodar.py <descargas> "$PWD" sportsman` y se borra el recorte. Al voltearlo se vuelven a girar los rótulos (SPORTSMAN, XP, POLARIS, AWD) y se le pinta una sombra blanda en el suelo.
+- Las ruedas giran enteras, con su neumático. En una foto de perfil (el quad) la rueda completa es un disco que se gira. En una de tres cuartos (el RZR) el disco es la cara de la rueda, y la banda de rodadura, que es un cilindro, va aparte: `tools/rodar.py` la desenrolla con las medidas de `NEUMATICOS` y saca una tira de 12 fotogramas (`img/intro/<vehículo>-t<n>.webp`) que cubren un paso del dibujo de los tacos; la página enseña uno u otro según lo que ha girado la rueda, y a mucha velocidad funde la versión borrosa (`-t<n>s.webp`). La portada del catálogo usa la misma tira con una animación de CSS.
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
 
 ## Talaria, la cuarta marca (19 de diciembre de 2026)
@@ -75,7 +77,7 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 - Especificaciones: las de las fichas técnicas oficiales en PDF (`Fichas_tecnicas_individuales_Talaria_A4.pdf`), que cada ficha enlaza. La limitación a 22 kW de la Komodo L3e sale de su página de producto. Donde la página y el PDF no coinciden (peso y autonomía de la XXX Mini PRO) se ha seguido el PDF.
 - La etiqueta de la foto es el carnet (`carnet`: AM en L1e, A1 en L3e) o, si no se matricula, el campo `etiqueta` del archivo del modelo («Solo circuito», «6 a 9 años»).
 - `tools/talaria.py <descargas> "$PWD"` hizo la primera carga: recorta las fotos oficiales, escribe `data/talaria/` y prepara la foto de la portada. Queda como registro.
-- En la animación pasa la Komodo L3e verde detrás de la 1000MT-X, con «TALARIA» en el horizonte en vez del nombre del modelo, y se sube la última al remolque. Su foto oficial ya mira a la derecha, así que no se voltea; por eso en la portada de su catálogo llega desde la izquierda (`right` en `data/intro.json`). No tiene ruedas que giren sueltas (en una moto de perfil la horquilla y el basculante las tapan) ni vídeo todavía.
+- En la animación pasa la Komodo L3e verde detrás de la 1000MT-X, con «TALARIA» en el horizonte en vez del nombre del modelo y el rótulo «Talaria eléctricas» debajo; el catálogo se titula igual, «Talaria eléctricas», y se sube la última al remolque. Su foto oficial ya mira a la derecha, así que no se voltea; por eso en la portada de su catálogo llega desde la izquierda (`right` en `data/intro.json`). No tiene ruedas que giren sueltas (en una moto de perfil la horquilla y el basculante las tapan) ni vídeo todavía.
 - «Elige catálogo» sale de `CHOOSE` en `tools/montar.py` (bloque `gen:choose`) y los enlaces a «los otros catálogos», de `CATALOGOS`.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)
@@ -100,7 +102,7 @@ Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de
 
 Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
 
-- Los vídeos están en `video/<vehículo>.mp4` (sportsman, z10, c5, mt1000) y se apuntan en `data/films.json`. El RZR Pro R Boost todavía no tiene vídeo: mientras tanto rueda con las llantas de la foto, como cualquier vehículo sin vídeo. Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
+- Los vídeos están en `video/<vehículo>.mp4` (z10, c5, mt1000) y se apuntan en `data/films.json`. El RZR Pro R Boost y el Sportsman XP 1000 S todavía no tienen vídeo: mientras tanto ruedan con las ruedas de la foto, como cualquier vehículo sin vídeo. Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
 - Los originales, los arranques y el script que los prepara están en la carpeta compartida del proyecto, `covefar-web/higgsfield/`.
 - `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
 - Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
