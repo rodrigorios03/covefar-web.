@@ -1,0 +1,178 @@
+{
+  "nombre": "700MT",
+  "gama": "motos/trail",
+  "precio": 6995,
+  "oferta": 6195,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-700mt.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "693 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "67 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "60 Nm"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "800 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "bicilíndrico en línea, 4 tiempos, refrigeración líquida, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "693 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "83 x 64 mm"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "50 kW a 9.500 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "60 Nm a 6.000 rpm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "11.6:1"
+        },
+        {
+          "dato": "Embrague",
+          "valor": "multidisco húmedo con sistema antirrebote (slipper clutch)"
+        },
+        {
+          "dato": "Emisiones",
+          "valor": "Euro V+"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2245 x 932 x 1435 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1445 mm"
+        },
+        {
+          "dato": "Distancia mínima al suelo",
+          "valor": "170 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "800 mm (835 mm con accesorios)"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "240 kg (258 kg con maletas)"
+        },
+        {
+          "dato": "Capacidad del combustible",
+          "valor": "20 litros"
+        }
+      ]
+    },
+    {
+      "grupo": "Tecnología y equipamiento",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "TFT de 5 pulgadas"
+        },
+        {
+          "dato": "Conectividad",
+          "valor": "Bluetooth y app CFMOTO RIDE"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "full LED"
+        },
+        {
+          "dato": "Puertos de carga",
+          "valor": "USB tipo A y USB tipo C"
+        },
+        {
+          "dato": "Embrague",
+          "valor": "multidisco húmedo con sistema antirrebote"
+        },
+        {
+          "dato": "",
+          "valor": "Llave mecánica"
+        },
+        {
+          "dato": "",
+          "valor": "Maletas y defensas (según versión)"
+        },
+        {
+          "dato": "TBOX",
+          "valor": "opcional para conexión inteligente con el smartphone y consulta del estado del vehículo en tiempo real"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión y chasis",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "doble disco de 320 mm con pinza radial de 4 pistones J.Juan"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "disco simple de 260 mm con pinza monopistón J.Juan"
+        },
+        {
+          "dato": "Sistema de frenos",
+          "valor": "ABS de doble canal (trasero desconectable)"
+        }
+      ]
+    },
+    {
+      "grupo": "Frenos y llantas",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "doble disco de 120 mm con pinza radial de 2 pistones"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "disco simple de 260 mm con pinza monopistón"
+        },
+        {
+          "dato": "Sistema de frenos",
+          "valor": "ABS de doble canal (trasero desconectable)"
+        },
+        {
+          "dato": "Llanta delantera",
+          "valor": "120/70 ZR17"
+        },
+        {
+          "dato": "Llanta trasera",
+          "valor": "160/60 ZR17"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68e8fadf5b98d5202f247598_FICHA_700MT.pdf",
+  "fuente": "cfmoto.es"
+}

@@ -1,0 +1,120 @@
+{
+  "nombre": "450CL-C BOBBER",
+  "gama": "motos/classic",
+  "precio": 6495,
+  "oferta": null,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-450cl-c-bobber.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "449 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "42 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "42 Nm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "General",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2205x805x1110 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1485 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "715 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "160 mm"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "12 L"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "177 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bicilíndrico, refrigeración líquida, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "449 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "72 x 55.2 mm"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "30 kW/8000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "42.2 Nm@6250 rpm"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "Embrague multidisco en baño de aceite con sistema antirrebote"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Suspensión",
+          "valor": "D: horquilla telescópica invertida de Ø37 mm T: basculante de doble brazo"
+        },
+        {
+          "dato": "Freno delantero",
+          "valor": "disco único de Ø320 mm con pinza radial J.Juan de 4 pistones"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "disco único de Ø220 mm con pinza J.Juan"
+        },
+        {
+          "dato": "ABS",
+          "valor": "Estándar"
+        },
+        {
+          "dato": "TCS",
+          "valor": "Estándar"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "D: MT 3.0 × 16 T: MT 3.5 × 16"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "D: 130/90-R16 M/C CST / T: 150/80-R16 M/C CST"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb91e7897ea19b6609d954_FICHA_450CL-C_Bobber.pdf",
+  "fuente": "cfmoto.es"
+}

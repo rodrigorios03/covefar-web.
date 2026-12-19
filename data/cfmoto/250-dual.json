@@ -1,0 +1,137 @@
+{
+  "nombre": "250 DUAL",
+  "gama": "motos/trail",
+  "precio": 2995,
+  "oferta": null,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-250-dual.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "249 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "24 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "25 Nm"
+    },
+    {
+      "dato": "Peso",
+      "valor": "154 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Monocilíndrico en línea, 4 tiempos, refrigeración líquida, SOHC"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "18 kW a 8000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "22.5 Nm a 7000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "Embrague manual multidisco en baño de aceite"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2120 mm x 850 mm x 1225 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1415 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "154 kg"
+        },
+        {
+          "dato": "Capacidad del depósito de combustible",
+          "valor": "13 litros"
+        },
+        {
+          "dato": "Colores disponibles",
+          "valor": "Lime Green, Tundra Gray, Polar White"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "Disco único de Φ265 mm, pinza flotante de doble pistón"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco único de Φ220 mm, pinza de un solo pistón"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "USD telescópica, YUAN"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Monoamortiguador, YUAN"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "80/100-21 M/C 51P"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "120/80-18 M/C 62P"
+        },
+        {
+          "dato": "ABS & CBS",
+          "valor": "ABS"
+        }
+      ]
+    },
+    {
+      "grupo": "Inteligencia y conectividad",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "LCD"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Full LED"
+        },
+        {
+          "dato": "Puertos de carga",
+          "valor": "USB Tipo A"
+        },
+        {
+          "dato": "Llave",
+          "valor": "Mecánica"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a0702799c35fe13ca69faf3_FICHA_250DUAL.pdf",
+  "fuente": "cfmoto.es"
+}

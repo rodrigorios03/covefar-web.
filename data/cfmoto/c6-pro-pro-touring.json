@@ -1,0 +1,149 @@
+{
+  "nombre": "C6 PRO & PRO TOURING",
+  "gama": "cforce",
+  "precio": 9395,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-c6-pro.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "647.1 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "54 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "450 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "24 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "General",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2295×1225×1297 mm - 2455×1240×1410 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1510 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "564 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "320 mm"
+        },
+        {
+          "dato": "Diámetro mínimo de giro",
+          "valor": "3200 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "450 kg"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "330 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "24 L"
+        },
+        {
+          "dato": "Capacidad de remolque",
+          "valor": "830 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "647.1 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "54 HP@7500 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "57 Nm@5000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "OMNIDRIVE CVT"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Conducción",
+          "valor": "2WD/4WD/bloqueo del diferencial delantero"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "D: Discos hidráulicos de 214 mm. / T: Discos hidráulicos de 214 mm."
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "D: Suspensión independiente de doble brazo en «A» arqueado. / T: Suspensión independiente de doble brazo en «A» arqueado"
+        },
+        {
+          "dato": "Recorrido de la suspensión",
+          "valor": "D: 245 mm; T: 265 mm"
+        },
+        {
+          "dato": "Amortiguado",
+          "valor": "*(Opcional) amortiguadores de gas"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Llantas de aluminio fundido de 14 pulgadas"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "D: 26×9.00-14. / T: 26×11.00-14."
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

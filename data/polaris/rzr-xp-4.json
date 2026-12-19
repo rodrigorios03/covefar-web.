@@ -1,0 +1,180 @@
+{
+  "nombre": "RZR XP 4",
+  "gama": "rzr/cuatro_plazas",
+  "precio": 32690,
+  "oferta": null,
+  "foto": "/img/polaris/crew-xp-1000-sport-tr.webp",
+  "descripcion": "Experimenta el futuro de la emoción. Impulsado por 11 años de aportaciones de usuarios, el RZR XP rediseñado da paso a una nueva era de rendimiento, confort y estilo: una leyenda, evolucionada.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "999 cc"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "40 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "35,6 cm"
+    },
+    {
+      "dato": "Plazas",
+      "valor": "4"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "999 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "AWD/2WD Bajo Demanda de altas prestaciones"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Bicilíndrico 4 tiempos DOHC"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de gasolina"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Automática PVT P/R/L/H"
+        },
+        {
+          "dato": "Sistema de Freno Motor",
+          "valor": "No lo equipa"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "72 x 57 x 17,8 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "136 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "Cuadriciclo : 700,75 kg; Tractor : 719 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "40 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "35,6 cm"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "373,1 x 162,6 x 184,9 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "600 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "4"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "297,2 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble brazo A con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 16 in (40,6 cm) de recorrido de rueda"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazo de suspensión con barra estabilizadora y 20 in (50,8 cm) de recorrido utilizable*, 18 in (45,7 cm) de recorrido de rueda"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "4 discos hidráulicos con pinzas de doble pistón los delanteros y pinzas de un pistón los traseros"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "De mano"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "29 x 9-14"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "29 x 11-14"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Fundición de aluminio"
+        },
+        {
+          "dato": "Amortiguadores delantera",
+          "valor": "Amortiguadores Walker Evans® Needle de 2\" con ajuste de 16 clics"
+        },
+        {
+          "dato": "Amortiguadores trasera",
+          "valor": "Amortiguadores Walker Evans® Needle de 2,5\" con ajuste de 16 clics"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Diales analógicos de doble barrido con centro de información para el conductor con pantalla LCD de 4\": Retroiluminación y luminosidad azul/roja seleccionable por el usuario, intervalos de servicio programables, velocímetro, tacómetro, odómetro, cuentakilómetros parcial, reloj, cuenta horas, indicador de marcha engranada, indicador de combustible, temperatura del refrigerante, voltímetro, indicador y códigos de servicio, luz recordatoria del cinturón de seguridad, indicador de marcha engranada, toma de CC. Asientos en color a juego, sistema de carga de 660 W, barra Pulse Bar de 6 posiciones, dirección inclinable, cinturones de seguridad retráctiles de 3 puntos, anilla de remolque delantera, parachoques delantero"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "De serie"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "LED blanco, corta / larga. LED rojo, luces piloto trasero / freno - con intermitentes integrados delante y detrás"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Lock & Ride®"
+        },
+        {
+          "dato": "Homologación",
+          "valor": "Tractor"
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asientos mullidos envolventes con deslizador del asiento del conductor y cinturones de seguridad retráctiles de 3 puntos"
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Puertas completas"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaristeruel.es"
+}

@@ -1,0 +1,173 @@
+{
+  "nombre": "450MT",
+  "gama": "motos/trail",
+  "precio": 6495,
+  "oferta": 5995,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-450mt.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "449 cc"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "42 Nm"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "42 CV"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "220 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "2 cilindros, 4 tiempos en línea, refrigeración líquida, doble árbol de levas (DOHC), cigüeñal calado a 270°"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "449.5 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "43.5 hp @ 8500 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "44 Nm @ 6250 rpm"
+        },
+        {
+          "dato": "Embrague",
+          "valor": "Multidisco antirrebote"
+        },
+        {
+          "dato": "Sistema de combustible",
+          "valor": "EFI BOSCH"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "11.5:1"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "Embrague deslizante CF-SC, 6 velocidades, húmedo, multidisco"
+        },
+        {
+          "dato": "Tipo de acelerador",
+          "valor": "Acelerador mecánico"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2210 x 870 x 1390 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1505 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "800 mm / 820 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "220 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "175 kg (sin maletas)"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "17.5 L"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Chasis",
+          "valor": "Ligero y resistente, orientado al uso mixto on/off-road"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "KYB invertida 41 mm, ajustable (compresión/amortiguación), 200 mm recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "KYB con bieletas, ajustable (precarga/compresión/rebote), 200 mm recorrido"
+        },
+        {
+          "dato": "Freno delantero",
+          "valor": "Disco 320 mm, pinza 4 pistones J.Juan"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco 240 mm, pinza 1 pistón J.Juan"
+        },
+        {
+          "dato": "ABS",
+          "valor": "Bosch doble canal, ABS trasero desconectable"
+        },
+        {
+          "dato": "Control de tracción (TCS)",
+          "valor": "Bosch"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio con rayos de acero, tubeless"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "90/90 R21 CST Ambro A4"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "140/70 R18 CST Ambro A4"
+        }
+      ]
+    },
+    {
+      "grupo": "Iluminación y colores",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "TFT 5” con Bluetooth"
+        },
+        {
+          "dato": "",
+          "valor": "Conectividad Bluetooth y CFMOTO Ride App"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Full led ( Luz DRL, faro principal, direccionales y stop)"
+        },
+        {
+          "dato": "Puerto de carga rapida",
+          "valor": "18w USB/ Tipo-C"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Azul Céfiro / Gris Tundra"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82562a6061a46bbdc3ea_FICHA_450MT.pdf",
+  "fuente": "cfmoto.es"
+}

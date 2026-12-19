@@ -1,0 +1,124 @@
+{
+  "nombre": "ZFORCE 950",
+  "gama": "zforce",
+  "precio": 16995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-zforce-950-sport.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "963 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "85 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "675 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "37 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "V-Twin,refrigeración líquida,4 tiempos"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "963 cc"
+        },
+        {
+          "dato": "Diámetro x Carrera",
+          "valor": "91×74 mm"
+        },
+        {
+          "dato": "Potencia Máx",
+          "valor": "85 hp@7500 rpm"
+        },
+        {
+          "dato": "Par Máx",
+          "valor": "87N·m@5500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "BOSCH® EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT H/L/N/R/P"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "3065 x 1524 x 1870 mm"
+        },
+        {
+          "dato": "Distancia entre Ejes",
+          "valor": "2286 mm"
+        },
+        {
+          "dato": "Altura del Suelo",
+          "valor": "305 mm"
+        },
+        {
+          "dato": "Peso en Vacío",
+          "valor": "675 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "37 L"
+        },
+        {
+          "dato": "Capacidad de Carga",
+          "valor": "150 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico de 4 ruedas"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Delantera: Independiente de doble trapecio / Trasera: Independiente de doble trapecio + 'Toe link control'."
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador Piggyback con compresión ajustable en 3 posiciones."
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14 pulgadas"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "27 pulgadas"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

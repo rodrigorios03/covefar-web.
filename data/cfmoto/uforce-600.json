@@ -1,0 +1,178 @@
+{
+  "nombre": "UFORCE 600",
+  "gama": "uforce",
+  "precio": 11995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-uforce-600.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "580 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "38 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "640 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "445 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "580 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm x 89.2 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10.3:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "38 cv / 6.800 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "43 Nm / 5.800 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVTech – Automático P / R / N / H / L / 4X2 / 4X4"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "CBS. 4 Discos hidráulicos de 210 mm"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "CBS. 4 Discos hidráulicos de 210 mm"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "25 x 8.00-12"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "25 x 10.00-12"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "12 x 6,0"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "14 x 7.5"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.820 x 1.470 x 1.950 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "445 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.950 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "270 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Deposito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacio",
+          "valor": "640 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "250 kg"
+        },
+        {
+          "dato": "Medidas caja trasera",
+          "valor": "1.300 x 780 mm"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es"
+}

@@ -1,0 +1,204 @@
+{
+  "nombre": "Ranger 1000",
+  "gama": "ranger/tres_plazas",
+  "precio": 20990,
+  "oferta": null,
+  "foto": "/img/polaris/1000-gray.webp",
+  "descripcion": "Haz que cada jornada cuente con el RANGER 1000, tu compañero de trabajo para el día a día. Su potente motor ofrece una capacidad de carga y remolque líder en su categoría, ayudándote a aumentar la eficiencia y la productividad en cada tarea.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "999 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "767 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "42.9 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "31.75 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "999 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Modo de césped AWD/2WD/VersaTrac real a petición de alto rendimiento"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Bicilíndrico SOHC de 4 tiempos"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Gen 2 PVT Automático H/L/N/R/P, eje"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "93 x 138 x 32 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "767 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "726 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "42.9 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "31.75 cm"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Receptor de enganche con bola homologada según la normativa ECE R55."
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "305 x 159 x 193 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "589 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "3"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "4 m"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "206 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Suspensión de doble brazo en A con 25,4 cm de recorrido."
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión de doble brazo en A con 25,4 cm de recorrido."
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos en las cuatro ruedas con pinzas delanteras y traseras de doble pistón."
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Sí"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 9-12; PXT 2.0"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "26 x 11-12; PXT 2.0"
+        },
+        {
+          "dato": "Índice de capas del neumático",
+          "valor": "6 lonas"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio 12\""
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Sistema de audio",
+          "valor": "No"
+        },
+        {
+          "dato": "Servicios conectados",
+          "valor": "RIDE COMMAND+: No disponible"
+        },
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Centro de información para el conductor con pantalla LCD de 4\": retroiluminación y brillo azul/rojo seleccionables por el usuario, intervalos de servicio programables, velocímetro, tacómetro, cuentakilómetros, cuentakilómetros parcial, reloj, contador de horas, indicador de marcha engranada, indicador de combustible, temperatura del refrigerante, voltímetro, indicador de servicio y códigos, recordatorio del cinturón de seguridad."
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asiento para 3 personas con arnés de 3 puntos y asiento del conductor ajustable"
+        },
+        {
+          "dato": "Dirección",
+          "valor": "Ajuste de la inclinación"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "EPS de Alto Rendimiento"
+        },
+        {
+          "dato": "Limitación de Velocidad",
+          "valor": "No lo equipa, existen opciones como accesorio"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faros halógenos y pilotos traseros LED con intermitentes integrados"
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Cargador USB, toma de accesorios de 12 voltios, toma de carga de mantenimiento de batería, sistema de carga de 660 W y sistema eléctrico Polaris Pulse (6 posiciones)."
+        },
+        {
+          "dato": "Cabestrante",
+          "valor": "No"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Paragolpes de acero de gran tamaño, placa de protección integral de bajos y protectores de trapecios (A-arm guards)."
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Redes"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Caja basculante con amortiguación neumática y integración del accesorio Lock & Ride"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com"
+}

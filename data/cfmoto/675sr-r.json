@@ -1,0 +1,162 @@
+{
+  "nombre": "675SR-R",
+  "gama": "motos/sport",
+  "precio": 7995,
+  "oferta": 7495,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-675sr-r.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "675 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "70 Nm"
+    },
+    {
+      "dato": "Velocidad máx.",
+      "valor": "220 km/h"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "tricilíndrico en línea, 4 tiempos, refrigerado por líquido, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "675 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "72 mm x 55.2 mm"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "90 CV a 11,000 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "70 Nm a 8,250 rpm"
+        },
+        {
+          "dato": "Suministro de combustible",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "6 velocidades, embrague asistido CF-SC antirrebote (slipper clutch), multidisco en baño de aceite"
+        },
+        {
+          "dato": "Quickshifter",
+          "valor": "incluido de serie (solo para cambios ascendentes)"
+        },
+        {
+          "dato": "TBOX",
+          "valor": "incluido, compatible con Motoplay"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x ancho x alto",
+          "valor": "2020 mm x 728 mm x 1105 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1400 mm"
+        },
+        {
+          "dato": "Altura mínima al suelo",
+          "valor": "140 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "189 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "15 litros"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "810 mm (opcional: 830 / 795 mm)"
+        }
+      ]
+    },
+    {
+      "grupo": "Iluminación y colores",
+      "filas": [
+        {
+          "dato": "Iluminación",
+          "valor": "full LED"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "pantalla 5\" TFT | CFMOTO Ride app"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Nebula Black | Nebula White"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "KYB barras invertidas de 41 mm totalmente ajustables"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "monoshock trasero ajustable en precarga y rebote"
+        }
+      ]
+    },
+    {
+      "grupo": "Frenos y llantas",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "disco doble de 300 mm, pinza de 4 pistones en anclaje radial J.Juan"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "disco trasero de 240 mm, pinza monopistón J.Juan"
+        },
+        {
+          "dato": "ABS",
+          "valor": "ABS incluido"
+        },
+        {
+          "dato": "Control de tracción",
+          "valor": "ajustable 2 niveles / desconectable"
+        },
+        {
+          "dato": "Llanta delantera",
+          "valor": "120/70 R17 (SCT S3N) M/C 58W"
+        },
+        {
+          "dato": "Llanta trasera",
+          "valor": "180/55 R17 (SCT S3N) M/C 73W"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a291346de18174416272bcf_FICHA_675SR_R.pdf",
+  "fuente": "cfmoto.es"
+}
