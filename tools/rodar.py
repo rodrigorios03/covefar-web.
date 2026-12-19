@@ -30,7 +30,7 @@ def flip_quad(a, quad):
     out[..., 3] = a[..., 3]                     # el rótulo cambia; el recorte de la foto no
     return out
 
-def flip_text(a, quad, poly, k=4, grow=0.92):
+def flip_text(a, quad, poly, k=4, grow=0.92, keep=True):
     """Vuelve a girar un rótulo fino pintado entre franjas: mueve solo las letras, no el panel.
     quad es el rectángulo del rótulo sobre la chapa (TL, TR, BR, BL) y poly la zona que ocupan las letras.
     Las letras son lo que sobresale del fondo dentro de poly; se quitan, se giran respecto al centro del
@@ -43,12 +43,16 @@ def flip_text(a, quad, poly, k=4, grow=0.92):
     ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 7 + 1, k * 7 + 1))
     base = cv2.GaussianBlur(cv2.morphologyEx(patch, cv2.MORPH_OPEN, ker), (0, 0), k)
     # las franjas (amarillo vivo) no son letras: se dejan fuera, con un margen para su borde difuminado
-    band = cv2.dilate(((patch[..., 0] - patch[..., 2]) > 95).astype(np.uint8), np.ones((k * 5, k * 5), np.uint8))
+    band = (((patch[..., 0] - patch[..., 2]) > 95) & ((patch[..., 1] - patch[..., 2]) > 55)).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(band, 8)
+    for i in range(1, n):
+        if st[i, cv2.CC_STAT_WIDTH] < w * 0.4: band[lab == i] = 0      # una letra amarilla no es una franja
+    band = cv2.dilate(band, np.ones((k * 5, k * 5), np.uint8))
     pm = pm * (1 - cv2.GaussianBlur(band.astype(np.float32), (0, 0), k * 0.6))[..., None]
     ink = np.clip(patch - base - 6, 0, 255) * pm                   # las letras, sin el panel
     clean = patch - ink
     turned = cv2.warpAffine(ink[:, ::-1], np.float32([[grow, 0, w * (1 - grow) / 2], [0, grow, h * (1 - grow) / 2]]), (w, h), flags=cv2.INTER_AREA)
-    new = np.clip(clean + turned, 0, 255).astype(np.uint8)
+    new = np.clip(clean + turned * keep, 0, 255).astype(np.uint8)          # keep=False solo borra el rótulo
     back = cv2.warpPerspective(new, cv2.getPerspectiveTransform(rect, q), (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
     m = np.zeros(a.shape[:2], np.uint8); cv2.fillConvexPoly(m, np.int32(np.round(q)), 255)
     m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (3, 3), 0)[..., None] / 255.0
@@ -76,11 +80,12 @@ def soften(a):
 
 FIX = {
     # RZR Pro R Boost Ultra: los rótulos dorados van entre franjas, así que se giran solo las letras.
-    # Las medidas son sobre la foto de 892 px de ancho; U() las lleva al tamaño real de la foto.
+    # Las medidas son sobre la foto de prensa recortada, de 1028 px de ancho; U() las lleva al tamaño real de la foto.
     'rzr':    lambda a: (lambda U: flip_text(flip_text(flip_text(a,
-                  U([(203, 193), (309, 215), (309, 252), (203, 229)]), U([(203, 196), (297, 211), (309, 249), (206, 227)])),      # RZR de la puerta
-                  U([(199, 248), (266, 264), (266, 297), (199, 278)]), U([(199, 253), (266, 269), (266, 297), (199, 278)]), grow=1),      # PRO R BOOST
-                  U([(243, 324), (298, 327), (298, 344), (243, 341)]), U([(243, 324), (298, 327), (298, 344), (243, 341)]), grow=1))(lambda pts: [(x * a.shape[1] / 892, y * a.shape[1] / 892) for x, y in pts]),   # POLARIS del estribo
+                  U([(251, 209), (366, 232), (366, 266), (251, 240)]), U([(251, 210), (346, 228), (367, 266), (256, 238)])),      # RZR de la puerta
+                  U([(244, 266), (324, 288), (324, 320), (244, 298)]), U([(244, 266), (324, 288), (324, 320), (244, 298)]), grow=1),   # PRO R BOOST
+                  U([(296, 350), (346, 353), (346, 368), (296, 365)]), U([(296, 350), (346, 353), (346, 368), (296, 365)]), keep=False))(   # POLARIS del estribo: la rueda tapa la P, así que se borra
+                  lambda pts: [(x * a.shape[1] / 1028, y * a.shape[1] / 1028) for x, y in pts]),
     'sportsman': lambda a: flip_quad(a, [(454, 133.5), (510, 133.5), (510, 144.5), (454, 144.5)]),
     'z10':    lambda a: flip_quad(flip_quad(a, [(259.8, 228.9), (339.4, 294.7), (329.2, 307.1), (249.6, 241.3)]),        # ZFORCE de la puerta
                   [(158.5, 274.8), (206, 291.3), (206, 300.3), (158.5, 286.2)]),                                    # CFMOTO del estribo
@@ -92,7 +97,7 @@ FIX = {
 }
 # llantas visibles en la foto ya volteada: centro, semieje vertical, semieje horizontal
 WHEELS = {
-    'rzr':       [(337, 408, 76, 37), (63, 356, 48, 13)],          # sobre 892 px de ancho
+    'rzr':       [(393, 438, 82, 39), (103, 385, 52, 14)],        # sobre 1028 px de ancho
     'sportsman': [(291, 320, 45, 27), (101, 302, 34, 16)],
     'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
     'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
@@ -102,7 +107,7 @@ meta = json.load(open(os.path.join(REPO, 'data/intro.json')))
 for name, wheels in WHEELS.items():
     if SOLO and name not in SOLO: continue
     im = ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
-    if name == 'rzr': wheels = [tuple(v * im.width / 892 for v in k) for k in wheels]
+    if name == 'rzr': wheels = [tuple(v * im.width / 1028 for v in k) for k in wheels]
     a = np.array(im)
     if name in FIX: a = FIX[name](a)
     a = soften(a)

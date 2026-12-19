@@ -64,7 +64,7 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
 - Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
-- El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su render oficial viene sobre blanco y a 620 px (`fileadmin/templates/model27/trim/apla/rzr/pro-r-boost-ultra-black.jpg`): `tools/recortar.py` lo amplía y lo recorta, y `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas.
+- El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su foto es el render de prensa de Polaris (polaris-orv.media, «2027-RZR-ProRBoost-ULTRA-US-MatteBlackCrystal-cgi-3qfrontLeft», 1280 × 720 con transparencia), recortado a su caja. `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas. `tools/recortar.py` sirve para un render que venga sobre blanco, como los de polaristeruel.es.
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)
