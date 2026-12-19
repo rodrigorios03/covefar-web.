@@ -167,14 +167,22 @@ def ficha(m):
         return m['_id']
     return ''
 
-def model(name, price_html, src, desc='', tag='', say='', spec=''):
+GO = '<span class="model__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></span>'
+def brief2(spec):
+    """Las dos cifras que se leen solas en la tarjeta (cilindrada, potencia o peso), de las mismas especificaciones de la ficha."""
+    fig = dict(map(tuple, specs[spec]['f'])) if spec in specs else {}
+    return [fig[k] for k in ('Cilindrada', 'Potencia', 'Peso') if k in fig and len(fig[k]) < 12][:2]
+def model(name, price_html, src, desc='', tag='', say='', spec='', off=''):
     """Una ficha del catálogo: al tocarla se abre grande, con la descripción, las especificaciones y los botones de contacto."""
     t = f'<span class="model__tag">{E(tag)}</span>' if tag else ''
+    if off: t += f'<span class="model__off">{off}</span>'
     d = f' data-desc="{E(desc)}"' if desc else ''
     if spec: d += f' data-spec="{E(spec)}"'
+    two = ' · '.join(brief2(spec))
+    k = f'<span class="model__keys">{E(two)}</span>' if two else ''
     return (f'<li><button class="model" type="button" data-model data-name="{E(say or name)}"{d}>'
-            f'<span class="model__pic">{pic(src) or pic("logo.png")}{t}</span>'      # sin foto, el emblema de Covefar: la ficha necesita una imagen
-            f'<span class="model__name">{E(name)}</span><span class="model__price">{price_html}</span></button></li>')
+            f'<span class="model__pic">{pic(src) or pic("logo.png")}{t}{GO}</span>'      # sin foto, el emblema de Covefar: la ficha necesita una imagen
+            f'<span class="model__name">{E(name)}</span>{k}<span class="model__price">{price_html}</span></button></li>')
 
 def group(title, text, items):
     # en ordenador los grupos cortos comparten fila: cada uno ocupa tantas columnas como modelos tiene (hasta 4)
@@ -187,13 +195,14 @@ def group(title, text, items):
 def family(fid, title, kind, text, body, photo=''):
     ph = f'<div class="fam__photo">{photo}</div>' if photo else ''
     cls = 'fam__head fam__head--photo' if photo else 'fam__head'
+    n = body.count('data-model')
     return (f'        <section class="fam" id="{fid}" aria-labelledby="{fid}-h">\n'
-            f'          <div class="{cls}"><div><h3 id="{fid}-h">{E(title)}</h3><p class="fam__kind">{E(kind)}</p><p class="fam__txt">{E(text)}</p></div>{ph}</div>\n'
+            f'          <div class="{cls}" data-rv><div><h3 id="{fid}-h"><span>{E(title)}</span></h3><p class="fam__kind">{E(kind)} <span class="fam__n">{n} modelo{"s" if n != 1 else ""}</span></p><p class="fam__txt">{E(text)}</p></div>{ph}</div>\n'
             f'          <div class="grps">\n{body}\n          </div>\n        </section>')
 
 def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_html=None):
     ch = ''.join(f'<a class="chip" data-jump href="#{i}">{E(t)}</a>' for i, t in chips)
-    ot = ''.join(f'<a class="btn" href="#{i}">{t}</a>' for i, t in others)
+    ot = ''.join(f'<a class="next" href="#{i}">{t}{NEXT}</a>' for i, t in others)
     mo = f'\n        <p class="site__more">{E(more)}</p>' if more else ''
     return f"""  <article class="site" id="{sid}" data-site-view data-brand="{E(mark)}" hidden aria-labelledby="{sid}-h">
     <header class="site__top">
@@ -202,11 +211,11 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
         <span class="site__mark" aria-hidden="true">{E(mark)}</span>
       </div>
     </header>
-    <div class="site__hero">
-      <div class="wrap">
-        <h2 class="site__title" id="{sid}-h">{E(title)}</h2>
+    <div class="site__hero" style="--em:{EM[title]}">
+      <div class="scene__sky"><span class="scene__sun"></span><div class="wrap"><h2 class="site__title" id="{sid}-h"><span>{E(title)}</span></h2></div></div>
+      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap">{art}</div></div>
+      <div class="wrap site__intro">
         <p class="site__lead">{E(lead)}</p>{mo}
-        {art}
       </div>
     </div>
     <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de {E(mark)}">{ch}</nav></div></div>
@@ -215,18 +224,38 @@ def site(sid, mark, title, lead, more, art, chips, fams, note, others, title_htm
 {chr(10).join(fams)}
       </div>
       <p class="site__note">{E(note)}</p>
-      <div class="site__end">
+    </div>
+    <div class="site__end">
+      <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. {E(horario_frase())}</p>
         <div class="site__acts">{TEL}<a class="btn" href="{MAPS}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:{E(MAIL)}?subject=Presupuesto%20{E(mark)}">Escribir un correo</a></div>
-        <div class="site__others"><span class="label">Los otros catálogos</span>{ot}</div>
       </div>
+    </div>
+    <div class="wrap">
+      <nav class="site__others" aria-label="Los otros catálogos"><p class="label">Los otros catálogos</p>{ot}</nav>
     </div>
   </article>"""
 
+NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>'
+# el ancho de cada título en la letra estrecha, en em: con él el nombre ocupa justo el ancho de la pantalla
+EM = {'Polaris': 2.84, 'CFMOTO': 2.89, 'Remolques': 4.15}
+
 def hero(name, alt):
-    d = intro[name]
-    return f'<img class="site__art" src="img/intro/{name}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">'
+    """La portada del catálogo: el vehículo llega rodando desde el fondo y frena en su sitio, sobre el suelo de la animación.
+    Es la foto original (mira a la izquierda y sus letras se leen bien); las ruedas son las de la animación, que se
+    recortaron de la foto dada la vuelta: aquí van en el lado contrario y otra vez dadas la vuelta, y giran solas al llegar."""
+    d, r = intro[name], intro.get(name + '-r', {})
+    wheels, dust = '', ''
+    if r.get('wheels'):
+        big = r['wheels'][0]['w']
+        wheels = ''.join(
+            f'<span class="wh" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
+            f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
+            for n, k in enumerate(r['wheels'], 1))
+        dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
+    return (f'<div class="scene__veh" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'
+            f'<img class="site__art" src="img/intro/{name}.webp" width="{d["w"]}" height="{d["h"]}" alt="{E(alt)}" decoding="async">{wheels}</span>{dust}</div>')
 
 def reparto(marca, fams):
     """Reparte los modelos de una marca en sus gamas y grupos. El campo «gama» de cada modelo es
@@ -271,7 +300,9 @@ C_FAMS = [
 C_GRUPOS = {'trail': 'Trail', 'naked': 'Naked', 'sport': 'Sport', 'classic': 'Classic'}
 def cf_card(m):
     lic = txt(m.get('carnet'))
-    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else '', say='CFMOTO ' + m['nombre'], spec=ficha(m))
+    p, o = num(m.get('precio')), num(m.get('oferta'))
+    off = f'−{eur(p - o)}' if o and o < p else ''
+    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else '', say='CFMOTO ' + m['nombre'], spec=ficha(m), off=off)
 def cfmoto():
     fams, por = [], reparto('cfmoto', C_FAMS)
     for key, title, kind, _ in C_FAMS:
@@ -296,10 +327,10 @@ def remolques():
             f'<li><button class="shot" type="button" data-model data-name="{E(one)}" data-price="Precio a medida" data-desc="Dinos qué necesitas llevar y te preparamos el presupuesto de este remolque o de uno parecido.">'
             f'{p}</button></li>' for p in fotos)
         fams.append(f'        <section class="fam fam--shots" id="r-{key}" aria-labelledby="r-{key}-h">\n'
-                    f'          <div class="fam__head"><div><h3 id="r-{key}-h">{E(title)}</h3></div></div>\n'
+                    f'          <div class="fam__head" data-rv><div><h3 id="r-{key}-h"><span>{E(title)}</span></h3></div></div>\n'
                     f'          <ul class="shots">{shots}</ul>\n        </section>')
     fams.append('        <section class="fam" id="r-enganches" aria-labelledby="r-enganches-h">\n'
-                '          <div class="fam__head"><div><h3 id="r-enganches-h">Enganches</h3><p class="fam__kind">Y portabicicletas y portaesquís</p>'
+                '          <div class="fam__head" data-rv><div><h3 id="r-enganches-h"><span>Enganches</span></h3><p class="fam__kind">Y portabicicletas y portaesquís</p>'
                 f'<p class="fam__txt">{E(T("remolques", "enganches"))}</p></div></div>\n        </section>')
     return site('remolques', 'Remolques', 'Remolques', T('remolques', 'entrada'), T('remolques', 'mas'),
         hero('remolque', 'Remolque para caballos'),
