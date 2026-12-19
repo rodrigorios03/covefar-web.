@@ -163,7 +163,7 @@ footer { border-top: 1px solid var(--line); padding-block: 32px 0; font-size: 14
 footer .wrap { display: grid; gap: 8px; }
 footer a { text-underline-offset: 3px; }
 /* the name of the shop closes the page, standing on its lower edge */
-.foot__mark { margin: 28px 0 -0.04em; text-align: center; white-space: nowrap; font-size: min(calc((100vw - 2 * var(--gut)) / 3.07), calc(1120px / 3.07)); line-height: 0.8; font-weight: 600; font-stretch: 75%; letter-spacing: -0.02em; text-transform: uppercase; color: var(--line); }
+.foot__mark { margin: 28px 0 -0.04em; text-align: center; white-space: nowrap; font-size: min(calc((100vw - 2 * var(--gut)) / 3.07), calc(1120px / 3.07)); line-height: 0.8; font-weight: 600; font-stretch: 75%; letter-spacing: -0.02em; text-transform: uppercase; color: var(--line); pointer-events: none; }   /* its letters overhang their own line and would cover the links above */
 body:not([data-site]) footer { --bg: #0a0a0a; --ink: #ffffff; --muted: #a9a9a9; --line: #2b2b2b; color: var(--muted); }
 body:not([data-site]) footer a { color: var(--ink); }
 
@@ -714,7 +714,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 <footer>
   <div class="wrap">
     <span>&copy; 2026 Covefar. <a href="https://www.google.com/maps/search/?api=1&amp;query=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, 44003 Teruel</a>. <a href="tel:+34978221367"><!--t:tel-->978 22 13 67<!--/t--></a>. <a href="mailto:contacta@covefar.com"><!--t:correo-->contacta@covefar.com<!--/t--></a></span>
-    <span><a href="https://covefar.es/aviso-legal" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://covefar.es/politica-de-privacidad" target="_blank" rel="noopener">Privacidad y cookies</a> · <a href="https://covefar.es/declaracion-de-accesibilidad" target="_blank" rel="noopener">Accesibilidad</a></span>
+    <span><a href="https://covefar.es/aviso-legal" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://covefar.es/politica-de-privacidad" target="_blank" rel="noopener">Privacidad y cookies</a> · <a href="https://covefar.es/declaracion-de-accesibilidad" target="_blank" rel="noopener">Accesibilidad</a> · <a href="editar/" rel="nofollow">Editar página</a></span>
     <span>Polaris y CFMOTO son marcas de sus propietarios.</span>
   </div>
   <p class="foot__mark" aria-hidden="true">Covefar</p>

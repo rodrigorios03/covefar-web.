@@ -61,7 +61,7 @@ def slate():
 
 
 # =====================================================================================
-# Los tres catálogos. Lo que cambia la tienda desde el editor (Pages CMS, ver .pages.yml)
+# Los tres catálogos. Lo que cambia la tienda desde el editor (/editar/)
 # está en data/: un archivo por modelo en data/polaris/ y data/cfmoto/, las fotos de los
 # remolques en data/remolques.json, los textos en data/textos.json y el teléfono, el correo
 # y el horario en data/tienda.json. Aquí solo se decide cómo se ve.
@@ -163,7 +163,7 @@ def ficha(m):
     groups = [[txt(g.get('grupo')), filas(g.get('filas'))] for g in (m.get('especificaciones') or []) if isinstance(g, dict)]
     groups = [g for g in groups if g[1]]
     if fig or groups:
-        specs[m['_id']] = {'f': fig, 'g': groups, 'p': txt(m.get('ficha_pdf')), 's': txt(m.get('fuente')) or 'el fabricante'}
+        specs[m['_id']] = {'f': fig, 'g': groups, 'p': txt(m.get('ficha_pdf')) if txt(m.get('ficha_pdf')).lower().startswith(('http://', 'https://')) else '', 's': txt(m.get('fuente')) or 'el fabricante'}
         return m['_id']
     return ''
 
@@ -269,13 +269,15 @@ def reparto(marca, fams):
     return {k: {g: sorted(ms, key=orden) for g, ms in gs.items()} for k, gs in out.items()}
 
 # --- Polaris -------------------------------------------------------------------------
-# (gama, título, qué es, grupos en el orden en que salen). Los textos están en data/textos.json.
-P_FAMS = [
-    ('sportsman', 'Sportsman', 'Quads', ['ocio_trabajo', 'deportivos', 'touring', 'especiales', 'infantiles']),
-    ('rzr', 'RZR', 'Buggys deportivos', ['sin_limites', 'todo_terreno', 'trail', 'cuatro_plazas', 'infantiles']),
-    ('ranger', 'Ranger', 'Buggys de trabajo', ['dos_plazas', 'tres_plazas', 'crew', 'infantiles']),
-    ('general', 'General', 'Buggy de ocio y trabajo', ['']),
-]
+# Las gamas y sus grupos, en el orden en que salen, están en data/estructura.json (lo lee también el editor).
+# Los textos están en data/textos.json.
+estructura = J('estructura')
+def fams_de(marca):
+    """(gama, título, qué es, grupos) de una marca. Una gama sin grupos lleva uno solo, sin título."""
+    return [(g['id'], g['titulo'], g['tipo'], g.get('grupos') or ['']) for g in estructura[marca]['gamas']]
+def grupo_titulo(marca, gama, g):
+    return T(marca, 'gamas', gama, 'grupos', g, 'titulo') or g.replace('_', ' ').capitalize()
+P_FAMS = fams_de('polaris')
 def polaris():
     fams, por = [], reparto('polaris', P_FAMS)
     for key, title, kind, _ in P_FAMS:
@@ -283,7 +285,7 @@ def polaris():
         for g, ms in por[key].items():
             if not ms: continue
             cards = [model(m['nombre'], precio(m, 'Desde '), foto(m.get('foto')), txt(m.get('descripcion')), say='Polaris ' + m['nombre'], spec=ficha(m)) for m in ms]
-            body.append(group(T('polaris', 'gamas', key, 'grupos', g, 'titulo'), T('polaris', 'gamas', key, 'grupos', g, 'texto'), cards))
+            body.append(group(grupo_titulo('polaris', key, g) if g else '', T('polaris', 'gamas', key, 'grupos', g, 'texto'), cards))
         fams.append(family('p-' + key, title, kind, T('polaris', 'gamas', key, 'texto'), '\n'.join(body), pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris', T('polaris', 'entrada'), T('polaris', 'mas'),
         hero('rzr', 'Polaris RZR XP'),
@@ -291,13 +293,7 @@ def polaris():
         [('cfmoto', 'CFMOTO'), ('remolques', 'Remolques')])
 
 # --- CFMOTO --------------------------------------------------------------------------
-C_FAMS = [
-    ('cforce', 'CFORCE', 'Quads', ['']),
-    ('uforce', 'UFORCE', 'Buggys de trabajo', ['']),
-    ('zforce', 'ZFORCE', 'Buggys deportivos', ['']),
-    ('motos', 'Motos', 'Trail, naked, sport y classic', ['trail', 'naked', 'sport', 'classic']),
-]
-C_GRUPOS = {'trail': 'Trail', 'naked': 'Naked', 'sport': 'Sport', 'classic': 'Classic'}
+C_FAMS = fams_de('cfmoto')
 def cf_card(m):
     lic = txt(m.get('carnet'))
     p, o = num(m.get('precio')), num(m.get('oferta'))
@@ -306,17 +302,16 @@ def cf_card(m):
 def cfmoto():
     fams, por = [], reparto('cfmoto', C_FAMS)
     for key, title, kind, _ in C_FAMS:
-        body = '\n'.join(group(C_GRUPOS.get(g, ''), '', [cf_card(m) for m in ms]) for g, ms in por[key].items() if ms)
+        body = '\n'.join(group(grupo_titulo('cfmoto', key, g) if g else '', T('cfmoto', 'gamas', key, 'grupos', g, 'texto'), [cf_card(m) for m in ms]) for g, ms in por[key].items() if ms)
         fams.append(family('c-' + key, title, kind, T('cfmoto', 'gamas', key, 'texto'), body))
     return site('cfmoto', 'CFMOTO', 'CFMOTO', T('cfmoto', 'entrada'), T('cfmoto', 'mas'),
         hero('z10', 'CFMOTO Z10'),
-        [('c-cforce', 'Quads'), ('c-uforce', 'UFORCE'), ('c-zforce', 'ZFORCE'), ('c-motos', 'Motos')], fams, T('cfmoto', 'nota'),
+        [('c-' + k, 'Quads' if k == 'cforce' else t) for k, t, _, _ in C_FAMS], fams, T('cfmoto', 'nota'),
         [('polaris', 'Polaris'), ('remolques', 'Remolques')])
 
 # --- Remolques -----------------------------------------------------------------------
 rem = J('remolques')
-R_CATS = [('caballos', 'Para caballos', 'Remolque para caballos'), ('ganadero', 'Ganaderos', 'Remolque ganadero'), ('perros', 'Para perros', 'Remolque para perros'),
-          ('carga', 'De carga', 'Remolque de carga'), ('plataformas', 'Plataformas', 'Plataforma'), ('motos', 'Para motos', 'Remolque para motos')]
+R_CATS = [(t['id'], t['titulo'], t['uno']) for t in estructura['remolques']['tipos']]
 def remolques():
     fams, chips = [], []
     for key, title, one in R_CATS:

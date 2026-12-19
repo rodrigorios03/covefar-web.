@@ -3,37 +3,45 @@
 Página estática: `index.html` + `img/`. Se abre con cualquier servidor estático.
 
 - La portada es una animación ligada al scroll con fotos reales: los vehículos pasan rodando, se suben al remolque y después se elige catálogo.
-- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde un editor con formularios.
+- Los tres catálogos (Polaris, CFMOTO y Remolques) salen de `data/`, y la tienda los cambia desde «Editar página», con una contraseña.
 
 ## Cómo edita la tienda
 
-La tienda cambia la web desde [Pages CMS](https://app.pagescms.org), un editor con formularios que guarda cada cambio como un commit en este repositorio. Lo que enseña el editor está definido en `.pages.yml`.
+En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. Pide una contraseña, la única que hay: no existen cuentas ni forma de crearlas. Dentro, la tienda cambia formularios y pulsa «Guardar y publicar».
 
 | En el editor | Archivo | Qué se cambia |
 |---|---|---|
-| Polaris, CFMOTO | `data/polaris/*.json`, `data/cfmoto/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones |
-| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque |
+| CFMOTO, Polaris | `data/cfmoto/*.json`, `data/polaris/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
+| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
 | Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
-| Textos de los catálogos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
+| Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
 
-- Las fotos que sube la tienda van a `img/polaris/`, `img/cfmoto/` o `img/remolques/`.
-- El diseño, la animación de la portada, la dirección y el orden de las gamas no se tocan desde el editor.
-- Para añadir o quitar una gama o un grupo hay que cambiarlo en tres sitios: `.pages.yml` (el desplegable «Gama»), `tools/montar.py` (`P_FAMS` y `C_FAMS`) y `data/textos.json`.
+- `editar/index.html` es el editor: una página sola, sin dependencias. Reduce las fotos a 1400 px antes de subirlas.
+- `functions/api/[[ruta]].js` es su servidor (Cloudflare Pages Functions). Comprueba la contraseña, lee los datos del repositorio y guarda cada cambio como un commit en `main` con la API de GitHub. Solo deja escribir en los archivos de la tabla y en `img/polaris/`, `img/cfmoto/` e `img/remolques/`.
+- Las gamas y los grupos, y su orden, están en `data/estructura.json`. Lo leen `tools/montar.py` y el editor: para añadir una gama o un grupo basta con cambiarlo ahí.
+- El diseño, la animación de la portada y la dirección no se tocan desde el editor.
 - `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
-
-Alta de alguien de la tienda: entrar en app.pagescms.org con la cuenta de GitHub dueña del repositorio, abrir el proyecto y, en «Collaborators», invitarle por correo. No necesita cuenta de GitHub.
+- Si alguien cambia el repositorio mientras la tienda tiene el editor abierto, el editor avisa y pide recargar en vez de pisar el cambio.
 
 ## Cómo se publica
 
-El alojamiento ejecuta `python3 tools/publicar.py` en cada commit de `main` y publica la carpeta `dist/`:
+En Cloudflare Pages, con el repositorio conectado:
+
+- Orden de compilación: `python3 tools/publicar.py`. Carpeta de salida: `dist`.
+- Variables secretas del proyecto: `CLAVE_EDITOR` (la contraseña del editor, de 12 caracteres o más) y `GITHUB_TOKEN` (un token de GitHub con permiso de lectura y escritura en «Contents» de este repositorio). Sin ellas la web funciona y el editor dice que no está configurado.
+- Para cambiar la contraseña se cambia `CLAVE_EDITOR` y se vuelve a desplegar; las sesiones abiertas dejan de valer.
+
+`tools/publicar.py` se ejecuta en cada commit de `main`:
 
 1. Aligera las fotos nuevas del catálogo (lado mayor de 1400 px) y las deja derechas.
 2. Ejecuta `tools/montar.py`, que rellena en `index.html` los bloques `<!-- gen:... -->` y los datos de la tienda marcados con `<!--t:...-->`.
-3. Copia a `dist/` solo `index.html`, `img/` y `video/`.
+3. Copia a `dist/` solo `index.html`, `img/`, `video/` y `editar/`, y apunta en `version.txt` el commit publicado, que es lo que mira el editor para decir «Publicado».
 
-Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala. En Cloudflare Pages: orden de compilación `python3 tools/publicar.py`, carpeta de salida `dist`.
+Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala.
 
 El `index.html` del repositorio es a la vez la plantilla y el último resultado. Después de un cambio hecho desde el editor puede ir un paso por detrás de `data/` hasta que alguien vuelva a ejecutar `tools/montar.py`; lo publicado siempre sale de `data/`.
+
+Para probar el editor en local: `python3 tools/publicar.py` y `npx wrangler pages dev dist --binding CLAVE_EDITOR=... --binding GITHUB_TOKEN=...`.
 
 ## Cómo se regenera a mano
 
