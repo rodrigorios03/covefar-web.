@@ -152,7 +152,6 @@ WHEELS = {
     'sportsman': [(410, 430, 84, 42.8), (131, 409, 72, 30.2)],        # sobre 1011 px de ancho; solo las llantas: la goma va en NEUMATICOS
     'c5':        [(358, 467, 134, 79.1), (52, 393, 106, 49.8)],         # la cara entera: la goma de alrededor va en NEUMATICOS
     'u10':       [(583, 553, 117, 79.1), (59, 491, 88, 43.1)],          # la cara entera, como en el C5
-    'mt1000':    [],
 }
 # El neumático de una rueda vista en tres cuartos no se puede girar como un disco: es un cuerpo de revolución. Cada punto
 # de la goma es (ángulo, sitio en el perfil) y está en la elipse de centro (cx + fondo, cy), aplastada q en horizontal.
@@ -323,8 +322,8 @@ save(p, 'plataforma.webp', 82)
 # el piso de la plataforma: la línea por donde se colocan los vehículos, en % de la foto recortada
 meta['plataforma'] = {'w': p.width, 'h': p.height, 'alt': 'Plataforma portavehículos de Covefar',
                       'deck': [10, 16, 63, 33]}
-# en la página solo hacen falta las fotos volteadas; las originales de estas tres eran un paso intermedio
-for n in ['sportsman', 'c5', 'mt1000']:
+# en la página solo hacen falta las fotos volteadas; las originales de estas dos eran un paso intermedio
+for n in ['sportsman', 'c5']:
     if os.path.exists(os.path.join(D, n + '.webp')): os.remove(os.path.join(D, n + '.webp'))
 json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w'), ensure_ascii=False, indent=1)
 print('ok', box)

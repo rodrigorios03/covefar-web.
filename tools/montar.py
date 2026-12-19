@@ -11,7 +11,7 @@ J = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json'), encoding='
 intro = J('intro')
 
 # --- portada: los vehículos que pasan rodando (ancho en móvil, ancho máximo en ordenador)
-PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 90, 700), ('mt1000', 76, 560)]
+PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 90, 700), ('mt450', 76, 560)]
 PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 
@@ -40,7 +40,7 @@ def veh(i, name, w, wmax):
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('u10', 29, 0.49), ('c5', 20, 0.31), ('mt1000', 15.5, 0.17)]
+LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('u10', 29, 0.49), ('c5', 20, 0.31), ('mt450', 15.5, 0.17)]
 LOAD += [('talaria', 13, 0.03)]
 
 def rig():
@@ -54,7 +54,7 @@ def rig():
 
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
-CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('U10 XL PRO', 'CFMOTO U10 XL PRO'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('U10 XL PRO', 'CFMOTO U10 XL PRO'), ('C5', 'CFMOTO C5'), ('450MT', 'CFMOTO 450MT')]
 CAST += [('Talaria', 'Talaria eléctricas')]       # de Talaria se anuncia la marca, no el modelo
 CAST_RIG = ('Remolques', 'Remolques y enganches')
 

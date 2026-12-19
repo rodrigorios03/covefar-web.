@@ -1,8 +1,9 @@
-"""Prepara la foto de una moto de radios para la animación: la Talaria Komodo y la CFMOTO 1000MT-X, en tres cuartos.
+"""Prepara la foto de una moto de radios para la animación: la Talaria Komodo y la CFMOTO 450MT, en tres cuartos.
 
-Uso: python3 -I tools/moto.py <talaria|mt1000> <foto recortada> <carpeta del repo>
+Uso: python3 -I tools/moto.py <talaria|mt450> <foto recortada> <carpeta del repo>
 La foto recortada de la Talaria sale de tools/recortar.py sobre la foto oficial (talariaiberia.eu, «komodo_l3e_4.png»,
-2666 × 1774); la de la 1000MT-X es la que ya está en la animación, img/intro/mt1000-r.webp.
+2666 × 1774); la de la 450MT es el recorte del menú de cfmoto.es («IMAGEN_MENÚ_450MT.webp», 405 px de ancho), recortado a
+la moto y ampliado al doble (808 × 734).
 
 En un coche o un quad la rueda es un disco opaco que se pinta encima de la foto y se gira (tools/rodar.py). En una moto
 no vale: la rueda es de radios, se ve a través de ella, y la tapan la horquilla o el basculante. Aquí se hace al revés:
@@ -31,7 +32,13 @@ K = 12                        # fotogramas de cada neumático, como en tools/rod
 #   gomas: el neumático de cada rueda, que gira aparte (ver banda): «dentro» y «fuera» son dos elipses (cx, cy, rx, ry), el
 #     borde de la goma con la llanta y su silueta; tau, cada cuántos grados se repite el dibujo de los tacos; hide, los
 #     polígonos de lo que tapa la goma por delante (horquilla, basculante, chasis).
+#     ventana: al revés que fijo, los polígonos por los que se ven los radios (todo lo demás de dentro de la llanta está quieto);
+#     media: el disco se saca solo de la mitad de abajo de la rueda, que está despejada, y la de arriba es la de abajo girada
+#     media vuelta (arriba, entre los radios, se ven la otra barra de la horquilla y la pinza, que girarían con la rueda).
+#     como: esa rueda no tiene radios suficientes a la vista para sacar su disco y usa el de la rueda que se diga.
 #   rotulos: los que se leen (TL, TR, BR, BL sobre la foto sin voltear), para girarlos en la foto que mira a la izquierda.
+#   espejo: la foto recortada mira a la izquierda: se voltea al empezar, los rótulos (medidos ya volteada) se giran en la de
+#     la animación y no se saca foto para «Elige catálogo» ni para la portada.
 #   hecha: la foto ya es la de la animación (-r): solo se sacan las ruedas, no se rehace ni se voltea.
 MOTOS = {
     'talaria': dict(alt='Talaria Komodo L3e', ancho=820, base=1643, mini=420, elige=640,      # la foto entera solo se usa pequeña: en el remolque y en «Elige catálogo»
@@ -44,15 +51,20 @@ MOTOS = {
                     hide=[[(446, 770), (620, 770), (620, 1106), (520, 1106), (498, 1100), (482, 1100), (478, 1132), (448, 1132), (445, 1100), (430, 1104), (380, 1104), (380, 925), (425, 925), (440, 905), (450, 840)],
                           [(104, 950), (200, 932), (200, 975), (150, 975), (104, 956)]])],
         rotulos=[[(654, 606), (709, 580), (711, 594), (656, 621)], [(875, 880), (947.5, 876), (946, 895), (874, 897.5)]]),      # TALARIA del chasis y KOMODO del cubrecárter
-    'mt1000': dict(alt='CFMOTO 1000MT-X', ancho=403, base=403, hecha=True,
-        ruedas=[dict(c=(324.5, 291), rx=49.5, ry=62, R=86.5,           # delantera: quieta la horquilla con su pinza; la otra barra, que se ve entre los radios, se borra
-                     fijo=[[(272, 222), (310, 222), (312, 247), (319, 252), (320, 285), (305, 291), (304, 308), (272, 310)]],
-                     quita=[[(311, 222), (330, 222), (339, 254), (321, 256)]]),
-                dict(c=(72, 269), rx=37, ry=46, R=68, quieta=True)],       # trasera: el basculante y la corona la tapan casi entera; solo gira su neumático
-        gomas=[dict(dentro=(324.5, 291, 57, 71), fuera=(329.5, 290.5, 72.5, 86.5), tau=14,
-                    hide=[[(265, 221), (274, 207), (291, 207), (293, 228), (302, 250), (277, 258)]]),
-               dict(dentro=(73, 271, 45, 56), fuera=(73, 271, 55, 68), tau=14,
-                    hide=[[(79, 185), (160, 185), (160, 284), (79, 284)], [(20, 239.5), (40, 239.5), (40, 244), (20, 244)]])]),
+    # CFMOTO 450MT: el recorte del menú de cfmoto.es (405 px, mira a la izquierda), ampliado al doble para medir y girar más fino
+    'mt450': dict(alt='CFMOTO 450MT', ancho=560, base=808, mini=420, espejo=True,
+        ruedas=[dict(c=(652, 544), rx=100, ry=128, R=165, media=True,          # delantera: quieta la barra de la horquilla de este lado; lo demás gira
+                     fijo=[[(530, 384.5), (603.8, 384.5), (609, 422.4), (612, 453.4), (623, 463.8), (628, 488), (634, 512), (640, 532.8), (640, 553.4), (628, 560.3),
+                            (603.8, 558.6), (590, 550), (588.3, 532.8), (572.8, 522.4), (559, 501.7), (548.6, 463.8), (530, 455)]]),
+                # trasera: el basculante, la corona y la cadena la tapan casi entera; los radios se ven por dos ventanas (abajo y arriba) y giran los de la delantera
+                dict(c=(113, 490), rx=62, ry=95.6, R=130.7, como=0,
+                     ventana=[[(71.5, 531.2), (93.5, 543), (117, 537), (137.6, 528.2), (173, 522.4), (180.3, 531.2), (173, 551.8), (158.2, 572.4), (137.6, 584.1), (108.2, 585.6), (83.2, 572.4), (70, 551.8)],
+                              [(98, 406), (117, 400.3), (143.5, 403.2), (145, 418), (131.8, 422.4), (108.2, 421)]])],
+        gomas=[dict(dentro=(652.5, 543.5, 107.5, 136.5), fuera=(654.5, 544, 147.5, 164.6), tau=14,
+                    hide=[[(503.8, 360.3), (697, 363.8), (695, 375.9), (676, 384.5), (652, 386.2), (628, 388.6), (607, 393), (605.5, 420.7), (503.8, 424)]]),
+               dict(dentro=(113, 490, 68, 103), fuera=(131, 488.7, 101, 130.7), tau=14,
+                    hide=[[(139, 356), (146.5, 393), (151, 437), (158, 478), (179, 516.5), (208, 518), (234.7, 528), (270, 528), (270, 356)]])],
+        rotulos=[[(479.3, 225.4), (515, 233.6), (514, 240.3), (478.6, 231.7)], [(424.3, 255), (470, 268.6), (468.6, 275.7), (423.6, 262.9)]]),      # CFMOTO y 450MT del depósito
 }
 M = MOTOS[QUE]
 NAME, ALT, ANCHO, BASE, RUEDAS = QUE, M['alt'], M['ancho'], M['base'], M['ruedas']
@@ -65,8 +77,9 @@ def quieto(a, w, f):
     H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     (cx, cy), rx, ry = (w['c'][0] * f, w['c'][1] * f), w['rx'] * f, w['ry'] * f
     dentro = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 < 1.06 ** 2
-    if 'fijo' in w:                 # foto pequeña: lo quieto se da a mano, y «quita» es lo quieto de detrás, que se borra
+    if 'fijo' in w or 'ventana' in w:                 # foto pequeña: lo quieto se da a mano, y «quita» es lo quieto de detrás, que se borra
         poli = lambda ps: cv2.fillPoly(np.zeros((H, W), np.uint8), [np.int32(np.round(np.float32(p) * f)) for p in ps], 1).astype(bool) if ps else np.zeros((H, W), bool)
+        if 'ventana' in w: return dentro & ~poli(w['ventana']), dentro, np.zeros((H, W), bool)
         return poli(w['fijo']) & dentro, dentro, poli(w.get('quita', [])) & dentro
     solido = a[..., 3] > 127
     if w['dark']: solido &= a[..., :3].max(-1) < w['dark']
@@ -156,18 +169,24 @@ def banda(a, g, f):
     return (x0 + bx[0], y0 + bx[1], x0 + bx[2], y0 + bx[3]), [corta(fr) for fr in frames], corta(paint(sh, 1 - np.abs(sh) / tau * 0.7))
 
 a = np.array(Image.open(CUT).convert('RGBA'))
-if not M.get('hecha'): a = suaviza(a)
 f = a.shape[1] / BASE
+if M.get('espejo'):
+    a = np.ascontiguousarray(a[:, ::-1])
+    for quad in M.get('rotulos', []): a = girar_rotulo(a, [(x * f, y * f) for x, y in quad])
+if not M.get('hecha'): a = suaviza(a)
 H0, W0 = a.shape[:2]; alto = round(H0 * ANCHO / W0)
 chico = lambda img, ancho=ANCHO: img if ancho == W0 else np.array(Image.fromarray(img).resize((ancho, round(H0 * ancho / W0)), Image.LANCZOS))
 
-hueco, ruedas = np.zeros((H0, W0), np.float32), []
+hueco, ruedas, discos = np.zeros((H0, W0), np.float32), [], []
 for w in RUEDAS:
     if w.get('quieta'): continue
     i = len(ruedas) + 1
     fijo, dentro, quita = quieto(a, w, f)
     S = int(min(300, max(160, w['ry'] * f * 1.07 * 2 * ANCHO / W0))) // 2 * 2
-    d, borroso, (cx, cy, ra, q) = disco(a, fijo | quita, w, f, S)
+    arriba = dentro & (np.mgrid[0:H0, 0:W0][0] < w['c'][1] * f) if w.get('media') else False
+    d, borroso, (cx, cy, ra, q) = disco(a, fijo | quita | arriba, w, f, S)
+    if 'como' in w: d, borroso = discos[w['como']]
+    discos.append((d, borroso))
     save(d, f'{NAME}-w{i}.webp', 80); save(borroso, f'{NAME}-w{i}s.webp', 60)
     hueco = np.maximum(hueco, (dentro & ~fijo).astype(np.float32))
     ruedas.append({'l': round((cx - ra) / W0 * 100, 2), 't': round((cy - ra) / H0 * 100, 2), 'w': round(2 * ra / W0 * 100, 2), 'sx': round(q, 3), 'r': round(w['R'] * f / W0, 4)})
@@ -190,6 +209,7 @@ if not M.get('hecha'):
     save(chico(a, M['mini']), f'{NAME}-r.webp', 80)
     g = Image.fromarray(a).resize((320, round(H0 * 320 / W0)), Image.LANCZOS); gw, gh = g.size
     g.resize((max(8, gw // 14), gh), Image.BILINEAR).resize((round(gw * 1.25), gh), Image.BILINEAR).save(os.path.join(D, f'{NAME}-r-b.webp'), 'WEBP', quality=40, method=6)
+if not M.get('hecha') and not M.get('espejo'):
     def espejo(img):
         m = np.ascontiguousarray(img[:, ::-1])
         for (tl, tr, br, bl) in M.get('rotulos', []):
