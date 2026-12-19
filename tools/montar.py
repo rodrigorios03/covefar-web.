@@ -46,7 +46,7 @@ def rig():
 
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
-CAST = [('RZR XP', 'Polaris RZR XP'), ('Sportsman', 'Polaris Sportsman 600'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
+CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman 600'), ('Z10', 'CFMOTO Z10'), ('C5', 'CFMOTO C5'), ('1000MT-X', 'CFMOTO 1000MT-X')]
 CAST_RIG = ('Remolques', 'Remolques y enganches')
 
 def cast():
@@ -288,7 +288,7 @@ def polaris():
             body.append(group(grupo_titulo('polaris', key, g) if g else '', T('polaris', 'gamas', key, 'grupos', g, 'texto'), cards))
         fams.append(family('p-' + key, title, kind, T('polaris', 'gamas', key, 'texto'), '\n'.join(body), pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris', T('polaris', 'entrada'), T('polaris', 'mas'),
-        hero('rzr', 'Polaris RZR XP'),
+        hero('rzr', 'Polaris RZR Pro R Boost'),
         [('p-' + k, t) for k, t, _, _ in P_FAMS], fams, T('polaris', 'nota'),
         [('cfmoto', 'CFMOTO'), ('remolques', 'Remolques')])
 

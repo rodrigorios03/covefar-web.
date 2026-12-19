@@ -1,6 +1,7 @@
 """Prepara las fotos de la animación para que los vehículos rueden hacia la derecha.
 
-Uso: python3 tools/rodar.py <carpeta de descargas> <carpeta del repo>   (después de tools/fotos.py)
+Uso: python3 tools/rodar.py <carpeta de descargas> <carpeta del repo> [vehículo ...]   (después de tools/fotos.py)
+Con nombres de vehículo (rzr, z10...) solo rehace esos y no toca la plataforma.
 
 Las fotos oficiales miran a la izquierda, así que se voltean. Al voltearlas los rótulos
 quedan al revés: los que están sobre un fondo liso se vuelven a girar en su sitio. De cada rueda visible se saca
@@ -11,6 +12,7 @@ import cv2, numpy as np
 from PIL import Image, ImageOps, ImageDraw, ImageFilter
 
 SRC, REPO = sys.argv[1], sys.argv[2]
+SOLO = sys.argv[3:]
 D = os.path.join(REPO, 'img/intro')
 
 def save(im, name, q=84):
@@ -26,6 +28,31 @@ def flip_quad(a, quad):
     m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (3, 3), 0)[..., None] / 255.0
     out = (a * (1 - m) + back * m).astype(np.uint8)
     out[..., 3] = a[..., 3]                     # el rótulo cambia; el recorte de la foto no
+    return out
+
+def flip_text(a, quad, poly, k=4, grow=0.92):
+    """Vuelve a girar un rótulo fino pintado entre franjas: mueve solo las letras, no el panel.
+    quad es el rectángulo del rótulo sobre la chapa (TL, TR, BR, BL) y poly la zona que ocupan las letras.
+    Las letras son lo que sobresale del fondo dentro de poly; se quitan, se giran respecto al centro del
+    rectángulo (un poco más pequeñas, para que no pisen las franjas) y se vuelven a sumar."""
+    q = np.float32(quad); w = int(max(q[1][0] - q[0][0], q[2][0] - q[3][0]) * k); h = int(max(q[3][1] - q[0][1], q[2][1] - q[1][1]) * k)
+    rect = np.float32([[0, 0], [w, 0], [w, h], [0, h]]); M = cv2.getPerspectiveTransform(q, rect)
+    patch = cv2.warpPerspective(a[..., :3], M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    pm = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(pm, [np.int32(np.round(poly))], 255)
+    pm = cv2.GaussianBlur(cv2.warpPerspective(pm, M, (w, h)), (0, 0), k * 0.6).astype(np.float32)[..., None] / 255
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 7 + 1, k * 7 + 1))
+    base = cv2.GaussianBlur(cv2.morphologyEx(patch, cv2.MORPH_OPEN, ker), (0, 0), k)
+    # las franjas (amarillo vivo) no son letras: se dejan fuera, con un margen para su borde difuminado
+    band = cv2.dilate(((patch[..., 0] - patch[..., 2]) > 95).astype(np.uint8), np.ones((k * 5, k * 5), np.uint8))
+    pm = pm * (1 - cv2.GaussianBlur(band.astype(np.float32), (0, 0), k * 0.6))[..., None]
+    ink = np.clip(patch - base - 6, 0, 255) * pm                   # las letras, sin el panel
+    clean = patch - ink
+    turned = cv2.warpAffine(ink[:, ::-1], np.float32([[grow, 0, w * (1 - grow) / 2], [0, grow, h * (1 - grow) / 2]]), (w, h), flags=cv2.INTER_AREA)
+    new = np.clip(clean + turned, 0, 255).astype(np.uint8)
+    back = cv2.warpPerspective(new, cv2.getPerspectiveTransform(rect, q), (a.shape[1], a.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    m = np.zeros(a.shape[:2], np.uint8); cv2.fillConvexPoly(m, np.int32(np.round(q)), 255)
+    m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (3, 3), 0)[..., None] / 255.0
+    out = a.copy(); out[..., :3] = (a[..., :3] * (1 - m) + back * m).astype(np.uint8)
     return out
 
 def erase_light(a, rects, holes=()):
@@ -48,7 +75,12 @@ def soften(a):
     return a
 
 FIX = {
-    'rzr':    lambda a: flip_quad(flip_quad(a, [(154, 140.5), (222.5, 148), (222.5, 169.5), (154, 161)]), [(179, 256), (219, 261), (219, 274.5), (179, 269.5)]),
+    # RZR Pro R Boost Ultra: los rótulos dorados van entre franjas, así que se giran solo las letras.
+    # Las medidas son sobre la foto de 892 px de ancho; U() las lleva al tamaño real de la foto.
+    'rzr':    lambda a: (lambda U: flip_text(flip_text(flip_text(a,
+                  U([(203, 193), (309, 215), (309, 252), (203, 229)]), U([(203, 196), (297, 211), (309, 249), (206, 227)])),      # RZR de la puerta
+                  U([(199, 248), (266, 264), (266, 297), (199, 278)]), U([(199, 253), (266, 269), (266, 297), (199, 278)]), grow=1),      # PRO R BOOST
+                  U([(243, 324), (298, 327), (298, 344), (243, 341)]), U([(243, 324), (298, 327), (298, 344), (243, 341)]), grow=1))(lambda pts: [(x * a.shape[1] / 892, y * a.shape[1] / 892) for x, y in pts]),   # POLARIS del estribo
     'sportsman': lambda a: flip_quad(a, [(454, 133.5), (510, 133.5), (510, 144.5), (454, 144.5)]),
     'z10':    lambda a: flip_quad(flip_quad(a, [(259.8, 228.9), (339.4, 294.7), (329.2, 307.1), (249.6, 241.3)]),        # ZFORCE de la puerta
                   [(158.5, 274.8), (206, 291.3), (206, 300.3), (158.5, 286.2)]),                                    # CFMOTO del estribo
@@ -60,7 +92,7 @@ FIX = {
 }
 # llantas visibles en la foto ya volteada: centro, semieje vertical, semieje horizontal
 WHEELS = {
-    'rzr':       [(270, 302, 47, 24), (68, 277, 29, 12)],
+    'rzr':       [(337, 408, 76, 37), (63, 356, 48, 13)],          # sobre 892 px de ancho
     'sportsman': [(291, 320, 45, 27), (101, 302, 34, 16)],
     'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
     'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
@@ -68,7 +100,9 @@ WHEELS = {
 }
 meta = json.load(open(os.path.join(REPO, 'data/intro.json')))
 for name, wheels in WHEELS.items():
+    if SOLO and name not in SOLO: continue
     im = ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
+    if name == 'rzr': wheels = [tuple(v * im.width / 892 for v in k) for k in wheels]
     a = np.array(im)
     if name in FIX: a = FIX[name](a)
     a = soften(a)
@@ -91,6 +125,9 @@ for name, wheels in WHEELS.items():
         out.append({'l': round((cx - ra) / W * 100, 2), 't': round((cy - ra) / H * 100, 2), 'w': round(2 * ra / W * 100, 2), 'sx': round(rb / ra, 3), 'r': round(ra / W, 4)})
     meta[name + '-r'] = {'w': W, 'h': H, 'alt': meta[name]['alt'], 'wheels': out}
 
+if SOLO:
+    json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w'), ensure_ascii=False, indent=1)
+    print('ok', SOLO); sys.exit()
 # la plataforma de Covefar, volteada y sin lo que tenía detrás (un remolque de caballos y un apero)
 p = ImageOps.mirror(Image.open(os.path.join(SRC, 'covefar/cut/plataformas_00.png')).convert('RGBA'))
 a = np.array(p)

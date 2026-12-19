@@ -63,7 +63,8 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 
 - Polaris: polaristeruel.es, la web oficial de la tienda. Fichas y fotos de gama de los modelos 2027.
 - CFMOTO: cfmoto.es. Comprobado el 16 de diciembre de 2026: mismos modelos y mismas fotos que el listado oficial.
-- Vehículos de la animación: Polaris RZR XP y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
+- Vehículos de la animación: Polaris RZR Pro R Boost Ultra Edition y Sportsman 600 (renders 2027 de polaristeruel.es) y CFMOTO Z10, C5 y 1000MT-X (los modelos nuevos de cfmoto.es).
+- El RZR Pro R Boost es el Polaris más nuevo y más caro del catálogo (2027, 275 CV; Ultra Edition desde 57.990 €). Su render oficial viene sobre blanco y a 620 px (`fileadmin/templates/model27/trim/apla/rzr/pro-r-boost-ultra-black.jpg`): `tools/recortar.py` lo amplía y lo recorta, y `tools/rodar.py <descargas> "$PWD" rzr` saca la foto volteada, los rótulos y las llantas.
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022.
 
 ## Confirmado por el cliente (16 de diciembre de 2026)
@@ -88,7 +89,7 @@ Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, debajo de
 
 Mientras la escena avanza, cada vehículo de la portada se ve en un vídeo corto con las ruedas girando; parado, o al deslizar hacia atrás, se ve su foto de siempre.
 
-- Los vídeos están en `video/<vehículo>.mp4` (rzr, sportsman, z10, c5, mt1000). Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
+- Los vídeos están en `video/<vehículo>.mp4` (sportsman, z10, c5, mt1000) y se apuntan en `data/films.json`. El RZR Pro R Boost todavía no tiene vídeo: mientras tanto rueda con las llantas de la foto, como cualquier vehículo sin vídeo. Son los bucles generados con Higgsfield a partir de la misma foto de la web, en formato «apilado»: arriba el color y abajo la silueta en gris, porque los móviles no reproducen vídeo con transparencia. La página los recompone en un `<canvas>` con WebGL.
 - Los originales, los arranques y el script que los prepara están en la carpeta compartida del proyecto, `covefar-web/higgsfield/`.
 - `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
 - Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
