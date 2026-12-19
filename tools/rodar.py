@@ -148,8 +148,8 @@ FIX = {
 WHEELS = {
     'rzr':       [(393, 439, 135, 64.3), (101.5, 383.5, 84, 25.2)],        # sobre 1028 px de ancho
     'sportsman': [(410, 430, 84, 42.8), (131, 409, 72, 30.2)],        # sobre 1011 px de ancho; solo las llantas: la goma va en NEUMATICOS
-    'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
-    'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
+    'z10':       [(437, 428, 112, 71.2), (42, 356, 85, 38.8)],          # la cara entera: la goma de alrededor va en NEUMATICOS
+    'c5':        [(358, 467, 134, 79.1), (52, 393, 106, 49.8)],         # la cara entera, como en el Z10
     'mt1000':    [],
 }
 # El neumático de una rueda vista en tres cuartos no se puede girar como un disco: es un cuerpo de revolución. Cada punto
@@ -186,6 +186,18 @@ NEUMATICOS = {
                   dict(c=(131, 409), q=0.42, prof=linea([(0, 70), (-8, 88), (-10, 105), (-4, 116), (11, 121), (70, 121), (84, 114)]), tau=33.75,
                        hide=[[(203, 262), (205, 287), (219, 366), (251, 394), (300, 386), (300, 262)]]),
                   dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158))],
+    # ZFORCE Z10: la delantera de cerca, la trasera y la delantera del otro lado, que se ve por dentro y medio tapada por el morro
+    'z10': [dict(c=(437, 428), q=0.636, prof=hombro(112, 128, 14, 47), tau=14.25),
+            dict(c=(42, 356), q=0.457, prof=hombro(85, 97, 12, 46), tau=14.25),
+            dict(c=(767, 394), q=0.62, prof=hombro(100, 112, 14, 64), tau=14.25, arc=(-100, 75),
+                 hide=[[(680, 270), (790, 270), (775, 330), (745, 395), (700, 400), (680, 400)]])],
+    # CFORCE C5: igual; a la trasera la tapa el estribo y a la delantera del otro lado, el parachoques. En esta última no hay
+    # disco que gire (se ve por dentro), así que el perfil arranca en la llanta y lleva también el flanco
+    'c5': [dict(c=(357, 465), q=0.59, prof=hombro(134, 148, 12, 65), tau=12.1),
+           dict(c=(52, 390), q=0.47, prof=hombro(106, 115, 9, 75), tau=12.1,
+                hide=[[(117, 250), (117, 335), (150, 388), (180, 395), (260, 415), (260, 250)]]),
+           dict(c=(674.5, 420), q=0.75, prof=hombro(80, 122, 20, 55), tau=12.1, arc=(-85, 165),
+                hide=[[(560, 280), (742, 280), (735, 300), (731, 330), (730, 362), (707, 386), (690, 398), (605, 442), (560, 445)]])],
 }
 K = 12
 ENTERAS = set()       # vehículos con foto de perfil: el disco es la rueda completa, con su neumático, y se recorta en seco
@@ -243,17 +255,21 @@ def tread(a, T, f=1.0):
 meta = json.load(open(os.path.join(REPO, 'data/intro.json')))
 for name, wheels in WHEELS.items():
     if SOLO and name not in SOLO: continue
-    im = ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
+    hecha = not os.path.exists(os.path.join(D, name + '.webp'))      # sin la foto original se parte de la ya preparada (-r) y no se rehace
+    if hecha and not os.path.exists(os.path.join(D, name + '-r.webp')): continue
+    im = Image.open(os.path.join(D, name + '-r.webp')).convert('RGBA') if hecha else ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
     f = im.width / 1028 if name == 'rzr' else 1
     wheels = [tuple(v * f for v in k) for k in wheels]
     tyres = NEUMATICOS.get(name)
     a = np.array(im)
-    if name in FIX: a = FIX[name](a)
-    a = soften(a)
+    if not hecha:
+        if name in FIX: a = FIX[name](a)
+        a = soften(a)
     im = Image.fromarray(a); W, H = im.size
-    save(im, name + '-r.webp')
-    g = im.resize((320, round(H * 320 / W)), Image.LANCZOS); w, h = g.size
-    save(g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR), name + '-r-b.webp', 40)
+    if not hecha:
+        save(im, name + '-r.webp')
+        g = im.resize((320, round(H * 320 / W)), Image.LANCZOS); w, h = g.size
+        save(g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR), name + '-r-b.webp', 40)
     out = []
     for i, (cx, cy, ra, rb) in enumerate(wheels, 1):
         whole = name in ENTERAS
