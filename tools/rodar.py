@@ -134,14 +134,7 @@ FIX = {
                   U([(244, 266), (324, 288), (324, 320), (244, 298)]), U([(244, 266), (324, 288), (324, 320), (244, 298)]), grow=1),   # PRO R BOOST
                   U([(296, 350), (346, 353), (346, 368), (296, 365)]), U([(296, 350), (346, 353), (346, 368), (296, 365)]), keep=False))(   # POLARIS del estribo: la rueda tapa la P, así que se borra
                   lambda pts: [(x * a.shape[1] / 1028, y * a.shape[1] / 1028) for x, y in pts]),
-    'sportsman': chain(                                                                                           # Sportsman XP 1000 S, de perfil
-                  (ground, (545, 30, [(781.9, 122, 11, 0.85), (226.9, 122, 11, 0.85), (505, 410, 12, 0.55)])),
-                  (flip_ink, ([(551.1, 145.8), (643.3, 154.7), (643.3, 164.1), (551.1, 154.7)],) * 2 + (RED,)),               # SPORTSMAN, en rojo
-                  (flip_ink, ([(550.6, 154.7), (638.9, 163.1), (638.9, 172), (550.6, 163.6)],                                   # XP: la X y la P cambian de sitio
-                              [(550.6, 154.1), (637.3, 162.9), (637.3, 170.6), (597.8, 168.2), (582.2, 167.1), (550.6, 163)], BLACK, 5)),
-                  (flip_ink, ([(469.4, 275.3), (547.2, 277), (547.2, 289.2), (469.4, 287)],) * 2 + (BLACK,)),                  # POLARIS del lateral
-                  (flip_ink, ([(363.7, 234.8), (398.6, 234.8), (410.8, 268.6), (373.3, 268.6)], [(365.8, 234.8), (398.6, 234.8), (410.8, 268.6), (375.4, 268.6)], lambda p: np.maximum(BLACK(p), RED(p))))),   # AWD y la S
-
+    'sportsman': lambda a: flip_quad(a, [(632.5, 182.4), (708, 184.4), (708, 194.8), (632.5, 192.8)]),              # POLARIS del frontal (Sportsman XP 1000 S)
     'z10':    lambda a: flip_quad(flip_quad(a, [(259.8, 228.9), (339.4, 294.7), (329.2, 307.1), (249.6, 241.3)]),        # ZFORCE de la puerta
                   [(158.5, 274.8), (206, 291.3), (206, 300.3), (158.5, 286.2)]),                                    # CFMOTO del estribo
     'c5':     lambda a: flip_quad(flip_quad(flip_quad(flip_quad(a,
@@ -154,57 +147,89 @@ FIX = {
 # (la llanta sola, o la cara entera de la rueda cuando el vehículo tiene además NEUMATICOS)
 WHEELS = {
     'rzr':       [(393, 439, 135, 64.3), (101.5, 383.5, 84, 25.2)],        # sobre 1028 px de ancho
-    'sportsman': [(781.9, 415.6, 129.8, 129.8), (226.9, 415.2, 129.8, 129.8)],      # de perfil: gira la rueda entera
+    'sportsman': [(410, 430, 84, 42.8), (131, 409, 72, 30.2)],        # sobre 1011 px de ancho; solo las llantas: la goma va en NEUMATICOS
     'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
     'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
     'mt1000':    [],
 }
-# La banda de rodadura de una rueda vista en tres cuartos no se puede girar como un disco: es un cilindro. Se
-# describe con el radio R de la huella, lo que se aplasta el círculo en la foto (q), el radio r0 del flanco (donde
-# acaba el disco), el fondo ds del hombro y el ancho D que se ve, todo en píxeles de la foto; tau es el ángulo
-# cada el que se repite el dibujo de los tacos. Con eso se saca una tira de K fotogramas de un paso de taco.
-NEUMATICOS = {
-    'rzr': [dict(R=144, q=0.476, ds=16, D=70, tau=17.5), dict(R=89.5, q=0.30, ds=8, D=52, tau=17.5)],
-}
-K = 12
-ENTERAS = {'sportsman'}       # fotos de perfil: el disco es la rueda completa, con su neumático, y se recorta en seco
-
-def tread(a, cx, cy, r0, T):
-    """Devuelve (caja, fotogramas, borroso) de la banda de rodadura. Cada punto de la goma es (ángulo, fondo): está en
-    la elipse de centro (cx + fondo, cy). Girar la rueda es mover el ángulo; como el dibujo se repite cada tau, basta
-    con K pasos de 0 a tau, y cada paso funde dos copias (una adelantada y otra atrasada un taco) para que el bucle cierre."""
-    R, q, ds, D, tau = T['R'], T['q'], T['ds'], T['D'], np.radians(T['tau'])
+# El neumático de una rueda vista en tres cuartos no se puede girar como un disco: es un cuerpo de revolución. Cada punto
+# de la goma es (ángulo, sitio en el perfil) y está en la elipse de centro (cx + fondo, cy), aplastada q en horizontal.
+# El perfil dice qué radio tiene la goma a cada fondo. Hay dos maneras de darlo:
+#   - hombro(r0, R, ds, D): un disco plano de radio r0 (la cara de la rueda, que gira aparte) y de ahí un hombro de fondo
+#     ds hasta la huella de radio R, que se ve hasta el fondo D;
+#   - linea([(fondo, radio), ...]): el perfil entero punto a punto, del borde de la llanta al hombro de atrás.
+# tau es el ángulo cada el que se repite el dibujo de los tacos; arc, el tramo de la rueda que se ve (grados, 0 a la derecha
+# y 90 abajo); hide, los polígonos de lo que la tapa por delante. Todo en píxeles de la foto ya volteada.
+def hombro(r0, R, ds, D):
     de = 0.14 * D
     def prof(d):
         t = np.clip(d / ds, 0, 1); u = np.clip((d - (D - de)) / de, 0, 1)
         return r0 + (R - r0) * np.sqrt(1 - (1 - t) ** 2) - 0.045 * R * (1 - np.sqrt(1 - u ** 2))
-    slope = lambda d: (prof(d + 0.05) - prof(d - 0.05)) / 0.1
+    d = np.arange(D, -0.01, -0.12)
+    return d, prof(d), np.ones_like(d), (prof(d + 0.05) - prof(d - 0.05)) / 0.1
+
+def linea(pts, step=0.12):
+    pts = np.float32(pts); seg = np.hypot(*np.diff(pts, axis=0).T); u = np.concatenate([[0], np.cumsum(seg)])
+    uu = np.arange(0, u[-1], step); d, r = np.interp(uu, u, pts[:, 0]), np.interp(uu, u, pts[:, 1])
+    ker = np.exp(-0.5 * (np.arange(-75, 76) / 25.0) ** 2); ker /= ker.sum()               # redondea las esquinas del perfil
+    soft = lambda v: np.convolve(np.pad(v, 75, mode='edge'), ker, mode='valid')
+    d, r = soft(d), soft(r)
+    return d[::-1], r[::-1], (np.gradient(d) / step)[::-1], (np.gradient(r) / step)[::-1]
+
+NEUMATICOS = {
+    'rzr': [dict(c=(393, 439), q=0.476, prof=hombro(135, 144, 16, 70), tau=17.5),            # sobre 1028 px de ancho
+            dict(c=(101.5, 383.5), q=0.30, prof=hombro(84, 89.5, 8, 52), tau=17.5)],
+    # Sportsman XP 1000 S: la delantera de cerca, la trasera (el guardabarros le tapa la esquina de arriba) y la delantera
+    # del otro lado, que se ve por dentro y con los brazos de la suspensión por delante a la izquierda
+    'sportsman': [dict(c=(410, 430), q=0.51, prof=linea([(0, 82), (-5, 105), (-6.5, 128), (0, 140), (12, 144), (60, 144), (68, 140), (74, 131)]), tau=30.25,
+                       hide=[[(473, 262), (496, 299), (518, 331), (535, 370), (546, 410), (548, 445), (542, 478), (528, 512), (506, 543), (480, 562), (455, 573), (455, 600), (610, 600), (610, 262)]]),
+                  dict(c=(131, 409), q=0.42, prof=linea([(0, 70), (-8, 88), (-10, 105), (-4, 116), (11, 121), (70, 121), (84, 114)]), tau=33.75,
+                       hide=[[(203, 262), (205, 287), (219, 366), (251, 394), (300, 386), (300, 262)]]),
+                  dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158))],
+}
+K = 12
+ENTERAS = set()       # vehículos con foto de perfil: el disco es la rueda completa, con su neumático, y se recorta en seco
+
+def tread(a, T, f=1.0):
+    """Devuelve (caja, fotogramas, borroso) del neumático T. Girar la rueda es mover el ángulo de cada punto; como el dibujo
+    se repite cada tau, basta con K pasos de 0 a tau, y cada paso funde dos copias (una adelantada y otra atrasada un taco)
+    para que el bucle cierre. f escala las medidas si la foto no tiene el ancho con el que se tomaron."""
+    (cx, cy), q, tau = (T['c'][0] * f, T['c'][1] * f), T['q'], np.radians(T['tau'])
+    pd, pr, pdu, pru = [np.asarray(v, np.float32) for v in T['prof']]; pd, pr = pd * f, pr * f
     H, W = a.shape[:2]
-    mth = np.full((H, W), np.nan, np.float32); md = np.zeros((H, W), np.float32)
-    for d in np.arange(D, -0.01, -0.12):                       # de lo más lejano a lo más cercano: lo de delante tapa
-        r, rp = float(prof(d)), float(slope(d))
+    mth = np.full((H, W), np.nan, np.float32); mi = np.zeros((H, W), np.int32)
+    for j in range(len(pd)):                       # de lo más lejano a lo más cercano: lo de delante tapa
+        d, r = float(pd[j]), float(pr[j])
         th = np.linspace(-np.pi, np.pi, int(2 * np.pi * r * 4), endpoint=False)
-        th = th[np.cos(th) > -q * rp + 0.02]
+        th = th[pdu[j] * np.cos(th) > -q * pru[j] + 0.02]
         x = np.rint(cx + d + q * r * np.cos(th)).astype(int); y = np.rint(cy + r * np.sin(th)).astype(int)
         ok = (x >= 0) & (x < W) & (y >= 0) & (y < H)
-        mth[y[ok], x[ok]] = th[ok]; md[y[ok], x[ok]] = d
+        mth[y[ok], x[ok]] = th[ok]; mi[y[ok], x[ok]] = j
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    mask = ~np.isnan(mth) & (((xx - cx) / (q * r0)) ** 2 + ((yy - cy) / r0) ** 2 >= 0.985)
+    mask = ~np.isnan(mth) & (((xx - cx - pd[-1]) / (q * pr[-1])) ** 2 + ((yy - cy) / pr[-1]) ** 2 >= 0.985)
+    free = np.ones((H, W), np.float32)                         # lo que tapa la rueda por delante ni se pinta ni se copia
+    for poly in T.get('hide', []): cv2.fillPoly(free, [np.int32(np.round(np.float32(poly) * f))], 0)
+    free = cv2.GaussianBlur(cv2.erode(free, np.ones((3, 3), np.uint8)), (0, 0), 1.0)
+    def arc(t):
+        if 'arc' not in T: return 1.0
+        lo, hi = np.radians(T['arc']); return np.clip((t - lo) / 0.14, 0, 1) * np.clip((hi - t) / 0.14, 0, 1)
+    mask &= (free > 0.02) & (np.where(np.isnan(mth), 0, arc(np.nan_to_num(mth))) > 0.02)
     ys, xs = np.nonzero(mask); x0, x1, y0, y1 = xs.min() - 1, xs.max() + 2, ys.min() - 1, ys.max() + 2
     box = (int(x0), int(y0), int(x1), int(y1))
     sl = (slice(y0, y1), slice(x0, x1))
-    th, d, m, X, Y = mth[sl], md[sl], mask[sl], xx[sl], yy[sl]
-    th = np.where(m, th, 0); r = prof(d); rp = slope(d)
+    th, i, m, X, Y = mth[sl], mi[sl], mask[sl], xx[sl], yy[sl]
+    th = np.where(m, th, 0); d, r, du, ru = pd[i], pr[i], pdu[i], pru[i]
     ex, ey = X - (cx + d + q * r * np.cos(th)), Y - (cy + r * np.sin(th))      # lo que el píxel se aparta de su punto
     src = a.astype(np.float32)
     def look(t):
         sx = (cx + d + q * r * np.cos(t) + ex).astype(np.float32); sy = (cy + r * np.sin(t) + ey).astype(np.float32)
         px = cv2.remap(src, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-        seen = np.clip((np.cos(t) + q * rp - 0.03) / 0.14, 0, 1) * np.clip((px[..., 3] - 200) / 50, 0, 1)
-        return px[..., :3], seen
+        seen = np.clip((du * np.cos(t) + q * ru - 0.03) / 0.14, 0, 1) * np.clip((px[..., 3] - 200) / 50, 0, 1)
+        if 'hide' in T: seen = seen * cv2.remap(free, sx, sy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        return px[..., :3], seen * arc(t)
     here = src[sl]
     edge = cv2.erode(m.astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32)
-    alpha = cv2.GaussianBlur(edge, (0, 0), 0.7) * m * np.clip(here[..., 3] / 255, 0, 1)
+    alpha = cv2.GaussianBlur(edge, (0, 0), 0.7) * m * np.clip(here[..., 3] / 255, 0, 1) * free[sl] * arc(th)
     def paint(shifts, weights):
         acc = np.zeros(here.shape[:2] + (3,), np.float32); tot = np.zeros(here.shape[:2], np.float32)
         for sft, w in zip(shifts, weights):
@@ -247,15 +272,16 @@ for name, wheels in WHEELS.items():
         for t in range(0, 360, 6): acc += np.array(disc.rotate(t, Image.BICUBIC)).astype(np.float32)
         save(disc, f'{name}-w{i}.webp', 82); save(Image.fromarray((acc / 60).astype(np.uint8)), f'{name}-w{i}s.webp', 70)
         out.append({'l': round((cx - ra) / W * 100, 2), 't': round((cy - ra) / H * 100, 2), 'w': round(2 * ra / W * 100, 2), 'sx': round(rb / ra, 3), 'r': round(ra / W, 4)})
-        if tyres:
-            T = {k_: (v * f if k_ in ('R', 'ds', 'D') else v) for k_, v in tyres[i - 1].items()}
-            (x0, y0, x1, y1), frames, fast = tread(a, cx, cy, ra, T)
-            strip = Image.new('RGBA', ((x1 - x0) * K, y1 - y0))
-            for n, fr in enumerate(frames): strip.paste(Image.fromarray(fr), (n * (x1 - x0), 0))
-            save(strip, f'{name}-t{i}.webp', 80); save(Image.fromarray(fast), f'{name}-t{i}s.webp', 70)
-            out[-1]['r'] = round(T['R'] / W, 4)
-            out[-1]['tread'] = {'l': round(x0 / W * 100, 2), 't': round(y0 / H * 100, 2), 'w': round((x1 - x0) / W * 100, 2), 'h': round((y1 - y0) / H * 100, 2), 'k': K, 'tau': T['tau']}
-    meta[name + '-r'] = {'w': W, 'h': H, 'alt': meta[name]['alt'], 'wheels': out}
+    treads = []
+    for i, T in enumerate(tyres or [], 1):
+        (x0, y0, x1, y1), frames, fast = tread(a, T, f)
+        strip = Image.new('RGBA', ((x1 - x0) * K, y1 - y0))
+        for n, fr in enumerate(frames): strip.paste(Image.fromarray(fr), (n * (x1 - x0), 0))
+        save(strip, f'{name}-t{i}.webp', 80); save(Image.fromarray(fast), f'{name}-t{i}s.webp', 70)
+        treads.append({'l': round(x0 / W * 100, 2), 't': round(y0 / H * 100, 2), 'w': round((x1 - x0) / W * 100, 2), 'h': round((y1 - y0) / H * 100, 2),
+                       'k': K, 'tau': T['tau'], 'r': round(float(np.max(T['prof'][1])) * f / W, 4)})
+    if treads and out: out[0]['r'] = treads[0]['r']                # el radio con el que rueda es el del neumático, no el de la llanta
+    meta[name + '-r'] = {'w': W, 'h': H, 'alt': meta[name]['alt'], 'wheels': out, **({'treads': treads} if treads else {})}
 
 if SOLO:
     json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w'), ensure_ascii=False, indent=1)
