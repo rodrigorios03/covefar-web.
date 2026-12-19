@@ -45,6 +45,8 @@ def ghost(im):
 
 total = 0
 # --- portada: los cinco vehículos que pasan y el remolque
+# OJO: el rzr y el sportsman de la portada ya no salen de aquí sino de los renders de prensa de Polaris (ver README,
+# «Vehículos de la animación»). Si se relanza este paso entero hay que volver a poner sus dos fotos y rehacerlas con rodar.py.
 intro = {
     'rzr':       ('polaris/img/home_csm_cgi-emea-xp-1000-grey_add235f64b.webp', 900, 'Polaris RZR XP'),
     'sportsman': ('polaris/img/home_csm_cgi-emea-spts-570-agri_e5bda273d0.webp', 900, 'Polaris Sportsman 600'),   # el archivo se llama 570, pero es el mismo render que el Sportsman 600 de 2027
