@@ -36,7 +36,7 @@ input[type=text], input[type=number], input[type=password], input[type=search], 
   width: 100%; border: 1px solid #b9b9b4; border-radius: 10px; padding: 11px 12px; background: #fff; min-height: 46px; }
 textarea { min-height: 92px; resize: vertical; }
 input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--earth); outline-offset: 2px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; cursor: pointer; font-weight: 600; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; text-decoration: none; }
 .btn--main { background: var(--ink); color: #fff; }
 .btn--bad { border-color: var(--bad); color: var(--bad); }
 .btn--small { min-height: 38px; padding: 6px 12px; font-weight: 400; border-color: #b9b9b4; }
@@ -76,6 +76,9 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 .login { max-width: 420px; margin: 12vh auto 0; }
 .login img { width: 56px; height: auto; display: block; margin-bottom: 14px; }
 .err { color: var(--bad); margin-top: 10px; min-height: 1.4em; }
+.ask { border: 0; border-radius: 14px; padding: 22px; width: min(92vw, 420px); box-shadow: 0 12px 50px rgb(0 0 0 / .35); }
+.ask::backdrop { background: rgb(0 0 0 / .45); }
+.ask p { margin-bottom: 18px; }
 @media (max-width: 520px) { .two { grid-template-columns: 1fr; } .pair { grid-template-columns: 1fr 1fr 46px; } }
 </style>
 </head>
@@ -127,14 +130,16 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
   }
 
   // --- hablar con el servidor --------------------------------------------------------
-  function token() { try { var t = JSON.parse(localStorage.getItem(KEY)); return t && t.caduca * 1000 > Date.now() ? t.token : ''; } catch (e) { return ''; } }
+  function olvidar() { try { localStorage.removeItem(KEY); } catch (e) {} mem = null; }
+  var mem = null;       // la sesión, también en memoria por si el navegador no deja guardar nada
+  function token() { if (mem && mem.caduca * 1000 > Date.now()) return mem.token; try { var t = JSON.parse(localStorage.getItem(KEY)); return t && t.caduca * 1000 > Date.now() ? t.token : ''; } catch (e) { return ''; } }
   function api(ruta, body) {
     var opt = { method: body ? 'POST' : 'GET', headers: {}, cache: 'no-store' };
     if (token()) opt.headers.authorization = 'Bearer ' + token();
     if (body) { opt.headers['content-type'] = 'application/json'; opt.body = JSON.stringify(body); }
     return fetch(API + ruta, opt).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
-        if (r.status === 401 && ruta !== 'entrar') { localStorage.removeItem(KEY); verEntrada('La sesión ha caducado. Vuelve a escribir la contraseña.'); throw new Error(''); }
+        if (r.status === 401 && ruta !== 'entrar') { olvidar(); verEntrada('La sesión ha caducado. Vuelve a escribir la contraseña.'); throw new Error(''); }
         if (!r.ok) throw new Error(j.error || 'Algo ha fallado. Prueba otra vez.');
         return j;
       });
@@ -198,7 +203,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
     var form = h('form', { class: 'card login', onsubmit: function (e) {
       e.preventDefault(); err.textContent = ''; boton.disabled = true;
       api('entrar', { clave: clave.value }).then(function (r) {
-        localStorage.setItem(KEY, JSON.stringify(r)); cargar();
+        mem = r; try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) {} cargar();
       }).catch(function (e2) { err.textContent = e2.message; boton.disabled = false; clave.select(); });
     } },
       h('img', { src: '../img/logo.png', alt: '' }),
@@ -216,17 +221,30 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 
   // --- armazón --------------------------------------------------------------------------
   var TABS = [['cfmoto', 'CFMOTO'], ['polaris', 'Polaris'], ['remolques', 'Remolques'], ['tienda', 'Tienda y horario'], ['textos', 'Textos']];
-  function salirSinGuardar() { return !sucio || confirm('Hay cambios sin guardar. ¿Salir sin guardarlos?'); }
+  // Las preguntas se hacen dentro de la página: hay navegadores y marcos que no enseñan confirm()
+  function preguntar(texto, si, peligro) {
+    return new Promise(function (ok) {
+      var d = h('dialog', { class: 'ask' }), listo = false;
+      function fin(v) { if (listo) return; listo = true; d.close(); d.remove(); ok(v); }
+      var no = h('button', { class: 'btn', type: 'button', onclick: function () { fin(false); } }, 'Cancelar');
+      d.append(h('p', null, texto), h('div', { class: 'row' }, h('button', { class: 'btn ' + (peligro ? 'btn--bad' : 'btn--main'), type: 'button', onclick: function () { fin(true); } }, si), no));
+      d.addEventListener('cancel', function (e) { e.preventDefault(); fin(false); });
+      document.body.appendChild(d);
+      if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      no.focus();
+    });
+  }
+  function salirSinGuardar() { return sucio ? preguntar('Hay cambios sin guardar. ¿Salir sin guardarlos?', 'Salir sin guardar', true) : Promise.resolve(true); }
   function pintar(vista) {
     sucio = false;
     var cuerpo = vista || (tab === 'remolques' ? verRemolques() : tab === 'tienda' ? verTienda() : tab === 'textos' ? verTextos() : verLista(tab));
     app.replaceChildren(
       h('header', { class: 'top' }, h('div', { class: 'wrap' }, h('b', null, 'Covefar · Editar la web'),
         h('a', { href: '../', target: '_blank', rel: 'noopener' }, 'Ver la web'),
-        h('button', { type: 'button', onclick: function () { if (salirSinGuardar()) { localStorage.removeItem(KEY); verEntrada(''); } } }, 'Salir'))),
+        h('button', { type: 'button', onclick: function () { salirSinGuardar().then(function (si) { if (si) { olvidar(); verEntrada(''); } }); } }, 'Salir'))),
       h('div', { class: 'wrap' },
         h('nav', { class: 'tabs', role: 'tablist', 'aria-label': 'Qué quieres cambiar' }, TABS.map(function (t) {
-          return h('button', { type: 'button', role: 'tab', 'aria-selected': String(t[0] === tab), onclick: function () { if (salirSinGuardar()) { tab = t[0]; pintar(); } } }, t[1]);
+          return h('button', { type: 'button', role: 'tab', 'aria-selected': String(t[0] === tab), onclick: function () { salirSinGuardar().then(function (si) { if (si) { tab = t[0]; pintar(); } }); } }, t[1]);
         })),
         cuerpo));
     window.scrollTo(0, 0);
@@ -337,7 +355,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       var titulo = marcar(h('input', { type: 'text', value: txt(g && g.grupo), placeholder: 'Apartado (Motor, Dimensiones…)', 'aria-label': 'Nombre del apartado' }));
       var filas = pares(g && g.filas, 0, 'Dato', 'Valor');
       var caja = h('div', { class: 'group' }, h('div', { class: 'pair', style: 'grid-template-columns:1fr auto' }, titulo,
-        h('button', { class: 'btn btn--small btn--bad', type: 'button', onclick: function () { if (confirm('¿Quitar este apartado entero?')) { caja.remove(); sucio = true; } } }, 'Quitar apartado')), filas.el);
+        h('button', { class: 'btn btn--small btn--bad', type: 'button', onclick: function () { preguntar('¿Quitar este apartado entero?', 'Quitar', true).then(function (si) { if (si) { caja.remove(); sucio = true; } }); } }, 'Quitar apartado')), filas.el);
       caja.leer = function () { return { grupo: titulo.value.trim(), filas: filas.leer() }; };
       grupos.appendChild(caja);
     }
@@ -371,16 +389,18 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       guardar((nuevo ? 'añade ' : '') + n + ' (' + MARCAS[marca] + ')', cambios, function () { D[marca][s] = m; pintar(); }).catch(function () { botones(false); });
     }
     function borrar() {
-      if (!confirm('¿Borrar ' + txt(m.nombre) + ' de la web? Si solo quieres esconderlo, apaga «Se enseña en la web».')) return;
-      botones(true);
-      guardar('borra ' + txt(m.nombre) + ' (' + MARCAS[marca] + ')', [{ ruta: 'data/' + marca + '/' + id + '.json', borrar: true }], function () { delete D[marca][id]; pintar(); }).catch(function () { botones(false); });
+      preguntar('¿Borrar ' + txt(m.nombre) + ' de la web? Si solo quieres esconderlo, apaga «Se enseña en la web».', 'Borrar', true).then(function (si) {
+        if (!si) return;
+        botones(true);
+        guardar('borra ' + txt(m.nombre) + ' (' + MARCAS[marca] + ')', [{ ruta: 'data/' + marca + '/' + id + '.json', borrar: true }], function () { delete D[marca][id]; pintar(); }).catch(function () { botones(false); });
+      });
     }
     var bGuardar = h('button', { class: 'btn btn--main', type: 'submit' }, 'Guardar y publicar');
     var bBorrar = nuevo ? null : h('button', { class: 'btn btn--bad', type: 'button', onclick: borrar }, 'Borrar');
     function botones(off) { bGuardar.disabled = off; if (bBorrar) bBorrar.disabled = off; }
     return h('form', { onsubmit: salvar, novalidate: true },
       h('section', { class: 'card' },
-        h('button', { class: 'btn btn--small', type: 'button', onclick: function () { if (salirSinGuardar()) pintar(); } }, '← Volver a ' + MARCAS[marca]),
+        h('button', { class: 'btn btn--small', type: 'button', onclick: function () { salirSinGuardar().then(function (si) { if (si) pintar(); }); } }, '← Volver a ' + MARCAS[marca]),
         h('h2', { style: 'margin-top:14px' }, nuevo ? 'Modelo nuevo' : txt(m.nombre)),
         campo('Nombre del modelo', '', nombre),
         campo('Gama', 'En qué parte del catálogo sale.', gama),
