@@ -838,8 +838,12 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var vehs = all('[data-veh]').map(function (el) {
     return { el: el, body: el.querySelector('[data-body]'), ghost: el.querySelector('[data-ghost]'), dust: el.querySelector('[data-dust]'),
       wheels: all('[data-wh]', el), blurs: all('[data-whs]', el), r: +el.getAttribute('data-r'),
-      treads: all('[data-tr]', el).map(function (t) { return { el: t, k: +t.getAttribute('data-k'), tau: +t.getAttribute('data-tau'), f: 0 }; }), tblurs: all('[data-trs]', el) };
+      treads: all('[data-tr]', el).map(function (t) { return { el: t, k: +t.getAttribute('data-k'), tau: +t.getAttribute('data-tau'), f: 0 }; }), tblurs: all('[data-trs]', el),
+      ground: null, turn: 0, cap: 5 };
   });
+  // the most a wheel may turn between two frames: a quarter of the finest pattern on it (the tread blocks, or the crossed spokes
+  // of a motorbike, which repeat every 20 degrees). Past that the eye reads the pattern as standing still or running backwards
+  vehs.forEach(function (v) { v.cap = Math.min.apply(null, v.treads.map(function (t) { return t.tau; }).concat([20])) / 4; });
   // each vehicle has a short film of itself with the wheels turning. The file is two pictures stacked: colour on top, and below it
   // the shape as a grey mask, because phones do not play transparent video. A small shader puts the two back together.
   var films = vehs.map(function (v) {
@@ -990,16 +994,21 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       v.el.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       v.el.style.zIndex = Math.round(sc * 10);
       if (films[i]) films[i].want = on && dir > 0 && speed * moving > 0.1;      // forwards only: backwards the turning wheels of the photograph do it
-      if (!on) { v.ghost.style.opacity = 0; v.dust.style.opacity = 0; return; }
+      if (!on) { v.ghost.style.opacity = 0; v.dust.style.opacity = 0; v.ground = null; return; }
       // the body leans into its speed, squats and shakes on its suspension; a streak and dust trail behind it
       var bump = (Math.sin(road * 0.043 + i * 2) * 1.7 + Math.sin(road * 0.117 + i) * 1.1) * (0.35 + 0.65 * speed);
       v.body.style.transform = 'skewX(' + (-dir * speed * 5).toFixed(2) + 'deg) rotate(' + (Math.max(-2, Math.min(2, -vel * 160)) + Math.sin(road * 0.029 + i) * 0.5).toFixed(2) + 'deg) translate3d(0,' + (speed * 2.2 + bump).toFixed(1) + 'px,0)';
       v.ghost.style.opacity = (speed * 0.55 * (films[i] ? 1 - 0.7 * films[i].show : 1)).toFixed(3);   // the film brings its own blur, so the streak steps back
       v.ghost.style.transform = 'translate3d(' + (-dir * speed * 16 + (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
       v.dust.style.opacity = dir > 0 ? speed.toFixed(3) : 0;
-      // the wheels roll over the ground that has passed under them; at speed the spokes melt into a blur
+      // the wheels roll over the ground that has passed under them since the last frame, at the size the vehicle has right now
+      // (adding it up frame by frame: dividing the whole road by a wheel that keeps growing made the late ones spin backwards).
+      // A fast swipe is held to the cap, eased, so the tread never looks stopped or reversed; at speed the spokes melt into a blur
       if (v.r) {
-        var turn = (road * 1.6 + x * vw) / (v.r * size.veh[i] * sc) * 57.3, rot = (turn % 360).toFixed(1), blur = Math.min(1, speed * 1.5).toFixed(3);
+        var ground = road * 1.6 + x * vw, step = v.ground === null ? 0 : (ground - v.ground) / (v.r * size.veh[i] * sc) * 57.3;
+        v.ground = ground;
+        if (step) { var e = Math.exp(-2 * Math.abs(step) / v.cap); v.turn += (step < 0 ? -1 : 1) * v.cap * (1 - e) / (1 + e); }
+        var turn = v.turn, rot = (((turn % 360) + 360) % 360).toFixed(1), blur = Math.min(1, speed * 1.5).toFixed(3);
         for (var k = 0; k < v.wheels.length; k++) {
           v.wheels[k].style.transform = 'rotate(' + rot + 'deg)';
           v.blurs[k].style.opacity = blur;
