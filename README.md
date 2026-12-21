@@ -32,6 +32,7 @@ En Cloudflare Pages, con el repositorio conectado:
 - Para cambiar la contraseña se cambia `CLAVE_EDITOR` y se vuelve a desplegar; las sesiones abiertas dejan de valer.
 
 - Variable normal `URL_WEB`: la dirección pública de la web, sin barra final (por ejemplo `https://motor.covefar.es`). Con ella `tools/publicar.py` añade el `sitemap.xml`, la dirección canónica y la imagen que sale al compartir el enlace (`img/compartir.jpg`). Sin ella la web se publica igual, sin esas tres cosas.
+- Variable normal `GOOGLE_VERIFICACION`, opcional: el código que da Google Search Console al elegir «Etiqueta HTML» (vale pegar la etiqueta entera). `tools/publicar.py` pone con él la etiqueta que demuestra a Google que la web es de la tienda.
 - `robots.txt` y los datos de la tienda para Google (JSON-LD, con el teléfono y el horario de `data/tienda.json`) se generan siempre.
 - La web no carga nada de terceros ni guarda nada en el navegador del visitante: la letra (Instrument Sans) va en `img/letra/`. Por eso no lleva aviso de cookies. Si algún día se añade analítica o un mapa incrustado, hay que revisarlo.
 
@@ -46,6 +47,13 @@ Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala.
 El `index.html` del repositorio es a la vez la plantilla y el último resultado. Después de un cambio hecho desde el editor puede ir un paso por detrás de `data/` hasta que alguien vuelva a ejecutar `tools/montar.py`; lo publicado siempre sale de `data/`.
 
 Para probar el editor en local: `python3 tools/publicar.py` y `npx wrangler pages dev dist --binding CLAVE_EDITOR=... --binding GITHUB_TOKEN=...`.
+
+## Enlace de cada modelo y página de error (21 de diciembre de 2026)
+
+- Cada modelo tiene dirección propia, del tipo `#cfmoto/uforce-600` (la marca y el nombre de su archivo en `data/`). Abre el catálogo con la ficha encima; al cerrarla o volver atrás se queda en el catálogo, a la altura de ese modelo. La ficha lleva «Compartir este modelo»: en el móvil abre el menú de compartir y en el ordenador copia el enlace. Los remolques no tienen ficha propia y no lo llevan.
+- `404.html` es la página de «no encontrada». Al existir, Cloudflare Pages la enseña en cualquier dirección que no exista, en vez de la portada.
+- El año del pie lo pone `tools/montar.py` en cada publicación.
+- `_headers` añade `nosniff` y `Referrer-Policy` a todo, y una semana de caché a `img/intro/`, que el editor no toca.
 
 ## Cómo se regenera a mano
 

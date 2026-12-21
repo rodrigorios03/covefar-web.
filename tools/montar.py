@@ -4,7 +4,7 @@ a partir de data/ (el catálogo que edita la tienda y los datos de la portada).
 
 Uso: python3 -I tools/montar.py "$PWD"
 """
-import json, os, re, sys
+import datetime, json, os, re, sys
 
 ROOT = sys.argv[1]
 J = lambda n: json.load(open(os.path.join(ROOT, 'data', n + '.json'), encoding='utf-8'))
@@ -465,6 +465,7 @@ BLOCKS = {
 INLINE = {
     'tel': E(TEL_TXT),
     'correo': E(MAIL),
+    'anio': str((datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)).year),      # el año del pie, con la hora de Teruel
     'horario': ''.join(f'<dt>{E(d)}</dt><dd>{E(h)}</dd>' for d, h in HORAS),
     'tienda-titulo': E(txt(tienda.get('titulo'))),
     'tienda-texto': E(txt(tienda.get('texto'))),
