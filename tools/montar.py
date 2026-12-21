@@ -305,19 +305,19 @@ EM = {'Polaris': 2.84, 'CFMOTO': 2.89, 'Talaria eléctricas': 6.81, 'Remolques':
 def hero(name, alt):
     """La portada del catálogo: el vehículo llega rodando desde el fondo y frena en su sitio, sobre el suelo de la animación.
     Es la foto original (mira a la izquierda y sus letras se leen bien); las ruedas son las de la animación, que se
-    recortaron de la foto dada la vuelta: aquí van en el lado contrario y otra vez dadas la vuelta, y giran solas al llegar."""
+    recortaron de la foto dada la vuelta: aquí van en el lado contrario y otra vez dadas la vuelta. Las gira el script de la
+    página mientras el vehículo llega, con el mismo giro que en la animación (todas las ruedas lo mismo y sin pasar del tope)."""
     d, r = intro[name], intro.get(name + '-r', {})
     wheels, dust = '', ''
     under, src = (' wh--under', name + '-u') if r.get('under') else ('', name)      # moto de radios: las ruedas giran por debajo de la foto con hueco
     if r.get('wheels'):
-        big = r['wheels'][0]['w']
-        treads = r.get('treads', [])
-        wheels = ''.join(           # cada neumático da las mismas vueltas que su llanta: más cuanto más pequeño se ve
-            f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]};--from:{round(-2.2 * 360 * treads[0]["r"] / t["r"] / t["tau"] * t["k"])}">'
-            f'<i style="background-image:url(img/intro/{name}-t{n}.webp)"></i><img src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
-            for n, t in enumerate(treads, 1)) + ''.join(
-            f'<span class="wh{under}" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]});--turn:{round(-2.2 * 360 * big / k["w"])}deg">'
-            f'<img src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
+        wheels = ''.join(
+            f'<span class="tr" style="left:{round(100 - t["l"] - t["w"], 2)}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;transform:scaleX(-1);--k:{t["k"]}">'
+            f'<i data-ctr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
+            f'<img data-ctrs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
+            for n, t in enumerate(r.get('treads', []), 1)) + ''.join(
+            f'<span class="wh{under}" style="left:{round(100 - k["l"] - k["w"], 2)}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX(-{k["sx"]})">'
+            f'<img data-cwh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-cwhs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
             for n, k in enumerate(r['wheels'], 1))
         dust = '<span class="dust"><i></i><i></i><i></i><i></i></span>'
     return (f'<div class="scene__veh" style="--r:{round(d["h"] / d["w"], 4)}"><span class="scene__body">'

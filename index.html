@@ -220,10 +220,7 @@ body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .sit
 .site.is-in .scene__sun { animation: sun 1400ms var(--ease-out) both; }
 .site.is-in .scene__veh { animation: arrive 1200ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
 .site.is-in .scene__body { animation: brake 1200ms linear 120ms both; }
-.site.is-in .scene__veh .wh img { animation: roll 1200ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
-.site.is-in .scene__veh .wh img + img { animation: roll 1200ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both, blur-off 700ms linear 120ms both; }
-.site.is-in .scene__veh .tr i { animation: tread 1200ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
-.site.is-in .scene__veh .tr img { animation: blur-off 700ms linear 120ms both; }
+/* the wheels of the cover are turned by the script while the vehicle drives in (arriveCover), the same way as in the parade */
 .site.is-in .scene__veh .dust i { animation: puff 1100ms var(--ease-out) 420ms both; }
 .site.is-in .scene__veh .dust i:nth-child(2) { animation-delay: 520ms; }
 .site.is-in .scene__veh .dust i:nth-child(3) { animation-delay: 640ms; }
@@ -232,12 +229,6 @@ body[data-site="polaris"] .site__back .logo__mark, body[data-site="cfmoto"] .sit
 @keyframes sun { from { transform: translateY(40%); opacity: 0; } }
 @keyframes arrive { from { transform: translate3d(34%, -17%, 0) scale(0.42); opacity: 0; } 22% { opacity: 1; } }
 @keyframes brake { 0%, 58% { transform: rotate(0); } 76% { transform: rotate(-1.3deg); } 100% { transform: rotate(0); } }
-@keyframes roll { from { transform: rotate(var(--turn)); } }
-/* the frame of the tread is a whole number, so it steps from one picture to the next instead of sliding between them */
-@property --f { syntax: '<integer>'; inherits: false; initial-value: 0; }
-.scene__veh .tr i { background-position-x: calc(var(--f) * 100% / (var(--k) - 1)); }
-@keyframes tread { from { --f: var(--from); } }
-@keyframes blur-off { from { opacity: 1; } to { opacity: 0; } }
 @keyframes puff { from { transform: translate3d(0, 0, 0) scale(0.4); opacity: 0.9; } to { transform: translate3d(150px, -46px, 0) scale(3.2); opacity: 0; } }
 .site__intro { padding-top: 22px; }
 .site__lead { font-size: 18px; line-height: 1.45; max-width: 46ch; }
@@ -493,7 +484,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   .intro { height: auto; }
   .stage { position: relative; }
   .btn, .chip, .site__nav, .top, .top nav, .top__tel, .bar, .opt__car, .model__pic, .model__pic img, .model__go, .next svg, .shot, .sheet, .sheet::backdrop { transition: none; }
-  .site.is-in .site__title span, .site.is-in .scene__sun, .site.is-in .scene__veh, .site.is-in .scene__body, .site.is-in .scene__veh .wh img, .site.is-in .scene__veh .wh img + img, .site.is-in .scene__veh .tr i, .site.is-in .scene__veh .tr img, .site.is-in .scene__veh .dust i { animation: none; }
+  .site.is-in .site__title span, .site.is-in .scene__sun, .site.is-in .scene__veh, .site.is-in .scene__body, .site.is-in .scene__veh .dust i { animation: none; }
   .specs summary svg { transition: none; }
   .specs[open] .specs__in { animation: none; }
   .media__track { scroll-behavior: auto; }
@@ -611,7 +602,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     </header>
     <div class="site__hero" style="--em:2.84">
       <div class="scene__sky"><span class="scene__sun"></span><div class="wrap"><h2 class="site__title" id="polaris-h"><span>Polaris</span></h2></div></div>
-      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.6265"><span class="scene__body"><img class="site__art" src="img/intro/rzr.webp" width="1028" height="644" alt="Polaris RZR Pro R Boost" decoding="async"><span class="tr" style="left:48.35%;top:45.65%;width:19.84%;height:45.19%;transform:scaleX(-1);--k:12;--from:-543"><i style="background-image:url(img/intro/rzr-t1.webp)"></i><img src="img/intro/rzr-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:82.39%;top:45.5%;width:10.31%;height:28.26%;transform:scaleX(-1);--k:12;--from:-874"><i style="background-image:url(img/intro/rzr-t2.webp)"></i><img src="img/intro/rzr-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:8.37%;top:45.34%;width:19.26%;height:35.87%;transform:scaleX(-1);--k:12;--from:-686"><i style="background-image:url(img/intro/rzr-t3.webp)"></i><img src="img/intro/rzr-t3s.webp" alt="" decoding="async"></span><span class="wh" style="left:48.64%;top:47.2%;width:26.26%;transform:scaleX(-0.476);--turn:-792deg"><img src="img/intro/rzr-w1.webp" alt="" decoding="async"><img src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:81.96%;top:46.51%;width:16.34%;transform:scaleX(-0.3);--turn:-1273deg"><img src="img/intro/rzr-w2.webp" alt="" decoding="async"><img src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
+      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.6265"><span class="scene__body"><img class="site__art" src="img/intro/rzr.webp" width="1028" height="644" alt="Polaris RZR Pro R Boost" decoding="async"><span class="tr" style="left:48.35%;top:45.65%;width:19.84%;height:45.19%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t1.webp)"></i><img data-ctrs src="img/intro/rzr-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:82.39%;top:45.5%;width:10.31%;height:28.26%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t2.webp)"></i><img data-ctrs src="img/intro/rzr-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:8.37%;top:45.34%;width:19.26%;height:35.87%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t3.webp)"></i><img data-ctrs src="img/intro/rzr-t3s.webp" alt="" decoding="async"></span><span class="wh" style="left:48.64%;top:47.2%;width:26.26%;transform:scaleX(-0.476)"><img data-cwh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-cwhs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:81.96%;top:46.51%;width:16.34%;transform:scaleX(-0.3)"><img data-cwh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-cwhs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
       <div class="wrap site__intro">
         <p class="site__lead">Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.</p>
         <p class="site__more">Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.</p>
@@ -678,7 +669,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     </header>
     <div class="site__hero" style="--em:2.89">
       <div class="scene__sky"><span class="scene__sun"></span><div class="wrap"><h2 class="site__title" id="cfmoto-h"><span>CFMOTO</span></h2></div></div>
-      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.6654"><span class="scene__body"><img class="site__art" src="img/intro/u10.webp" width="1040" height="692" alt="CFMOTO U10 XL PRO" decoding="async"><span class="tr" style="left:30.57%;top:60.69%;width:21.35%;height:38.58%;transform:scaleX(-1);--k:12;--from:-464"><i style="background-image:url(img/intro/u10-t1.webp)"></i><img src="img/intro/u10-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:84.03%;top:56.65%;width:14.62%;height:28.76%;transform:scaleX(-1);--k:12;--from:-625"><i style="background-image:url(img/intro/u10-t2.webp)"></i><img src="img/intro/u10-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:-0.09%;top:59.54%;width:19.71%;height:34.1%;transform:scaleX(-1);--k:12;--from:-523"><i style="background-image:url(img/intro/u10-t3.webp)"></i><img src="img/intro/u10-t3s.webp" alt="" decoding="async"></span><span class="tr" style="left:58.17%;top:56.94%;width:11.73%;height:25.0%;transform:scaleX(-1);--k:12;--from:-720"><i style="background-image:url(img/intro/u10-t4.webp)"></i><img src="img/intro/u10-t4s.webp" alt="" decoding="async"></span><span class="wh" style="left:36.73%;top:69.08%;width:14.42%;transform:scaleX(-0.676);--turn:-792deg"><img src="img/intro/u10-w1.webp" alt="" decoding="async"><img src="img/intro/u10-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:88.89%;top:62.79%;width:10.87%;transform:scaleX(-0.49);--turn:-1051deg"><img src="img/intro/u10-w2.webp" alt="" decoding="async"><img src="img/intro/u10-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
+      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.6654"><span class="scene__body"><img class="site__art" src="img/intro/u10.webp" width="1040" height="692" alt="CFMOTO U10 XL PRO" decoding="async"><span class="tr" style="left:30.57%;top:60.69%;width:21.35%;height:38.58%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t1.webp)"></i><img data-ctrs src="img/intro/u10-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:84.03%;top:56.65%;width:14.62%;height:28.76%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t2.webp)"></i><img data-ctrs src="img/intro/u10-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:-0.09%;top:59.54%;width:19.71%;height:34.1%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t3.webp)"></i><img data-ctrs src="img/intro/u10-t3s.webp" alt="" decoding="async"></span><span class="tr" style="left:58.17%;top:56.94%;width:11.73%;height:25.0%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t4.webp)"></i><img data-ctrs src="img/intro/u10-t4s.webp" alt="" decoding="async"></span><span class="wh" style="left:36.73%;top:69.08%;width:14.42%;transform:scaleX(-0.676)"><img data-cwh src="img/intro/u10-w1.webp" alt="" decoding="async"><img data-cwhs src="img/intro/u10-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:88.89%;top:62.79%;width:10.87%;transform:scaleX(-0.49)"><img data-cwh src="img/intro/u10-w2.webp" alt="" decoding="async"><img data-cwhs src="img/intro/u10-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
       <div class="wrap site__intro">
         <p class="site__lead">Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.</p>
       </div>
@@ -736,7 +727,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     </header>
     <div class="site__hero" style="--em:6.81">
       <div class="scene__sky"><span class="scene__sun"></span><div class="wrap"><h2 class="site__title" id="talaria-h"><span>Talaria eléctricas</span></h2></div></div>
-      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.9683"><span class="scene__body"><img class="site__art" src="img/intro/talaria-u.webp" width="820" height="794" alt="Moto eléctrica Talaria" decoding="async"><span class="tr" style="left:0.85%;top:50.5%;width:36.59%;height:45.59%;transform:scaleX(-1);--k:12;--from:-699"><i style="background-image:url(img/intro/talaria-t1.webp)"></i><img src="img/intro/talaria-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:67.81%;top:49.12%;width:28.41%;height:37.91%;transform:scaleX(-1);--k:12;--from:-723"><i style="background-image:url(img/intro/talaria-t2.webp)"></i><img src="img/intro/talaria-t2s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:1.04%;top:55.16%;width:36.99%;transform:scaleX(-0.789);--turn:-792deg"><img src="img/intro/talaria-w1.webp" alt="" decoding="async"><img src="img/intro/talaria-w1s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:69.75%;top:55.4%;width:26.18%;transform:scaleX(-0.776);--turn:-1119deg"><img src="img/intro/talaria-w2.webp" alt="" decoding="async"><img src="img/intro/talaria-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
+      <div class="scene__ground"><div class="scene__floor"><div class="scene__plane"></div></div><div class="wrap"><div class="scene__veh" style="--r:0.9683"><span class="scene__body"><img class="site__art" src="img/intro/talaria-u.webp" width="820" height="794" alt="Moto eléctrica Talaria" decoding="async"><span class="tr" style="left:0.85%;top:50.5%;width:36.59%;height:45.59%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="13.6" style="background-image:url(img/intro/talaria-t1.webp)"></i><img data-ctrs src="img/intro/talaria-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:67.81%;top:49.12%;width:28.41%;height:37.91%;transform:scaleX(-1);--k:12"><i data-ctr data-k="12" data-tau="16" style="background-image:url(img/intro/talaria-t2.webp)"></i><img data-ctrs src="img/intro/talaria-t2s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:1.04%;top:55.16%;width:36.99%;transform:scaleX(-0.789)"><img data-cwh src="img/intro/talaria-w1.webp" alt="" decoding="async"><img data-cwhs src="img/intro/talaria-w1s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:69.75%;top:55.4%;width:26.18%;transform:scaleX(-0.776)"><img data-cwh src="img/intro/talaria-w2.webp" alt="" decoding="async"><img data-cwhs src="img/intro/talaria-w2s.webp" alt="" decoding="async"></span></span><span class="dust"><i></i><i></i><i></i><i></i></span></div></div></div>
       <div class="wrap site__intro">
         <p class="site__lead">Motos eléctricas Talaria en Covefar. Toda la gama del importador oficial para España, con las versiones que se matriculan y las de circuito, y el precio de cada una.</p>
         <p class="site__more">Hay versiones L1e, que se matriculan como ciclomotor y se conducen con el carnet AM, versiones L3e, equivalentes a una 125 cc, y versiones MX para circuito y terrenos autorizados.</p>
@@ -1191,6 +1182,32 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var views = [].slice.call(document.querySelectorAll('[data-site-view]'));
   function isSite(id) { return views.some(function (v) { return v.id === id; }); }
   var themeMeta = document.querySelector('meta[name="theme-color"]'), homeTitle = document.title, current = '';
+  // the cover of a catalogue: its vehicle drives in from the back and brakes (CSS, keyframes arrive). Its wheels turn with what
+  // it advances from one frame to the next, all of them the same and never past the cap, exactly like in the parade: left to
+  // CSS they span whole turns between two frames at the start, and looked stopped, reversed or flickering
+  var covers = {}, COVER_TURN = 792, COVER_FROM = 0.42;      // degrees of wheel for the whole drive in; the scale arrive starts from
+  views.forEach(function (v) {
+    var el = v.querySelector('.scene__veh');
+    if (!el) return;
+    var c = { el: el, wheels: all('[data-cwh]', el), blurs: all('[data-cwhs]', el), tblurs: all('[data-ctrs]', el), turn: 0, cap: 5,
+      treads: all('[data-ctr]', el).map(function (t) { return { el: t, k: +t.getAttribute('data-k'), tau: +t.getAttribute('data-tau'), f: 0 }; }) };
+    capOf(c);
+    if (c.wheels.length || c.treads.length) covers[v.id] = c;
+  });
+  function arriveCover(site) {
+    var c = covers[site], last = 0, t0 = 0;
+    if (!c || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    requestAnimationFrame(function tick(now) {
+      if (current !== site) { spin(c, 0, 0); return; }
+      if (!t0) t0 = now;
+      // how far it has come is read from the vehicle itself: its size goes from COVER_FROM to 1 along the way
+      var m = getComputedStyle(c.el).transform, sc = m && m !== 'none' ? +m.slice(m.indexOf('(') + 1).split(',')[0] : 1;
+      var e = clamp((sc - COVER_FROM) / (1 - COVER_FROM)), step = (e - last) * COVER_TURN;
+      last = e;
+      spin(c, step, clamp((Math.abs(step) / c.cap - 0.8) / 2.5).toFixed(3));     // well past the cap the spokes and the tread melt into their blur
+      if (e < 0.9995 && now - t0 < 2500) requestAnimationFrame(tick); else spin(c, 0, 0);
+    });
+  }
   function go(id, push) {
     var site = isSite(id) ? id : '';
     current = site;
@@ -1204,7 +1221,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     themeMeta.setAttribute('content', site ? getComputedStyle(document.body).getPropertyValue('--head').trim() || '#ffffff' : '#ffffff');
     document.title = site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle;
     document.body.classList.remove('nav-away');
-    if (site) { document.body.classList.remove('is-intro'); window.scrollTo(0, 0); }
+    if (site) { document.body.classList.remove('is-intro'); window.scrollTo(0, 0); arriveCover(site); }
     else {
       var el = document.getElementById(id);
       if (el && id !== 'top') el.scrollIntoView(); else window.scrollTo(0, 0);
