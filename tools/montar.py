@@ -150,9 +150,6 @@ TEL_TXT = txt(tienda.get('telefono')) or '978 22 13 67'
 _tel = ''.join(c for c in TEL_TXT if c.isdigit() or c == '+')
 TEL_HREF = _tel if _tel.startswith('+') else '+34' + _tel
 MAIL = txt(tienda.get('correo')) or 'contacta@covefar.com'
-# WhatsApp: opcional. Con 9 cifras es un número español y se le pone el 34; vacío o raro, la web no enseña el botón
-_wa = ''.join(c for c in txt(tienda.get('whatsapp')) if c.isdigit())
-WA = '34' + _wa if len(_wa) == 9 else _wa if 10 <= len(_wa) <= 15 else ''
 HORAS = [(txt(h.get('dias')), txt(h.get('horas'))) for h in (tienda.get('horario') or []) if isinstance(h, dict) and txt(h.get('dias'))]
 def horario_frase():
     """Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00."""
@@ -291,7 +288,7 @@ def site(sid, mark, title, lead, more, art, chips, fams, note):
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. {E(horario_frase())}</p>
-        <div class="site__acts">{TEL}<a class="btn" data-wa="Hola, quería información sobre {E(mark)}." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="{MAPS}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:{E(MAIL)}?subject=Presupuesto%20{E(mark)}">Escribir un correo</a></div>
+        <div class="site__acts">{TEL}<a class="btn" href="{MAPS}" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:{E(MAIL)}?subject=Presupuesto%20{E(mark)}">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -482,7 +479,6 @@ for name, body in BLOCKS.items():
     html = pat.sub(lambda m: m.group(1) + body + m.group(2), html)
 html = re.sub(r'(<!--t:([a-z-]+)-->).*?(<!--/t-->)',
               lambda m: m.group(1) + INLINE[m.group(2)] + m.group(3) if INLINE.get(m.group(2)) else m.group(0), html, flags=re.S)
-html = re.sub(r'(<body\b[^>]*\sdata-whatsapp=")[^"]*"', lambda m: m.group(1) + WA + '"', html)
 html = re.sub(r'href="tel:[^"]*"', lambda m: f'href="tel:{TEL_HREF}"', html)
 html = re.sub(r'mailto:[^?"\'&<>\s]+', lambda m: 'mailto:' + MAIL, html)
 open(path, 'w', encoding='utf-8').write(html)

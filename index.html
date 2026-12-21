@@ -409,14 +409,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 .sheet__share button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 15px/1 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .sheet__share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .sheet__share + .sheet__also { margin-top: 6px; }
-.visit .link--wa { display: flex; width: fit-content; }
-[data-wa][hidden], [data-sheet-wa][hidden], [data-sheet-share][hidden] { display: none !important; }
+[data-sheet-share][hidden] { display: none !important; }
 
 /* the phone's action bar */
 .bar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
 .bar .btn { padding-inline: 10px; text-align: center; }
-.has-wa .bar { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.has-wa .bar .btn { font-size: 15px; }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover { transform: translateY(-2px); }
@@ -528,7 +525,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 }
 </style>
 </head>
-<body class="is-intro" data-whatsapp="">
+<body class="is-intro">
 
 <header class="top">
   <div class="wrap">
@@ -603,7 +600,6 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
               <p class="label">Teléfono y correo</p>
               <p class="tel"><a href="tel:+34978221367"><!--t:tel-->978 22 13 67<!--/t--></a></p>
               <a class="link" href="mailto:contacta@covefar.com?subject=Presupuesto"><!--t:correo-->contacta@covefar.com<!--/t--></a>
-              <a class="link link--wa" data-wa="Hola, quería hacer una consulta." target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
             </div>
             <div class="visit__hours">
               <p class="label">Horario</p>
@@ -687,7 +683,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Polaris." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Polaris">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Polaris">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -745,7 +741,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre CFMOTO." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20CFMOTO">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20CFMOTO">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -802,7 +798,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Talaria." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Talaria">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Talaria">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -861,7 +857,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Remolques." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Remolques">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Remolques">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -894,7 +890,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     <p class="sheet__price" data-sheet-price></p>
     <p class="sheet__desc" data-sheet-desc></p>
     <ul class="keys" data-sheet-keys hidden></ul>
-    <div class="sheet__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al <!--t:tel-->978 22 13 67<!--/t--></a><a class="btn" data-sheet-wa target="_blank" rel="noopener" hidden>Preguntar por WhatsApp</a><a class="btn" data-sheet-mail href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a>
+    <div class="sheet__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al <!--t:tel-->978 22 13 67<!--/t--></a><a class="btn" data-sheet-mail href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a>
       <details class="specs" data-sheet-specs hidden>
         <summary><span>Especificaciones completas <small data-sheet-nrows></small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
         <div class="specs__in" data-sheet-table></div>
@@ -916,7 +912,6 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 
 <nav class="bar" aria-label="Acciones rápidas">
   <a class="btn btn--primary" href="tel:+34978221367">Llamar</a>
-  <a class="btn" data-wa="Hola, quería hacer una consulta." target="_blank" rel="noopener" hidden>WhatsApp</a>
   <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a>
 </nav>
 
@@ -1251,13 +1246,6 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     });
   }
   function titleOf(site) { return site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle; }
-  // WhatsApp: the shop's number comes from data/tienda.json; without one, its buttons stay hidden
-  var WA = (document.body.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
-  function waLink(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
-  if (WA) {
-    document.body.classList.add('has-wa');
-    all('[data-wa]').forEach(function (a) { a.href = waLink(a.getAttribute('data-wa')); a.hidden = false; });
-  }
   // a model has its own address, "#cfmoto/uforce-600", so it can be sent to someone: it opens the catalogue with the model on top
   function route() {
     var h = location.hash.slice(1), b = null;
@@ -1325,8 +1313,6 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var link = own ? location.href.split('#')[0] + '#' + spec : '';
     var ask = 'Hola, me interesa: ' + name + '. ¿Me podéis decir precio y disponibilidad?';
     part('mail').href = 'mailto:contacta@covefar.com?subject=' + encodeURIComponent('Presupuesto: ' + name) + '&body=' + encodeURIComponent(ask + (link ? '\n' + link : ''));
-    part('wa').hidden = !WA;
-    if (WA) part('wa').href = waLink(ask + (link ? ' ' + link : ''));
     shared = link && (navigator.share || (navigator.clipboard && navigator.clipboard.writeText)) ? { title: name + ' en Covefar, Teruel', url: link } : null;
     part('share').hidden = !shared;
     if (!sheet.showModal) return;

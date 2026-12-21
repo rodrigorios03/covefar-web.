@@ -13,7 +13,7 @@ En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. P
 |---|---|---|
 | CFMOTO, Polaris, Talaria | `data/cfmoto/*.json`, `data/polaris/*.json`, `data/talaria/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
 | Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
-| Tienda y horario | `data/tienda.json` | Teléfono, correo, WhatsApp, horario y el texto del apartado de la tienda |
+| Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
 | Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
 
 - `editar/index.html` es el editor: una página sola, sin dependencias. Reduce las fotos a 1400 px antes de subirlas.
@@ -48,9 +48,8 @@ El `index.html` del repositorio es a la vez la plantilla y el último resultado.
 
 Para probar el editor en local: `python3 tools/publicar.py` y `npx wrangler pages dev dist --binding CLAVE_EDITOR=... --binding GITHUB_TOKEN=...`.
 
-## WhatsApp, enlace de cada modelo y página de error (21 de diciembre de 2026)
+## Enlace de cada modelo y página de error (21 de diciembre de 2026)
 
-- WhatsApp está preparado y apagado. Al escribir un número en «Tienda y horario» del editor (`whatsapp` en `data/tienda.json`; con 9 cifras se le pone el 34 delante) salen los botones: en la barra del móvil, en el apartado de la tienda, al final de cada catálogo y en la ficha de cada modelo, que abre el chat con el nombre del modelo y su enlace ya escritos. Con el campo vacío no sale ninguno. Son enlaces a `wa.me`: la web no carga nada de WhatsApp.
 - Cada modelo tiene dirección propia, del tipo `#cfmoto/uforce-600` (la marca y el nombre de su archivo en `data/`). Abre el catálogo con la ficha encima; al cerrarla o volver atrás se queda en el catálogo, a la altura de ese modelo. La ficha lleva «Compartir este modelo»: en el móvil abre el menú de compartir y en el ordenador copia el enlace. Los remolques no tienen ficha propia y no lo llevan.
 - `404.html` es la página de «no encontrada». Al existir, Cloudflare Pages la enseña en cualquier dirección que no exista, en vez de la portada.
 - El año del pie lo pone `tools/montar.py` en cada publicación.
