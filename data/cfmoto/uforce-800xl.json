@@ -15,7 +15,7 @@
     },
     {
       "dato": "Potencia",
-      "valor": "63.5 HP"
+      "valor": "63,5 HP"
     },
     {
       "dato": "Peso",
@@ -40,11 +40,11 @@
         },
         {
           "dato": "Potencia máxima",
-          "valor": "63.5 hp@7000 rpm"
+          "valor": "63,5 hp@7000 rpm"
         },
         {
           "dato": "Par máximo",
-          "valor": "69.8N.m@5500 rpm"
+          "valor": "69,8N.m@5500 rpm"
         },
         {
           "dato": "Alimentación",

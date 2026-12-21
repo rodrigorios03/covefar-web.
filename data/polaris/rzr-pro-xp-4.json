@@ -22,7 +22,7 @@
     },
     {
       "dato": "Altura libre",
-      "valor": "36.8 cm"
+      "valor": "36,8 cm"
     }
   ],
   "especificaciones": [
@@ -64,7 +64,7 @@
       "filas": [
         {
           "dato": "Longitud/Anchura/Altura de la caja",
-          "valor": "66 x 45 x 29.2 cm"
+          "valor": "66 x 45 x 29,2 cm"
         },
         {
           "dato": "Capacidad Baúl delantero/trasero o caja",
@@ -80,7 +80,7 @@
         },
         {
           "dato": "Distancia libre al suelo",
-          "valor": "36.8 cm"
+          "valor": "36,8 cm"
         },
         {
           "dato": "Tipo de enganche",
@@ -88,11 +88,11 @@
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "393.7 x 162.6 x 186.9 cm"
+          "valor": "393,7 x 162,6 x 186,9 cm"
         },
         {
           "dato": "Capacidad de carga útil",
-          "valor": "408.2 kg"
+          "valor": "408,2 kg"
         },
         {
           "dato": "Capacidad de pasajeros",
@@ -100,7 +100,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "317.5 cm"
+          "valor": "317,5 cm"
         },
         {
           "dato": "Peso en vacío",

@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Editar la web de Covefar</title>
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../img/letra/instrument-sans.woff2" crossorigin>
+<style>@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 600; font-stretch: 75% 100%; font-display: swap; src: url(../img/letra/instrument-sans.woff2) format("woff2"); }</style>
 <style>
 :root { --bg: #f3f3f1; --card: #fff; --ink: #0a0a0a; --muted: #5c5c5c; --line: #dcdcd8; --earth: #a8663c; --bad: #b3261e; --ok: #1e6b3a;
   --font: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -89,10 +88,10 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
 (function () {
   'use strict';
   var API = '../api/', KEY = 'covefar-editor', app = document.getElementById('app');
-  var D = null;                 // lo que hay guardado: { base, polaris, cfmoto, remolques, tienda, textos, estructura }
+  var D = null;                 // lo que hay guardado: { base, polaris, cfmoto, talaria, remolques, tienda, textos, estructura }
   var nuevas = {};              // fotos subidas en esta visita y aún sin publicar: ruta -> dirección local
   var tab = 'cfmoto', sucio = false, vigia = 0;
-  var MARCAS = { cfmoto: 'CFMOTO', polaris: 'Polaris' };
+  var MARCAS = { cfmoto: 'CFMOTO', polaris: 'Polaris', talaria: 'Talaria' };
 
   // --- piezas pequeñas ---------------------------------------------------------------
   function h(tag, attrs) {
@@ -216,11 +215,11 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
   }
   function cargar() {
     app.replaceChildren(h('div', { class: 'wrap' }, h('p', { class: 'card login' }, 'Cargando lo que hay publicado…')));
-    api('datos').then(function (d) { D = d; pintar(); }).catch(function (e) { if (e.message) verEntrada(e.message); });
+    api('datos').then(function (d) { D = d; D.talaria = D.talaria || {}; pintar(); }).catch(function (e) { if (e.message) verEntrada(e.message); });
   }
 
   // --- armazón --------------------------------------------------------------------------
-  var TABS = [['cfmoto', 'CFMOTO'], ['polaris', 'Polaris'], ['remolques', 'Remolques'], ['tienda', 'Tienda y horario'], ['textos', 'Textos']];
+  var TABS = [['cfmoto', 'CFMOTO'], ['polaris', 'Polaris'], ['talaria', 'Talaria'], ['remolques', 'Remolques'], ['tienda', 'Tienda y horario'], ['textos', 'Textos']];
   // Las preguntas se hacen dentro de la página: hay navegadores y marcos que no enseñan confirm()
   function preguntar(texto, si, peligro) {
     return new Promise(function (ok) {
@@ -340,7 +339,8 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
     var gama = marcar(h('select', null, ops.map(function (o) { return h('option', { value: o[0], selected: o[0] === m.gama }, o[1]); })));
     var precio = marcar(h('input', { type: 'text', inputmode: 'numeric', value: num(m.precio) || '' }));
     var oferta = marcar(h('input', { type: 'text', inputmode: 'numeric', value: num(m.oferta) || '' }));
-    var carnet = marca === 'cfmoto' ? marcar(h('select', null, [['', 'Ninguno (quads y buggys)'], ['A', 'A'], ['A1', 'A1'], ['A2', 'A2']].map(function (o) { return h('option', { value: o[0], selected: o[0] === txt(m.carnet) }, o[1]); }))) : null;
+    var CARNETS = { cfmoto: [['', 'Ninguno (quads y buggys)'], ['A', 'A'], ['A1', 'A1'], ['A2', 'A2']], talaria: [['', 'Ninguno (circuito e infantiles)'], ['AM', 'AM'], ['A1', 'A1']] };
+    var carnet = CARNETS[marca] ? marcar(h('select', null, CARNETS[marca].map(function (o) { return h('option', { value: o[0], selected: o[0] === txt(m.carnet) }, o[1]); }))) : null;
     var img = h('img', { src: fotoUrl(m.foto), alt: 'Foto actual', onerror: sinFoto });
     var archivo = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: function () {
       if (!archivo.files[0]) return;
@@ -407,7 +407,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
         h('div', { class: 'two' },
           h('div', null, campo('Precio (€)', marca === 'polaris' ? 'Sale con «Desde» delante. Vacío: «Consultar precio».' : 'Vacío: «Consultar precio».', precio)),
           h('div', null, campo('Precio de oferta (€)', 'Vacío si no hay oferta. El normal sale tachado.', oferta))),
-        carnet ? campo('Carnet', 'Solo en motos: sale como etiqueta sobre la foto.', carnet) : null,
+        carnet ? campo('Carnet', 'Solo en motos que se matriculan: sale como etiqueta sobre la foto.', carnet) : null,
         h('label', null, 'Foto', h('small', null, 'Mejor apaisada y con el vehículo entero.')),
         h('div', { class: 'photo' }, img, archivo, h('button', { class: 'btn', type: 'button', onclick: function () { archivo.click(); } }, 'Cambiar la foto')),
         campo('Descripción', 'Opcional. Se lee al abrir la ficha.', desc),
@@ -523,7 +523,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       e.preventDefault(); lecturas.forEach(function (f) { f(); });
       b.disabled = true;
       guardar('textos de los catálogos', [{ ruta: 'data/textos.json', json: T }], function () { D.textos = T; pintar(); }).catch(function () { b.disabled = false; });
-    } }, marca('cfmoto', 'CFMOTO'), marca('polaris', 'Polaris'), marca('remolques', 'Remolques'), barra(b));
+    } }, marca('cfmoto', 'CFMOTO'), marca('polaris', 'Polaris'), marca('talaria', 'Talaria'), marca('remolques', 'Remolques'), barra(b));
   }
 
   window.addEventListener('beforeunload', function (e) { if (sucio) { e.preventDefault(); e.returnValue = ''; } });

@@ -40,11 +40,11 @@
         },
         {
           "dato": "Diámetro x carrera",
-          "valor": "91 mm × 61.5 mm"
+          "valor": "91 mm × 61,5 mm"
         },
         {
           "dato": "Relación de compresión",
-          "valor": "10.6:1"
+          "valor": "10,6:1"
         },
         {
           "dato": "Encendido",
@@ -64,7 +64,7 @@
         },
         {
           "dato": "Par máximo",
-          "valor": "78.6 Nm / 6.500 rpm"
+          "valor": "78,6 Nm / 6.500 rpm"
         }
       ]
     },

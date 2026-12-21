@@ -77,6 +77,37 @@
       }
     ]
   },
+  "talaria": {
+    "gamas": [
+      {
+        "id": "komodo",
+        "titulo": "Komodo",
+        "tipo": "La más potente de la gama",
+        "grupos": []
+      },
+      {
+        "id": "sting",
+        "titulo": "Sting",
+        "tipo": "Off-road, ciudad y montaña",
+        "grupos": [
+          "pro",
+          "r"
+        ]
+      },
+      {
+        "id": "xxx",
+        "titulo": "xXx",
+        "tipo": "Ligera y ágil",
+        "grupos": []
+      },
+      {
+        "id": "junior",
+        "titulo": "Junior",
+        "tipo": "Primeros pasos",
+        "grupos": []
+      }
+    ]
+  },
   "remolques": {
     "tipos": [
       {

@@ -18,11 +18,11 @@
     },
     {
       "dato": "Depósito",
-      "valor": "42.9 L"
+      "valor": "42,9 L"
     },
     {
       "dato": "Altura libre",
-      "valor": "31.75 cm"
+      "valor": "31,75 cm"
     }
   ],
   "especificaciones": [
@@ -72,11 +72,11 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "42.9 L"
+          "valor": "42,9 L"
         },
         {
           "dato": "Distancia libre al suelo",
-          "valor": "31.75 cm"
+          "valor": "31,75 cm"
         },
         {
           "dato": "Capacidad de arrastre",
@@ -100,7 +100,7 @@
         },
         {
           "dato": "Radio de Giro",
-          "valor": "5.2m"
+          "valor": "5,2m"
         },
         {
           "dato": "Distancia entre ejes",
@@ -113,11 +113,11 @@
       "filas": [
         {
           "dato": "Suspensión delantera",
-          "valor": "Brazo en A doble, recorrido de 25.4 cm"
+          "valor": "Brazo en A doble, recorrido de 25,4 cm"
         },
         {
           "dato": "Suspensión trasera",
-          "valor": "Brazo en A doble, recorrido de 25.4 cm"
+          "valor": "Brazo en A doble, recorrido de 25,4 cm"
         },
         {
           "dato": "Frenos delanteros/traseros",

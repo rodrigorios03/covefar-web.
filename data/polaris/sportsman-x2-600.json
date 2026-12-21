@@ -4,7 +4,7 @@
   "precio": 14290,
   "oferta": null,
   "foto": "/img/polaris/spts-x2.webp",
-  "descripcion": "Ve más lejos y consigue hacer más con el Sportsman X2 600. Equipado con características listas para el trabajo y la versatilidad para dos ocupantes, te ayuda a lograr más en cualquier tarea. *Nuevo nombre de modelo únicamente; sin diferencias significativas en el rendimiento del motor.",
+  "descripcion": "Ve más lejos y consigue hacer más con el Sportsman X2 600. Equipado con características listas para el trabajo y la versatilidad para dos ocupantes, te ayuda a lograr más en cualquier tarea. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
   "visible": true,
   "orden": 20,
   "cifras": [
@@ -14,7 +14,7 @@
     },
     {
       "dato": "Depósito",
-      "valor": "25.5 L"
+      "valor": "25,5 L"
     },
     {
       "dato": "Altura libre",
@@ -60,7 +60,7 @@
       "filas": [
         {
           "dato": "Longitud/Anchura/Altura de la caja",
-          "valor": "95 x 49.5 x 16.5 cm"
+          "valor": "95 x 49,5 x 16,5 cm"
         },
         {
           "dato": "Capacidad Baúl delantero/trasero o caja",
@@ -72,7 +72,7 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "25.5 L"
+          "valor": "25,5 L"
         },
         {
           "dato": "Distancia libre al suelo",
@@ -96,7 +96,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "143.2 cm"
+          "valor": "143,2 cm"
         },
         {
           "dato": "Peso en vacío",
@@ -104,7 +104,7 @@
         },
         {
           "dato": "Altura asiento",
-          "valor": "89.8 cm"
+          "valor": "89,8 cm"
         }
       ]
     },
@@ -137,7 +137,7 @@
         },
         {
           "dato": "Llantas",
-          "valor": "30.5 cm Acero"
+          "valor": "30,5 cm Acero"
         }
       ]
     },

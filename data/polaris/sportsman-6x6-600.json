@@ -4,7 +4,7 @@
   "precio": 18900,
   "oferta": null,
   "foto": "/img/polaris/spts-6x6-nordic.webp",
-  "descripcion": "Consigue más con el Sportsman 6x6 600, diseñado con la versatilidad de dos plazas. Equipado con una caja de carga basculante líder en el sector, una gran capacidad de remolque y una impresionante tracción gracias al sistema AWD 6x6. *Nuevo nombre de modelo únicamente; sin diferencias significativas en el rendimiento del motor.",
+  "descripcion": "Consigue más con el Sportsman 6x6 600, diseñado con la versatilidad de dos plazas. Equipado con una caja de carga basculante líder en el sector, una gran capacidad de remolque y una impresionante tracción gracias al sistema AWD 6x6. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
   "visible": true,
   "orden": 10,
   "cifras": [
@@ -14,7 +14,7 @@
     },
     {
       "dato": "Depósito",
-      "valor": "25.5 L"
+      "valor": "25,5 L"
     },
     {
       "dato": "Altura libre",
@@ -60,7 +60,7 @@
       "filas": [
         {
           "dato": "Longitud/Anchura/Altura de la caja",
-          "valor": "96.5 x 99.1 x 20.3 cm"
+          "valor": "96,5 x 99,1 x 20,3 cm"
         },
         {
           "dato": "Capacidad Baúl delantero/trasero o caja",
@@ -72,7 +72,7 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "25.5 L"
+          "valor": "25,5 L"
         },
         {
           "dato": "Distancia libre al suelo",
@@ -84,7 +84,7 @@
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "295 x 124.2 x 140 cm"
+          "valor": "295 x 124,2 x 140 cm"
         },
         {
           "dato": "Capacidad de carga útil",
@@ -96,7 +96,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "219.7 cm"
+          "valor": "219,7 cm"
         },
         {
           "dato": "Peso en vacío",
@@ -104,7 +104,7 @@
         },
         {
           "dato": "Altura asiento",
-          "valor": "91.4 cm"
+          "valor": "91,4 cm"
         }
       ]
     },
@@ -137,7 +137,7 @@
         },
         {
           "dato": "Llantas",
-          "valor": "35.6 cm Aluminio"
+          "valor": "35,6 cm Aluminio"
         }
       ]
     },

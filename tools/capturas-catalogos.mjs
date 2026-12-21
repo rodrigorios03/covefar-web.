@@ -1,4 +1,4 @@
-// Capturas de los tres catálogos y de la ficha de un modelo, en móvil y escritorio.
+// Capturas de los cuatro catálogos y de la ficha de un modelo, en móvil y escritorio.
 // Uso: node tools/capturas-catalogos.mjs <ruta a index.html> <carpeta de salida>
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -9,7 +9,7 @@ for (const [tag, viewport] of [['m', { width: 390, height: 844 }], ['d', { width
   const page = await b.newPage({ viewport, deviceScaleFactor: 1 });
   const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
   page.on('requestfailed', r => errs.push('FAILED ' + r.url()));
-  for (const site of ['polaris', 'cfmoto', 'remolques']) {
+  for (const site of ['polaris', 'cfmoto', 'talaria', 'remolques']) {
     await page.goto('file://' + file + '#' + site);
     await page.waitForTimeout(700);
     // se baja poco a poco para que carguen las fotos, y se captura la página entera

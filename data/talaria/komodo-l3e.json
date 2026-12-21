@@ -1,0 +1,177 @@
+{
+  "nombre": "Komodo L3e",
+  "gama": "komodo",
+  "precio": 7390,
+  "oferta": null,
+  "carnet": "A1",
+  "etiqueta": "",
+  "foto": "/img/talaria/komodo-l3e.webp",
+  "descripcion": "La moto eléctrica más potente de Talaria, homologada L3e: se matricula como una 125 cc. 32 kW de pico, 754 N·m a la rueda y de 0 a 50 km/h en 1,9 segundos, con modos Eco, Sport e Hyper y marcha atrás. En la versión L3e la potencia va limitada a 22 kW. Kit Supermotard disponible.",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "43,5 CV"
+    },
+    {
+      "dato": "Velocidad",
+      "valor": "115 km/h"
+    },
+    {
+      "dato": "Autonomía",
+      "valor": "115 km"
+    },
+    {
+      "dato": "Peso",
+      "valor": "98 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "IPM de imán permanente interno"
+        },
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Tensión nominal",
+          "valor": "97,2 V"
+        },
+        {
+          "dato": "Potencia nominal",
+          "valor": "6.000 W"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "32.000 W (43,5 CV)"
+        },
+        {
+          "dato": "Limitación en L3e",
+          "valor": "22 kW"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "90 Nm"
+        },
+        {
+          "dato": "Par en rueda trasera",
+          "valor": "754 Nm (piñón 48T)"
+        },
+        {
+          "dato": "Regeneración",
+          "valor": "4 modos de regeneración ajustables"
+        }
+      ]
+    },
+    {
+      "grupo": "Batería y pantalla",
+      "filas": [
+        {
+          "dato": "Batería de litio",
+          "valor": "Iones de litio, 97,2 V 45 Ah"
+        },
+        {
+          "dato": "Tiempo de carga",
+          "valor": "2,5 horas"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "TFT multifunción XL"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Material del cuadro",
+          "valor": "Aleación de aluminio AL 6061 T4 y T6"
+        },
+        {
+          "dato": "Horquilla delantera",
+          "valor": "Recorrido de 250 mm, compresión y rebote regulables"
+        },
+        {
+          "dato": "Amortiguador",
+          "valor": "Talaria Factory 720 LBS, 320 mm, compresión y rebote regulables"
+        },
+        {
+          "dato": "Neumáticos (del./tras.)",
+          "valor": "70/100-21 / 90/100-18"
+        },
+        {
+          "dato": "Frenos (del./tras.)",
+          "valor": "Discos hidráulicos MX DOT 4"
+        }
+      ]
+    },
+    {
+      "grupo": "Prestaciones",
+      "filas": [
+        {
+          "dato": "Velocidad máxima",
+          "valor": "115 km/h"
+        },
+        {
+          "dato": "Autonomía",
+          "valor": "115 km"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Peso con batería",
+          "valor": "98 kg"
+        },
+        {
+          "dato": "Largo x ancho x alto",
+          "valor": "2200 x 810 x 1220 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "315 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1380 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "910 mm"
+        },
+        {
+          "dato": "Longitud del manillar",
+          "valor": "780 mm"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación",
+      "filas": [
+        {
+          "dato": "Versión",
+          "valor": "L3e: se matricula como moto eléctrica (equivalente a 125 cc). Carnet A1 desde los 16 años, A2 o A."
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Negro / Azul / Verde / Blanco"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
+  "fuente": "talariaiberia.eu"
+}

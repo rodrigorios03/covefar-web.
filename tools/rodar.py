@@ -1,7 +1,7 @@
 """Prepara las fotos de la animación para que los vehículos rueden hacia la derecha.
 
 Uso: python3 tools/rodar.py <carpeta de descargas> <carpeta del repo> [vehículo ...]   (después de tools/fotos.py)
-Con nombres de vehículo (rzr, z10...) solo rehace esos y no toca la plataforma.
+Con nombres de vehículo (rzr, u10...) solo rehace esos y no toca la plataforma.
 
 Las fotos oficiales miran a la izquierda, así que se voltean. Al voltearlas los rótulos
 quedan al revés: los que están sobre un fondo liso se vuelven a girar en su sitio. De cada rueda visible se saca
@@ -135,22 +135,23 @@ FIX = {
                   U([(296, 350), (346, 353), (346, 368), (296, 365)]), U([(296, 350), (346, 353), (346, 368), (296, 365)]), keep=False))(   # POLARIS del estribo: la rueda tapa la P, así que se borra
                   lambda pts: [(x * a.shape[1] / 1028, y * a.shape[1] / 1028) for x, y in pts]),
     'sportsman': lambda a: flip_quad(a, [(632.5, 182.4), (708, 184.4), (708, 194.8), (632.5, 192.8)]),              # POLARIS del frontal (Sportsman XP 1000 S)
-    'z10':    lambda a: flip_quad(flip_quad(a, [(259.8, 228.9), (339.4, 294.7), (329.2, 307.1), (249.6, 241.3)]),        # ZFORCE de la puerta
-                  [(158.5, 274.8), (206, 291.3), (206, 300.3), (158.5, 286.2)]),                                    # CFMOTO del estribo
     'c5':     lambda a: flip_quad(flip_quad(flip_quad(flip_quad(a,
                   [(637.5, 254), (702.5, 250), (702.5, 264.5), (637.5, 269.5)]),        # CFMOTO del frontal
                   [(329.5, 153.7), (363.5, 157.2), (363.5, 173), (329.5, 169.5)]),      # C5 del guardabarros
                   [(325, 181.5), (371, 185.6), (371, 193.5), (325, 189.6)]),            # CFORCE del lateral
                   [(514.5, 101), (561.5, 101), (561.5, 109), (514.5, 109)]),            # CFORCE del manillar
+    'u10':    lambda a: flip_quad(flip_quad(flip_quad(a,
+                  [(799, 355), (906, 358.5), (906, 377.5), (799, 378)]),                # CFMOTO de la parrilla (UFORCE U10 XL PRO)
+                  [(135.5, 459), (178.5, 462), (178.5, 474.2), (135.5, 470.8)]),        # CFMOTO del estribo
+                  [(29, 291), (89, 293.8), (89, 305.2), (29, 302.6)]),                  # UFORCE de la caja
 }
 # ruedas visibles en la foto ya volteada: centro, semieje vertical, semieje horizontal del disco que gira
 # (la llanta sola, o la cara entera de la rueda cuando el vehículo tiene además NEUMATICOS)
 WHEELS = {
     'rzr':       [(393, 439, 135, 64.3), (101.5, 383.5, 84, 25.2)],        # sobre 1028 px de ancho
     'sportsman': [(410, 430, 84, 42.8), (131, 409, 72, 30.2)],        # sobre 1011 px de ancho; solo las llantas: la goma va en NEUMATICOS
-    'z10':       [(437, 428, 66, 42), (42, 356, 46, 21)],
-    'c5':        [(358, 467, 82, 49), (52, 393, 68, 32)],
-    'mt1000':    [],
+    'c5':        [(358, 467, 90, 53.1), (52, 393, 71, 33.4)],           # solo las llantas, como en el Sportsman: el flanco lleva tacos y gira con la goma
+    'u10':       [(583, 553, 75, 50.7), (59, 491, 56.5, 27.7)],         # solo las llantas
 }
 # El neumático de una rueda vista en tres cuartos no se puede girar como un disco: es un cuerpo de revolución. Cada punto
 # de la goma es (ángulo, sitio en el perfil) y está en la elipse de centro (cx + fondo, cy), aplastada q en horizontal.
@@ -178,14 +179,37 @@ def linea(pts, step=0.12):
 
 NEUMATICOS = {
     'rzr': [dict(c=(393, 439), q=0.476, prof=hombro(135, 144, 16, 70), tau=17.5),            # sobre 1028 px de ancho
-            dict(c=(101.5, 383.5), q=0.30, prof=hombro(84, 89.5, 8, 52), tau=17.5)],
+            dict(c=(101.5, 383.5), q=0.30, prof=hombro(84, 89.5, 8, 52), tau=17.5),
+            # la delantera del otro lado: se ve por dentro, con el morro y los brazos de la suspensión por delante
+            dict(c=(812, 407), q=0.70, prof=linea([(0, 55), (0, 98), (5, 108), (16, 114), (45, 114), (52, 109)]), tau=17.5,
+                 hide=[[(700, 270), (800, 270), (800, 295), (810, 306.7), (810, 436.7), (736.7, 436.7), (700, 430)]])],
     # Sportsman XP 1000 S: la delantera de cerca, la trasera (el guardabarros le tapa la esquina de arriba) y la delantera
     # del otro lado, que se ve por dentro y con los brazos de la suspensión por delante a la izquierda
     'sportsman': [dict(c=(410, 430), q=0.51, prof=linea([(0, 82), (-5, 105), (-6.5, 128), (0, 140), (12, 144), (60, 144), (68, 140), (74, 131)]), tau=30.25,
                        hide=[[(473, 262), (496, 299), (518, 331), (535, 370), (546, 410), (548, 445), (542, 478), (528, 512), (506, 543), (480, 562), (455, 573), (455, 600), (610, 600), (610, 262)]]),
                   dict(c=(131, 409), q=0.42, prof=linea([(0, 70), (-8, 88), (-10, 105), (-4, 116), (11, 121), (70, 121), (84, 114)]), tau=33.75,
                        hide=[[(203, 262), (205, 287), (219, 366), (251, 394), (300, 386), (300, 262)]]),
-                  dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158))],
+                  dict(c=(808.5, 418.5), q=0.58, prof=linea([(0, 76), (-14, 95), (-17.5, 116), (-8, 126), (6, 129), (50, 129), (58, 124)]), tau=30.25, arc=(-105, 158)),
+                  # la trasera del otro lado: asoma un trozo de su huella entre la delantera de cerca y los bajos
+                  dict(c=(495, 400), q=0.48, prof=linea([(0, 64), (-12, 80), (-15, 97), (-7, 105), (5, 108), (42, 108), (50, 104)]), tau=33.75, arc=(-10, 95),
+                       hide=[[(430, 300), (518, 331), (535, 370), (546, 410), (548, 445), (542, 478), (528, 512), (506, 543), (480, 562), (455, 573), (430, 580)],
+                             [(540, 300), (700, 300), (700, 418), (598, 418), (590, 412), (548, 412)]])],
+    # CFORCE C5: la delantera de cerca, la trasera y la delantera del otro lado. A la trasera la tapa el estribo y a la delantera del otro lado, el parachoques. En esta última no hay
+    # disco que gire (se ve por dentro), así que el perfil arranca en la llanta y lleva también el flanco
+    'c5': [dict(c=(357, 465), q=0.59, prof=linea([(0, 87), (-3, 104), (-4, 122), (0, 134), (2, 141.7), (5, 145.8), (12, 148), (56, 148), (62, 145), (65, 141)]), tau=12.1),
+           dict(c=(52, 390), q=0.47, prof=linea([(0, 69), (-2.4, 82), (-3.2, 96.5), (0, 106), (1.5, 110.5), (4, 113.5), (9, 115), (64, 115), (71, 112.5), (75, 109.5)]), tau=12.1,
+                hide=[[(117, 250), (117, 335), (150, 388), (180, 395), (260, 415), (260, 250)]]),
+           dict(c=(674.5, 420), q=0.75, prof=hombro(80, 122, 20, 55), tau=12.1, arc=(-85, 165),
+                hide=[[(560, 280), (742, 280), (735, 300), (731, 330), (730, 362), (707, 386), (690, 398), (605, 442), (560, 445)]])],
+    # UFORCE U10 XL PRO (seis plazas): las cuatro. La delantera de cerca, la trasera (la tapa el estribo), y las dos del otro
+    # lado, que se ven por dentro: a la delantera la tapa el parachoques y de la trasera asoma solo la parte de abajo
+    'u10': [dict(c=(583, 553), q=0.676, prof=linea([(0, 73), (-3, 92), (-4, 108), (0, 117), (2.3, 125), (6, 129.7), (14, 132), (45, 132), (50, 129.5), (52, 126)]), tau=20.5),
+            dict(c=(59, 491), q=0.49, prof=linea([(0, 55), (-2, 68), (-3, 80), (0, 88), (1.7, 93.3), (4.3, 96.5), (10, 98), (52, 98), (58, 96), (60, 93.5)]), tau=20.5,
+                 hide=[[(109, 360), (123, 465), (136, 497), (200, 499), (200, 360)]]),
+            dict(c=(914, 529.5), q=0.74, prof=linea([(0, 62), (0, 104), (4, 112), (14, 117), (38, 117), (44, 112)]), tau=20.5,
+                 hide=[[(944, 411), (930, 435), (930, 466), (915, 469), (901, 477), (886, 500.5), (880.5, 533), (874.5, 544), (834, 545), (800, 545), (800, 380), (944, 380)]]),
+            dict(c=(346, 480), q=0.49, prof=linea([(0, 45), (0, 76), (4, 82), (12, 85), (51, 85), (56, 81)]), tau=20.5,
+                 hide=[[(290, 400), (290, 514), (312, 517), (376, 525), (440, 531), (470, 534), (470, 400)]])],
 }
 K = 12
 ENTERAS = set()       # vehículos con foto de perfil: el disco es la rueda completa, con su neumático, y se recorta en seco
@@ -243,17 +267,21 @@ def tread(a, T, f=1.0):
 meta = json.load(open(os.path.join(REPO, 'data/intro.json')))
 for name, wheels in WHEELS.items():
     if SOLO and name not in SOLO: continue
-    im = ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
+    hecha = not os.path.exists(os.path.join(D, name + '.webp'))      # sin la foto original se parte de la ya preparada (-r) y no se rehace
+    if hecha and not os.path.exists(os.path.join(D, name + '-r.webp')): continue
+    im = Image.open(os.path.join(D, name + '-r.webp')).convert('RGBA') if hecha else ImageOps.mirror(Image.open(os.path.join(D, name + '.webp')).convert('RGBA'))
     f = im.width / 1028 if name == 'rzr' else 1
     wheels = [tuple(v * f for v in k) for k in wheels]
     tyres = NEUMATICOS.get(name)
     a = np.array(im)
-    if name in FIX: a = FIX[name](a)
-    a = soften(a)
+    if not hecha:
+        if name in FIX: a = FIX[name](a)
+        a = soften(a)
     im = Image.fromarray(a); W, H = im.size
-    save(im, name + '-r.webp')
-    g = im.resize((320, round(H * 320 / W)), Image.LANCZOS); w, h = g.size
-    save(g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR), name + '-r-b.webp', 40)
+    if not hecha:
+        save(im, name + '-r.webp')
+        g = im.resize((320, round(H * 320 / W)), Image.LANCZOS); w, h = g.size
+        save(g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR), name + '-r-b.webp', 40)
     out = []
     for i, (cx, cy, ra, rb) in enumerate(wheels, 1):
         whole = name in ENTERAS
@@ -301,8 +329,8 @@ save(p, 'plataforma.webp', 82)
 # el piso de la plataforma: la línea por donde se colocan los vehículos, en % de la foto recortada
 meta['plataforma'] = {'w': p.width, 'h': p.height, 'alt': 'Plataforma portavehículos de Covefar',
                       'deck': [10, 16, 63, 33]}
-# en la página solo hacen falta las fotos volteadas; las originales de estas tres eran un paso intermedio
-for n in ['sportsman', 'c5', 'mt1000']:
+# en la página solo hacen falta las fotos volteadas; las originales de estas dos eran un paso intermedio
+for n in ['sportsman', 'c5']:
     if os.path.exists(os.path.join(D, n + '.webp')): os.remove(os.path.join(D, n + '.webp'))
 json.dump(meta, open(os.path.join(REPO, 'data/intro.json'), 'w'), ensure_ascii=False, indent=1)
 print('ok', box)

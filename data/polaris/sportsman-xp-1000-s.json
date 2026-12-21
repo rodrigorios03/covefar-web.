@@ -14,7 +14,7 @@
     },
     {
       "dato": "Depósito",
-      "valor": "19.9 L"
+      "valor": "19,9 L"
     },
     {
       "dato": "Altura libre",
@@ -68,7 +68,7 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "19.9 L"
+          "valor": "19,9 L"
         },
         {
           "dato": "Distancia libre al suelo",
@@ -80,7 +80,7 @@
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "234.9 x 144.2 x 143.5"
+          "valor": "234,9 x 144,2 x 143,5"
         },
         {
           "dato": "Capacidad de carga útil",
@@ -92,7 +92,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "145.8 cm"
+          "valor": "145,8 cm"
         },
         {
           "dato": "Peso en vacío",
@@ -133,7 +133,7 @@
         },
         {
           "dato": "Llantas",
-          "valor": "35.6 cm Aluminio"
+          "valor": "35,6 cm Aluminio"
         },
         {
           "dato": "Amortiguadores delantera",

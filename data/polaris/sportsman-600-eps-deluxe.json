@@ -4,7 +4,7 @@
   "precio": 10990,
   "oferta": null,
   "foto": "/img/polaris/spts-600-deluxe.webp",
-  "descripcion": "Trabaja de forma más inteligente, no más duro. Nuestro ATV más vendido da un paso adelante con mayor potencia y capacidad para cualquier trabajo. *Nuevo nombre de modelo únicamente; sin diferencias significativas en el rendimiento del motor.",
+  "descripcion": "Trabaja de forma más inteligente, no más duro. Nuestro ATV más vendido da un paso adelante con mayor potencia y capacidad para cualquier trabajo. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
   "visible": true,
   "orden": 40,
   "cifras": [
@@ -80,7 +80,7 @@
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "210.8 x 121.9 x 119.4 cm"
+          "valor": "210,8 x 121,9 x 119,4 cm"
         },
         {
           "dato": "Capacidad de carga útil",
@@ -92,7 +92,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "128.3 cm"
+          "valor": "128,3 cm"
         },
         {
           "dato": "Peso en vacío",
@@ -100,7 +100,7 @@
         },
         {
           "dato": "Altura asiento",
-          "valor": "84.5 cm"
+          "valor": "84,5 cm"
         }
       ]
     },

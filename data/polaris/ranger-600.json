@@ -18,11 +18,11 @@
     },
     {
       "dato": "Depósito",
-      "valor": "35.9 L"
+      "valor": "35,9 L"
     },
     {
       "dato": "Altura libre",
-      "valor": "27.9 cm"
+      "valor": "27,9 cm"
     }
   ],
   "especificaciones": [
@@ -60,7 +60,7 @@
       "filas": [
         {
           "dato": "Longitud/Anchura/Altura de la caja",
-          "valor": "84.6 x 123.7 x 31.2 cm"
+          "valor": "84,6 x 123,7 x 31,2 cm"
         },
         {
           "dato": "Peso seco estimado",
@@ -68,11 +68,11 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "35.9 L"
+          "valor": "35,9 L"
         },
         {
           "dato": "Distancia libre al suelo",
-          "valor": "27.9 cm"
+          "valor": "27,9 cm"
         },
         {
           "dato": "Tipo de enganche",
@@ -80,7 +80,7 @@
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "274.3 x 142.2 x 188 cm"
+          "valor": "274,3 x 142,2 x 188 cm"
         },
         {
           "dato": "Capacidad de carga útil",
@@ -92,7 +92,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "185.4 cm"
+          "valor": "185,4 cm"
         },
         {
           "dato": "Peso en vacío",
