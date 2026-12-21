@@ -517,6 +517,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
     var t = copia(D.tienda);
     var tel = marcar(h('input', { type: 'text', inputmode: 'tel', value: txt(t.telefono) }));
     var mail = marcar(h('input', { type: 'email', value: txt(t.correo) }));
+    var wa = marcar(h('input', { type: 'text', inputmode: 'tel', value: txt(t.whatsapp) }));
     var horas = pares((t.horario || []).map(function (x) { return { dato: x.dias, valor: x.horas }; }), 7, 'Días (Lunes a viernes)', 'Horas (9:00 a 14:00) o Cerrado');
     var titulo = marcar(h('input', { type: 'text', value: txt(t.titulo) }));
     var texto = marcar(h('textarea')); texto.value = txt(t.texto);
@@ -525,15 +526,18 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       e.preventDefault();
       if (tel.value.replace(/\D/g, '').length < 9) { toast('El teléfono no parece completo.', 'bad'); tel.focus(); return; }
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail.value.trim())) { toast('El correo no parece bien escrito.', 'bad'); mail.focus(); return; }
+      var nwa = wa.value.replace(/\D/g, '').length;
+      if (nwa && (nwa < 9 || nwa > 15)) { toast('El número de WhatsApp no parece completo. Déjalo vacío si no quieres el botón.', 'bad'); wa.focus(); return; }
       var hs = horas.leer().filter(function (r) { return r.dato; });
       if (!hs.length) { toast('Pon al menos una línea de horario.', 'bad'); return; }
-      t.telefono = tel.value.trim(); t.correo = mail.value.trim(); t.titulo = titulo.value.trim(); t.texto = texto.value.trim();
+      t.telefono = tel.value.trim(); t.correo = mail.value.trim(); t.whatsapp = wa.value.trim(); t.titulo = titulo.value.trim(); t.texto = texto.value.trim();
       t.horario = hs.map(function (r) { return { dias: r.dato, horas: r.valor }; });
       b.disabled = true;
       guardar('tienda y horario', [{ ruta: 'data/tienda.json', json: t }], function () { D.tienda = t; pintar(); }).catch(function () { b.disabled = false; });
     } },
       h('section', { class: 'card' }, h('h2', null, 'Tienda y horario'),
         h('div', { class: 'two' }, h('div', null, campo('Teléfono', 'Tal como se lee: 978 22 13 67', tel)), h('div', null, campo('Correo', '', mail))),
+        campo('WhatsApp (opcional)', 'El número del móvil o del WhatsApp Business de la tienda. Con él salen los botones de WhatsApp en la web; vacío, no salen.', wa),
         h('label', null, 'Horario', h('small', null, 'Una línea por tramo. Escribe «Cerrado» en las horas del día que no se abre.')), horas.el,
         campo('Título del apartado de la tienda', '', titulo), campo('Texto del apartado de la tienda', '', texto)),
       barra(b));

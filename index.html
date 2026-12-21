@@ -405,8 +405,18 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 .sheet__also { margin-top: 14px; font-size: 14px; color: var(--muted); }
 .sheet__also a { color: var(--ink); text-underline-offset: 3px; }
 
+.sheet__share { margin-top: 18px; }
+.sheet__share button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 500 15px/1 var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sheet__share svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.sheet__share + .sheet__also { margin-top: 6px; }
+.visit .link--wa { display: flex; width: fit-content; }
+[data-wa][hidden], [data-sheet-wa][hidden], [data-sheet-share][hidden] { display: none !important; }
+
 /* the phone's action bar */
 .bar { position: fixed; inset: auto 0 0 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+.bar .btn { padding-inline: 10px; text-align: center; }
+.has-wa .bar { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.has-wa .bar .btn { font-size: 15px; }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover { transform: translateY(-2px); }
@@ -518,7 +528,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 }
 </style>
 </head>
-<body class="is-intro">
+<body class="is-intro" data-whatsapp="">
 
 <header class="top">
   <div class="wrap">
@@ -593,6 +603,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
               <p class="label">Teléfono y correo</p>
               <p class="tel"><a href="tel:+34978221367"><!--t:tel-->978 22 13 67<!--/t--></a></p>
               <a class="link" href="mailto:contacta@covefar.com?subject=Presupuesto"><!--t:correo-->contacta@covefar.com<!--/t--></a>
+              <a class="link link--wa" data-wa="Hola, quería hacer una consulta." target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a>
             </div>
             <div class="visit__hours">
               <p class="label">Horario</p>
@@ -676,7 +687,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Polaris">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Polaris." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Polaris">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -734,7 +745,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20CFMOTO">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre CFMOTO." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20CFMOTO">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -791,7 +802,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Talaria">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Talaria." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Talaria">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -850,7 +861,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       <div class="wrap">
         <h3>Pide presupuesto en la tienda</h3>
         <p>Ctra. Alcañiz 65, 44003 Teruel. Lunes a viernes de 9:00 a 14:00 y de 16:00 a 19:00, sábado de 10:00 a 14:00.</p>
-        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Remolques">Escribir un correo</a></div>
+        <div class="site__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al 978 22 13 67</a><a class="btn" data-wa="Hola, quería información sobre Remolques." target="_blank" rel="noopener" hidden>WhatsApp</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a><a class="btn" href="mailto:contacta@covefar.com?subject=Presupuesto%20Remolques">Escribir un correo</a></div>
       </div>
     </div>
     <div class="wrap">
@@ -862,7 +873,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Covefar. <a href="https://www.google.com/maps/search/?api=1&amp;query=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, 44003 Teruel</a>. <a href="tel:+34978221367"><!--t:tel-->978 22 13 67<!--/t--></a>. <a href="mailto:contacta@covefar.com"><!--t:correo-->contacta@covefar.com<!--/t--></a></span>
+    <span>&copy; <!--t:anio-->2026<!--/t--> Covefar. <a href="https://www.google.com/maps/search/?api=1&amp;query=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, 44003 Teruel</a>. <a href="tel:+34978221367"><!--t:tel-->978 22 13 67<!--/t--></a>. <a href="mailto:contacta@covefar.com"><!--t:correo-->contacta@covefar.com<!--/t--></a></span>
     <span><a href="https://covefar.es/aviso-legal" target="_blank" rel="noopener">Aviso legal</a> · <a href="https://covefar.es/politica-de-privacidad" target="_blank" rel="noopener">Privacidad y cookies</a> · <a href="https://covefar.es/declaracion-de-accesibilidad" target="_blank" rel="noopener">Accesibilidad</a> · <a href="editar/" rel="nofollow">Editar página</a></span>
     <span>Polaris, CFMOTO y Talaria son marcas de sus propietarios.</span>
   </div>
@@ -883,13 +894,14 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     <p class="sheet__price" data-sheet-price></p>
     <p class="sheet__desc" data-sheet-desc></p>
     <ul class="keys" data-sheet-keys hidden></ul>
-    <div class="sheet__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al <!--t:tel-->978 22 13 67<!--/t--></a><a class="btn" data-sheet-mail href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a>
+    <div class="sheet__acts"><a class="btn btn--primary" href="tel:+34978221367">Llamar al <!--t:tel-->978 22 13 67<!--/t--></a><a class="btn" data-sheet-wa target="_blank" rel="noopener" hidden>Preguntar por WhatsApp</a><a class="btn" data-sheet-mail href="mailto:contacta@covefar.com?subject=Presupuesto">Pedir presupuesto por correo</a>
       <details class="specs" data-sheet-specs hidden>
         <summary><span>Especificaciones completas <small data-sheet-nrows></small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></summary>
         <div class="specs__in" data-sheet-table></div>
       </details>
     </div>
     <section class="feats" data-sheet-feats hidden aria-labelledby="feats-h"><h4 id="feats-h">Lo que lo hace especial</h4><ol data-sheet-featlist></ol></section>
+    <p class="sheet__share" data-sheet-share hidden><button type="button" data-share><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 10V2M5 4.5 8 1.5l3 3M3 8v5.5h10V8"/></svg><span data-share-t>Compartir este modelo</span></button></p>
     <p class="sheet__also">O ven a verlo: <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Ctra. Alcañiz 65, Teruel</a>. Correo: <!--t:correo-->contacta@covefar.com<!--/t--></p>
   </div>
 </dialog>
@@ -904,6 +916,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 
 <nav class="bar" aria-label="Acciones rápidas">
   <a class="btn btn--primary" href="tel:+34978221367">Llamar</a>
+  <a class="btn" data-wa="Hola, quería hacer una consulta." target="_blank" rel="noopener" hidden>WhatsApp</a>
   <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a>
 </nav>
 
@@ -1237,6 +1250,25 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       if (e < 0.9995 && now - t0 < 2500) requestAnimationFrame(tick); else spin(c, 0, 0);
     });
   }
+  function titleOf(site) { return site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle; }
+  // WhatsApp: the shop's number comes from data/tienda.json; without one, its buttons stay hidden
+  var WA = (document.body.getAttribute('data-whatsapp') || '').replace(/\D/g, '');
+  function waLink(t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); }
+  if (WA) {
+    document.body.classList.add('has-wa');
+    all('[data-wa]').forEach(function (a) { a.href = waLink(a.getAttribute('data-wa')); a.hidden = false; });
+  }
+  // a model has its own address, "#cfmoto/uforce-600", so it can be sent to someone: it opens the catalogue with the model on top
+  function route() {
+    var h = location.hash.slice(1), b = null;
+    try { h = decodeURIComponent(h); } catch (e) {}
+    var i = h.indexOf('/'), site = i > 0 ? h.slice(0, i) : '';
+    if (site && isSite(site)) {
+      all('[data-spec]', document.getElementById(site)).some(function (x) { return x.getAttribute('data-spec') === h && (b = x); });
+      return { id: site, site: site, b: b };
+    }
+    return { id: h, site: isSite(h) ? h : '', b: null };
+  }
   function go(id, push) {
     var site = isSite(id) ? id : '';
     current = site;
@@ -1248,7 +1280,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     });
     // the browser's own bar and the tab's name follow the catalogue that is open
     themeMeta.setAttribute('content', site ? getComputedStyle(document.body).getPropertyValue('--head').trim() || '#ffffff' : '#ffffff');
-    document.title = site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle;
+    document.title = titleOf(site);
     document.body.classList.remove('nav-away');
     if (site) { document.body.classList.remove('is-intro'); window.scrollTo(0, 0); arriveCover(site); }
     else {
@@ -1259,12 +1291,12 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     if (push) { try { history.pushState({ id: id }, '', '#' + id); } catch (e) {} }
   }
   // a model, opened: the phone's back button closes it instead of leaving the catalogue
-  var sheet = document.querySelector('[data-sheet]'), skipPop = false;
+  var sheet = document.querySelector('[data-sheet]'), skipPop = false, byPop = false, shared = null, sheetY = 0;
   function part(n) { return sheet.querySelector('[data-sheet-' + n + ']'); }
   var SPECS = {};
   try { SPECS = JSON.parse(document.getElementById('specs').textContent); } catch (e) {}
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function openSheet(b) {
+  function openSheet(b, quiet) {
     var img = b.querySelector('img'), price = b.querySelector('.model__price'), name = b.getAttribute('data-name');
     var big = part('img');
     big.src = img.currentSrc || img.src; big.width = img.getAttribute('width'); big.height = img.getAttribute('height'); big.alt = name;
@@ -1287,12 +1319,21 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       }).join('') + '</dl>';
     }).join('') + '<p class="specs__src">Datos de ' + esc(sp.s) + ', diciembre de 2026. Pueden cambiar según versión: confírmalos en Covefar.' +
       (sp.p ? ' <a href="' + esc(sp.p) + '" target="_blank" rel="noopener">Descargar la ficha técnica en PDF</a>' : '') + '</p>' : '';
-    part('mail').href = 'mailto:contacta@covefar.com?subject=' + encodeURIComponent('Presupuesto: ' + name) + '&body=' + encodeURIComponent('Hola, me interesa: ' + name + '. ¿Me podéis decir precio y disponibilidad?');
+    var spec = b.getAttribute('data-spec') || '', own = spec && spec.indexOf(current + '/') === 0;
+    var link = own ? location.href.split('#')[0] + '#' + spec : '';
+    var ask = 'Hola, me interesa: ' + name + '. ¿Me podéis decir precio y disponibilidad?';
+    part('mail').href = 'mailto:contacta@covefar.com?subject=' + encodeURIComponent('Presupuesto: ' + name) + '&body=' + encodeURIComponent(ask + (link ? '\n' + link : ''));
+    part('wa').hidden = !WA;
+    if (WA) part('wa').href = waLink(ask + (link ? ' ' + link : ''));
+    shared = link && (navigator.share || (navigator.clipboard && navigator.clipboard.writeText)) ? { title: name + ' en Covefar, Teruel', url: link } : null;
+    part('share').hidden = !shared;
     if (!sheet.showModal) return;
+    sheetY = window.pageYOffset;
+    document.title = name + ' en Covefar, Teruel';
     sheet.scrollTop = 0;
     sheet.showModal();
     track.scrollLeft = 0; mark(0); countUp();
-    try { history.pushState({ sheet: true }, '', location.hash); } catch (e) {}
+    if (!quiet) { try { history.pushState({ sheet: true }, '', own ? '#' + spec : location.hash); } catch (e) {} }
   }
   // the photographs of the model: its cut-out first, then the brand's photos (and its video) one swipe apart
   var track = part('img').parentNode.parentNode, slides = [], at = 0;
@@ -1422,9 +1463,22 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     try { sheet.scrollTo({ top: top, behavior: reduce.matches ? 'auto' : 'smooth' }); } catch (e) { sheet.scrollTop = top; }
   });
   sheet.addEventListener('close', function () {
+    if (!sheet.open) document.title = titleOf(current);
+    if (byPop) { byPop = false; return; }      // the back button closed it: the history is already where it has to be
     if (history.state && history.state.sheet) { skipPop = true; history.back(); }
   });
   sheet.addEventListener('click', function (e) {
+    var sh = e.target.closest ? e.target.closest('[data-share]') : null;
+    if (sh && shared) {
+      // the phone's own share menu; on a computer, the address is copied
+      if (navigator.share) { navigator.share(shared).catch(function () {}); return; }
+      var st = sh.querySelector('[data-share-t]');
+      navigator.clipboard.writeText(shared.url).then(function () {
+        st.textContent = 'Enlace copiado';
+        setTimeout(function () { st.textContent = 'Compartir este modelo'; }, 2200);
+      }, function () {});
+      return;
+    }
     if (e.target === sheet || (e.target.closest && e.target.closest('[data-sheet-close]'))) sheet.close();
   });
 
@@ -1495,11 +1549,22 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   } catch (e) {}
 
   window.addEventListener('popstate', function () {
-    if (skipPop) { skipPop = false; return; }
-    if (sheet.open) { sheet.close(); if ((isSite(location.hash.slice(1)) ? location.hash.slice(1) : '') === current) return; }
-    go(location.hash.slice(1) || 'top', false);
+    // going back from a model's address to its catalogue's, the browser jumps to the top of the catalogue: the page stays where it was
+    function stay() { var y = sheetY; window.scrollTo(0, y); requestAnimationFrame(function () { window.scrollTo(0, y); }); }
+    if (skipPop) { skipPop = false; stay(); return; }
+    var r = route();
+    if (sheet.open) { byPop = true; sheet.close(); if (!r.b && r.site === current) { stay(); return; } }
+    if (r.b) { if (r.site !== current) go(r.site, false); openSheet(r.b, true); return; }
+    go(r.id || 'top', false);
   });
-  if (isSite(location.hash.slice(1))) go(location.hash.slice(1), false);
+  var first = route();
+  if (first.site) go(first.site, false);
+  if (first.b) {
+    // arriving by a model's own address: the catalogue stays underneath, so closing or going back leaves the visitor in it
+    try { history.replaceState({ id: first.site }, '', '#' + first.site); } catch (e) {}
+    try { first.b.scrollIntoView({ block: 'center' }); } catch (e) {}      // so that closing it leaves the visitor at that model
+    openSheet(first.b);
+  }
 })();
 </script>
 </body>

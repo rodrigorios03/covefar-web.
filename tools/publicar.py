@@ -9,7 +9,9 @@ Es lo que ejecuta el alojamiento cada vez que la tienda guarda un cambio en el e
 3. Copia a dist/ solo lo que usa la web, y apunta en version.txt el commit publicado.
 4. Prepara lo de los buscadores: robots.txt, los datos de la tienda para Google (JSON-LD) y, si se conoce la dirección
    pública de la web (variable URL_WEB, por ejemplo https://motor.covefar.es), el sitemap, la dirección canónica y la
-   imagen que sale al compartir el enlace.
+   imagen que sale al compartir el enlace. Con la variable GOOGLE_VERIFICACION (el código que da Google Search Console
+   en «Etiqueta HTML») añade la etiqueta que demuestra a Google que la web es de la tienda.
+5. Pone la página de «no encontrada» (404.html) y las cabeceras de caché y de seguridad (_headers).
 
 Uso: python3 tools/publicar.py [RAIZ] [SALIDA]
 """
@@ -107,6 +109,13 @@ if URL:
     cabeza += (f'<link rel="canonical" href="{u}/">\n<meta property="og:url" content="{u}/">\n'
                f'<meta property="og:image" content="{u}/img/compartir.jpg">\n<meta property="og:image:width" content="1200">\n'
                f'<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n')
+google = os.environ.get('GOOGLE_VERIFICACION', '').strip()
+m = re.search(r'content="([^"]+)"', google)      # vale pegar la etiqueta entera o solo el código
+if m: google = m.group(1)
+if re.fullmatch(r'[A-Za-z0-9_-]{20,100}', google):
+    cabeza += f'<meta name="google-site-verification" content="{google}">\n'
+elif google:
+    print('AVISO: GOOGLE_VERIFICACION no parece un código de Google y no se pone', file=sys.stderr)
 pagina = open(os.path.join(DIST, 'index.html'), encoding='utf-8').read()
 if '</head>' in pagina:
     open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8').write(pagina.replace('</head>', cabeza + '</head>', 1))
@@ -118,7 +127,11 @@ if URL:
         f'  <url><loc>{html.escape(URL)}/</loc></url>\n</urlset>\n')
 open(os.path.join(DIST, 'robots.txt'), 'w', encoding='utf-8').write(robots)
 
+# una dirección que no existe enseña esta página, con el camino de vuelta, en vez de la portada
+if os.path.isfile(os.path.join(ROOT, '404.html')): shutil.copy2(os.path.join(ROOT, '404.html'), DIST)
+
 # el editor no se indexa ni se guarda en caché; la versión, tampoco
-open(os.path.join(DIST, '_headers'), 'w').write('/editar/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-cache\n/version.txt\n  Cache-Control: no-store\n/img/letra/*\n  Cache-Control: public, max-age=31536000, immutable\n')
+# las piezas de la animación no las cambia el editor: el navegador las guarda una semana. El resto de fotos se comprueba en cada visita
+open(os.path.join(DIST, '_headers'), 'w').write('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/img/intro/*\n  Cache-Control: public, max-age=604800\n/editar/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-cache\n/version.txt\n  Cache-Control: no-store\n/img/letra/*\n  Cache-Control: public, max-age=31536000, immutable\n')
 peso = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(DIST) for f in fs)
 print(f'listo: {os.path.relpath(DIST, ROOT)}/ ({peso / 1e6:.1f} MB)')
