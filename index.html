@@ -1320,7 +1320,9 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     }).join('') + '<p class="specs__src">Datos de ' + esc(sp.s) + ', diciembre de 2026. Pueden cambiar según versión: confírmalos en Covefar.' +
       (sp.p ? ' <a href="' + esc(sp.p) + '" target="_blank" rel="noopener">Descargar la ficha técnica en PDF</a>' : '') + '</p>' : '';
     var spec = b.getAttribute('data-spec') || '', own = spec && spec.indexOf(current + '/') === 0;
-    var link = own ? location.href.split('#')[0] + '#' + spec : '';
+    var framed = false;
+    try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    var link = own && !framed ? location.href.split('#')[0] + '#' + spec : '';      // inside another page (a preview) the address is not the web's own
     var ask = 'Hola, me interesa: ' + name + '. ¿Me podéis decir precio y disponibilidad?';
     part('mail').href = 'mailto:contacta@covefar.com?subject=' + encodeURIComponent('Presupuesto: ' + name) + '&body=' + encodeURIComponent(ask + (link ? '\n' + link : ''));
     part('wa').hidden = !WA;
