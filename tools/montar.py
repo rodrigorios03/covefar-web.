@@ -21,21 +21,29 @@ def suelo(name):
     return max(0.0, 1 - max((t['t'] + t['h']) for t in d['treads']) / 100) if d.get('treads') else 0.0
 
 films = J('films')          # los vídeos de cada vehículo rodando (video/<nombre>.mp4): ancho y alto de la imagen
+def ruedas(name, estela=True):
+    """Las ruedas de un vehículo: la banda de rodadura (una tira de fotogramas) debajo del disco de cada rueda.
+    Con estela, cada una lleva encima su versión movida, que aparece con la velocidad."""
+    d = intro[name + '-r']
+    under = ' wh--under' if d.get('under') else ''
+    return ''.join(
+        f'<span class="tr" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;--k:{t["k"]}">'
+        f'<i data-tr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
+        + (f'<img data-trs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async">' if estela else '') + '</span>'
+        for n, t in enumerate(d.get('treads', []), 1)) + ''.join(
+        f'<span class="wh{under}" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
+        f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async">'
+        + (f'<img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async">' if estela else '') + '</span>'
+        for n, k in enumerate(d['wheels'], 1))
+
 def veh(i, name, w, wmax):
     d = intro[name + '-r']
     f = films.get(name)
     # una moto de radios (tools/moto.py): la rueda gira por debajo de la foto, que lleva hueco donde van los radios
-    under, pic = (' wh--under', name + '-r-u') if d.get('under') else ('', name + '-r')
+    pic = name + ('-r-u' if d.get('under') else '-r')
     # el vídeo ocupa la caja de la foto ampliada un 10 % por lado; se pinta en un canvas porque su transparencia va en la mitad de abajo
     film = f'<canvas class="veh__film" data-film="video/{name}.mp4" width="{f["w"]}" height="{f["h"]}" aria-hidden="true"></canvas>' if f else ''
-    wheels = ''.join(           # la banda de rodadura (una tira de fotogramas) va debajo del disco de su rueda
-        f'<span class="tr" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%;height:{t["h"]}%;--k:{t["k"]}">'
-        f'<i data-tr data-k="{t["k"]}" data-tau="{t["tau"]}" style="background-image:url(img/intro/{name}-t{n}.webp)"></i>'
-        f'<img data-trs src="img/intro/{name}-t{n}s.webp" alt="" decoding="async"></span>'
-        for n, t in enumerate(d.get('treads', []), 1)) + ''.join(
-        f'<span class="wh{under}" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:scaleX({k["sx"]})">'
-        f'<img data-wh src="img/intro/{name}-w{n}.webp" alt="" decoding="async"><img data-whs src="img/intro/{name}-w{n}s.webp" alt="" decoding="async"></span>'
-        for n, k in enumerate(d['wheels'], 1))
+    wheels = ruedas(name)
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
     return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
@@ -50,11 +58,19 @@ LOAD += [('talaria', 13, 0.03)]
 
 def rig():
     p = intro['plataforma']
-    out = [f'        <div class="rig" data-rig data-deck="{",".join(str(v) for v in p["deck"])}">'
-           f'<img class="rig__t" src="img/intro/plataforma.webp" width="{p["w"]}" height="{p["h"]}" alt="" decoding="async">']
+    # las llantas del remolque giran cuando arranca (tools/remolque.py): cada una es un aro inclinado y aplastado como en la foto
+    aros = ''.join(
+        f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:rotate({k["giro"]}deg) scaleX({k["sx"]})">'
+        f'<img data-rwh src="img/intro/plataforma-w{n}.webp" alt="" decoding="async"></span>' for n, k in enumerate(p.get('wheels', []), 1))
+    out = [f'        <div class="rig" data-rig data-deck="{",".join(str(v) for v in p["deck"])}" data-r="{p["wheels"][0]["r"] if p.get("wheels") else 0}">'
+           f'<img class="rig__t" src="img/intro/plataforma.webp" width="{p["w"]}" height="{p["h"]}" alt="" decoding="async">{aros}']
+    # los vehículos que se suben llevan sus ruedas, como en el desfile, para que giren mientras ruedan hasta su sitio
     for i, (name, w, s) in enumerate(LOAD):
         d = intro[name + '-r']
-        out.append(f'<img class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" style="width:{w}%;z-index:{9 - i}" src="img/intro/{name}-r.webp" alt="" decoding="async">')
+        pic = name + ('-r-u' if d.get('under') else '-r')
+        r = d['wheels'][0]['r'] if d['wheels'] else 0
+        out.append(f'<span class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" data-r="{r}" style="width:{w}%;z-index:{9 - i}">'
+                   f'<span class="mini__in"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async">{ruedas(name, False)}</span></span>')
     return ''.join(out) + '</div>'
 
 

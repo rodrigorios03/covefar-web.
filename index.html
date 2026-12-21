@@ -118,7 +118,10 @@ ul { padding: 0; list-style: none; }
 /* the trailer: Covefar's own platform. It waits parked, the vehicles drive up onto it and it leaves with them */
 .rig { --rw: max(min(150vw, 1300px, 190svh), 82vw); position: absolute; left: 50%; bottom: 29%; width: var(--rw); margin-left: calc(var(--rw) * -0.32); z-index: 4; will-change: transform; transform: translate3d(140vw, 0, 0); }
 .rig__t { display: block; width: 100%; height: auto; }
-.mini { position: absolute; left: 0; top: 0; height: auto; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
+/* each vehicle that drives up carries its own wheels, like in the parade, so they turn while it rolls to its place; the trailer's rims turn when it pulls away */
+.mini { display: block; position: absolute; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform; visibility: hidden; }
+.mini__in { display: block; position: relative; isolation: isolate; }
+.mini .wh img { will-change: auto; }
 .hint { position: absolute; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 28px; height: 44px; margin-left: -14px; border: 2px solid var(--ink); border-radius: 14px; z-index: 31; will-change: opacity; }
 .hint::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 9px; margin-left: -2px; border-radius: 2px; background: var(--earth); animation: hint 1.5s var(--ease-out) infinite; }
 @keyframes hint { from { transform: translateY(0); opacity: 1; } 70%, to { transform: translateY(16px); opacity: 0; } }
@@ -489,7 +492,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="veh" data-veh="5" data-r="0.2155" style="--w:60vw;--wmax:450px;--wh:62svh;--gk:0.0379"><img class="veh__ghost" data-ghost src="img/intro/talaria-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/talaria-r-u.webp" width="820" height="794" alt="" decoding="async"><span class="tr" style="left:62.56%;top:50.5%;width:36.59%;height:45.59%;--k:12"><i data-tr data-k="12" data-tau="13.6" style="background-image:url(img/intro/talaria-t1.webp)"></i><img data-trs src="img/intro/talaria-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:3.78%;top:49.12%;width:28.41%;height:37.91%;--k:12"><i data-tr data-k="12" data-tau="16" style="background-image:url(img/intro/talaria-t2.webp)"></i><img data-trs src="img/intro/talaria-t2s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:61.97%;top:55.16%;width:36.99%;transform:scaleX(0.789)"><img data-wh src="img/intro/talaria-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/talaria-w1s.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:4.07%;top:55.4%;width:26.18%;transform:scaleX(0.776)"><img data-wh src="img/intro/talaria-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/talaria-w2s.webp" alt="" decoding="async"></span></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span></div>
         <!-- /gen:veh -->
         <!-- gen:rig -->
-        <div class="rig" data-rig data-deck="10,16,63,33"><img class="rig__t" src="img/intro/plataforma.webp" width="2200" height="548" alt="" decoding="async"><img class="mini" data-mini data-w="27" data-s="0.84" data-ar="0.6265" data-g="0.0916" style="width:27%;z-index:9" src="img/intro/rzr-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="21" data-s="0.66" data-ar="0.5875" data-g="0.0303" style="width:21%;z-index:8" src="img/intro/sportsman-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="29" data-s="0.49" data-ar="0.6654" data-g="0.0073" style="width:29%;z-index:7" src="img/intro/u10-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="20" data-s="0.31" data-ar="0.7512" data-g="0.0016" style="width:20%;z-index:6" src="img/intro/c5-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="15.5" data-s="0.17" data-ar="0.9085" data-g="0.0336" style="width:15.5%;z-index:5" src="img/intro/mt450-r.webp" alt="" decoding="async"><img class="mini" data-mini data-w="13" data-s="0.03" data-ar="0.9683" data-g="0.0391" style="width:13%;z-index:4" src="img/intro/talaria-r.webp" alt="" decoding="async"></div>
+        <div class="rig" data-rig data-deck="10,16,63,33" data-r="0.0423"><img class="rig__t" src="img/intro/plataforma.webp" width="2200" height="548" alt="" decoding="async"><span class="wh" style="left:13.98%;top:39.69%;width:5.82%;transform:rotate(-4deg) scaleX(0.602)"><img data-rwh src="img/intro/plataforma-w1.webp" alt="" decoding="async"></span><span class="wh" style="left:21.5%;top:44.34%;width:6.41%;transform:rotate(-6.5deg) scaleX(0.638)"><img data-rwh src="img/intro/plataforma-w2.webp" alt="" decoding="async"></span><span class="mini" data-mini data-w="27" data-s="0.84" data-ar="0.6265" data-g="0.0916" data-r="0.1401" style="width:27%;z-index:9"><span class="mini__in"><img class="veh__pic" src="img/intro/rzr-r.webp" width="1028" height="644" alt="" decoding="async"><span class="tr" style="left:31.81%;top:45.65%;width:19.84%;height:45.19%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t1.webp)"></i></span><span class="tr" style="left:7.3%;top:45.5%;width:10.31%;height:28.26%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t2.webp)"></i></span><span class="tr" style="left:72.37%;top:45.34%;width:19.26%;height:35.87%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t3.webp)"></i></span><span class="wh" style="left:25.1%;top:47.2%;width:26.26%;transform:scaleX(0.476)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"></span><span class="wh" style="left:1.7%;top:46.51%;width:16.34%;transform:scaleX(0.3)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"></span></span></span><span class="mini" data-mini data-w="21" data-s="0.66" data-ar="0.5875" data-g="0.0303" data-r="0.1424" style="width:21%;z-index:8"><span class="mini__in"><img class="veh__pic" src="img/intro/sportsman-r.webp" width="1011" height="594" alt="" decoding="async"><span class="tr" style="left:33.33%;top:47.98%;width:21.07%;height:48.99%;--k:12"><i data-tr data-k="12" data-tau="30.25" style="background-image:url(img/intro/sportsman-t1.webp)"></i></span><span class="tr" style="left:7.52%;top:48.32%;width:18.6%;height:41.25%;--k:12"><i data-tr data-k="12" data-tau="33.75" style="background-image:url(img/intro/sportsman-t2.webp)"></i></span><span class="tr" style="left:72.11%;top:48.65%;width:20.87%;height:43.77%;--k:12"><i data-tr data-k="12" data-tau="30.25" style="background-image:url(img/intro/sportsman-t3.webp)"></i></span><span class="tr" style="left:52.32%;top:64.14%;width:6.63%;height:21.72%;--k:12"><i data-tr data-k="12" data-tau="33.75" style="background-image:url(img/intro/sportsman-t4.webp)"></i></span><span class="wh" style="left:32.25%;top:58.25%;width:16.62%;transform:scaleX(0.51)"><img data-wh src="img/intro/sportsman-w1.webp" alt="" decoding="async"></span><span class="wh" style="left:5.84%;top:56.73%;width:14.24%;transform:scaleX(0.419)"><img data-wh src="img/intro/sportsman-w2.webp" alt="" decoding="async"></span></span></span><span class="mini" data-mini data-w="29" data-s="0.49" data-ar="0.6654" data-g="0.0073" data-r="0.1269" style="width:29%;z-index:7"><span class="mini__in"><img class="veh__pic" src="img/intro/u10-r.webp" width="1040" height="692" alt="" decoding="async"><span class="tr" style="left:48.08%;top:60.69%;width:21.35%;height:38.58%;--k:12"><i data-tr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t1.webp)"></i></span><span class="tr" style="left:1.35%;top:56.65%;width:14.62%;height:28.76%;--k:12"><i data-tr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t2.webp)"></i></span><span class="tr" style="left:80.38%;top:59.54%;width:19.71%;height:34.1%;--k:12"><i data-tr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t3.webp)"></i></span><span class="tr" style="left:30.1%;top:56.94%;width:11.73%;height:25.0%;--k:12"><i data-tr data-k="12" data-tau="20.5" style="background-image:url(img/intro/u10-t4.webp)"></i></span><span class="wh" style="left:48.85%;top:69.08%;width:14.42%;transform:scaleX(0.676)"><img data-wh src="img/intro/u10-w1.webp" alt="" decoding="async"></span><span class="wh" style="left:0.24%;top:62.79%;width:10.87%;transform:scaleX(0.49)"><img data-wh src="img/intro/u10-w2.webp" alt="" decoding="async"></span></span></span><span class="mini" data-mini data-w="20" data-s="0.31" data-ar="0.7512" data-g="0.0016" data-r="0.1805" style="width:20%;z-index:6"><span class="mini__in"><img class="veh__pic" src="img/intro/c5-r.webp" width="820" height="616" alt="" decoding="async"><span class="tr" style="left:33.54%;top:51.3%;width:28.29%;height:48.54%;--k:12"><i data-tr data-k="12" data-tau="12.1" style="background-image:url(img/intro/c5-t1.webp)"></i></span><span class="tr" style="left:0.12%;top:44.48%;width:21.83%;height:37.82%;--k:12"><i data-tr data-k="12" data-tau="12.1" style="background-image:url(img/intro/c5-t2.webp)"></i></span><span class="tr" style="left:73.05%;top:48.38%;width:26.95%;height:39.94%;--k:12"><i data-tr data-k="12" data-tau="12.1" style="background-image:url(img/intro/c5-t3.webp)"></i></span><span class="wh" style="left:32.68%;top:61.2%;width:21.95%;transform:scaleX(0.59)"><img data-wh src="img/intro/c5-w1.webp" alt="" decoding="async"></span><span class="wh" style="left:-2.32%;top:52.27%;width:17.32%;transform:scaleX(0.47)"><img data-wh src="img/intro/c5-w2.webp" alt="" decoding="async"></span></span></span><span class="mini" data-mini data-w="15.5" data-s="0.17" data-ar="0.9085" data-g="0.0336" data-r="0.2042" style="width:15.5%;z-index:5"><span class="mini__in"><img class="veh__pic" src="img/intro/mt450-r-u.webp" width="820" height="745" alt="" decoding="async"><span class="tr" style="left:62.8%;top:52.21%;width:36.46%;height:44.43%;--k:12"><i data-tr data-k="12" data-tau="14" style="background-image:url(img/intro/mt450-t1.webp)"></i></span><span class="tr" style="left:3.78%;top:48.86%;width:24.39%;height:35.57%;--k:12"><i data-tr data-k="12" data-tau="14" style="background-image:url(img/intro/mt450-t2.webp)"></i></span><span class="wh wh--under" style="left:63.74%;top:55.46%;width:33.9%;transform:scaleX(0.781)"><img data-wh src="img/intro/mt450-w1.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:1.33%;top:52.82%;width:25.32%;transform:scaleX(0.649)"><img data-wh src="img/intro/mt450-w2.webp" alt="" decoding="async"></span></span></span><span class="mini" data-mini data-w="13" data-s="0.03" data-ar="0.9683" data-g="0.0391" data-r="0.2155" style="width:13%;z-index:4"><span class="mini__in"><img class="veh__pic" src="img/intro/talaria-r-u.webp" width="820" height="794" alt="" decoding="async"><span class="tr" style="left:62.56%;top:50.5%;width:36.59%;height:45.59%;--k:12"><i data-tr data-k="12" data-tau="13.6" style="background-image:url(img/intro/talaria-t1.webp)"></i></span><span class="tr" style="left:3.78%;top:49.12%;width:28.41%;height:37.91%;--k:12"><i data-tr data-k="12" data-tau="16" style="background-image:url(img/intro/talaria-t2.webp)"></i></span><span class="wh wh--under" style="left:61.97%;top:55.16%;width:36.99%;transform:scaleX(0.789)"><img data-wh src="img/intro/talaria-w1.webp" alt="" decoding="async"></span><span class="wh wh--under" style="left:4.07%;top:55.4%;width:26.18%;transform:scaleX(0.776)"><img data-wh src="img/intro/talaria-w2.webp" alt="" decoding="async"></span></span></span></div>
         <!-- /gen:rig -->
         <div class="near" data-near><div class="loop" data-loop="760" data-k="4.5"></div></div>
         <div class="fg" data-fg><div class="loop" data-loop="1500" data-k="6.2"></div></div>
@@ -843,7 +846,8 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   });
   // the most a wheel may turn between two frames: a quarter of the finest pattern on it (the tread blocks, or the crossed spokes
   // of a motorbike, which repeat every 20 degrees). Past that the eye reads the pattern as standing still or running backwards
-  vehs.forEach(function (v) { v.cap = Math.min.apply(null, v.treads.map(function (t) { return t.tau; }).concat([20])) / 4; });
+  function capOf(v) { v.cap = Math.min.apply(null, v.treads.map(function (t) { return t.tau; }).concat([20])) / 4; }
+  vehs.forEach(capOf);
   // each vehicle has a short film of itself with the wheels turning. The file is two pictures stacked: colour on top, and below it
   // the shape as a grey mask, because phones do not play transparent video. A small shader puts the two back together.
   var films = vehs.map(function (v) {
@@ -929,8 +933,13 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   }
   var rig = document.querySelector('[data-rig]'), deck = rig.getAttribute('data-deck').split(',').map(Number);
   var minis = all('[data-mini]').map(function (el) {
-    return { el: el, w: +el.getAttribute('data-w') / 100, s: +el.getAttribute('data-s'), ar: +el.getAttribute('data-ar'), g: +el.getAttribute('data-g') || 0 };
+    return { el: el, w: +el.getAttribute('data-w') / 100, s: +el.getAttribute('data-s'), ar: +el.getAttribute('data-ar'), g: +el.getAttribute('data-g') || 0,
+      r: +el.getAttribute('data-r') || 0, wheels: all('[data-wh]', el), blurs: [], tblurs: [], x: null, turn: 0, cap: 5,
+      treads: all('[data-tr]', el).map(function (t) { return { el: t, k: +t.getAttribute('data-k'), tau: +t.getAttribute('data-tau'), f: 0 }; }) };
   });
+  minis.forEach(capOf);
+  // the trailer's own rims: plain steel with a ring of windows, they turn as it drives off
+  var rigWh = { r: +rig.getAttribute('data-r') || 0, wheels: all('[data-rwh]'), blurs: [], tblurs: [], treads: [], x: null, turn: 0, cap: 7 };
   var opts = all('[data-opt]').map(function (el) { return { el: el, car: el.querySelector('[data-opt-car]') }; });
   var loops = all('[data-loop]').map(function (el) {
     return { el: el, period: +el.getAttribute('data-loop'), k: +el.getAttribute('data-k') };
@@ -962,6 +971,23 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     all6.forEach(function (el, i) { if (wide6[i]) el.style.fontSize = Math.min(room * window.innerWidth * 100 / wide6[i], 0.26 * window.innerHeight).toFixed(1) + 'px'; });
   }
   function measure() { fit(); size = { vw: window.innerWidth / 100, vh: window.innerHeight, rig: rig.offsetWidth, veh: vehs.map(function (v) { return v.el.offsetWidth; }) }; }
+
+  // turns the wheels of one vehicle by one frame's worth of ground. A fast swipe is held to the cap, eased, so the tread never
+  // looks stopped or reversed; at speed the spokes melt into a blur
+  function spin(v, step, blur) {
+    if (step) { var e = Math.exp(-2 * Math.abs(step) / v.cap); v.turn += (step < 0 ? -1 : 1) * v.cap * (1 - e) / (1 + e); }
+    var turn = v.turn, rot = (((turn % 360) + 360) % 360).toFixed(1), k;
+    for (k = 0; k < v.wheels.length; k++) {
+      v.wheels[k].style.transform = 'rotate(' + rot + 'deg)';
+      if (v.blurs[k]) v.blurs[k].style.opacity = blur;
+    }
+    // the tread steps through its frames: one turn of the pattern every tau degrees
+    for (k = 0; k < v.treads.length; k++) {
+      var tr = v.treads[k], f = ((Math.floor(turn / tr.tau * tr.k) % tr.k) + tr.k) % tr.k;
+      if (f !== tr.f) { tr.f = f; tr.el.style.backgroundPositionX = (f * 100 / (tr.k - 1)).toFixed(3) + '%'; }
+      if (v.tblurs[k]) v.tblurs[k].style.opacity = blur;
+    }
+  }
 
   function draw(p) {
     if (!size) measure();
@@ -1002,23 +1028,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       v.ghost.style.transform = 'translate3d(' + (-dir * speed * 16 + (dir < 0 ? 25 : 0)).toFixed(1) + '%,0,0)';
       v.dust.style.opacity = dir > 0 ? speed.toFixed(3) : 0;
       // the wheels roll over the ground that has passed under them since the last frame, at the size the vehicle has right now
-      // (adding it up frame by frame: dividing the whole road by a wheel that keeps growing made the late ones spin backwards).
-      // A fast swipe is held to the cap, eased, so the tread never looks stopped or reversed; at speed the spokes melt into a blur
+      // (adding it up frame by frame: dividing the whole road by a wheel that keeps growing made the late ones spin backwards)
       if (v.r) {
         var ground = road * 1.6 + x * vw, step = v.ground === null ? 0 : (ground - v.ground) / (v.r * size.veh[i] * sc) * 57.3;
         v.ground = ground;
-        if (step) { var e = Math.exp(-2 * Math.abs(step) / v.cap); v.turn += (step < 0 ? -1 : 1) * v.cap * (1 - e) / (1 + e); }
-        var turn = v.turn, rot = (((turn % 360) + 360) % 360).toFixed(1), blur = Math.min(1, speed * 1.5).toFixed(3);
-        for (var k = 0; k < v.wheels.length; k++) {
-          v.wheels[k].style.transform = 'rotate(' + rot + 'deg)';
-          v.blurs[k].style.opacity = blur;
-        }
-        // the tread steps through its frames: one turn of the pattern every tau degrees
-        for (k = 0; k < v.treads.length; k++) {
-          var tr = v.treads[k], f = ((Math.floor(turn / tr.tau * tr.k) % tr.k) + tr.k) % tr.k;
-          if (f !== tr.f) { tr.f = f; tr.el.style.backgroundPositionX = (f * 100 / (tr.k - 1)).toFixed(3) + '%'; }
-          v.tblurs[k].style.opacity = blur;
-        }
+        spin(v, step, Math.min(1, speed * 1.5).toFixed(3));
       }
     });
     // the trailer comes into view parked, the vehicles drive up onto it from behind, one after another, and it leaves with them
@@ -1032,7 +1046,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var load = 0, every = 0.12 / Math.max(1, minis.length - 1);
     minis.forEach(function (m, i) {
       var a = 0.655 + i * every, lin = span(p, a, a + 0.062);
-      if (lin <= 0) { m.el.style.visibility = 'hidden'; return; }
+      if (lin <= 0) { m.el.style.visibility = 'hidden'; m.x = null; return; }
       var q = -1.7 + (m.s + 1.7) * easeOut(lin);        // where it is along the deck: below 0 it is still on the ground behind
       var ramp = smooth(clamp(-q / 0.3));               // 1 on the ground, 0 once it is up on the deck
       var climb = Math.sin(Math.PI * clamp(-q / 0.3));
@@ -1044,8 +1058,12 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       m.el.style.visibility = 'visible';
       m.el.style.transform = 'translate3d(' + (X - w / 2).toFixed(1) + 'px,' + (Y - h + h * m.g * sc + settle).toFixed(1) + 'px,0) rotate(' + (-climb * 9).toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
       load += (1 - ramp) * Math.sin(Math.PI * span(lin, 0.55, 1));   // the trailer dips as each one comes aboard
+      // its wheels roll over what it has advanced along the ground and the deck since the last frame
+      if (m.r) { spin(m, m.x === null ? 0 : (X - m.x) / (m.r * w * sc) * 57.3, 0); m.x = X; }
     });
     var tug = Math.sin(Math.PI * span(p, 0.845, 0.885)) * 0.7;   // it rocks back a touch as it pulls away
+    // the trailer arrives parked (it is the camera that reaches it), so its wheels only turn when it drives off
+    if (rigWh.r) { var gone = 190 * leave * vw; spin(rigWh, rigWh.x === null ? 0 : (gone - rigWh.x) / (rigWh.r * rw) * 57.3, 0); rigWh.x = gone; }
     rig.style.transform = 'translate3d(' + (140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0) rotate(' + (-tug).toFixed(2) + 'deg)';
     // then the choices come down from above and land, one per catalogue
     var show = p >= 0.895;
