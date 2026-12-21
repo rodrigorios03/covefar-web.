@@ -52,9 +52,11 @@ def veh(i, name, w, wmax):
             f'{DUST}</div>')
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
-# (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante)
-LOAD = [('rzr', 27, 0.84), ('sportsman', 21, 0.66), ('u10', 29, 0.49), ('c5', 20, 0.31), ('mt450', 15.5, 0.17)]
-LOAD += [('talaria', 13, 0.03)]
+# (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante, sitio a lo ancho en % del ancho del
+# remolque: 0 por la línea del piso, positivo hacia el lado de acá, y orden de pintado: el mayor tapa a los demás)
+# La 450MT va por el lado de acá, delante del quad: en fila detrás de él quedaba tapada y su rueda delantera asomaba suelta por debajo
+LOAD = [('rzr', 27, 0.84, 0, 9), ('sportsman', 21, 0.66, 0, 8), ('u10', 29, 0.49, 0, 7), ('c5', 20, 0.31, 0, 5), ('mt450', 15.5, 0.13, 1.15, 6)]
+LOAD += [('talaria', 13, 0.03, 0, 4)]
 
 def rig():
     p = intro['plataforma']
@@ -65,11 +67,11 @@ def rig():
     out = [f'        <div class="rig" data-rig data-deck="{",".join(str(v) for v in p["deck"])}" data-r="{p["wheels"][0]["r"] if p.get("wheels") else 0}">'
            f'<img class="rig__t" src="img/intro/plataforma.webp" width="{p["w"]}" height="{p["h"]}" alt="" decoding="async">{aros}']
     # los vehículos que se suben llevan sus ruedas, como en el desfile, para que giren mientras ruedan hasta su sitio
-    for i, (name, w, s) in enumerate(LOAD):
+    for name, w, s, lado, z in LOAD:
         d = intro[name + '-r']
         pic = name + ('-r-u' if d.get('under') else '-r')
         r = d['wheels'][0]['r'] if d['wheels'] else 0
-        out.append(f'<span class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" data-r="{r}" style="width:{w}%;z-index:{9 - i}">'
+        out.append(f'<span class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" data-r="{r}" data-y="{lado}" style="width:{w}%;z-index:{z}">'
                    f'<span class="mini__in"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async">{ruedas(name, False)}</span></span>')
     return ''.join(out) + '</div>'
 
