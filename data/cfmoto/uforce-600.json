@@ -174,5 +174,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/uforce-600-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74386028023a5bb1ea1907_NEW_MY2026_UFORCE_UFORCE_600.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-600-2.webp",
+      "titulo": "Gran Potencia y Suavidad",
+      "texto": "Con la impresionante potencia de su motor de 580 cc, está diseñado para afrontar tareas difíciles con facilidad. Ya sea que transporte cargas pesadas, navegue por terrenos difíciles o enfrente condiciones climáticas adversas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74387dc6a80142bb6bbbca_UFORCE_600_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-600-3.webp",
+      "titulo": "Versatilidad para cada Usuario",
+      "texto": "El UFORCE 600 no solo se destaca por su rendimiento, sino que también ofrece una agilidad excepcional. Su manejo ágil y su dirección sensible facilitan las maniobras en espacios reducidos y áreas concurridas, lo que hace que las tareas en la granja sean muy sencillas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743881fb6e4be98e3a313e_UFORCE_600_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-600-4.webp",
+      "titulo": "Versatilidad Todo Terreno",
+      "texto": "Las suspensiones totalmente independientes, los bloqueos de diferencial y los frenos de disco hidráulicos en las cuatro ruedas le permiten mantener un control constante, con un freno de estacionamiento manual que garantiza un apoyo seguro.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7438852534f8c0b4b66063_UFORCE_600_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-600-5.webp",
+      "titulo": "Sistema de Suspensión Mejorado",
+      "texto": "El recorrido de la suspensión delantera y trasera es de 230 mm, con suspensión independiente de doble brazo en A. El amortiguador hidráulico de paso variable compensa por completo los fuertes baches.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743888fb6e4be98e3a35e4_UFORCE_600_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

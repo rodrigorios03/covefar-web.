@@ -200,5 +200,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaris-spain.com"
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/ranger-1000-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea7c56f821.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-1000-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea7d3787db.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-1000-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea7d997a3b.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-1000-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea7e2436d9.png"
+    }
+  ],
+  "video": ""
 }

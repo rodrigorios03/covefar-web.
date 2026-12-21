@@ -141,5 +141,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69958ceb541ba4b874a4e774_FICHA_800MT_X.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6068c6184551a4af6464_800MT-X_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-2.webp",
+      "titulo": "Potencia suave y controlada",
+      "texto": "La 800MT-X equipa un motor bicilíndrico en línea de 799 cc, con inyección electrónica, refrigeración líquida y doble eje de equilibrado, que entrega un par elevado y una potencia progresiva, ideal tanto para carretera como para off-road. El sistema de reducción de fricción y la gestión electrónica optimizada aseguran una entrega precisa y suave, con mínimas vibraciones y máxima eficiencia.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d232b11c226818fbad2_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-3.webp",
+      "titulo": "Lista para largos viajes",
+      "texto": "Pensada para la aventura sin límites, la 800MT-X incorpora un depósito principal de 22,5 L más un depósito trasero accesorio de 8 L. Dispone de tres modos de conducción, control de crucero, asiento tipo rally de una pieza, monitor de presión de neumáticos y pantalla parabrisas ajustable, ofreciendo confort y autonomía para cualquier recorrido.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1d1ab5d9fcd8a77067_CARACTERI%CC%81STICA_03.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d189357ea10c0a4c9a8_GALERI%CC%81A_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1690cd43a70d77ae92_GALERI%CC%81A_02.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1682b9800f2229ad06_GALERI%CC%81A_03.jpg"
+    }
+  ],
+  "video": ""
 }

@@ -200,5 +200,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaris-spain.com"
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/ranger-diesel-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea8b706892.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-diesel-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea8c775195.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-diesel-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea8cea3a43.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-diesel-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8ea8d6d4808.png"
+    }
+  ],
+  "video": ""
 }

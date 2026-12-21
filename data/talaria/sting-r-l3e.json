@@ -169,5 +169,36 @@
     }
   ],
   "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
-  "fuente": "talariaiberia.eu"
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green2.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/StingL3eVerde.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green4.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/batteria-talaria-bike_106f0810-9e58-49c8-a510-d1ffda768ac7.jpg"
+    }
+  ],
+  "video": ""
 }

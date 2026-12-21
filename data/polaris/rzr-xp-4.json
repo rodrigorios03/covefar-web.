@@ -176,5 +176,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaristeruel.es"
+  "fuente": "polaristeruel.es",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-xp-4-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae4dc822c2.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-xp-4-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae4f746ca3.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-xp-4-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae4e800b13.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-xp-4-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae50417e79.png"
+    }
+  ],
+  "video": ""
 }

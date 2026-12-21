@@ -169,5 +169,36 @@
     }
   ],
   "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
-  "fuente": "talariaiberia.eu"
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/sting-pro-mx-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/StingPro.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-pro-mx-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/4_-_Editada.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-pro-mx-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/10_-_Editada.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-pro-mx-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/9_-_Editada.png"
+    }
+  ],
+  "video": ""
 }

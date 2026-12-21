@@ -120,5 +120,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439c372ce27915159e2c5_NEW_MY2026_ZFORCE_ZFORCE_950-4.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Un motor bicilíndrico en V de 963 cc con inyección electrónica de combustible y refrigeración líquida se combina con una transmisión variable continua (CVT). El robusto motor puede afrontar prácticamente cualquier terreno.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439d23b00e5a91f796379_ZFORCE_950-4_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4-3.webp",
+      "titulo": "Conducción",
+      "texto": "Su diámetro mínimo de giro de 12,25 metros es menos de un tercio del de la mayoría de los turismos y es más ágil que las camionetas 4x4. Gracias a la dirección rápida, las correcciones de contraviraje necesarias en las zonas resbaladizas son inmediatas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439d523e233e2dd9bb26f_ZFORCE_950-4_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4-4.webp",
+      "titulo": "Amplio Espacio",
+      "texto": "Para cuatro personas adultas, las puertas tipo carruaje facilitan el acceso en espacios reducidos y brindan mayor protección cuando se está de viaje. El chasis se ha reajustado y alargado para acomodar a todos los pasajeros con estilo de primera clase.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439daa66dd7f5c7ed103a_ZFORCE_950-4_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4-5.webp",
+      "titulo": "Gran Capacidad",
+      "texto": "Para los viajes más largos, está equipado con una serie de opciones de almacenamiento resistentes a la intemperie, incluyendo dos compartimentos de almacenamiento ubicados en la parte delantera y una gran bandeja de carga trasera con una tapa dura con cerradura.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439dd8761de8cb008455e_ZFORCE_950-4_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

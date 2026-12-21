@@ -145,5 +145,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/c6-pro-pro-touring-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa92daa3861b0b7e7e97f27_CFORCE_C6PRO_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c6-pro-pro-touring-2.webp",
+      "titulo": "Lenguaje de diseño GEN⁴",
+      "texto": "El CFORCE C6 PRO adopta el lenguaje de diseño GEN⁴, inspirado en la filosofía de «menos es más» y la arquitectura neobrutalista. Sus formas asimétricas y superficies esculpidas crean una imagen robusta, moderna y contundente que refleja su carácter todoterreno desde el primer vistazo.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa92d296f59ce023905dfc8_CFORCE_C6PRO_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c6-pro-pro-touring-3.webp",
+      "titulo": "Estructura y durabilidad",
+      "texto": "Un bastidor con tubos principales sobredimensionados y acero bifásico de alta resistencia aporta mayor rigidez y durabilidad al conjunto. Una estructura preparada para soportar el uso intensivo y afrontar con confianza los terrenos más exigentes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa92d2ec0ee3662ece1aa33_CFORCE_C6PRO_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c6-pro-pro-touring-4.webp",
+      "titulo": "Transmisión e ingeniería",
+      "texto": "La transmisión CVT específica para ATV incorpora un sensor de temperatura que ayuda a optimizar su funcionamiento y durabilidad en condiciones exigentes. La reducción de ruidos y vibraciones mejora el confort de conducción, mientras que su batería de 24 Ah y 390 A CCA garantiza una elevada capacidad de arranque incluso a bajas temperaturas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa92d32931042198b7e1e7c_CFORCE_C6PRO_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c6-pro-pro-touring-5.webp",
+      "titulo": "Una firma luminosa inconfundible",
+      "texto": "La iluminación de matriz de puntos y las marcadas líneas horizontales refuerzan la identidad visual del CFORCE C6 PRO. Su sistema LED OSRAM, con una intensidad superior a 47.000 cd, ofrece hasta un 57 % más de luminosidad frente a los modelos de referencia, proporcionando una excelente visibilidad cuando cae la luz.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa92d365aac55e0b106bbfd_CFORCE_C6PRO_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

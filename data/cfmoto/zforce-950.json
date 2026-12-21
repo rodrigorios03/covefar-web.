@@ -120,5 +120,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74399bb8fb342e82b39906_NEW_MY2026_ZFORCE_ZFORCE_950.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Mantiene el motor bicilíndrico en V de cuatro tiempos, 85 caballos de fuerza y 963cc refrigerado por líquido de su predecesor, con EFI, acelerador eléctrico y transmisión CVT, ajustado para ofrecer aún más potencia para los amantes de las emociones fuertes, ya sea que desees recorrer el camino o desafiarte a ti mismo con una conducción más deportiva. .",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439a37de06631610f1b3b_ZFORCE_950_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-3.webp",
+      "titulo": "Conducción",
+      "texto": "La nueva configuración de la suspensión proporciona una conducción más suave y un mejor rendimiento. La maniobrabilidad mejora con un radio de giro de 0,5 metros más estrecho. El sistema EPS de modo dual proporciona amortiguación al volante para una conducción aún más cómoda en días largos.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439a71ade939ac166cbf6_ZFORCE_950_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-4.webp",
+      "titulo": "Múltiples Modos de Potencia",
+      "texto": "Configura la potencia del motor para adaptarla al terreno o a las preferencias del conductor. Cuando quieras obtener más rendimiento y potencia, cambia al modo Sport y observa cómo vuela la tierra.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439aad39678ec2810d0c7_ZFORCE_950_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/zforce-950-5.webp",
+      "titulo": "Pantalla TFT Multifunción",
+      "texto": "La interfaz del conductor se actualiza con una pantalla TFT de 5\". Los dos modos de potencia, SPORT y NORMAL, cuentan con pantallas de información únicas en diferentes esquemas de color e interfaces de usuario seleccionables. El color de la barra de la pantalla se adaptará a medida que el vehículo acelere, lo que aumenta la emoción dinámica de la conducción. La conectividad Bluetooth estándar incluso ofrece notificaciones de llamadas telefónicas, para que no se pierda nada.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439b0c75a7f8c2eef645b_ZFORCE_950_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

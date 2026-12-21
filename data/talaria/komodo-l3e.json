@@ -173,5 +173,36 @@
     }
   ],
   "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
-  "fuente": "talariaiberia.eu"
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/komodo-l3e-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/komodo_l3e_2.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/komodo-l3e-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Talaria_Komodo_L3e.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/komodo-l3e-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/komodo_l3e_7.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/komodo-l3e-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/komodo_l3e_4.png"
+    }
+  ],
+  "video": ""
 }

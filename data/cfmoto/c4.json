@@ -141,5 +141,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/c4-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa94a9fb36ab77aebe40f32_CFORCE_C4_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-2.webp",
+      "titulo": "Lenguaje de diseño GEN⁴",
+      "texto": "El CFORCE C4 adopta el lenguaje de diseño GEN⁴, inspirado en la filosofía de «menos es más» y la arquitectura neobrutalista. Su característica iluminación de matriz de puntos y las marcadas líneas horizontales crean una imagen sólida, moderna y fácilmente reconocible.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949e6d9f133109552cc77_CFORCE_C4_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-3.webp",
+      "titulo": "Nuevo motor 192Q",
+      "texto": "El nuevo motor 192Q DOHC ofrece una entrega de potencia suave y una aceleración ágil, proporcionando el rendimiento necesario tanto para trabajar como para disfrutar fuera del asfalto. Su menor resistencia interna y peso, junto con una gestión térmica optimizada y un arranque fiable en frío, mejoran la eficiencia, el confort y la durabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949ebce3c22794514805a_CFORCE_C4_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-4.webp",
+      "titulo": "Capacidad de carga y remolque",
+      "texto": "El CFORCE C4 cuenta con portaequipajes de acero reforzado para transportar carga de forma segura y estable. El enganche de remolque de alta resistencia y el cabrestante amplían su funcionalidad para afrontar tareas de transporte, recuperación y trabajo en condiciones exigentes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949f65e08cb1a72f5f4bb_CFORCE_C4_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-5.webp",
+      "titulo": "Comodidad en el día a día",
+      "texto": "Pensados para facilitar el uso diario, ofrecen intervalos de mantenimiento más amplios, fácil acceso para las tareas de servicio y una mayor eficiencia para ampliar la autonomía. Sus soluciones de almacenamiento, la pantalla LCD y las diferentes opciones de carga completan un conjunto práctico, cómodo y preparado para acompañarte cada día.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949f102a9a1ae58ff1dd2_CFORCE_C4_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

@@ -169,5 +169,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82562a6061a46bbdc3ea_FICHA_450MT.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/450mt-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a953e24e755613abc2fe725_NEW_MY2026_desktop_Romaniacs_v2.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450mt-2.webp",
+      "titulo": "Motor bicilíndrico en paralelo de tamaño medio",
+      "texto": "El árbol de levas rediseñado y el sistema de admisión/escape, junto con un ajuste estratégico en el ángulo de encendido, se traducen en un mayor par motor a bajas revoluciones. Esto permite una respuesta inmediata y un par máximo a 6250 rpm. Además, la entrega de par se mantiene constante entre las 5500 rpm y las 7200 rpm, garantizando una conducción suave en todo tipo de terrenos.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6841cafffcedb07a248c2b73_CARACTERI%CC%81STICA_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450mt-3.webp",
+      "titulo": "Suspensiones KYB",
+      "texto": "Delantera Horquilla delantera Ø41 mm, con ajuste de compresión y amortiguación, recorrido de 200 mm",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69d8d7a7a3ad849a7cdcfcc5_CARACTER%C3%8DSTICA_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450mt-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69d8d88ee34ebe590ee5ede4_GALER%C3%8DA_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450mt-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69d8d88ea5b93ce58659556e_GALER%C3%8DA_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450mt-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69d8d88e41dc8800613a4777_GALER%C3%8DA_03.webp"
+    }
+  ],
+  "video": ""
 }

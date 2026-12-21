@@ -52,6 +52,11 @@ input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-
 .item s { color: var(--muted); }
 .tag { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; color: var(--muted); margin-left: 6px; }
 .photo { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.gal { display: grid; gap: 10px; margin: 6px 0 10px; padding: 0; list-style: none; }
+.gal li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px; border: 1px solid var(--line); border-radius: 12px; }
+.gal img { width: 96px; height: 72px; object-fit: cover; border-radius: 8px; background: var(--bg); }
+.gal .gal__f { display: grid; gap: 6px; min-width: 0; }
+.gal .gal__b { display: flex; flex-wrap: wrap; gap: 6px; }
 .photo img { width: 168px; height: 126px; object-fit: contain; background: var(--bg); border-radius: 10px; border: 1px solid var(--line); }
 .check { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-top: 18px; }
 .check input { width: 22px; height: 22px; }
@@ -331,7 +336,7 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
     } };
   }
   function verModelo(marca, id) {
-    var nuevo = !id, m = nuevo ? { nombre: '', gama: gamas(marca)[0][0], precio: null, oferta: null, foto: '', descripcion: '', visible: true, orden: null, cifras: [], especificaciones: [], ficha_pdf: '', fuente: '' } : copia(D[marca][id]);
+    var nuevo = !id, m = nuevo ? { nombre: '', gama: gamas(marca)[0][0], precio: null, oferta: null, foto: '', descripcion: '', visible: true, orden: null, cifras: [], especificaciones: [], ficha_pdf: '', fuente: '', galeria: [], video: '' } : copia(D[marca][id]);
     var fotoNueva = null;
     var nombre = marcar(h('input', { type: 'text', value: txt(m.nombre), required: true, maxlength: '80' }));
     var ops = gamas(marca);
@@ -360,6 +365,36 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       grupos.appendChild(caja);
     }
     (m.especificaciones || []).forEach(grupo);
+    // más fotos de la ficha: cada una con su título (opcional), en el orden en que salen al deslizar
+    var galSubir = {}, galLista = h('ul', { class: 'gal' });
+    function galFila(g) {
+      g = g || {};
+      var t = marcar(h('input', { type: 'text', value: txt(g.titulo), placeholder: 'Título (opcional)', 'aria-label': 'Título de la foto', maxlength: '80' }));
+      var li = h('li', null, h('img', { src: fotoUrl(g.foto), alt: '', loading: 'lazy', onerror: sinFoto }),
+        h('div', { class: 'gal__f' }, t, h('div', { class: 'gal__b' },
+          h('button', { class: 'btn btn--small', type: 'button', 'aria-label': 'Subir esta foto', onclick: function () { if (li.previousSibling) { galLista.insertBefore(li, li.previousSibling); sucio = true; } } }, '↑'),
+          h('button', { class: 'btn btn--small', type: 'button', 'aria-label': 'Bajar esta foto', onclick: function () { if (li.nextSibling) { galLista.insertBefore(li.nextSibling, li); sucio = true; } } }, '↓'),
+          h('button', { class: 'btn btn--small btn--bad', type: 'button', onclick: function () { li.remove(); sucio = true; } }, 'Quitar'))));
+      li.leer = function () {
+        var o = { foto: g.foto, titulo: t.value.trim(), texto: txt(g.texto), nota: txt(g.nota) };
+        if (g.origen) o.origen = g.origen;
+        if (o.titulo !== txt(g.titulo)) o.texto = o.titulo ? o.texto : '';    // sin título no queda texto suelto
+        return o;
+      };
+      galLista.appendChild(li);
+    }
+    (m.galeria || []).forEach(galFila);
+    var galArchivo = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, onchange: function () {
+      var fs = [].slice.call(galArchivo.files || []); if (!fs.length) return;
+      toast('Preparando las fotos…', '', true);
+      fs.reduce(function (pr, f, i) {
+        return pr.then(function () { return prepararFoto(f).then(function (o) {
+          var ruta = '/img/' + marca + '/' + (id || slug(nombre.value.trim() || 'modelo')) + '-g' + sello() + i + '.' + o.ext;
+          galSubir[ruta] = o.base64; nuevas[ruta] = o.url; galFila({ foto: ruta }); sucio = true;
+        }); });
+      }, Promise.resolve()).then(function () { toast(''); galArchivo.value = ''; }).catch(function (e) { toast(e.message, 'bad'); });
+    } });
+    var video = marcar(h('input', { type: 'url', value: txt(m.video) ? (/^https?:/i.test(m.video) ? m.video : 'https://www.youtube.com/watch?v=' + m.video) : '', placeholder: 'https://www.youtube.com/watch?v=…' }));
     var orden = marcar(h('input', { type: 'text', inputmode: 'numeric', value: typeof m.orden === 'number' ? m.orden : '' }));
     var pdf = marcar(h('input', { type: 'url', value: txt(m.ficha_pdf), placeholder: 'https://' }));
     var fuente = marcar(h('input', { type: 'text', value: txt(m.fuente) }));
@@ -379,7 +414,13 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
       m.cifras = cifras.leer().filter(function (r) { return r.dato; });
       m.especificaciones = [].map.call(grupos.children, function (g) { return g.leer(); }).filter(function (g) { return g.filas.length; });
       m.ficha_pdf = /^https?:\/\//i.test(pdf.value.trim()) ? pdf.value.trim() : ''; m.fuente = fuente.value.trim();
+      var v = video.value.trim(), yt = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(v);
+      if (v && !yt) { toast('El vídeo tiene que ser un enlace de YouTube.', 'bad'); video.focus(); return; }
+      m.video = yt ? yt[1] : '';
+      m.galeria = [].map.call(galLista.children, function (li) { return li.leer(); });
       var cambios = [];
+      m.galeria.forEach(function (g) { if (galSubir[g.foto]) cambios.push({ ruta: g.foto.slice(1), base64: galSubir[g.foto] }); });
+      if (cambios.length > 30) { toast('Son demasiadas fotos nuevas de una vez: guarda primero unas cuantas.', 'bad'); return; }
       if (fotoNueva) {
         var ruta = 'img/' + marca + '/' + s + '-' + sello() + '.' + fotoNueva.ext;
         cambios.push({ ruta: ruta, base64: fotoNueva.base64 }); m.foto = '/' + ruta; nuevas['/' + ruta] = fotoNueva.url;
@@ -412,6 +453,11 @@ summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
         h('div', { class: 'photo' }, img, archivo, h('button', { class: 'btn', type: 'button', onclick: function () { archivo.click(); } }, 'Cambiar la foto')),
         campo('Descripción', 'Opcional. Se lee al abrir la ficha.', desc),
         h('label', { class: 'check' }, visible, 'Se enseña en la web'),
+        h('details', null, h('summary', null, 'Más fotos y vídeo'),
+          h('p', { class: 'hint' }, 'Salen al deslizar la foto de la ficha, después de la principal. Las que tienen título salen también en «Lo que lo hace especial».'),
+          galLista, galArchivo,
+          h('button', { class: 'btn btn--small', type: 'button', onclick: function () { galArchivo.click(); } }, '+ Añadir fotos'),
+          campo('Vídeo de YouTube', 'Opcional. Pega el enlace del vídeo oficial de la marca. Sale en la ficha y no se carga hasta que alguien lo pulsa.', video)),
         h('details', null, h('summary', null, 'Cifras y especificaciones'),
           h('h3', { style: 'margin-top:4px' }, 'Cifras principales (hasta 4)'), cifras.el,
           h('h3', null, 'Tabla de especificaciones'), grupos,

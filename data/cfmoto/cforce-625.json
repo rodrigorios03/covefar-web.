@@ -182,5 +182,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74340f927f43b07454e4a6_CFORCE_625_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-2.webp",
+      "titulo": "Más Potencia",
+      "texto": "Con 4 válvulas, 580cc y refrigeración líquida; este motor está diseñado para ofrecer rendimiento, con una mayor potencia y suavidad. Los cambios técnicos aumentan el par del motor, especialmente en el rango medio. Para lograr la máxima eficiencia, también se han optimizado la admisión y el escape de aire.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74342244a60aa2dd0abe18_CFORCE_625_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-3.webp",
+      "titulo": "Acelerador Electrónico con Modo de Potencia Dual",
+      "texto": "Esta característica única le permite personalizar su vehículo según sus requisitos de trabajo exactos, lo que garantiza una comodidad y un control óptimos mientras realiza tareas difíciles.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743428ea190d933b698383_CFORCE_625_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-4.webp",
+      "titulo": "Conducción Suave",
+      "texto": "Este ATV destaca en terrenos difíciles con suspensión de doble brazo en A delantera y trasera para mayor comodidad, un radio de giro de 7,25 m y frenos de disco hidráulicos en las cuatro ruedas para una frenada precisa y segura. El manillar cuenta con interruptores fáciles de usar, mientras que los neumáticos de 6 capas ofrecen excelente agarre y mayor durabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434302cc4c790cc8ee503_CFORCE_625_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-5.webp",
+      "titulo": "Equipación de Serie",
+      "texto": "Está equipado con luces LED RIDEVISION para una mejor visibilidad y los compartimentos de carga delanteros y traseros resistentes a la intemperie brindan un amplio espacio de almacenamiento para todo su equipo.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74343172ce279151563648_CFORCE_625_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

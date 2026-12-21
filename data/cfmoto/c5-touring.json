@@ -141,5 +141,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/c5-touring-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa929a9edeebdc673fff959_CFORCE_C5_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c5-touring-2.webp",
+      "titulo": "Lenguaje de diseño GEN⁴",
+      "texto": "El CFORCE C5 estrena el lenguaje de diseño GEN⁴, inspirado en una filosofía de «menos es más» y en la estética neobrutalista. Su característica firma luminosa de matriz de puntos y sus marcadas líneas horizontales crean una imagen limpia, robusta y fácilmente reconocible.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa91467134aebaebd377925_CFORCE_C5_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c5-touring-3.webp",
+      "titulo": "Funcionalidad y capacidad de expansión",
+      "texto": "Su completo sistema de iluminación LED, con intermitentes, faros combinados y luz de marcha atrás, proporciona una iluminación potente y uniforme para mejorar la visibilidad en cualquier situación. Los múltiples puntos de anclaje, la compatibilidad con CF-Connect y sus conexiones para accesorios permiten configurar el vehículo fácilmente según las necesidades de cada jornada.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa9149662effb2fef40ac8c_CFORCE_C5_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c5-touring-4.webp",
+      "titulo": "Capacidad de carga y remolque",
+      "texto": "El C5 incorpora portaequipajes de acero reforzado para transportar carga con seguridad y estabilidad. El enganche de remolque de alta resistencia y el cabrestante amplían todavía más su capacidad para afrontar tareas de transporte, recuperación y trabajo en terrenos exigentes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa914af931042198b6be4a0_CFORCE_C5_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c5-touring-5.webp",
+      "titulo": "Transmisión CVT de alta eficiencia",
+      "texto": "La transmisión CVT específica para ATV proporciona una entrega de potencia suave, rápida y fácil de controlar, tanto trabajando como disfrutando de una ruta. Además, el freno motor aporta mayor control y estabilidad en descensos y terrenos irregulares.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa914e8bfe157c6380e699c_CFORCE_C5_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

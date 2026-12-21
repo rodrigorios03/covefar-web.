@@ -141,5 +141,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e82641492a04291b23561_FICHA_125NK.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/125nk-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6051ba2962626a67b4eb_125NK_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/125nk-2.webp",
+      "titulo": "Diseño",
+      "texto": "Una reinterpretación moderna del legado NK.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68557d4fd39e5d1f6728394a_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/125nk-3.webp",
+      "titulo": "Experiencia de conducción",
+      "texto": "Diversión sin esfuerzo, preparada para cualquier piloto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68557d3ad1448fe370b1c053_CARACTERI%CC%81STICA_03.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/125nk-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68557d309ba33aa15a0f2d12_GALERI%CC%81A_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/125nk-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68557d302ea54252a67bed57_GALERI%CC%81A_02.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/125nk-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68557d30e751ed26929444de_GALERI%CC%81A_03.jpg"
+    }
+  ],
+  "video": ""
 }

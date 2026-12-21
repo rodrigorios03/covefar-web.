@@ -141,5 +141,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a955b673896f36247ab78dd_FICHA_1000MT_X.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6012ff877fa93d56bf53_1000MT-X_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-2.webp",
+      "titulo": "Potencia que no admite dudas",
+      "texto": "El motor bicilíndrico de la 1000MT-X ofrece una entrega de potencia directa y contundente, pensada para pilotos que saben lo que hacen y buscan sensaciones reales, ya sea devorando kilómetros o atacando las pistas más extremas. Aquí no hay concesiones, solo potencia utilizable y control absoluto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69ef12e33661a77a4c30c519_CARACTER%C3%8DSTICAS_1000MT-X_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-3.webp",
+      "titulo": "Tecnología que se adapta a tu aventura",
+      "texto": "La 1000MT-X integra avanzadas ayudas electrónicas que trabajan de forma discreta para mejorar la experiencia de conducción. Sus diferentes modos de pilotaje, el control de tracción y el ABS en curva te permiten adaptar la moto a tu estilo y al terreno, ofreciendo seguridad sin restar sensaciones, incluso cuando llevas la moto al límite.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69ef12ee20401608f148d44f_CARACTER%C3%8DSTICAS_1000MT-X_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69ef130bffa4f5121b3579df_GALER%C3%8DA_1000MT-X_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69ef130c6b8085ff005099bb_GALER%C3%8DA_1000MT-X_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/1000mt-x-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69ef130bc1456c840cf07a6f_GALER%C3%8DA_1000MT-X_03.webp"
+    }
+  ],
+  "video": ""
 }

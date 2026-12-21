@@ -116,5 +116,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb91e7897ea19b6609d954_FICHA_450CL-C_Bobber.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb88c4745d671191015be4_450CL-C_Bobber_Hero_Desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-2.webp",
+      "titulo": "Estilo bobber, carácter propio",
+      "texto": "La 450CL-C Bobber reinterpreta el estilo bobber con una imagen más depurada y exclusiva. Su asiento individual flotante, fabricado en aleación de aluminio, combina ligereza y resistencia. El acabado cepillado, el tapizado con detalle Pinstripe®, las costuras y la placa trasera completan una estética cuidada hasta el último detalle.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb7e974d3c5ea8f5a507ad_450CL-C_Bobber_Features_1.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-3.webp",
+      "titulo": "Precisión en cada curva",
+      "texto": "La posición de conducción se adapta al carácter Bobber con el manillar adelantado 20 mm y los reposapiés retrasados 80 mm, logrando una postura más baja y deportiva. La geometría del chasis equilibra estabilidad y control, mientras que el asiento de 55 mm y el reajuste de la amortiguación mejoran la absorción de vibraciones y el confort en marcha.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb7ea20f62ba93b4d246da_450CL-C_Bobber_Features_3.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb7eb41b4c23a87c992a03_450CL-C_Bobber_Gallery_1.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb7eb44d3c5ea8f5a52a1c_450CL-C_Bobber_Gallery_2.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/450cl-c-bobber-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6abb7eb42880242d06f28374_450CL-C_Bobber_Gallery_3.webp"
+    }
+  ],
+  "video": ""
 }

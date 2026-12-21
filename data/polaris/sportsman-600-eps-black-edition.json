@@ -196,5 +196,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaristeruel.es"
+  "fuente": "polaristeruel.es",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-black-edition-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb167dd6e5.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-black-edition-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb1993747f.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-black-edition-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb17caa4ab.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-black-edition-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb1a3a9ab7.png"
+    }
+  ],
+  "video": ""
 }

@@ -127,3 +127,12 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 - Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y en CFMOTO el ahorro de la promoción, que es la resta de los dos precios de cfmoto.es.
 - Los nombres de las gamas y las tarjetas aparecen al llegar a ellos. Sin JavaScript, con movimiento reducido o al imprimir se ven desde el principio.
 - En la tienda se marca la fila del horario que toca hoy, con la hora de Teruel. No dice «abierto» ni «cerrado», porque no sabe de festivos.
+
+## Fotos de más y vídeo en la ficha (21 de diciembre de 2026)
+
+Al abrir la ficha de un modelo, la foto se desliza: primero la de siempre, luego el vídeo si lo hay y después las fotos de más, con un contador y puntos. Debajo de las cifras, que ahora salen en grande, está «Lo que lo hace especial»: las fotos con título, con su texto; al tocar una se abre el texto y la foto pasa a esa.
+
+- Van en el archivo de cada modelo: `galeria` (lista de fotos con `foto`, `titulo`, `texto`, `nota` y `origen`) y `video` (el código de un vídeo de YouTube). Se cambian desde el editor, en «Más fotos y vídeo». `tools/montar.py` las pasa a la ficha con `galeria()` y `video()`; si una foto tiene transparencia, se ve entera sobre el fondo en vez de recortada.
+- La primera carga (313 fotos, en `img/<marca>/galeria/`, a 1100 px en webp) salió de las webs oficiales: CFMOTO de la página de cada modelo en cfmoto.es (33 de 33, con el título y el texto de sus apartados), Polaris de polaris-orv.media, el banco de imágenes oficial de Polaris (27 de 35) y Talaria de talariaiberia.eu (8 de 9). El enlace de cada foto original queda en `origen`. Cuando la foto es de otra versión de la misma gama, la ficha lo dice en `nota`.
+- Sin foto de más: en Polaris General 1000 EPS Deluxe ABS, Outlaw 110 EFI, Phoenix 200, Ranger 150 EFI, RZR 200 EFI, Scrambler XP 1000 S, Sportsman 110 EFI y Sportsman 6x6 600; en Talaria la XXX Mini PRO.
+- Vídeo: de momento ninguno, falta elegir los vídeos oficiales de cada marca en YouTube. Se pega el enlace en el editor. La página no carga nada de YouTube hasta que el visitante pulsa el vídeo, y entonces usa youtube-nocookie.com. Es lo único de fuera que carga la web: si se pone algún vídeo, hay que nombrarlo en la política de privacidad.
