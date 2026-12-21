@@ -1,0 +1,224 @@
+{
+  "nombre": "CFORCE 625",
+  "gama": "cforce",
+  "precio": 9194,
+  "oferta": 8894,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-625.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "580 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "41 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "336 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "530 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "580 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Monocilíndrico, 4 válvulas, SOHC, refrigeración líquida"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm × 89,2 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10,3:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "41 cv / 6.750 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "49 Nm / 5.250 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+        },
+        {
+          "dato": "Transmisión secundaria",
+          "valor": "CARDAN"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Dl.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Tr.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "25 x 8.00-12"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "25 x 10.00-12"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "12 x 6.0"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "12 x 7.5"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.035 x 1.180 x 1.220 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "530 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.280 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "270 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Deposito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacio",
+          "valor": "336 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "240 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74340f927f43b07454e4a6_CFORCE_625_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-2.webp",
+      "titulo": "Más Potencia",
+      "texto": "Con 4 válvulas, 580cc y refrigeración líquida; este motor está diseñado para ofrecer rendimiento, con una mayor potencia y suavidad. Los cambios técnicos aumentan el par del motor, especialmente en el rango medio. Para lograr la máxima eficiencia, también se han optimizado la admisión y el escape de aire.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74342244a60aa2dd0abe18_CFORCE_625_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-3.webp",
+      "titulo": "Acelerador Electrónico con Modo de Potencia Dual",
+      "texto": "Esta característica única le permite personalizar su vehículo según sus requisitos de trabajo exactos, lo que garantiza una comodidad y un control óptimos mientras realiza tareas difíciles.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743428ea190d933b698383_CFORCE_625_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-4.webp",
+      "titulo": "Conducción Suave",
+      "texto": "Este ATV destaca en terrenos difíciles con suspensión de doble brazo en A delantera y trasera para mayor comodidad, un radio de giro de 7,25 m y frenos de disco hidráulicos en las cuatro ruedas para una frenada precisa y segura. El manillar cuenta con interruptores fáciles de usar, mientras que los neumáticos de 6 capas ofrecen excelente agarre y mayor durabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434302cc4c790cc8ee503_CFORCE_625_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-625-5.webp",
+      "titulo": "Equipación de Serie",
+      "texto": "Está equipado con luces LED RIDEVISION para una mejor visibilidad y los compartimentos de carga delanteros y traseros resistentes a la intemperie brindan un amplio espacio de almacenamiento para todo su equipo.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74343172ce279151563648_CFORCE_625_Features_04.webp"
+    }
+  ],
+  "video": "xloNXHdc_J8"
+}

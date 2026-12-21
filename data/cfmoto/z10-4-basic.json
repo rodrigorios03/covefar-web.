@@ -1,0 +1,162 @@
+{
+  "nombre": "Z10-4 BASIC",
+  "gama": "zforce",
+  "precio": 27395,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-z10-4-basic.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "998 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "154 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "1000 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "998 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "154 CV a 7750 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "136 Nm a 7000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "OmniDrive™ CVT P/R/N/H/L"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "4038x1626x1740 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "3276 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "356 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "1000 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "400 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "45 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Zephyr Blue"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD lock"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico de 4 ruedas"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de gas con depósito piggyback ajustable"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-pulgadas de aleación"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-basic-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a9ffa993626686dae72a04d_NEW_MY2026_ZFORCE_Z10-4_BASIC.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-basic-2.webp",
+      "titulo": "Potencia para cualquier terreno",
+      "texto": "El Z10-4 está impulsado por un motor tricilíndrico turbo de 998 cc que desarrolla 154 CV y 136 N·m de par, asegurando una aceleración impresionante. \\nSu transmisión OmniDrive™ CVT optimiza la entrega de potencia para un control preciso. Con tres modos de conducción (Confort, Trail y Sport), se adapta a cualquier entorno, maximizando el rendimiento en todo momento.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a9ffa1effbfa885a6d00bac_ZFORCE_Z10-4_BASIC_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-basic-3.webp",
+      "titulo": "Estabilidad y control sin concesiones",
+      "texto": "Gracias a su suspensión independiente con recorrido de 432 mm delante y 508 mm detrás, el Z10-4 absorbe cualquier irregularidad del terreno. Sus amortiguadores ajustables en tres niveles (Suave, Medio y Firme) permiten adaptar la experiencia de conducción. Además, su dirección asistida electrónica con cuatro modos proporciona maniobrabilidad óptima en cualquier situación.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a9ffa21ee817048104e9bbd_ZFORCE_Z10-4_BASIC_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-basic-4.webp",
+      "titulo": "Espacio, comodidad y un diseño imponente",
+      "texto": "El Z10-4 combina un diseño agresivo con interiores de calidad automotriz, ofreciendo confort para cuatro pasajeros. Sus asientos deportivos garantizan una sujeción firme, mientras que las puertas de media hoja mejoran la seguridad. Equipado con llantas de 14” y neumáticos de 30”, un parachoques reforzado y un cabrestante de 4.500 lb, está listo para la acción.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a9ffa258ff20741e15630f7_ZFORCE_Z10-4_BASIC_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-basic-5.webp",
+      "titulo": "Tecnología inteligente para una aventura sin límites",
+      "texto": "La pantalla táctil MMI de 12,3” con Apple CarPlay ofrece información clave y conectividad avanzada. La cámara de marcha atrás facilita las maniobras, mientras que la llave NFC permite un acceso seguro. Su iluminación full LED mejora la visibilidad en cualquier entorno. Con la app CFMOTO RIDE, es posible gestionar el vehículo y realizar diagnósticos de manera remota.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a9ffa29cc5e70a4c31fd07e_ZFORCE_Z10-4_BASIC_Features_04.webp"
+    }
+  ],
+  "video": ""
+}

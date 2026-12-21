@@ -1,0 +1,199 @@
+{
+  "nombre": "800MT-ES",
+  "gama": "motos/trail",
+  "precio": 10495,
+  "oferta": null,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-800mt-es.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "799 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "91 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "75 Nm"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "825 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bicilíndrico en línea, refrigeración líquida, EFI, 8 válvulas, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "799 cc"
+        },
+        {
+          "dato": "Potencia",
+          "valor": "91 CV a 9x250 rpm"
+        },
+        {
+          "dato": "Par motor",
+          "valor": "75 Nm a 8.000 rpm"
+        },
+        {
+          "dato": "Embrague y cambio",
+          "valor": "Multidisco en baño de aceite / 6 velocidades"
+        },
+        {
+          "dato": "Acelerador",
+          "valor": "Electrónico"
+        },
+        {
+          "dato": "Modos de conducción",
+          "valor": "Sport / Rain / Off-Road"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2234 mm x 853 mm x 1277 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1531 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "825 mm"
+        },
+        {
+          "dato": "Capacidad de depósito",
+          "valor": "19 L"
+        },
+        {
+          "dato": "Consumo",
+          "valor": "5 L / 100 kms"
+        },
+        {
+          "dato": "Peso",
+          "valor": "231 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Horquilla invertida de 41 mm ajustable electrónicamente"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Monoamortiguador ajustable electrónicamente"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Doble disco de 320 mm con pinzas radiales J.Juan"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco de 260 mm con pinza J.Juan"
+        },
+        {
+          "dato": "Rueda delantera",
+          "valor": "110/80 R19 Michelin Anakee"
+        },
+        {
+          "dato": "Rueda trasera",
+          "valor": "150/70 R17 Michelin Anakee"
+        }
+      ]
+    },
+    {
+      "grupo": "Electrónica",
+      "filas": [
+        {
+          "dato": "Luces",
+          "valor": "LED"
+        },
+        {
+          "dato": "Instrumentación",
+          "valor": "Pantalla táctil de 8” compatible con CarPlay"
+        },
+        {
+          "dato": "Conectividad",
+          "valor": "Doble toma USB y 12V"
+        },
+        {
+          "dato": "Ayudas conducción",
+          "valor": "ABS desconectable, ABS en curva, control de tracción, radar de ángulo muerto, suspensiones electrónicas"
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Neptune Blue / Glacier White"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6ae1f534317c3452880af1cc_FICHA_800MT-ES.pdf",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a44f34095887e2d6fac251b_800MT_ES_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-2.webp",
+      "titulo": "Suspensión inteligente",
+      "texto": "El innovador sistema de Suspensión Inteligente (ISS) adapta automáticamente la precarga en cuatro niveles y la amortiguación electrónica según la carga, la velocidad y el estado del firme para ofrecer siempre el mejor equilibrio entre confort, estabilidad y control. Además, la unidad de medición inercial (IMU) de 6 ejes trabaja junto al sistema de Control de Estabilidad para Motocicletas (MSC) de Bosch para gestionar el ABS en curva, el control de tracción y el comportamiento de la moto durante las aceleraciones, proporcionando una conducción más segura, precisa y predecible incluso en las situaciones más exigentes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a44ff73fb10a8eb9b2e9139_CARACTER%C3%8DSTICAS_2.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-3.webp",
+      "titulo": "Pantalla y conectividad",
+      "texto": "La pantalla táctil MMI de 8\" puede utilizarse sin quitarse los guantes, poniendo toda la información al alcance del piloto y permitiendo integrar Apple CarPlay para acceder de forma rápida e intuitiva alas principales funciones del smartphone. Además, gracias al sistema T-Box y ala aplicación CFMOTO RIDE, podrás consultar el estado de la moto, revisar el historial de rutas o conocer su ubicación en tiempo real. Las actualizaciones OTA (actualizaciones inalámbricas) permiten mantener siempre al día el software y la navegación directamente desde casa, sin necesidad de pasar por el concesionario.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a44ff7ba8b9ec6e507cea5b_CARACTER%C3%8DSTICAS_4.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a450524d5328db037c40463_GALER%C3%8DA_1.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a450524b20463044afca401_GALER%C3%8DA_2.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-es-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a4505243d7c4d1e0d55793d_GALER%C3%8DA_3.webp"
+    }
+  ],
+  "video": ""
+}

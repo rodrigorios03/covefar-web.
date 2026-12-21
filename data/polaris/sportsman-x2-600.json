@@ -1,0 +1,235 @@
+{
+  "nombre": "Sportsman X2 600",
+  "gama": "sportsman/especiales",
+  "precio": 14290,
+  "oferta": null,
+  "foto": "/img/polaris/spts-x2.webp",
+  "descripcion": "Ve más lejos y consigue hacer más con el Sportsman X2 600. Equipado con características listas para el trabajo y la versatilidad para dos ocupantes, te ayuda a lograr más en cualquier tarea. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
+  "visible": true,
+  "orden": 20,
+  "cifras": [
+    {
+      "dato": "Peso",
+      "valor": "390 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "25,5 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "29 cm"
+    },
+    {
+      "dato": "Plazas",
+      "valor": "2"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Sistema AWD/2WD/TURF bajo demanda con selección mediante un solo botón."
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible / 340 CCA"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+        },
+        {
+          "dato": "Características de la transmisión",
+          "valor": "Incluye: sistema de freno motor (EBS), Control Activo de Descenso (ADC) y modo TURF (desbloqueo del diferencial trasero."
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "95 x 49,5 x 16,5 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "41 kg / 181 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "390 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "25,5 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "29 cm"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "228,3 x 121,9 x 140,9 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "180 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "143,2 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "409 kg"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "89,8 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Suspensión delantera tipo MacPherson sellada con 20,8 cm de recorrido."
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Palanca única, disco hidráulico de 4 ruedas con freno trasero hidráulico de pie"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Freno de mano / palanca bloqueable"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "25X8-12 Wanda P373"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "25X10-12 Wanda P373"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "30,5 cm Acero"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "EPS Multi selección"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Compartimento de almacenamiento delantero estanco de 18,9 L, raíles para caja de carga y portaequipajes trasero Lock & Ride®, y raíles de amarre en la caja de carga."
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asiento tipo sillín + asiento desplegable convertible para pasajero."
+        },
+        {
+          "dato": "Limitación de Velocidad",
+          "valor": "Limitador de velocidad ajustable."
+        },
+        {
+          "dato": "Servicios conectados",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Pantalla táctil",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Seguridad",
+          "valor": "Equipado"
+        },
+        {
+          "dato": "Control de la conducción",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+        },
+        {
+          "dato": "Cabestrante",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Extensor de portaequipajes delantero, caja de carga trasera y protectores de brazos en A delanteros y traseros."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/sportsman-x2-600-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb2bd11382.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-x2-600-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb2e9cf5a5.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-x2-600-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb2d14d368.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-x2-600-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb3175b126.png"
+    }
+  ],
+  "video": ""
+}

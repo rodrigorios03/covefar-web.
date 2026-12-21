@@ -1,0 +1,216 @@
+{
+  "nombre": "800MT EXPLORE",
+  "gama": "motos/trail",
+  "precio": 10995,
+  "oferta": 9595,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-800mt-explore.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "799 cc"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "75 Nm"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "91 CV"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "825 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bicilíndrico en línea, refrigerado por líquido, inyección electrónica, ocho válvulas, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "799 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "88,0 × 65,7 mm"
+        },
+        {
+          "dato": "Potencia",
+          "valor": "67 kW a 9250 rpm"
+        },
+        {
+          "dato": "Par motor",
+          "valor": "75 N·m a 8000 rpm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "12,7:1"
+        },
+        {
+          "dato": "Tipo de embrague",
+          "valor": "Multidisco en baño de aceite, antirrebote"
+        },
+        {
+          "dato": "Acelerador",
+          "valor": "Electrónico"
+        },
+        {
+          "dato": "Modos de conducción",
+          "valor": "Sport / Rain / Off-road / All-terrain"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2234 x 853 x 1475 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1531 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "825 mm"
+        },
+        {
+          "dato": "Capacidad del depósito",
+          "valor": "19 L"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "231 kg (sin maletas laterales)"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "Doble disco, J.Juan, pinza radial fija, 320 mm"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco simple, J.Juan, 260 mm"
+        },
+        {
+          "dato": "ABS",
+          "valor": "ABS"
+        },
+        {
+          "dato": "ABS en curva",
+          "valor": "ABS"
+        },
+        {
+          "dato": "Llave",
+          "valor": "Llave mecánica plegable / ZADI con arranque sin llave"
+        }
+      ]
+    },
+    {
+      "grupo": "Iluminación y electrónica",
+      "filas": [
+        {
+          "dato": "Faro delantero",
+          "valor": "LED (luz de cruce siempre encendida)"
+        },
+        {
+          "dato": "Luz trasera",
+          "valor": "LED"
+        },
+        {
+          "dato": "Intermitentes",
+          "valor": "LED"
+        },
+        {
+          "dato": "Luz antiniebla",
+          "valor": "LED"
+        },
+        {
+          "dato": "Generador",
+          "valor": "350 W"
+        },
+        {
+          "dato": "Toma de carga",
+          "valor": "USB + 12V DC"
+        }
+      ]
+    },
+    {
+      "grupo": "Pantalla y conectividad",
+      "filas": [
+        {
+          "dato": "Tablero",
+          "valor": "Pantalla táctil multimedia de 8” con Apple CarPlay y conectividad Bluetooth"
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Negro Gema / Blanco Estrellado"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e824073bfb0dd8c10cd9b_FICHA_800MT_EXPLORER.pdf",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6082ee06497ae113406c_800MT_EXPLORE_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-2.webp",
+      "titulo": "Tecnología y seguridad",
+      "texto": "La 800MT Explore equipa una pantalla táctil TFT de 8” con laminado completo, MCU de grado automotriz, y resistencia al agua y polvo IP67, ofreciendo una experiencia visual fluida, como la de una tablet. El control de tracción y el ABS en curva elevan la seguridad, ayudando a prevenir deslizamientos y mantener la estabilidad en cualquier terreno.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c92a821979a975f6712_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-3.webp",
+      "titulo": "Potencia y dinamismo",
+      "texto": "Su motor bicilíndrico en línea de 799 cc entrega 95 CV y 75 Nm, apoyado por un chasis liviano de solo 16 kg y un basculante de aluminio de 6,9 kg. El conjunto logra una moto ágil con un peso en orden de marcha ≤231 kg. El embrague antirrebote, el acelerador electrónico BOSCH EFI, el quickshifter bidireccional y los modos de conducción optimizan la respuesta y el control en cualquier situación.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c8c1e631e346107201c_CARACTERI%CC%81STICA_03.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c84ee11b3a320e12e45_GALERI%CC%81A_06.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c849bc1b9092de0b12a_GALERI%CC%81A_05.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c8447f76a92eeae3fa7_GALERI%CC%81A_04.jpg"
+    }
+  ],
+  "video": "R2M1KcO4mlw"
+}

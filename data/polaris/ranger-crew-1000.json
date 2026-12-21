@@ -1,0 +1,207 @@
+{
+  "nombre": "Ranger Crew 1000",
+  "gama": "ranger/crew",
+  "precio": 24999,
+  "oferta": null,
+  "foto": "/img/polaris/crew1000-prem-beige.webp",
+  "descripcion": "Haz que cada jornada cuente con el RANGER 1000, tu compañero de trabajo para el día a día. Su potente motor ofrece una capacidad de carga y remolque líder en su categoría, ayudándote a aumentar la eficiencia y la productividad en cada tarea.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "999 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "845 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "42,9 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "31,75 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "999 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Modo de césped AWD/2WD/VersaTrac real a petición de alto rendimiento"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Bicilíndrico SOHC de 4 tiempos"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Gen 2 PVT Automático /L/N/R/P, eje"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "93 x 138 x 32 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "454 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "845 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "42,9 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "31,75 cm"
+        },
+        {
+          "dato": "Capacidad de arrastre",
+          "valor": "2500 lbs (1,134 kg)"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Sólo receptor"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "386 x 158 x 193 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "1,700 lbs. (771 kg)"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "6"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "5,2m"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "287 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Brazo en A doble, recorrido de 25,4 cm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazo en A doble, recorrido de 25,4 cm"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Disco hidráulico en las 4 ruedas con pinzas delanteras y traseras de doble diámetro"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "sí"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 9-12; PXT 2.0"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "26 x 11-12; PXT 2.0"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio 12\""
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Centro de información para el conductor con pantalla LCD de 4\": retroiluminación y brillo azul/rojo seleccionables por el usuario, intervalos de servicio programables, velocímetro, tacómetro, cuentakilómetros, cuentakilómetros parcial, reloj, contador de horas, indicador de marcha engranada, indicador de combustible, temperatura del refrigerante, voltímetro, indicador de servicio y códigos, recordatorio del cinturón de seguridad."
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asientos de doble fila para 6 personas con arnés de 3 puntos y asiento del conductor ajustable"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "EPS de Alto Rendimiento"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faros halógenos y pilotos traseros LED con intermitentes integrados"
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Redes Cabina"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Caja basculante asistida por gas con integración de accesorios Lock & Ride"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/ranger-crew-1000-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eab1ef41a4.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-crew-1000-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eab3141e01.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-crew-1000-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eab3916b82.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-crew-1000-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eab4ea6126.png"
+    }
+  ],
+  "video": ""
+}

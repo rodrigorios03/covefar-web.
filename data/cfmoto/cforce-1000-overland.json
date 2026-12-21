@@ -1,0 +1,224 @@
+{
+  "nombre": "CFORCE 1000 OVERLAND",
+  "gama": "cforce",
+  "precio": 16038,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-1000-overland.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "963 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "78 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "490 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "585 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "963 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Bicilíndrico V-Twin, refrigerado por líquido, 4 tiempos, SOHC, 8 válvulas"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm × 61,5 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10,6:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "78 cv / 7.000 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "78,6 Nm / 6.500 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+        },
+        {
+          "dato": "Transmisión secundaria",
+          "valor": "CARDAN"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Dl.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Tr.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 9.00-14"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "26 x 11,00-14"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "14 x 7,0 / Beadlock"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "14 x 8 / Beadlock"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2.310 x 1.264 x 1.420 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "585 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.480 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "300 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Depósito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "490 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "240 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-overland-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433083cfff99009ba8767_CFORCE_1000OV_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-overland-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Impulsado por un motor V-twin de 963cc y 75 caballos de fuerza, brinda la mejor combinación de durabilidad y rendimiento a los senderos.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74331a7de06631610b875c_CFORCE_1000Overland_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-overland-3.webp",
+      "titulo": "Suspensión Mejorada",
+      "texto": "La suspensión delantera de doble brazo en A y la suspensión trasera de brazo de arrastre ofrecen un rendimiento de agarre al suelo y una conducción suave incluso en los terrenos más difíciles.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74331f0f014c8681347e1f_CFORCE_1000Overland_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-overland-4.webp",
+      "titulo": "Gran Protección",
+      "texto": "Se ofrece protección en todo el vehículo contra todos los elementos con parachoques resistentes, placas de protección de HDPE, placas de protección delanteras de aluminio, etc.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743325a66dd7f5c7e931eb_CFORCE_1000Overland_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-overland-5.webp",
+      "titulo": "Carenado delantero",
+      "texto": "Cuenta con un parabrisas ajustable y protectores de manos integrados. Esta configuración protege a los conductores del viento, el polvo y la suciedad, garantizando una visión clara en condiciones todoterreno difíciles.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74332a1ade939ac16289c0_CFORCE_1000Overland_Features_04.webp"
+    }
+  ],
+  "video": ""
+}

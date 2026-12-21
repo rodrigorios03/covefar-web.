@@ -1,0 +1,183 @@
+{
+  "nombre": "C4",
+  "gama": "cforce",
+  "precio": 7495,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-c4.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "408,8 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "33 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "355 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "17 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "General",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2165×1175×1265 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1290 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "574 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "260 mm"
+        },
+        {
+          "dato": "Diámetro mínimo de giro",
+          "valor": "2800 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "355 kg"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "270 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "17 L"
+        },
+        {
+          "dato": "Capacidad de remolque",
+          "valor": "612 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Monocilíndrico, refrigerado por líquido, de 4 tiempos, DOHC."
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "408,8 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "33 HP@7750 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "34,5 Nm@5500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Conducción",
+          "valor": "2WD/4WD/bloqueo del diferencial delantero"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "D: frenos de disco de 210 mm con pinza hidráulica. / T: frenos de disco de 210 mm con pinza hidráulica"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "D: suspensión independiente con doble brazo en «A» arqueado. / T: suspensión independiente con doble brazo en «A»."
+        },
+        {
+          "dato": "Recorrido de la suspensión",
+          "valor": "D: 210 mm; T: 235 mm"
+        },
+        {
+          "dato": "Amortiguado",
+          "valor": "NA Llantas: Llantas de acero de 12 pulgadas; *(Opcional) aluminio fundido de 12 pulgadas."
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "D: 24×8.00-12, *(opcional) 25×8.00-12. / T: 24×10.00-12, *(opcional) 25×10.00-12."
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/c4-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa94a9fb36ab77aebe40f32_CFORCE_C4_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-2.webp",
+      "titulo": "Lenguaje de diseño GEN⁴",
+      "texto": "El CFORCE C4 adopta el lenguaje de diseño GEN⁴, inspirado en la filosofía de «menos es más» y la arquitectura neobrutalista. Su característica iluminación de matriz de puntos y las marcadas líneas horizontales crean una imagen sólida, moderna y fácilmente reconocible.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949e6d9f133109552cc77_CFORCE_C4_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-3.webp",
+      "titulo": "Nuevo motor 192Q",
+      "texto": "El nuevo motor 192Q DOHC ofrece una entrega de potencia suave y una aceleración ágil, proporcionando el rendimiento necesario tanto para trabajar como para disfrutar fuera del asfalto. Su menor resistencia interna y peso, junto con una gestión térmica optimizada y un arranque fiable en frío, mejoran la eficiencia, el confort y la durabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949ebce3c22794514805a_CFORCE_C4_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-4.webp",
+      "titulo": "Capacidad de carga y remolque",
+      "texto": "El CFORCE C4 cuenta con portaequipajes de acero reforzado para transportar carga de forma segura y estable. El enganche de remolque de alta resistencia y el cabrestante amplían su funcionalidad para afrontar tareas de transporte, recuperación y trabajo en condiciones exigentes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949f65e08cb1a72f5f4bb_CFORCE_C4_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/c4-5.webp",
+      "titulo": "Comodidad en el día a día",
+      "texto": "Pensados para facilitar el uso diario, ofrecen intervalos de mantenimiento más amplios, fácil acceso para las tareas de servicio y una mayor eficiencia para ampliar la autonomía. Sus soluciones de almacenamiento, la pantalla LCD y las diferentes opciones de carga completan un conjunto práctico, cómodo y preparado para acompañarte cada día.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6aa949f102a9a1ae58ff1dd2_CFORCE_C4_Features_04.webp"
+    }
+  ],
+  "video": "a3T3bKLUTbE"
+}

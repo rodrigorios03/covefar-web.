@@ -1,0 +1,166 @@
+{
+  "nombre": "General 1000 EPS Deluxe ABS",
+  "gama": "general",
+  "precio": 30060,
+  "oferta": null,
+  "foto": "/img/polaris/general-1000.webp",
+  "descripcion": "Diviértete más en el camino y realiza las tareas rápidamente con una versatilidad sin igual.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "999 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "665 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "35,9 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "31,2 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "999 cc bicilíndrico"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Sistema de 4x4 on demand de altas prestaciones"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "4-tiempos bicilíndrico"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección eléctrónica"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Variador automático H/L/N/R;"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "69,8 x 109 x 29,5 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "272 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "665 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "35,9 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "31,2 cm"
+        },
+        {
+          "dato": "Capacidad de arrastre",
+          "valor": "680 kg"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "300 x 158,7 x 190,5 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "499 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "206 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Amortiguadores delantera",
+          "valor": "FOX® 2.0 PODIUM X QS3"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble trapecio en forma de A con barra estabilizadora, Amortiguadores FOX Performance Series - 2.0 Podium X de 311 mm de recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Doble trapecio en forma de A con barra estabilizadora, Amortiguadores FOX Performance Series - 2.0 Podium X de 335 mm de recorrido"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos a las 4 ruedas con pinzas de doble pistón"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Freno de estacionamiento"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "27 x 9-14; Maxxis® Coronado"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "27 x 11-14; Maxxis® Coronado"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio 35,6 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Cuadro digital, indicador de velocidad, odómetro, taquímetro, marcador parcial de km, reloj, horas de uso, indicador de marcha, indicador de combustible, testigos de advertencia (temperatura, batería, revisiones, advertencia cinturón seguridad), selector luz de fondo azul/roja, toma de corriente DC"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "Estándar"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Cortas 55W/Largas 60W, LED tail"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Lock & Ride"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [],
+  "video": ""
+}

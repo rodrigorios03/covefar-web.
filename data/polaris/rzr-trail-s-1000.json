@@ -1,0 +1,199 @@
+{
+  "nombre": "RZR Trail S 1000",
+  "gama": "rzr/trail",
+  "precio": 20990,
+  "oferta": null,
+  "foto": "/img/polaris/trail-s-sport-red.webp",
+  "descripcion": "Potencia a través de caminos estrechos con un ancho reducido de 60\", potencia de respuesta rápida, agilidad precisa y comodidad durante todo el día.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "999 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "598 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "36 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "31,8 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Tipo Motor",
+          "valor": "4-tiempos bicilíndrico DOHC"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "999 cc"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Inyección electrónica"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Variador automático P/R/N/L/H;"
+        },
+        {
+          "dato": "Modo de transmisión",
+          "valor": "Tracción AWD/2WD High Performance True On-Demand con modo Turf"
+        },
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "136 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "36 L"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "31,8 cm"
+        },
+        {
+          "dato": "Longitud/Anchura/Altura",
+          "valor": "272,8 x 152,4 x 176 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "336 kg"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "201 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "598 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Amortiguadores delantera",
+          "valor": "Walker Evan"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble trapecio en forma de A con amortiguadores Walker Evans® de 31,1 cm de recorrido"
+        },
+        {
+          "dato": "Amortiguadores trasera",
+          "valor": "Walker Evan"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazo en A doble, suspensión trasera independiente (IRS) y recorrido de 33,5 cm de recorrido"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos en las 4 ruedas con pinzas de doble pistón delante"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Accionado manualmente"
+        },
+        {
+          "dato": "Neumáticos delanteros / Modelo",
+          "valor": "27 x 9-12"
+        },
+        {
+          "dato": "Neumáticos Traseros / Modelo",
+          "valor": "27 x 11-12"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Sistema accesorios",
+          "valor": "Lock & Ride"
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "Estándar"
+        },
+        {
+          "dato": "Dispositivo remolque",
+          "valor": "682 kg"
+        },
+        {
+          "dato": "Enganche",
+          "valor": "Receptor con bola ECE R55"
+        },
+        {
+          "dato": "Instrumentación",
+          "valor": "Simple Dial Analógico con Centro de Información al Conductor LCD de 4\" LCD, indicador de velocidad, odómetro, taquímetro, doble marcador parcial de km, horas de uso, indicador de marcha, indicador de combustible, testigos de advertencia, (temperatura, batería), reloj, toma de corriente DC."
+        },
+        {
+          "dato": "Luces",
+          "valor": "LED, ECE"
+        },
+        {
+          "dato": "Homologación",
+          "valor": "Tractor, Cuadriciclo - 2 plazas"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5c1b8e8c.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5cf80ea7.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5da1db53.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5e9e5553.png"
+    }
+  ],
+  "video": ""
+}

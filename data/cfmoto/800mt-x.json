@@ -1,0 +1,190 @@
+{
+  "nombre": "800MT-X",
+  "gama": "motos/trail",
+  "precio": 9995,
+  "oferta": 7995,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-800mt-x.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "799 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "95 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "87 Nm"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "240 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bicilíndrico en línea, refrigerado por líquido, inyección electrónica, 8 válvulas, DOHC"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "799 cc"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "88,0 × 65,7 mm"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "70 kW a 8500 rpm"
+        },
+        {
+          "dato": "Par motor máximo",
+          "valor": "87 N·m a 6750 rpm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "12,8:1"
+        },
+        {
+          "dato": "Tipo de embrague",
+          "valor": "Multidisco en baño de aceite, antirrebote"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2288 x 945 x 1426 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1530 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "830 / 870 mm"
+        },
+        {
+          "dato": "Capacidad del depósito",
+          "valor": "22,5 L (con posibilidad de añadir 8 L adicionales con depósito trasero opcional)"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "220 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Horquilla invertida de 48 mm, totalmente ajustable, con amortiguación deportiva"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Amortiguador central, totalmente ajustable, con amortiguación deportiva"
+        },
+        {
+          "dato": "Recorrido suspensión delantera / trasera",
+          "valor": "230 / 230 mm"
+        },
+        {
+          "dato": "Freno delantero",
+          "valor": "Doble disco de 320 mm, pinza radial"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco simple de 260 mm, pinza de doble pistón"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Radios centrales 21\" delante / 18\" detrás"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "90/90 R21"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "150/70 R18"
+        },
+        {
+          "dato": "ABS y CBS",
+          "valor": "ABS recto y ABS en curva"
+        },
+        {
+          "dato": "Control de tracción (TCS)",
+          "valor": "TCS"
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Negro Nebulosa / Azul Zephyr"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69958ceb541ba4b874a4e774_FICHA_800MT_X.pdf",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6068c6184551a4af6464_800MT-X_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-2.webp",
+      "titulo": "Potencia suave y controlada",
+      "texto": "La 800MT-X equipa un motor bicilíndrico en línea de 799 cc, con inyección electrónica, refrigeración líquida y doble eje de equilibrado, que entrega un par elevado y una potencia progresiva, ideal tanto para carretera como para off-road. El sistema de reducción de fricción y la gestión electrónica optimizada aseguran una entrega precisa y suave, con mínimas vibraciones y máxima eficiencia.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d232b11c226818fbad2_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-3.webp",
+      "titulo": "Lista para largos viajes",
+      "texto": "Pensada para la aventura sin límites, la 800MT-X incorpora un depósito principal de 22,5 L más un depósito trasero accesorio de 8 L. Dispone de tres modos de conducción, control de crucero, asiento tipo rally de una pieza, monitor de presión de neumáticos y pantalla parabrisas ajustable, ofreciendo confort y autonomía para cualquier recorrido.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1d1ab5d9fcd8a77067_CARACTERI%CC%81STICA_03.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d189357ea10c0a4c9a8_GALERI%CC%81A_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1690cd43a70d77ae92_GALERI%CC%81A_02.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-x-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912d1682b9800f2229ad06_GALERI%CC%81A_03.jpg"
+    }
+  ],
+  "video": ""
+}

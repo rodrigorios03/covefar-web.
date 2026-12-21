@@ -1,0 +1,204 @@
+{
+  "nombre": "xXx PRO L1e",
+  "gama": "xxx",
+  "precio": 4390,
+  "oferta": null,
+  "carnet": "AM",
+  "etiqueta": "",
+  "foto": "/img/talaria/xxx-pro-l1e.webp",
+  "descripcion": "Compacta, ligera y ágil: 58 kg, ruedas de 17 pulgadas y batería de litio de 60 V y 40 Ah. Homologada L1e, se matricula como ciclomotor, para moverte por la ciudad y disfrutar de las carreteras secundarias.",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "8,16 CV"
+    },
+    {
+      "dato": "Velocidad",
+      "valor": "45 km/h"
+    },
+    {
+      "dato": "Autonomía",
+      "valor": "80 km"
+    },
+    {
+      "dato": "Peso",
+      "valor": "58 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "IPM de imán permanente interno"
+        },
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Tensión nominal",
+          "valor": "60 V"
+        },
+        {
+          "dato": "Potencia nominal",
+          "valor": "2.500 W"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "6.000 W (8,16 CV)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "34 Nm"
+        },
+        {
+          "dato": "Par en rueda trasera",
+          "valor": "233 Nm (piñón 48T)"
+        },
+        {
+          "dato": "Regeneración",
+          "valor": "4 modos de regeneración ajustables"
+        }
+      ]
+    },
+    {
+      "grupo": "Batería y pantalla",
+      "filas": [
+        {
+          "dato": "Batería de litio",
+          "valor": "Celdas LG 21700, 60 V 40 Ah"
+        },
+        {
+          "dato": "Tiempo de carga",
+          "valor": "2,5 horas"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "TFT multifunción XL"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Material del cuadro",
+          "valor": "Aleación de aluminio AL 6061 T4 y T6"
+        },
+        {
+          "dato": "Horquilla delantera",
+          "valor": "Talaria, compresión y rebote regulables"
+        },
+        {
+          "dato": "Amortiguador",
+          "valor": "Talaria Factory, compresión y rebote regulables"
+        },
+        {
+          "dato": "Neumáticos (del./tras.)",
+          "valor": "70/90-17 / 80/90-17 CST Supermotard, o 70/100-19 / 80/100-17 CST Enduro"
+        },
+        {
+          "dato": "Frenos (del./tras.)",
+          "valor": "Discos hidráulicos"
+        }
+      ]
+    },
+    {
+      "grupo": "Prestaciones",
+      "filas": [
+        {
+          "dato": "Velocidad máxima",
+          "valor": "45 km/h (limitada)"
+        },
+        {
+          "dato": "Autonomía",
+          "valor": "80 km"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Peso con batería",
+          "valor": "58 kg"
+        },
+        {
+          "dato": "Largo x ancho x alto",
+          "valor": "1850 x 770 x 1070 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "255 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1235 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "810 mm"
+        },
+        {
+          "dato": "Longitud del manillar",
+          "valor": "760 mm"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación",
+      "filas": [
+        {
+          "dato": "Versión",
+          "valor": "L1e: se matricula como ciclomotor eléctrico (equivalente a 50 cc). Se conduce desde los 15 años con el carnet AM."
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Negro"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/xxx-pro-l1e-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/2_2.webp"
+    },
+    {
+      "foto": "/img/talaria/galeria/xxx-pro-l1e-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/1_2_b9e7823e-172d-4ca8-aca4-f93959ef8e9d.webp"
+    },
+    {
+      "foto": "/img/talaria/galeria/xxx-pro-l1e-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/3_4.webp"
+    },
+    {
+      "foto": "/img/talaria/galeria/xxx-pro-l1e-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/4_1.webp"
+    }
+  ],
+  "video": ""
+}

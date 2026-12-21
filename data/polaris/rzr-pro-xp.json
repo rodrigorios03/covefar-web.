@@ -1,0 +1,263 @@
+{
+  "nombre": "RZR Pro XP",
+  "gama": "rzr/todo_terreno",
+  "precio": 39290,
+  "oferta": null,
+  "foto": "/img/polaris/pro-xp-blue-tr.webp",
+  "descripcion": "El RZR 64\" más versátil, que ofrece el máximo rendimiento y resistencia en todo tipo de terrenos.",
+  "visible": true,
+  "orden": 20,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "925 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "868 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45,4 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "36,8 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "925 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Isolated Xtreme Performance: tracción total/tracción trasera bajo demanda"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor de 4 tiempos, doble árbol de levas en cabeza y dos cilindros, con turbocompresor"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de gasolina"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Automática P/R/N/L/H"
+        },
+        {
+          "dato": "Modos de conducción",
+          "valor": "Modos de conducción seleccionables: Confort, Deportivo, Firme"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "66 x 45 x 29,2 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "136 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "868 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "45,4 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "36,8 cm"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Receptor con bola ECE R55"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "320 x 163 x 182 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "336 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "244 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "917 kg"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "18.4\""
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Suspensión de doble brazo en «A» de gran altura con barra estabilizadora y recorrido útil de 50,8 cm, recorrido de la rueda de 43,2 cm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazos de suspensión y barras radiales de gran altura con barra estabilizadora y recorrido útil de 22\" (55,9 cm), recorrido de la rueda de 20\" (50,8 cm)*"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos en las cuatro ruedas, con pinzas de triple pistón delante y de doble pistón detrás"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "De mano"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "30 x 10-14; tamaño de la rueda 14 x 6"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "30 x 10-14; tamaño de la rueda 14 x 7"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Llanta de aluminio fundido de 14 pulgadas con patrón de 4 tornillos"
+        },
+        {
+          "dato": "Amortiguadores delantera",
+          "valor": "Amortiguador FOX 2.5 Podium Live con control de fondo de recorrido (amortiguación controlada electrónicamente)"
+        },
+        {
+          "dato": "Amortiguadores trasera",
+          "valor": "Amortiguador FOX 2.5 Podium Live con control de fondo de recorrido (amortiguación controlada electrónicamente)"
+        },
+        {
+          "dato": "Índice de capas del neumático",
+          "valor": "8 lonas"
+        },
+        {
+          "dato": "Sistema electrónico de control de la suspensión",
+          "valor": "Sistema de suspensión con amortiguación de compresión semiactiva Polaris DYNAMIX 2.0 con modos de conducción seleccionables: Confort, Deportivo y Firme"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Panel de control del conductor con pantalla a color de 4 pulgadas + velocímetro y tacómetro giratorios, intervalos de mantenimiento programables, velocímetro, tacómetro, cuentakilómetros general, cuentakilómetros parcial, reloj, contador de horas, indicador de marcha, indicador de combustible, temperatura del líquido de refrigeración, voltímetro, indicador de mantenimiento y códigos de avería, luz de aviso del cinturón de seguridad, indicador de marcha, toma de corriente de CC, sistema antirrobo Polaris P.A.S.S."
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "Dirección asistida electrónica de alta potencia con cremallera de giro rápido"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faros LED homologados por la ECE con intermitentes"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Lock & Ride"
+        },
+        {
+          "dato": "Homologación",
+          "valor": "Tractor"
+        },
+        {
+          "dato": "Sistema de audio",
+          "valor": "Sistema de audio Rockford Fosgate Stage 4 integrado y ajustado de fábrica con unidad principal RIDE COMMAND. Incluye: (2) tweeters de 100 W y 1\", (2) altavoces delanteros de 100 W y 6,5\", (2) altavoces traseros coaxiales de 100 W y 6,5\", (1) amplificador de 400 W y 4 canales, y (1) subwoofer de 10\" con un amplificador de subwoofer integrado de 400 W. El sistema de audio ha sido sometido a pruebas de inmersión en agua según las normas IPX7 e IPX9K para resistir la humedad."
+        },
+        {
+          "dato": "Dirección",
+          "valor": "Volante de estilo deportivo con ajuste de inclinación y profundidad; mandos de botón DYNAMIX y RIDE COMMAND."
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asientos envolventes reforzados con ajuste en 4 direcciones para el conductor (incluido un deslizador longitudinal de 15 cm sin herramientas y ajuste de inclinación) y ajuste de inclinación para el acompañante; arnés de 4 puntos Sub-Zero."
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Medias Puertas"
+        },
+        {
+          "dato": "Pantalla táctil",
+          "valor": "Pantalla de 7 pulgadas con tecnología RIDE COMMAND, que incluye: visualizador DYNAMIX 2.0, GPS integrado, función Group Ride (basada en red móvil o GPS), mapas topográficos, conectividad Bluetooth y USB para smartphones, radio AM/FM y de información meteorológica (se requieren altavoces adicionales, que se venden por separado), y capacidad de comunicación a bordo con auriculares Sena opcionales"
+        },
+        {
+          "dato": "Cámara trasera",
+          "valor": "Cámara Trasera"
+        },
+        {
+          "dato": "Seguridad",
+          "valor": "Sistema antirrobo Polaris P.A.S.S."
+        },
+        {
+          "dato": "Componentes Cabina",
+          "valor": "Medias Puertas, Poly"
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Sistema de carga de alta potencia de 900 W a 3.000 rpm"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Defensa ball"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-xp-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/04/69f0c5b041fa6.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-xp-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/04/69f0c5c3f3f2e.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-xp-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/04/69f0c5d46424c.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-xp-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/04/69f0c5e88504a.png"
+    }
+  ],
+  "video": ""
+}

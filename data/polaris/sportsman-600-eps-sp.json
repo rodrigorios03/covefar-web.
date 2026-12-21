@@ -1,0 +1,231 @@
+{
+  "nombre": "Sportsman 600 EPS SP",
+  "gama": "sportsman/ocio_trabajo",
+  "precio": 12990,
+  "oferta": null,
+  "foto": "/img/polaris/spts-600-sp-tr.webp",
+  "descripcion": "Trabaja de forma más inteligente, no más duro. Nuestro ATV más vendido da un paso adelante con mayor potencia y capacidad para cualquier trabajo. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
+  "visible": true,
+  "orden": 90,
+  "cifras": [
+    {
+      "dato": "Peso",
+      "valor": "377 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "17 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "29 cm"
+    },
+    {
+      "dato": "Plazas",
+      "valor": "2"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Sistema AWD/2WD/TURF bajo demanda con selección mediante un solo botón."
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor ProStar de 4 tiempos, monocilíndrico, DOHC (doble árbol de levas en cabeza)."
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible / 340 CCA"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Transmisión automática PVT con cambio en línea P/R/N/L/H."
+        },
+        {
+          "dato": "Características de la transmisión",
+          "valor": "Incluye: sistema de freno motor (EBS), Control Activo de Descenso (ADC)"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "41/82 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "377 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "17 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "29 cm"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Receptor de enganche estándar de 1,25 pulgadas (3,2 cm)."
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "210,8 x 121,9 x 119,4 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "220 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "128,3 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "381 kg"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "84,5 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Suspensión de doble brazo en A arqueado sellado con 22,6 cm de recorrido."
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión de doble brazo en A sellada, con susp. trasera independiente (IRS) y 24,1 cm de recorrido."
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Palanca única, disco hidráulico de 4 ruedas con freno trasero hidráulico de pie"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Freno de mano / palanca bloqueable"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 8-14 CST"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "26 x 10-14 CST"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14\" Aluminio"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "velocímetro, odómetro, tacómetro, dos cuentakilómetros parciales, horómetro, indicador de marcha, indicador de nivel de combustible, indicador de tracción AWD, voltímetro, temperatura del refrigerante, testigo de sobrecalentamiento."
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "EPS Multi selección"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faro LED central, luces LED en el parachoques, dobles luces traseras/de freno LED e intermitentes integrados."
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Compartimento de almacenamiento delantero estanco de 18,9 L compatible con Lock & Ride®, compartimento trasero"
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asiento tipo sillín"
+        },
+        {
+          "dato": "Limitación de Velocidad",
+          "valor": "Limitador de velocidad ajustable."
+        },
+        {
+          "dato": "Servicios conectados",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Pantalla táctil",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Seguridad",
+          "valor": "Equipado"
+        },
+        {
+          "dato": "Control de la conducción",
+          "valor": "3 Modos de Conducción: Estándar / Trabajo / Performance"
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Toma de corriente de 12 V, puerto de carga de mantenimiento integrado en el cuadro de instrumentos y sistema de seguridad activado mediante PIN (P.A.S.S.)."
+        },
+        {
+          "dato": "Cabestrante",
+          "valor": "No lo Equipa"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Extensor de portaequipajes delantero y trasero, soporte de montaje para cabrestante"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaristeruel.es",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-sp-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a72105713516.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-sp-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a721071203e5.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-sp-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a721064f0504.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-eps-sp-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7210794c016.png"
+    }
+  ],
+  "video": ""
+}

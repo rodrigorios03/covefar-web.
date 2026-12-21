@@ -1,0 +1,263 @@
+{
+  "nombre": "RZR Pro R Boost",
+  "gama": "rzr/sin_limites",
+  "precio": 54990,
+  "oferta": null,
+  "foto": "/img/polaris/pro-r-boost-ulti-azure.webp",
+  "descripcion": "Redefine el dominio en terrenos abiertos con el rendimiento turboalimentado de nuestro RZR más potente hasta la fecha.",
+  "visible": true,
+  "orden": 20,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "1997 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "1 061 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "55,64 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "40,6 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Radiador Montado Atrás, Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "1997 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Race Performance true 2WD/4WD/4WD Lock"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor de 4 tiempos, DOHC, cuatro cilindros en línea turboalimentado"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "PVT Automático P/R/N/L/H"
+        },
+        {
+          "dato": "Características de la transmisión",
+          "valor": "Enfriador de transmisión"
+        },
+        {
+          "dato": "Modos de conducción",
+          "valor": "Rock, Sport, Race"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "75 x 60,5 x 20,6 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "136 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "1 061 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "55,64 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "40,6 cm"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "347 x 188 x 185 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "335,6 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "265,4 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "1112 kg"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "6,1 m"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Trapecios dobles tipo A en estructura cerrada, estampados y soldados, con barra estabilizadora de 3 piezas y 68,6 cm de recorrido útil, 56,5 cm de recorrido de rueda y bujes integrados."
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazo tirado de estructura cerrada con tirante de convergencia, tirantes de alta altura libre al suelo, barra estabilizadora de 3 piezas, 73,7 cm de recorrido útil, 62,2 cm de recorrido de rueda y bujes integrados"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos en las cuatro ruedas, con pinzas delanteras de triple cilindro y traseras de doble cilindro; discos con campana (“top hat”) de aluminio"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Freno de estacionamiento"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "32 x 10-15 Pro Armor Trekker; Tamanho de Rueda 15 x 7"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "32 x 10-15 Pro Armor Trekker; Tamanho de Rueda 15 x 7"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Llanta de aluminio fundido de 15”, 5 pernos, con sistema beadlock"
+        },
+        {
+          "dato": "Amortiguadores delantera",
+          "valor": "Amortiguadores FOX 3.0 Live Valve X2 con bypass interno (compresión y rebote controlados electrónicamente)"
+        },
+        {
+          "dato": "Amortiguadores trasera",
+          "valor": "Amortiguadores FOX 3.0 Live Valve X2 con bypass interno (compresión y rebote controlados electrónicamente)"
+        },
+        {
+          "dato": "Índice de capas del neumático",
+          "valor": "8 Lonas"
+        },
+        {
+          "dato": "Sistema electrónico de control de la suspensión",
+          "valor": "Polaris DYNAMIX DV (Dual Valve) – sistema de suspensión inteligente con unidad de medición inercial (IMU) y módulo de control (SCM) integrados que regula activamente la amortiguación de compresión y rebote de forma independiente en cada amortiguador, hasta 200 veces por segundo. Modos de conducción seleccionables: Comfort, Rock, Track, Baja."
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Centro de información frontal del conductor con pantalla a color de 4” + velocímetro y tacómetro rotativos; intervalos de servicio programables; velocímetro, tacómetro, odómetro, cuentakilómetros parcial, reloj, contador de horas, indicador de marcha, nivel de combustible, temperatura del refrigerante, voltímetro, indicador y códigos de servicio, testigo de cinturón de seguridad, toma de corriente DC y sistema antirrobo Polaris P.A.S.S."
+        },
+        {
+          "dato": "Dirección asistida eléctrica",
+          "valor": "Dirección asistida eléctrica de alta asistencia, con cremallera de giro rápido"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Iluminación distintiva RZR Fang con animación; faros LED blancos (cortas/largas) y luces traseras/stop LED rojas; iluminación ambiental interior con animación"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Sistema Lock & Ride; protector de carga de serie"
+        },
+        {
+          "dato": "Sistema de audio",
+          "valor": "Sistema de audio Stage 4 integrado de fábrica, afinado por Rockford Fosgate. Incluye (1) amplificador digital de 8 canales y 1500 W, (2) tweeters de 1” y 100 W, (2) altavoces delanteros de componentes de 6,5” y 100 W, (2) altavoces traseros coaxiales de 6,5” y 100 W, y (1) subwoofer de 10”. *El sistema de audio ha sido probado según estándares IPX7 e IPX9K de inmersión en agua para resistir condiciones húmedas"
+        },
+        {
+          "dato": "Dirección",
+          "valor": "Volante de inspiración racing con ajuste en altura y profundidad (telescópico); controles mediante pulsadores para DYNAMIX y RIDE COMMAND"
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Asientos tipo bucket calefactados y ventilados, con refuerzos laterales y ajuste del conductor en 4 posiciones (incluye desplazamiento longitudinal sin herramientas de 6” y ajuste de inclinación); ajuste de inclinación del pasajero; arneses retráctiles de 6 puntos."
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Medias Puertas"
+        },
+        {
+          "dato": "Servicios conectados",
+          "valor": "Servicios conectados RIDE COMMAND+, que incluyen localización del vehículo en tiempo real, alertas de seguridad, bloqueo remoto de encendido, diagnósticos del estado del vehículo y recordatorios de mantenimiento. Incluye una suscripción gratuita de tres años a RIDE COMMAND+ con la compra del vehículo cuando está instalado de fábrica"
+        },
+        {
+          "dato": "Pantalla táctil",
+          "valor": "Pantalla táctil HD de 10,4” impulsada por RIDE COMMAND, con Apple CarPlay, cartografía en pantalla dividida con GPS integrado (3D, topográfica y satélite), Group Ride (conexión móvil o vehículo‑a‑vehículo) con mensajería, indicadores y controles configurables, visualizador de la suspensión DYNAMIX, interfaz de audio digital con conectividad Bluetooth® y USB, radio AM/FM y meteorológica, botones físicos con control de volumen, y capacidad de comunicación entre vehículos con auriculares Bluetooth® opcionale"
+        },
+        {
+          "dato": "Cámara trasera",
+          "valor": "cámara trasera integrada"
+        },
+        {
+          "dato": "Seguridad",
+          "valor": "sistema antirrobo Polaris P.A.S.S."
+        },
+        {
+          "dato": "Componentes Cabina",
+          "valor": "Medias puertas y techo de aluminio en color de carrocería con toma de aire."
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Sistema de carga de alto rendimiento de 1.700 W a 3.000 rpm"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Parachoques Bull"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f235df5c2.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f23f270c2.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f26d38edb.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71fa832a229.png"
+    }
+  ],
+  "video": "5N0E3yKFatI"
+}

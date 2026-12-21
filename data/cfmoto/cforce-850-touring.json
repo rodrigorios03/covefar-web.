@@ -1,0 +1,278 @@
+{
+  "nombre": "CFORCE 850 TOURING",
+  "gama": "cforce",
+  "precio": 12896,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-850-touring.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "800 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "65 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "480 kg"
+    },
+    {
+      "dato": "Asiento",
+      "valor": "585 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Cilindrada",
+          "valor": "800 cc"
+        },
+        {
+          "dato": "Tipo",
+          "valor": "Bicilíndrico V-Twin, refrigerado por líquido, 4 tiempos, SOHC, 8 válvulas"
+        },
+        {
+          "dato": "Diámetro x carrera",
+          "valor": "91 mm × 89,2 mm"
+        },
+        {
+          "dato": "Relación de compresión",
+          "valor": "10,3:1"
+        },
+        {
+          "dato": "Encendido",
+          "valor": "ECU"
+        },
+        {
+          "dato": "Arranque",
+          "valor": "Eléctrico"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "EFI BOSCH System"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "65 cv / 7.250 rpm (OFF ROAD)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "64 Nm / 6.550 rpm"
+        }
+      ]
+    },
+    {
+      "grupo": "Transmisión",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "CVT – Automático P / R / N / H / L / 4X2 / 4X4"
+        },
+        {
+          "dato": "Conjunto",
+          "valor": "Integral 4x4 / Trasera 4x2"
+        },
+        {
+          "dato": "Diferencial delantero",
+          "valor": "Blocante / Desconectable"
+        },
+        {
+          "dato": "Embrague",
+          "valor": "Automático / Centrífugo"
+        },
+        {
+          "dato": "Transmisión secundaria",
+          "valor": "CARDAN"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tipo",
+          "valor": "Tubo de acero"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Dl.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Dobles trapecios, suspensión independiente"
+        },
+        {
+          "dato": "Reglajes Tr.",
+          "valor": "Compresión y Extensión. Regulable"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de aceite en espiral. Radio de giro: 7,6 m"
+        },
+        {
+          "dato": "Frenos delanteros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Frenos traseros",
+          "valor": "Disco. Hidráulicos"
+        },
+        {
+          "dato": "Freno Pedal",
+          "valor": "Freno combinado integral"
+        },
+        {
+          "dato": "Freno Parking",
+          "valor": "Mecánico"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "26 x 9.00-14"
+        },
+        {
+          "dato": "Neumáticos traseros",
+          "valor": "26 x 11,00-14"
+        },
+        {
+          "dato": "Llantas delanteras",
+          "valor": "14 x 7,0"
+        },
+        {
+          "dato": "Llantas traseras",
+          "valor": "14 x 8"
+        }
+      ]
+    },
+    {
+      "grupo": "Medidas",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2445 x 1264 x 1450 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "585 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.480 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "285 mm"
+        },
+        {
+          "dato": "Tipo de combustible",
+          "valor": "Sin Plomo"
+        },
+        {
+          "dato": "Deposito de Aceite",
+          "valor": "1 L"
+        },
+        {
+          "dato": "Peso en vacio",
+          "valor": "480 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "240 kg"
+        }
+      ]
+    },
+    {
+      "grupo": "Equipamiento de serie",
+      "filas": [
+        {
+          "dato": "Equipamiento",
+          "valor": "Velocímetro digital multifunciones, reloj, velocidad y RPM en gráfico de barras y numérico, posición de marcha, indicador 4x2 y 4x4, testigos de iluminación y señalización, luces de temperatura/ motor, medidor electrónico de combustible, luz de nivel bajo de combustible y aceite del motor, tacómetro. Sistema de freno Parking de seguridad en el acelerador."
+        },
+        {
+          "dato": "2º pasajero",
+          "valor": "Respaldo, asiento y asideras ergonómicos y reposapies."
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faros halógenos, señalización de tipo LED."
+        },
+        {
+          "dato": "Electricidad",
+          "valor": "Tomas USB y de corriente 12V instalado en la parte posterior."
+        }
+      ]
+    },
+    {
+      "grupo": "Accesorios opcionales",
+      "filas": [
+        {
+          "dato": "Equipamiento",
+          "valor": "EPS o dirección asistida. Suspensiones de Gas DNM. Bola de remolque y WINCH o cabestrante. Protecciones de bajos. Trapecios de aluminio. Llantas de aluminio cromadas y neumáticos más agresivos de tipo \"Big Horn\". Cubremanos específicos de gran resistencia. Protectores o aletines exteriores. Barras protectoras delanteras y traseras integradas."
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación y garantía",
+      "filas": [
+        {
+          "dato": "Homologación",
+          "valor": "Homologación T-3 / Tractor – 2 plazas"
+        },
+        {
+          "dato": "Garantía",
+          "valor": "3 años"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743372c15cbea785c1d3dd_CFORCE_850T_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Con un rendimiento mejorado en todos los ámbitos, la potencia del motor se ha incrementado a 75 caballos de fuerza. El sensor Burst resuelve los problemas relacionados con los efectos calibrados por EFI.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74337fd39678ec280cc189_CFORCE_850Touring_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-3.webp",
+      "titulo": "Mayor Distancia al Suelo",
+      "texto": "Disfruta de 285 mm de distancia al suelo con grandes llantas de aleación de 14 pulgadas para mantenerlo seguro cuando el terreno se vuelve incierto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433857de06631610bc041_CFORCE_850Touring_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-4.webp",
+      "titulo": "Suspensión Mejorada",
+      "texto": "Su suspensión delantera de doble brazo en A y la suspensión trasera de brazo de arrastre ofrecen rendimiento y al mismo tiempo mantienen una conducción suave incluso en terrenos difíciles. Con amortiguadores totalmente ajustables, puede personalizar la suspensión para adaptarla a sus necesidades, ya sea para cargas más livianas o para acomodar a un pasajero.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74338bd16c9c5509b10450_CFORCE_850Touring_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-5.webp",
+      "titulo": "Múltiples Modos de Potencia",
+      "texto": "Modo deportivo: Respuesta agresiva del acelerador. Liberación del 100 % de la potencia del vehículo. Modo normal: Respuesta lineal del acelerador. Equilibrado y fácil de controlar. Adecuado para la mayoría de situaciones. Modo de trabajo: Curva de potencia de salida suave. Facilita la realización del trabajo diario.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433916b926a8c17f49895_CFORCE_850Touring_Features_04.webp"
+    }
+  ],
+  "video": ""
+}

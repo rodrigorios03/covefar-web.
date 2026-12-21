@@ -1,0 +1,204 @@
+{
+  "nombre": "Sting R L3e",
+  "gama": "sting/r",
+  "precio": 5590,
+  "oferta": null,
+  "carnet": "A1",
+  "etiqueta": "",
+  "foto": "/img/talaria/sting-r-l3e.webp",
+  "descripcion": "La Sting R que se matricula como una 125 cc, con ABS: 9 kW y 85 km/h con solo 68 kg. Cien por cien homologada para circular por vía pública, y lista para la montaña y el circuito. Kit Supermotard disponible.",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "12,2 CV"
+    },
+    {
+      "dato": "Velocidad",
+      "valor": "85 km/h"
+    },
+    {
+      "dato": "Autonomía",
+      "valor": "85 km"
+    },
+    {
+      "dato": "Peso",
+      "valor": "68 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "IPM de imán permanente interno"
+        },
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Tensión nominal",
+          "valor": "60 V"
+        },
+        {
+          "dato": "Potencia nominal",
+          "valor": "4.000 W"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "9.000 W (12,2 CV)"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "45 Nm"
+        },
+        {
+          "dato": "Par en rueda trasera",
+          "valor": "376 Nm (piñón 44T)"
+        },
+        {
+          "dato": "Regeneración",
+          "valor": "4 modos de regeneración ajustables"
+        }
+      ]
+    },
+    {
+      "grupo": "Batería y pantalla",
+      "filas": [
+        {
+          "dato": "Batería de litio",
+          "valor": "Celdas 21700 (5000 mAh por celda), 60 V 45 Ah"
+        },
+        {
+          "dato": "Tiempo de carga",
+          "valor": "2,5 horas"
+        },
+        {
+          "dato": "Pantalla",
+          "valor": "TFT multifunción XL"
+        }
+      ]
+    },
+    {
+      "grupo": "Parte ciclo",
+      "filas": [
+        {
+          "dato": "Material del cuadro",
+          "valor": "Aleación de aluminio AL 6061 T4 y T6"
+        },
+        {
+          "dato": "Horquilla delantera",
+          "valor": "Talaria Factory, compresión y rebote regulables"
+        },
+        {
+          "dato": "Amortiguador",
+          "valor": "Talaria Factory 550 LBS, compresión y rebote regulables"
+        },
+        {
+          "dato": "Neumáticos (del./tras.)",
+          "valor": "70/100-19 / 80/100-19"
+        },
+        {
+          "dato": "Frenos (del./tras.)",
+          "valor": "Discos hidráulicos Oversized con ABS"
+        }
+      ]
+    },
+    {
+      "grupo": "Prestaciones",
+      "filas": [
+        {
+          "dato": "Velocidad máxima",
+          "valor": "85 km/h"
+        },
+        {
+          "dato": "Autonomía",
+          "valor": "85 km"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Peso con batería",
+          "valor": "68 kg"
+        },
+        {
+          "dato": "Largo x ancho x alto",
+          "valor": "1880 x 770 x 1088 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "260 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1225 mm"
+        },
+        {
+          "dato": "Altura del asiento",
+          "valor": "840 mm"
+        },
+        {
+          "dato": "Longitud del manillar",
+          "valor": "760 mm"
+        }
+      ]
+    },
+    {
+      "grupo": "Homologación",
+      "filas": [
+        {
+          "dato": "Versión",
+          "valor": "L3e: se matricula como moto eléctrica (equivalente a 125 cc). Carnet A1 desde los 16 años, A2 o A."
+        }
+      ]
+    },
+    {
+      "grupo": "Colores",
+      "filas": [
+        {
+          "dato": "Colores disponibles",
+          "valor": "Verde / Azul"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green2.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/StingL3eVerde.png"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green4.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l3e-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/batteria-talaria-bike_106f0810-9e58-49c8-a510-d1ffda768ac7.jpg"
+    }
+  ],
+  "video": ""
+}

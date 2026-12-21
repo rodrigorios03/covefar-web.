@@ -1,0 +1,170 @@
+{
+  "nombre": "CFORCE 1000 TOURING",
+  "gama": "cforce",
+  "precio": 15253,
+  "oferta": 14653,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-cforce-1000-touring.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "963 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "90 HP"
+    },
+    {
+      "dato": "Peso",
+      "valor": "472 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "26 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "V-Twin, 4 tiempos, refrigeración líquida, SOHC, 8 válvulas"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "963 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "90 hp@7500 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "88 Nm@5500 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Modos de Conducción",
+          "valor": "Sport / Normal / Work"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "CVT, P-R-N-H-L"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2445×1282×1465 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1480 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "300 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "472 kg"
+        },
+        {
+          "dato": "Capacidad de remolque",
+          "valor": "820 kg/ 800 kg EU"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "300 kg"
+        },
+        {
+          "dato": "Cabestrante",
+          "valor": "1587 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "26 L"
+        }
+      ]
+    },
+    {
+      "grupo": "Tecnología",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/Bloqueo del diferencial"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico en las cuatro ruedas + pinza de un solo pistón"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Front: Trapecio independiente de gran altura libre, 230 mm / Rear: Barra de torsión independiente, 236 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguadores de gas Piggyback, compresión, extensión y precarga ajustables"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-pulgadas de aleación o 14-pulgadas de aleación beadlock (Premium)"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 27×9.00-14 / REAR: 27×11.00-14"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-touring-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74333a72ce27915155c4f6_CFORCE_1000T_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-touring-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Con un rendimiento mejorado en todos los ámbitos, la potencia del motor se ha incrementado a 75 caballos de fuerza. El sensor Burst resuelve los problemas relacionados con los efectos calibrados por EFI.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74334a2534f8c0b4b339cf_CFORCE_1000Touring_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-touring-3.webp",
+      "titulo": "Dominancia rediseñada",
+      "texto": "Faros LED de alta intensidad complementan la parrilla hexagonal. Su lateral revela el ADN CFORCE con unas formas únicas. Una carrocería más ancha permite el uso de neumáticos más grandes.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74334e23e233e2dd96be1b_CFORCE_1000Touring_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-touring-4.webp",
+      "titulo": "Suspensión Mejorada",
+      "texto": "Su suspensión delantera de doble brazo en A y la suspensión trasera de brazo de arrastre ofrecen rendimiento y al mismo tiempo mantienen una conducción suave incluso en terrenos difíciles. Con amortiguadores totalmente ajustables, puede personalizar la suspensión para adaptarla a sus necesidades, ya sea para cargas más livianas o para acomodar a un pasajero.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433522f13080ad246eda6_CFORCE_1000Touring_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-touring-5.webp",
+      "titulo": "Múltiples Modos de Potencia",
+      "texto": "Modo deportivo: Respuesta agresiva del acelerador. Liberación del 100 % de la potencia del vehículo. Modo normal: Respuesta lineal del acelerador. Equilibrado y fácil de controlar. Adecuado para la mayoría de situaciones. Modo de trabajo: Curva de potencia de salida suave. Facilita la realización del trabajo diario.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433579b8f033bd6def307_CFORCE_1000Touring_Features_04.webp"
+    }
+  ],
+  "video": ""
+}

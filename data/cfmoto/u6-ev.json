@@ -1,0 +1,134 @@
+{
+  "nombre": "U6 EV",
+  "gama": "uforce",
+  "precio": 18995,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-u6-ev.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Potencia",
+      "valor": "35 kW"
+    },
+    {
+      "dato": "Peso",
+      "valor": "680 kg"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "270 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "Motor síncrono de imanes permanentes"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "35 kW"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "74N.m"
+        },
+        {
+          "dato": "Batería",
+          "valor": "LiNMC"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2925x1490x1950 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1950 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "270 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "680 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "460 kg"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Kanati Camo, Metallic Grey"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD LOCK"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "12-inch alloy"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 25×8.00-R12. REAR: 25×10.00-R12"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/u6-ev-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743547b8fb342e82b0cd1b_NEW_MY2026_UFORCE_U6_EV.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u6-ev-2.webp",
+      "titulo": "Rendimiento Inigualabe",
+      "texto": "Gracias a un motor síncrono de imanes permanentes, capaz de generar 35 kW de potencia y 74 Nm de par máximo. Su aceleración es ágil y alcanza una velocidad máxima de 60 km/h, lo que garantiza una conducción eficiente tanto en terrenos irregulares como en caminos abiertos.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743554c15cbea785c2d209_UFORCE_U6EV_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u6-ev-3.webp",
+      "titulo": "Remolque y Transporte Superiores",
+      "texto": "Este modelo eléctrico ofrece una capacidad de trabajo superior gracias a su capacidad de remolque de 800 kg, posicionándolo por encima de muchos vehículos de combustión de tamaño similar y permitiendo arrastrar herramientas, remolques y cargas pesadas sin esfuerzo. Su capacidad de carga útil de 460 kg y una caja trasera con una capacidad de 250 kg lo convierten en el compañero ideal para labores agrícolas, industriales y recreativas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743558638fdaa61971f959_UFORCE_U6EV_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u6-ev-4.webp",
+      "titulo": "Autonomía y Electrónica de Vanguardia",
+      "texto": "Equipado con una batería LiNMC de 300V y 15.29 kWh, proporciona una autonomía de 110 km a una velocidad constante de 30-40 km/h bajo condiciones óptimas (20-25 °C). Su sistema de recuperación de energía cinética optimiza el consumo, maximizando la eficiencia. Incorpora tecnología V2L, permitiendo utilizar el vehículo como fuente de energía portátil con una salida de 3.3 kW y 220V, perfecta para herramientas eléctricas o equipos en exteriores. La recarga es sencilla y segura, con un cargador portátil de 220V que permite una carga completa en 6.5 horas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74356103e3fd4b2a0f8a57_UFORCE_U6EV_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u6-ev-5.webp",
+      "titulo": "Gran Confort",
+      "texto": "Diseñado para largas jornadas de conducción, el U6 EV ofrece una experiencia cómoda y sin esfuerzo. Su sistema de suspensión y estructura optimizada minimizan vibraciones y ruidos, proporcionando un manejo más suave. Además, cuenta con un habitáculo amplio y ergonómico, con materiales de calidad y un sistema de infoentretenimiento con pantalla MMI de 8 pulgadas. También dispone de asientos calefactables, parabrisas con calefacción y un altavoz de techo, mejorando el confort en cualquier entorno.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7435678df1be49054a466c_UFORCE_U6EV_Features_04.webp"
+    }
+  ],
+  "video": "jL3BizgZwAI"
+}

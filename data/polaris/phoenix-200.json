@@ -1,0 +1,146 @@
+{
+  "nombre": "Phoenix 200",
+  "gama": "sportsman/infantiles",
+  "precio": 6580,
+  "oferta": null,
+  "foto": "/img/polaris/phoenix-200.webp",
+  "descripcion": "Rendimiento para aventuras aún mayores. Equipado con un motor de 196 cc, sistemas de seguridad esenciales y unas prestaciones adaptadas a los jóvenes pilotos a partir de 14 años, siempre bajo la supervisión de un adulto.",
+  "visible": true,
+  "orden": 30,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "196 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "191 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "9,5 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "14,5 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "196 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "2 WD, Cadena"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "4 tiempos, monocilíndrico"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Carburación"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "PVT F/N/R automático; eje"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Peso seco estimado",
+          "valor": "191 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "9,5 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "14,5 cm"
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "165,1 x 106,7 x 106,7 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "98 kg"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "81,3 cm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "114,3 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Brazo en A doble con recorrido de 17,8 cm"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Brazo oscilante de un amortiguador con recorrido de 16,5 cm"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Disco hidráulico"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Doble maneta mecánica en el manillar"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "21 x 7-10; Duro"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "20 x 10-9; Duro"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Acero estampado"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Luz N/R"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Luz alta/baja individual, Luz trasera de frenos/luz trasera individual"
+        },
+        {
+          "dato": "Otras características estándar",
+          "valor": "Bandera de Seguridad, Limitador de velocidad ajustable."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [],
+  "video": ""
+}

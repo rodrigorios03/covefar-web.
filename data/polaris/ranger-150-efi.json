@@ -1,0 +1,166 @@
+{
+  "nombre": "Ranger 150 EFI",
+  "gama": "ranger/infantiles",
+  "precio": 5590,
+  "oferta": null,
+  "foto": "/img/polaris/rgr-150-blue.webp",
+  "descripcion": "Nuestro UTV juvenil ofrece diversión, potencia adaptable y sistemas de seguridad esenciales, como el limitador digital de velocidad y el arranque protegido mediante código PIN. Para pilotos a partir de 10 años, siempre bajo la supervisión de un adulto.",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "150 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "305 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "9,5 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "203 mm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Aire / Aceite"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "150 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "2WD"
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Monocilindríco 4 tiempos"
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección Electrónica de Gasolina"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Automático PVT F/N/R; Cadena"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "53,3 x 106,7 x 12,7 cm"
+        },
+        {
+          "dato": "Capacidad Baúl delantero/trasero o caja",
+          "valor": "22,7 kg"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "305 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "9,5 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "203 mm"
+        },
+        {
+          "dato": "Capacidad de arrastre",
+          "valor": "N.D."
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "N.D."
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "215,9 x 121,9 x 147,3 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "22,7 kg"
+        },
+        {
+          "dato": "Altura asiento",
+          "valor": "N.D."
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "165,1 cm"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Doble trapecio en A con 130 mm de recorrido"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Doble trapecio con 152 mm de recorido"
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos a las 4 ruedas"
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Activación Manual"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "22 x 7-10; Wanda"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "22 x 10-10; Wanda"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Acero"
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Cuadro digital con indicador de marcha, odómetro, marcador parcial de km, voltaje, temperatura del motor, horas de uso, horas de mantenimiento, velocidad, Cuenta Revoluciones RPM, Estado de la Geolocación, Reloj, Estado de la Velocidad Límite"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Luces diurnas LED, Luz freno"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "N.D."
+        },
+        {
+          "dato": "Homologación",
+          "valor": "No homologado"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [],
+  "video": ""
+}

@@ -1,0 +1,166 @@
+{
+  "nombre": "Z10 TURBO",
+  "gama": "zforce",
+  "precio": 27495,
+  "oferta": null,
+  "carnet": "",
+  "foto": "/img/cfmoto/atv-z10.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "998 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "154 CV"
+    },
+    {
+      "dato": "Peso",
+      "valor": "890 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "45 L"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Motor",
+          "valor": "3 cilindros, 4 tiempos, refrigeración líquida, DOHC, turbo"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "998 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "154 CV a 7750 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "136 Nm a 7000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Bosch EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "OmniDrive™ CVT P/R/N/H/L"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "3276x1650x1740 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "2515 mm"
+        },
+        {
+          "dato": "Altura libre al suelo",
+          "valor": "356 mm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "890 kg"
+        },
+        {
+          "dato": "Capacidad de carga",
+          "valor": "295 kg"
+        },
+        {
+          "dato": "Capacidad de combustible",
+          "valor": "45 L"
+        },
+        {
+          "dato": "Colores",
+          "valor": "Lava Orange, Nebula Black"
+        }
+      ]
+    },
+    {
+      "grupo": "Bastidor",
+      "filas": [
+        {
+          "dato": "Tracción",
+          "valor": "2WD/4WD/4WD lock"
+        },
+        {
+          "dato": "Frenos",
+          "valor": "Disco hidráulico de 4 ruedas"
+        },
+        {
+          "dato": "Suspensión",
+          "valor": "Front: Trapecio independiente de gran altura libre, recorrido de 432 mm. Rear: Brazo de arrastre independiente, recorrido de 508 mm"
+        },
+        {
+          "dato": "Amortiguadores",
+          "valor": "Amortiguador de gas con depósito piggyback ajustable FOX"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "14-pulgadas de aleación"
+        },
+        {
+          "dato": "Neumáticos",
+          "valor": "FRONT: 30X10.00 R14. REAR: 30X10.00 R14"
+        },
+        {
+          "dato": "Asientos",
+          "valor": "Varían dependiendo el tipo de homologación, consultar."
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/z10-turbo-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a719991d1061ee878d544e6_NEW_MY2026_ZFORCE_Z10_TURBO.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-turbo-2.webp",
+      "titulo": "Potencia sin límites",
+      "texto": "El Z10 monta un motor tricilíndrico turbo de 998 cc con 154 CV y 136 N·m de par, ofreciendo aceleración explosiva. Su transmisión OmniDrive™ CVT garantiza una entrega de potencia fluida. Incorpora tres modos de conducción (Confort, Trail y Sport) para adaptarse a cualquier terreno. El sistema de inyección Bosch EFI optimiza el consumo y la respuesta del acelerador.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439477de06631610eee3d_ZFORCE_Z10_TURBO_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-turbo-3.webp",
+      "titulo": "Control absoluto en cualquier terreno",
+      "texto": "El Z10 equipa amortiguadores FOX QSE ajustables en tres niveles (Suave, Medio y Firme) para un control óptimo. Su suspensión independiente ofrece un recorrido de 432 mm delante y 508 mm detrás. La dirección asistida electrónica tiene cuatro modos para una conducción precisa. Su diseño mejora la estabilidad en terrenos extremos sin sacrificar maniobrabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74394b28023a5bb1eb11c2_ZFORCE_Z10_TURBO_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-turbo-4.webp",
+      "titulo": "Diseño agresivo, confort insuperable",
+      "texto": "Su cabina de estilo hiperdeportivo ofrece interiores de calidad automotriz y un volante multifunción. Los asientos deportivos brindan confort y sujeción en cualquier terreno. Destaca su parachoques reforzado, llantas de 14” y neumáticos de 30”, listos para la acción. Incorpora una placa protectora de aluminio y HDPE, además de un cabrestante de 4.500 lb.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743950a66dd7f5c7eca8f8_ZFORCE_Z10_TURBO_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-turbo-5.webp",
+      "titulo": "Tecnología que impulsa la aventura",
+      "texto": "El Z10 integra una pantalla táctil MMI de 12,3” con Apple CarPlay y una cámara de marcha atrás para mayor seguridad. Su iluminación full LED garantiza visibilidad en cualquier condición. La llave NFC mejora la seguridad y el acceso. Con la app CFMOTO RIDE, el usuario puede gestionar funciones y diagnósticos del vehículo a distancia.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743955f0f1ba26b2d1ecd1_ZFORCE_Z10_TURBO_Features_04.webp"
+    }
+  ],
+  "video": ""
+}

@@ -1,0 +1,227 @@
+{
+  "nombre": "Ranger 500",
+  "gama": "ranger/dos_plazas",
+  "precio": 12990,
+  "oferta": null,
+  "foto": "/img/polaris/500-gray.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": 10,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "567 cc"
+    },
+    {
+      "dato": "Peso",
+      "valor": "553 kg"
+    },
+    {
+      "dato": "Depósito",
+      "valor": "35,9 L"
+    },
+    {
+      "dato": "Altura libre",
+      "valor": "25,4 cm"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor y transmisión",
+      "filas": [
+        {
+          "dato": "Refrigeración",
+          "valor": "Líquida"
+        },
+        {
+          "dato": "Cilindrada (cc)",
+          "valor": "567 cc"
+        },
+        {
+          "dato": "Tipo de sistema de transmisión",
+          "valor": "Tracción total (AWD) con diferencial delantero de bloqueo automático y modo VersaTrac Turf seleccionable."
+        },
+        {
+          "dato": "Tipo Motor",
+          "valor": "Motor monocilíndrico de 4 tiempos con doble árbol de levas en cabeza (DOHC)."
+        },
+        {
+          "dato": "Sistema de Inyección",
+          "valor": "Inyección electrónica de combustible"
+        },
+        {
+          "dato": "Transmisión/Transmisión Final",
+          "valor": "Automático H/L/N/R/P, eje"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones",
+      "filas": [
+        {
+          "dato": "Longitud/Anchura/Altura de la caja",
+          "valor": "82,7 x 117,3 x 28,6 cm"
+        },
+        {
+          "dato": "Peso seco estimado",
+          "valor": "553 kg"
+        },
+        {
+          "dato": "Capacidad Combustible",
+          "valor": "35,9 L"
+        },
+        {
+          "dato": "Distancia libre al suelo",
+          "valor": "25,4 cm"
+        },
+        {
+          "dato": "Tipo de enganche",
+          "valor": "Receptor de enganche con bola homologada según la normativa ECE R55."
+        },
+        {
+          "dato": "Dimensiones totales del vehículo (LxAnxAl)",
+          "valor": "279,4 x 148,6 x 190 cm"
+        },
+        {
+          "dato": "Capacidad de carga útil",
+          "valor": "453 kg"
+        },
+        {
+          "dato": "Capacidad de pasajeros",
+          "valor": "2"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "186 cm"
+        },
+        {
+          "dato": "Peso en vacío",
+          "valor": "579 kg"
+        },
+        {
+          "dato": "Radio de Giro",
+          "valor": "4,2 m"
+        }
+      ]
+    },
+    {
+      "grupo": "Suspensión / frenos / llantas",
+      "filas": [
+        {
+          "dato": "Suspensión delantera",
+          "valor": "Suspensión tipo MacPherson con 22,9 cm de recorrido."
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Suspensión de doble brazo en A con suspensión trasera independiente (IRS) y 25,4 cm de recorrido."
+        },
+        {
+          "dato": "Frenos delanteros/traseros",
+          "valor": "Frenos de disco hidráulicos en las cuatro ruedas."
+        },
+        {
+          "dato": "Freno de estacionamiento",
+          "valor": "Sí"
+        },
+        {
+          "dato": "Neumáticos delanteros",
+          "valor": "25 x 8-12; Carlstar 489"
+        },
+        {
+          "dato": "Neumáticos Traseros",
+          "valor": "25 x 10-12; Carlstar 489"
+        },
+        {
+          "dato": "Llantas",
+          "valor": "Aluminio 12\""
+        }
+      ]
+    },
+    {
+      "grupo": "Características",
+      "filas": [
+        {
+          "dato": "Instrumentación del Conductor",
+          "valor": "Panel de información para el conductor con pantalla LCD de 4 pulgadas: retroiluminación y brillo seleccionables por el usuario (azul/rojo), intervalos de mantenimiento programables, velocímetro, tacómetro, cuentakilómetros total, cuentakilómetros parcial, reloj, contador de horas, indicador de marcha, indicador de combustible, temperatura del líquido de refrigeración, voltímetro, indicador de mantenimiento y códigos de avería, aviso de cinturón de seguridad"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Faros y pilotos traseros LED con intermitentes integrados"
+        },
+        {
+          "dato": "Sistema de Carga",
+          "valor": "Caja basculante con amortiguación neumática y integración del accesorio Lock & Ride"
+        },
+        {
+          "dato": "Sistema de audio",
+          "valor": "No"
+        },
+        {
+          "dato": "Dirección",
+          "valor": "Ajuste de la inclinación"
+        },
+        {
+          "dato": "Tipo de asiento",
+          "valor": "Dos asientos individuales, asiento del conductor ajustable, asiento del acompañante abatible, cinturón de seguridad de tres puntos."
+        },
+        {
+          "dato": "Tipo de Puerta",
+          "valor": "Redes"
+        },
+        {
+          "dato": "Limitación de Velocidad",
+          "valor": "Limitador de velocidad controlado desde el cuadro de instrumentos: 24, 32, 40, 48 o 56 km/h"
+        },
+        {
+          "dato": "Componentes Cabina",
+          "valor": "Techo"
+        },
+        {
+          "dato": "Sistema Eléctrico",
+          "valor": "Toma de corriente CC y sistema de carga mediante estator de 660 W."
+        },
+        {
+          "dato": "Cabestrante",
+          "valor": "Cabrestante de 1.134 kg con mando a distancia por cable"
+        },
+        {
+          "dato": "Protección Vehículo",
+          "valor": "Parachoques delantero de acero con soporte para cabrestante integrado"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "",
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/ranger-500-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71ffbcf1265.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-500-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71fff32530c.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-500-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7200062234e.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/ranger-500-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a720025137d2.png"
+    }
+  ],
+  "video": "oxSu0IlH5Yc"
+}

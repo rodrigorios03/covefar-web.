@@ -1,0 +1,157 @@
+{
+  "nombre": "800NK",
+  "gama": "motos/naked",
+  "precio": 7495,
+  "oferta": null,
+  "carnet": "A2",
+  "foto": "/img/cfmoto/moto-800nk.webp",
+  "descripcion": "",
+  "visible": true,
+  "orden": null,
+  "cifras": [
+    {
+      "dato": "Cilindrada",
+      "valor": "799 cc"
+    },
+    {
+      "dato": "Potencia",
+      "valor": "94 CV"
+    },
+    {
+      "dato": "Par motor",
+      "valor": "79 Nm"
+    },
+    {
+      "dato": "Peso",
+      "valor": "186 kg"
+    }
+  ],
+  "especificaciones": [
+    {
+      "grupo": "Motor",
+      "filas": [
+        {
+          "dato": "Tipo de motor",
+          "valor": "Bi-cilíndrico en línea, 4 tiempos, DOHC, cigüeñal a 285º"
+        },
+        {
+          "dato": "Cilindrada",
+          "valor": "799 cc"
+        },
+        {
+          "dato": "Potencia máxima",
+          "valor": "70 kW (94 CV) a 9.250 rpm"
+        },
+        {
+          "dato": "Par máximo",
+          "valor": "79 Nm a 8.000 rpm"
+        },
+        {
+          "dato": "Alimentación",
+          "valor": "Inyección electrónica EFI"
+        },
+        {
+          "dato": "Transmisión",
+          "valor": "Embrague multidisco húmedo, antirrebote"
+        }
+      ]
+    },
+    {
+      "grupo": "Dimensiones y peso",
+      "filas": [
+        {
+          "dato": "Largo x Ancho x Alto",
+          "valor": "2146 mm x 818 mm x 1137 mm"
+        },
+        {
+          "dato": "Distancia entre ejes",
+          "valor": "1.465 mm"
+        },
+        {
+          "dato": "Peso en orden de marcha",
+          "valor": "186 kg"
+        },
+        {
+          "dato": "Capacidad del depósito de combustible",
+          "valor": "15 litros"
+        },
+        {
+          "dato": "Colores disponibles",
+          "valor": "Aerolite Grey, Nebula Black"
+        }
+      ]
+    },
+    {
+      "grupo": "Chasis",
+      "filas": [
+        {
+          "dato": "Freno delantero",
+          "valor": "Discos gemelos Ø320 mm, con pinza fija radial J.JUAN"
+        },
+        {
+          "dato": "Freno trasero",
+          "valor": "Disco único de Ø260 mm, J.Juan"
+        },
+        {
+          "dato": "Suspensión delantera",
+          "valor": "USD Ø43 mm, ajustable, KYB"
+        },
+        {
+          "dato": "Suspensión trasera",
+          "valor": "Amortiguador Ø74 mm, alineación central, ajustable, KYB"
+        },
+        {
+          "dato": "Neumático delantero",
+          "valor": "120/70 R17, MAXXIS (tubeless)"
+        },
+        {
+          "dato": "Neumático trasero",
+          "valor": "180/55 R17, MAXXIS (tubeless)"
+        }
+      ]
+    },
+    {
+      "grupo": "Inteligencia y conectividad",
+      "filas": [
+        {
+          "dato": "Pantalla",
+          "valor": "TFT curva de 5 pulgadas"
+        },
+        {
+          "dato": "Iluminación",
+          "valor": "Full LED"
+        },
+        {
+          "dato": "Sistea de llave",
+          "valor": "Mecánico"
+        }
+      ]
+    }
+  ],
+  "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69a03f12e8cad2b4f9437579_FICHA_800NK.pdf",
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800nk-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d5fe1982236e3c6ee1c88_800NK_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800nk-2.webp",
+      "titulo": "Potencia bruta",
+      "texto": "Motor bicilíndrico en paralelo de 799 cc que desarrolla una potencia máxima de 70 kW (94 CV) a 9250 rpm y un par máximo de 79 Nm a 8000 rpm, ofreciendo una experiencia de conducción más potente y progresiva. Para un tacto excepcionalmente suave, el motor incorpora dos ejes de equilibrado que suprimen las vibraciones.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/698af2a6fb6028e194075a83_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800nk-3.webp",
+      "titulo": "Manejo",
+      "texto": "Gracias a la excelente coordinación del acelerador electrónico, la 800NK puede cambiar fácilmente entre tres modos de conducción.La moto está equipada con suspensión KYB de amortiguación regulable, que maximiza el estilo deportivo. Equipada con sistemas electrónicos como ABS, embrague deslizante CF-SC y control de crucero, que garantizan una conducción segura y agradable.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/698af2e8cdcaf16c8acbb506_03.webp"
+    }
+  ],
+  "video": ""
+}

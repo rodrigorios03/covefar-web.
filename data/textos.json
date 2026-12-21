@@ -1,0 +1,137 @@
+{
+  "polaris": {
+    "entrada": "Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.",
+    "mas": "Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.",
+    "nota": "Precios «desde» de la web oficial de Polaris de la tienda, a diciembre de 2026. Confirma el precio final y la disponibilidad en Covefar.",
+    "gamas": {
+      "sportsman": {
+        "texto": "El legendario comportamiento y manejabilidad del Sportsman te permitirán atacar las curvas más cerradas y dominar los terrenos más difíciles. La suspensión trasera independiente y el recorrido de suspensión de 9,25″, el mejor de la industria, te permitirá conducir con comodidad y confianza durante todo el día.",
+        "grupos": {
+          "ocio_trabajo": {
+            "titulo": "ATV de ocio y trabajo",
+            "texto": "La conducción más refinada para ATVs de uno o dos cilindros."
+          },
+          "deportivos": {
+            "titulo": "Deportivos",
+            "texto": "Rendimiento probado en las carreras."
+          },
+          "touring": {
+            "titulo": "Touring",
+            "texto": "Comparte la experiencia off-road."
+          },
+          "especiales": {
+            "titulo": "Ediciones especiales",
+            "texto": "ATVs fabricados para un alto rendimiento."
+          },
+          "infantiles": {
+            "titulo": "Infantiles",
+            "texto": "Desde los 6 años."
+          }
+        }
+      },
+      "rzr": {
+        "texto": "Domina cualquier camino off-road y no teme a ningún terreno. Los RZR establecen el punto de referencia para la supremacía todo terreno y están diseñados para ofrecer un chasis equilibrado de manera óptima y la mejor combinación de potencia, suspensión y agilidad.",
+        "grupos": {
+          "sin_limites": {
+            "titulo": "Sin límites",
+            "texto": "Rendimiento para los terrenos más difíciles"
+          },
+          "todo_terreno": {
+            "titulo": "Todo terreno",
+            "texto": "Conquista cualquier terreno"
+          },
+          "trail": {
+            "titulo": "Trail",
+            "texto": "Capacidad definitiva para trail"
+          },
+          "cuatro_plazas": {
+            "titulo": "4 plazas",
+            "texto": "Llévate a la familia o amigos"
+          },
+          "infantiles": {
+            "titulo": "Infantiles",
+            "texto": "Un nuevo nivel de emoción para mayores de 10 años"
+          }
+        }
+      },
+      "ranger": {
+        "texto": "El Ranger ofrece el mejor rendimiento de un side-by-side en su categoría, con un valor inmejorable. Este trabajador incansable está equipado con las características que necesitas para realizar el trabajo y con la comodidad que deseas para pasar un día entero en los caminos o alrededor de la propiedad.",
+        "grupos": {
+          "dos_plazas": {
+            "titulo": "2 plazas",
+            "texto": "Compacto y de gran valor."
+          },
+          "tres_plazas": {
+            "titulo": "3 plazas",
+            "texto": "Máximo rendimiento y capacidad."
+          },
+          "crew": {
+            "titulo": "Multipasajero (Crew)",
+            "texto": "Cómodos asientos para 4-6."
+          },
+          "infantiles": {
+            "titulo": "Infantiles",
+            "texto": "La tecnología más punta de la industria para la tranquilidad de los padres."
+          }
+        }
+      },
+      "general": {
+        "texto": "El Polaris General es el vehículo deportivo utilitario más potente jamás construido, con 100 HP, líderes en la industria, y la mejor aceleración en su clase. Esta máquina de aventura todoterreno ofrece toda la potencia y prestaciones que necesitas para un día dominando las pistas."
+      }
+    }
+  },
+  "cfmoto": {
+    "entrada": "Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.",
+    "mas": "",
+    "nota": "Precios de cfmoto.es a diciembre de 2026: el de promoción cuando la hay, con el precio anterior tachado. Confirma el precio final y la disponibilidad en Covefar.",
+    "gamas": {
+      "cforce": {
+        "texto": "Ya sea como vehículo de diversión o como caballo de batalla, la gama de ATVs es rica en especificaciones, con una relación calidad-precio imbatible. Tenemos el ATV que se adapta a sus necesidades."
+      },
+      "uforce": {
+        "texto": "Los UFORCE demuestran en sus trabajos más exigentes que son una fuerza a tener en cuenta. Estas máquinas preparadas para el trabajo hacen frente a las condiciones más duras con una gran potencia y cada modelo viene cargado de confort y comodidad."
+      },
+      "zforce": {
+        "texto": "ZFORCE está diseñada para dominar senderos llenos de baches, dunas de arena movediza y terrenos que envían a los tímidos a casa antes de tiempo. Con un estilo renovado y un chasis totalmente nuevo, toda la gama ZFORCE está lista para tu próxima escapada a la aventura."
+      },
+      "motos": {
+        "texto": "Ya sea para explorar el mundo, hacer un viaje por carretera, ir al trabajo o incluso recorrer los circuitos europeos, CFMOTO tiene la motocicleta adecuada para ti."
+      }
+    }
+  },
+  "talaria": {
+    "entrada": "Motos eléctricas Talaria en Covefar. Toda la gama del importador oficial para España, con las versiones que se matriculan y las de circuito, y el precio de cada una.",
+    "mas": "Hay versiones L1e, que se matriculan como ciclomotor y se conducen con el carnet AM, versiones L3e, equivalentes a una 125 cc, y versiones MX para circuito y terrenos autorizados.",
+    "nota": "Precios de talariaiberia.eu, el importador oficial de Talaria para España, a diciembre de 2026, sin la gestión de la matriculación. Confirma el precio final y la disponibilidad en Covefar.",
+    "gamas": {
+      "komodo": {
+        "texto": "La Komodo ha llegado para romper las reglas: es la moto eléctrica más salvaje que Talaria ha creado hasta hoy, con lo último en potencia, electrónica y suspensión. Perfecta para enduro, pistas MX o caminos de tierra y, en versión L3e, lista para circular legalmente por la calle."
+      },
+      "sting": {
+        "texto": "La potencia de una moto eléctrica con la ligereza y las sensaciones de una bici eléctrica. Para la ciudad, el pueblo, la montaña y los circuitos de enduro y motocross, con cuadro de aleación ligera, batería extraíble y suspensiones de 200 mm de recorrido.",
+        "grupos": {
+          "pro": {
+            "titulo": "Sting PRO",
+            "texto": "Máximo rendimiento off-road: 72 V y 13,4 kW."
+          },
+          "r": {
+            "titulo": "Sting R",
+            "texto": "Versátil, para ciudad y montaña: 60 V, ciclomotor o 125 cc con ABS."
+          }
+        }
+      },
+      "xxx": {
+        "texto": "Compacta, dinámica y con personalidad propia. Diseño agresivo, respuesta eléctrica instantánea y la agilidad necesaria para los desplazamientos diarios y los momentos de ocio. La Mini PRO lleva esa misma esencia a un formato más pequeño, para pilotos jóvenes o de menor estatura."
+      },
+      "junior": {
+        "texto": "La puerta de entrada al mundo eléctrico para niños de 6 a 9 años: ligera, equilibrada y fácil de manejar, para ganar confianza desde el primer día."
+      }
+    }
+  },
+  "remolques": {
+    "entrada": "Siempre dispuestos a cubrir las necesidades y demandas de nuestros clientes también poseemos la distribución de enganches y remolques para automóviles. Desde remolques para caballos a portabicicletas o portaesquís.",
+    "mas": "No dude en contactarnos o pasar por nuestras instalaciones para conocer nuestro completo catálogo y recibir toda la información. Le atenderemos siempre con el compromiso de calidad y servicio al cliente que nos caracteriza.",
+    "nota": "Los remolques van con precio a medida: pídelo en la tienda o por teléfono. Las fotos están hechas en la tienda.",
+    "enganches": "También tenemos la distribución de enganches para automóviles, portabicicletas y portaesquís. Pregunta en la tienda por el de tu coche."
+  }
+}
