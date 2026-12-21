@@ -11,7 +11,7 @@
   "cifras": [
     {
       "dato": "Cilindrada",
-      "valor": "962.6 cc"
+      "valor": "962,6 cc"
     },
     {
       "dato": "Potencia",
@@ -32,7 +32,7 @@
       "filas": [
         {
           "dato": "Cilindrada",
-          "valor": "962.6 cc"
+          "valor": "962,6 cc"
         },
         {
           "dato": "Tipo",
@@ -40,11 +40,11 @@
         },
         {
           "dato": "Diámetro x carrera",
-          "valor": "91 mm × 61.5 mm"
+          "valor": "91 mm × 61,5 mm"
         },
         {
           "dato": "Relación de compresión",
-          "valor": "10.6:1"
+          "valor": "10,6:1"
         },
         {
           "dato": "Encendido",

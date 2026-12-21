@@ -4,7 +4,7 @@
   "precio": 14690,
   "oferta": null,
   "foto": "/img/polaris/spts-tour-600-sp.webp",
-  "descripcion": "Una experiencia completa para dos. Los asientos mejorados para el pasajero, un confort superior y unas características versátiles te permiten llegar más lejos y hacer más… juntos. *Nuevo nombre de modelo únicamente; sin diferencias significativas en el rendimiento del motor.",
+  "descripcion": "Una experiencia completa para dos. Los asientos mejorados para el pasajero, un confort superior y unas características versátiles te permiten llegar más lejos y hacer más… juntos. El nombre del modelo es nuevo; el rendimiento del motor no cambia de forma significativa.",
   "visible": true,
   "orden": 10,
   "cifras": [
@@ -14,7 +14,7 @@
     },
     {
       "dato": "Depósito",
-      "valor": "25.5 L"
+      "valor": "25,5 L"
     },
     {
       "dato": "Altura libre",
@@ -68,7 +68,7 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "25.5 L"
+          "valor": "25,5 L"
         },
         {
           "dato": "Distancia libre al suelo",
@@ -92,7 +92,7 @@
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "145.5 cm"
+          "valor": "145,5 cm"
         },
         {
           "dato": "Peso en vacío",
@@ -100,7 +100,7 @@
         },
         {
           "dato": "Altura asiento",
-          "valor": "89.8 cm"
+          "valor": "89,8 cm"
         }
       ]
     },
@@ -133,7 +133,7 @@
         },
         {
           "dato": "Llantas",
-          "valor": "35.6 cm Aluminio"
+          "valor": "35,6 cm Aluminio"
         }
       ]
     },

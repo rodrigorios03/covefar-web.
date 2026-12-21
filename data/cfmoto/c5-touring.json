@@ -11,7 +11,7 @@
   "cifras": [
     {
       "dato": "Cilindrada",
-      "valor": "498.6 cc"
+      "valor": "498,6 cc"
     },
     {
       "dato": "Potencia",
@@ -77,7 +77,7 @@
         },
         {
           "dato": "Cilindrada",
-          "valor": "498.6 cc"
+          "valor": "498,6 cc"
         },
         {
           "dato": "Potencia máxima",
@@ -85,7 +85,7 @@
         },
         {
           "dato": "Par máximo",
-          "valor": "43.5 Nm@5000 rpm"
+          "valor": "43,5 Nm@5000 rpm"
         },
         {
           "dato": "Alimentación",

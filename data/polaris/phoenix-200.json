@@ -18,11 +18,11 @@
     },
     {
       "dato": "Depósito",
-      "valor": "9.5 L"
+      "valor": "9,5 L"
     },
     {
       "dato": "Altura libre",
-      "valor": "14.5 cm"
+      "valor": "14,5 cm"
     }
   ],
   "especificaciones": [
@@ -64,15 +64,15 @@
         },
         {
           "dato": "Capacidad Combustible",
-          "valor": "9.5 L"
+          "valor": "9,5 L"
         },
         {
           "dato": "Distancia libre al suelo",
-          "valor": "14.5 cm"
+          "valor": "14,5 cm"
         },
         {
           "dato": "Dimensiones totales del vehículo (LxAnxAl)",
-          "valor": "165.1 x 106.7 x 106.7 cm"
+          "valor": "165,1 x 106,7 x 106,7 cm"
         },
         {
           "dato": "Capacidad de carga útil",
@@ -80,11 +80,11 @@
         },
         {
           "dato": "Altura asiento",
-          "valor": "81.3 cm"
+          "valor": "81,3 cm"
         },
         {
           "dato": "Distancia entre ejes",
-          "valor": "114.3 cm"
+          "valor": "114,3 cm"
         }
       ]
     },
@@ -93,11 +93,11 @@
       "filas": [
         {
           "dato": "Suspensión delantera",
-          "valor": "Brazo en A doble con recorrido de 17.8 cm"
+          "valor": "Brazo en A doble con recorrido de 17,8 cm"
         },
         {
           "dato": "Suspensión trasera",
-          "valor": "Brazo oscilante de un amortiguador con recorrido de 16.5 cm"
+          "valor": "Brazo oscilante de un amortiguador con recorrido de 16,5 cm"
         },
         {
           "dato": "Frenos delanteros/traseros",

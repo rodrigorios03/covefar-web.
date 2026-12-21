@@ -43,7 +43,7 @@
         },
         {
           "dato": "Sistema de Inyección",
-          "valor": "Ion-Litio, 14.9 kWh Nominal"
+          "valor": "Ion-Litio, 14,9 kWh Nominal"
         },
         {
           "dato": "Potencia",
@@ -80,7 +80,7 @@
       "filas": [
         {
           "dato": "Longitud/Anchura/Altura de la caja",
-          "valor": "93.3 x 137.8 x 31.75 cm"
+          "valor": "93,3 x 137,8 x 31,75 cm"
         },
         {
           "dato": "Capacidad Baúl delantero/trasero o caja",
