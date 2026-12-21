@@ -164,5 +164,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaris-spain.com"
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5c1b8e8c.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5cf80ea7.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5da1db53.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-trail-s-1000-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7ae5e9e5553.png"
+    }
+  ],
+  "video": ""
 }

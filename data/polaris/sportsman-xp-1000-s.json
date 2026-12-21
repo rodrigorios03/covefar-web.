@@ -200,5 +200,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaris-spain.com"
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/sportsman-xp-1000-s-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb42f4e270.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-xp-1000-s-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb456c6ef1.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-xp-1000-s-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb446a5480.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-xp-1000-s-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb45fbfdc4.png"
+    }
+  ],
+  "video": ""
 }

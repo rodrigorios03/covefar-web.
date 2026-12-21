@@ -129,5 +129,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-mv-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a71980312e7f808e6137cf5_CFORCE_1000MV_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-mv-2.webp",
+      "titulo": "Potencia imparable",
+      "texto": "El CFORCE 1000 MV equipa un motor V-Twin de 963 cc con 90 HP, inyección electrónica BOSCH EFI y un filtro de admisión de doble etapa tangencial, optimizando el flujo de aire para un rendimiento superior. Su acelerador electrónico con sensor de ráfaga ofrece una respuesta inmediata, asegurando una entrega de potencia suave y eficiente en cualquier terreno.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7432d8da2a57168a73b07e_CFORCE_1000MV_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-mv-3.webp",
+      "titulo": "Transmisión mejorada",
+      "texto": "Gracias a la tecnología OMNiDRiVE, el CFORCE 1000 MV ofrece una transmisión fluida con visualización en tiempo real de temperatura. Su relación de transmisión H aumentada en un 22% mejora la tracción y el control, mientras que su tracción 2WD/4WD/4WD con bloqueo del diferencial delantero permite adaptarse a cualquier desafío con máxima estabilidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7432df204beb02431f95bc_CFORCE_1000MV_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-mv-4.webp",
+      "titulo": "Refrigeración avanzada",
+      "texto": "El radiador reubicado con ángulos ajustables en tres posiciones del CFORCE 1000 MV maximiza la disipación del calor, manteniendo el motor a la temperatura ideal. Además, el radiador con guardabarros de liberación rápida evita la acumulación de lodo y facilita la limpieza, asegurando un rendimiento constante en condiciones extremas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7432e82d47aa78244d9a67_CFORCE_1000MV_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-1000-mv-5.webp",
+      "titulo": "Características todoterreno",
+      "texto": "Diseñado para los terrenos más difíciles, el CFORCE 1000 MV cuenta con neumáticos de 30” (CST Sludge Hammer o CST Wild Thang) para una tracción superior, 334 mm de distancia al suelo y un cabrestante elevado de 3500 lb con cuerda sintética para situaciones de rescate. Sus placas protectoras de HDPE, guardabarros más anchos y reposapiés diagonales con correas para barro garantizan estabilidad y resistencia en cualquier aventura.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7432ef1674b95bdfe6b9a3_CFORCE_1000MV_Features_04.webp"
+    }
+  ],
+  "video": "Y0l95DDraIM"
 }

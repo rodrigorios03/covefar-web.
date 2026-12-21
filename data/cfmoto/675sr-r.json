@@ -158,5 +158,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a291346de18174416272bcf_FICHA_675SR_R.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d60b3a0ce111db020af67_675SR-R_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-2.webp",
+      "titulo": "Potencia",
+      "texto": "El nuevo motor tricilíndrico en línea de 675 cc de CFMOTO redefine la emoción sobre dos ruedas. Con la fuerza explosiva de un bicilíndrico y la estirada a altas revoluciones de un tetracilíndrico, su entrega de potencia es pura adrenalina. El acelerador lineal ofrece un arranque y una aceleración impresionantes, mientras que el rugido deportivo del escape te envuelve en una atmósfera de competición cada vez que giras el puño.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473a33bbb8477280172d8b_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-3.webp",
+      "titulo": "Experiencia y Conducción",
+      "texto": "Potente, ligera y lista para la pista. La 675 SR-R combina su motor tricilíndrico con un chasis equilibrado para ofrecer una conducción precisa y agresiva que despierta la pasión de cualquier piloto. Su control de tracción ajustable y ABS de serie mejoran la seguridad en carretera y en circuito, mientras el quickshifter y el cronómetro integrados hacen que cada vuelta sea emocionante y competitiva.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473a3d6c649419d41aacd9_CARACTERI%CC%81STICA_03_2.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473a4ea70160a2269566ac_GALERI%CC%81A_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473a4ef67572285c182142_GALERI%CC%81A_02.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675sr-r-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473a4ebbb8477280174524_GALERI%CC%81A_03.jpg"
+    }
+  ],
+  "video": "DShuf1vyj4s"
 }

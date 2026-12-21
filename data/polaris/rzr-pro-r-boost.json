@@ -228,5 +228,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaris-spain.com"
+  "fuente": "polaris-spain.com",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f235df5c2.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f23f270c2.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71f26d38edb.jpeg"
+    },
+    {
+      "foto": "/img/polaris/galeria/rzr-pro-r-boost-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a71fa832a229.png"
+    }
+  ],
+  "video": "5N0E3yKFatI"
 }

@@ -124,5 +124,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/u10-xl-pro-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434f6c6a80142bb69b0d8_NEW_MY2026_UFORCE_U10XL_PRO.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-xl-pro-2.webp",
+      "titulo": "Más Potencia",
+      "texto": "Con 90 caballos de fuerza y 94,5 Nm de torque máximo, el nuevo motor de tres cilindros de 998 cc, está asociado con la transmisión CFMOTO CVT, control de descenso de pendientes, modos de potencia, también el exclusivo sistema de sincronización variable de válvulas (VVT) para aumentar el torque a bajas rpm y también asegurar la continuidad del rendimiento del motor.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74350210ccae5bf614f626_UFORCE_U10XLPRO_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-xl-pro-3.webp",
+      "titulo": "Rendimiento Superior de Arrastre y Remolque",
+      "texto": "Con capacidad para remolcar hasta 1134 kg, este vehículo es un vehículo potente para tareas pesadas. Además de su capacidad de remolque, cuenta con una caja de carga con inclinación electrónica que cuenta con una generosa capacidad de 454 kg.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743508565ef7b663657e26_UFORCE_U10XLPRO_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-xl-pro-4.webp",
+      "titulo": "Operación Electrónica Intuitiva",
+      "texto": "Botón de arranque y parada del vehículo eléctrico, cambio de marcha eléctrico (P-R-N-H-L), interruptor eléctrico / Bloqueo seleccionable 2WD/4WD/4WD y control eléctrico de elevación de la caja de carga. Además de tablero con pantalla táctil MMI de 8 pulgadas y alto contraste, paquete de audio y actualizaciones OTA",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74350ffe68d7affebafe9d_UFORCE_U10XLPRO_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-xl-pro-5.webp",
+      "titulo": "Comodidad para seis pasajeros",
+      "texto": "Dos asientos tipo banco ergonómicos y bien diseñados ofrecen un viaje cómodo para hasta seis pasajeros. El asiento delantero cuenta con una práctica consola central con dos portavasos. Al plegarse, se transforma fácilmente en un asiento para tres personas.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743512584b9c46e54324e9_UFORCE_U10XLPRO_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

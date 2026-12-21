@@ -124,5 +124,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/u10-pro-highland-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434b1b126e803c9e5f1d3_NEW_MY2026_UFORCE_U10_PRO.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-pro-highland-2.webp",
+      "titulo": "Más Potencia",
+      "texto": "Con 90 caballos de fuerza y 94,5 Nm de torque máximo, el nuevo motor de tres cilindros de 998 cc, está asociado con la transmisión CFMOTO CVT, control de descenso de pendientes, modos de potencia, también el exclusivo sistema de sincronización variable de válvulas (VVT) para aumentar el torque a bajas rpm y también asegurar la continuidad del rendimiento del motor.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434c6a39fcd4ef14b2ef8_UFORCE_U10PRO_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-pro-highland-3.webp",
+      "titulo": "Rendimiento Superior de Arrastre y Remolque",
+      "texto": "Con capacidad para remolcar hasta 1134 kg, este vehículo es un vehículo potente para tareas pesadas. Además de su capacidad de remolque, cuenta con una caja de carga con inclinación electrónica que cuenta con una generosa capacidad de 454 kg.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434cb638fdaa619719746_UFORCE_U10PRO_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-pro-highland-4.webp",
+      "titulo": "Cabina totalmente cerrada Premium HIGHLAND",
+      "texto": "Parabrisas eléctrico abatible, sistema limpia/lavaparabrisas Parabrisas trasero de cristal con ventana corrediza tipo \"camionero\" Puertas de color a juego con elevalunas eléctricos de cristal Calefacción y aire acondicionado (sistema HVAC)",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434d22d38f1d4f965f656_UFORCE_U10PRO_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/u10-pro-highland-5.webp",
+      "titulo": "Tecnología Innovadora",
+      "texto": "Tablero con pantalla táctil MMI de 8 pulgadas y alto contraste, paquete de audio y actualizaciones OTA Botón de arranque y parada del vehículo eléctrico, Cambio de marcha eléctrico (P-R-N-H-L), Interruptor eléctrico / Bloqueo seleccionable 2WD/4WD/4WD y control eléctrico de elevación de la caja de carga",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7434d96a82a8eed0d40c81_UFORCE_U10PRO_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

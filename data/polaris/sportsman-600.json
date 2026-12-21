@@ -192,5 +192,36 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "polaristeruel.es"
+  "fuente": "polaristeruel.es",
+  "galeria": [
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a72105713516.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a721071203e5.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a721064f0504.png"
+    },
+    {
+      "foto": "/img/polaris/galeria/sportsman-600-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: el color o el equipamiento pueden cambiar.",
+      "origen": "https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a7210794c016.png"
+    }
+  ],
+  "video": "zb7BFcr4fNs"
 }

@@ -133,5 +133,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a0702799c35fe13ca69faf3_FICHA_250DUAL.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d5fc71185c980a09bba13_250DUAL_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-2.webp",
+      "titulo": "Potencia avanzada",
+      "texto": "Impulsada por un motor monocilíndrico de 249 cc con tecnología CFMOTO que combina potencia y eficiencia, y con inyección electrónica (EFI) para un rendimiento más preciso. Su diseño reduce la fricción y, junto al eje de equilibrado, garantiza una conducción suave, estable y con mínimas vibraciones.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69dd0c6b58b129fe2b4d1440_CARACTER%C3%8DSTICA_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-3.webp",
+      "titulo": "Estética deportiva moderna",
+      "texto": "Diseño inspirado en CFMOTO con una estética moderna y accesible, acompañado de una aerodinámica optimizada que mejora eficiencia y rendimiento. Todo ello con un comportamiento ágil y equilibrado que aporta confianza en cada trayecto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69dd0ccc9f6d62e1ac5b1605_CARACTER%C3%8DSTICA_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69dd107b083f5f809ea698fe_GALER%C3%8DA_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69dd107ecb1b6bbe8db95637_GALER%C3%8DA_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/250-dual-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69dd1081bafd8e3259fd73f6_GALER%C3%8DA_03.webp"
+    }
+  ],
+  "video": ""
 }

@@ -124,5 +124,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-turbo-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74396a9eac13f82c345b47_NEW_MY2026_ZFORCE_Z10-4_TURBO.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-turbo-2.webp",
+      "titulo": "Potencia para cualquier terreno",
+      "texto": "El Z10-4 está impulsado por un motor tricilíndrico turbo de 998 cc que desarrolla 154 CV y 136 N·m de par, asegurando una aceleración impresionante. \\nSu transmisión OmniDrive™ CVT optimiza la entrega de potencia para un control preciso. Con tres modos de conducción (Confort, Trail y Sport), se adapta a cualquier entorno, maximizando el rendimiento en todo momento.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7439780f014c86813838aa_ZFORCE_Z10-4_TURBO_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-turbo-3.webp",
+      "titulo": "Estabilidad y control sin concesiones",
+      "texto": "Gracias a su suspensión independiente con recorrido de 432 mm delante y 508 mm detrás, el Z10-4 absorbe cualquier irregularidad del terreno. Sus amortiguadores FOX QSE ajustables en tres niveles (Suave, Medio y Firme) permiten adaptar la experiencia de conducción. Además, su dirección asistida electrónica con cuatro modos proporciona maniobrabilidad óptima en cualquier situación.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74397c0028970991d1fb28_ZFORCE_Z10-4_TURBO_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-turbo-4.webp",
+      "titulo": "Espacio, comodidad y un diseño imponente",
+      "texto": "El Z10-4 combina un diseño agresivo con interiores de calidad automotriz, ofreciendo confort para cuatro pasajeros. Sus asientos deportivos garantizan una sujeción firme, mientras que las puertas de media hoja mejoran la seguridad. Equipado con llantas de 14” y neumáticos de 30”, un parachoques reforzado y un cabrestante de 4.500 lb, está listo para la acción.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743981bd250eb2d2a84c95_ZFORCE_Z10-4_TURBO_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/z10-4-turbo-5.webp",
+      "titulo": "Tecnología inteligente para una aventura sin límites",
+      "texto": "La pantalla táctil MMI de 12,3” con Apple CarPlay ofrece información clave y conectividad avanzada. La cámara de marcha atrás facilita las maniobras, mientras que la llave NFC permite un acceso seguro. Su iluminación full LED mejora la visibilidad en cualquier entorno. Con la app CFMOTO RIDE, es posible gestionar el vehículo y realizar diagnósticos de manera remota.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743987eb481309db0f3f11_ZFORCE_Z10-4_TURBO_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

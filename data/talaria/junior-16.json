@@ -133,5 +133,36 @@
     }
   ],
   "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
-  "fuente": "talariaiberia.eu"
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/junior-16-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/DSC01256.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/junior-16-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/DSC01244.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/junior-16-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/DSC01251.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/junior-16-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/DSC01250.jpg"
+    }
+  ],
+  "video": ""
 }

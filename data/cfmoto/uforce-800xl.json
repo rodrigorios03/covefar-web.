@@ -120,5 +120,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/uforce-800xl-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743829e7b2645027386aea_NEW_MY2026_UFORCE_UFORCE_800XL.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-800xl-2.webp",
+      "titulo": "Gran Potencia",
+      "texto": "Ofrece un rendimiento líder en su clase, con una potencia robusta, un funcionamiento suave y una gestión eficaz de las vibraciones. Este motor, que está integrado con un acelerador electrónico para una respuesta precisa del acelerador y complementado con un sistema de escape mejorado para un mejor rendimiento, también cuenta con dos modos de potencia para adaptarse a distintas preferencias de conducción.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74383c7795e2c6a312974d_UFORCE_800XL_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-800xl-3.webp",
+      "titulo": "Control de Pendientes",
+      "texto": "Mejora significativamente la seguridad y la comodidad durante los descensos. Este sistema gestiona sin esfuerzo la velocidad del vehículo, lo que proporciona la confianza necesaria para afrontar pendientes pronunciadas sin estrés.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743841b6815eb1f045c64a_UFORCE_800XL_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-800xl-4.webp",
+      "titulo": "Confort Todo Terreno",
+      "texto": "Equipado con suspensión independiente de doble brazo en A en todos los ejes, con un recorrido sustancial de 225 mm, este UTV se desplaza sin esfuerzo por los terrenos más difíciles.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743846c84ff4e8a342050f_UFORCE_800XL_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-800xl-5.webp",
+      "titulo": "Enfoque en la Utilidad",
+      "texto": "Su espaciosa caja de herramientas, que mide 1300 × 870 × 275 mm, cuenta con una impresionante capacidad de carga de hasta 300 kg, complementada con un elevador asistido por resorte de nitrógeno para un vaciado sin esfuerzo.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74384a93d8443261ceb50a_UFORCE_800XL_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

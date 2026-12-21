@@ -167,5 +167,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/687e824073bfb0dd8c10cd9b_FICHA_800MT_EXPLORER.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d6082ee06497ae113406c_800MT_EXPLORE_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-2.webp",
+      "titulo": "Tecnología y seguridad",
+      "texto": "La 800MT Explore equipa una pantalla táctil TFT de 8” con laminado completo, MCU de grado automotriz, y resistencia al agua y polvo IP67, ofreciendo una experiencia visual fluida, como la de una tablet. El control de tracción y el ABS en curva elevan la seguridad, ayudando a prevenir deslizamientos y mantener la estabilidad en cualquier terreno.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c92a821979a975f6712_CARACTERI%CC%81STICA_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-3.webp",
+      "titulo": "Potencia y dinamismo",
+      "texto": "Su motor bicilíndrico en línea de 799 cc entrega 95 CV y 75 Nm, apoyado por un chasis liviano de solo 16 kg y un basculante de aluminio de 6,9 kg. El conjunto logra una moto ágil con un peso en orden de marcha ≤231 kg. El embrague antirrebote, el acelerador electrónico BOSCH EFI, el quickshifter bidireccional y los modos de conducción optimizan la respuesta y el control en cualquier situación.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c8c1e631e346107201c_CARACTERI%CC%81STICA_03.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c84ee11b3a320e12e45_GALERI%CC%81A_06.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c849bc1b9092de0b12a_GALERI%CC%81A_05.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800mt-explore-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68912c8447f76a92eeae3fa7_GALERI%CC%81A_04.jpg"
+    }
+  ],
+  "video": "R2M1KcO4mlw"
 }

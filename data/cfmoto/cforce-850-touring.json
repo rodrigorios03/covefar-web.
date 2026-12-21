@@ -236,5 +236,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743372c15cbea785c1d3dd_CFORCE_850T_hero_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-2.webp",
+      "titulo": "V-Twin de Alto Rendimiento",
+      "texto": "Con un rendimiento mejorado en todos los ámbitos, la potencia del motor se ha incrementado a 75 caballos de fuerza. El sensor Burst resuelve los problemas relacionados con los efectos calibrados por EFI.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74337fd39678ec280cc189_CFORCE_850Touring_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-3.webp",
+      "titulo": "Mayor Distancia al Suelo",
+      "texto": "Disfruta de 285 mm de distancia al suelo con grandes llantas de aleación de 14 pulgadas para mantenerlo seguro cuando el terreno se vuelve incierto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433857de06631610bc041_CFORCE_850Touring_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-4.webp",
+      "titulo": "Suspensión Mejorada",
+      "texto": "Su suspensión delantera de doble brazo en A y la suspensión trasera de brazo de arrastre ofrecen rendimiento y al mismo tiempo mantienen una conducción suave incluso en terrenos difíciles. Con amortiguadores totalmente ajustables, puede personalizar la suspensión para adaptarla a sus necesidades, ya sea para cargas más livianas o para acomodar a un pasajero.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74338bd16c9c5509b10450_CFORCE_850Touring_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/cforce-850-touring-5.webp",
+      "titulo": "Múltiples Modos de Potencia",
+      "texto": "Modo deportivo: Respuesta agresiva del acelerador. Liberación del 100 % de la potencia del vehículo. Modo normal: Respuesta lineal del acelerador. Equilibrado y fácil de controlar. Adecuado para la mayoría de situaciones. Modo de trabajo: Curva de potencia de salida suave. Facilita la realización del trabajo diario.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7433916b926a8c17f49895_CFORCE_850Touring_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

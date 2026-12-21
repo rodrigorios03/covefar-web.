@@ -174,5 +174,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68e8fadf5b98d5202f247598_FICHA_700MT.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/700mt-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d60994e5b47c618f3cfa7_700MT_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/700mt-2.webp",
+      "titulo": "Motor Bicilíndrico para la Aventura",
+      "texto": "La 700MT equipa un motor bicilíndrico en línea de 693 cc, con una potencia máxima de 50 kW (67 cv) a 9500 rpm y un torque de 60 Nm a 6000 rpm. Este motor fiable y versátil ofrece un rendimiento ágil y contundente, ideal tanto para rutas por carretera como para conquistar terrenos de alta montaña.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473cf7f7c429a5413c692f_CARACTERI%CC%81STICA_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/700mt-3.webp",
+      "titulo": "Suspensiones Ajustables para Cada Aventura",
+      "texto": "La 700MT ofrece suspensiones ajustables con horquilla invertida de 43 mm en la parte delantera y monoshock trasero. Estas permiten ajustes de precarga y rebote, adaptándose a diferentes cargas, terrenos y estilos de conducción para un manejo óptimo.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473cfd53d06fc36ff9a34c_CARACTERI%CC%81STICA_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/700mt-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473d054394618b4de374b3_GALERI%CC%81A_01.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/700mt-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473d05edfb80ce85efa3d6_GALERI%CC%81A_02.jpg"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/700mt-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/68473d06dfaa3b9b9329e394_GALERI%CC%81A_03.jpg"
+    }
+  ],
+  "video": "vXyzm0g8bcc"
 }

@@ -129,5 +129,29 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/69a03f12e8cad2b4f9437579_FICHA_800NK.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/800nk-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a1d5fe1982236e3c6ee1c88_800NK_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800nk-2.webp",
+      "titulo": "Potencia bruta",
+      "texto": "Motor bicilíndrico en paralelo de 799 cc que desarrolla una potencia máxima de 70 kW (94 CV) a 9250 rpm y un par máximo de 79 Nm a 8000 rpm, ofreciendo una experiencia de conducción más potente y progresiva. Para un tacto excepcionalmente suave, el motor incorpora dos ejes de equilibrado que suprimen las vibraciones.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/698af2a6fb6028e194075a83_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/800nk-3.webp",
+      "titulo": "Manejo",
+      "texto": "Gracias a la excelente coordinación del acelerador electrónico, la 800NK puede cambiar fácilmente entre tres modos de conducción.La moto está equipada con suspensión KYB de amortiguación regulable, que maximiza el estilo deportivo. Equipada con sistemas electrónicos como ABS, embrague deslizante CF-SC y control de crucero, que garantizan una conducción segura y agradable.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/698af2e8cdcaf16c8acbb506_03.webp"
+    }
+  ],
+  "video": ""
 }

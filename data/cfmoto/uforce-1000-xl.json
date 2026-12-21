@@ -178,5 +178,43 @@
     }
   ],
   "ficha_pdf": "",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/uforce-1000-xl-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7438068df1be49054bc0aa_NEW_MY2026_UFORCE_UFORCE_1000XL.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-1000-xl-2.webp",
+      "titulo": "Potente Motor V-Twin",
+      "texto": "Con un motor V-Twin de 963cc aún más potente y confiable, el diseño de ingeniería es tan eficiente que la potencia del producto supera los 10 caballos de fuerza, lo que lo convierte en uno de los mejores de su clase.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a743811da2a57168a76e3c2_UFORCE_1000XL_Features_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-1000-xl-3.webp",
+      "titulo": "Excelente Capacidad de Remolque y Transporte",
+      "texto": "El motor es lo suficientemente potente como para tirar de un remolque de hasta 1133 kg. La caja de carga inclinable tiene una capacidad nominal de 350 kg. La capacidad nominal de remolque de enganche es de 800 kg. Cuenta con cabrestante de 2040 kg con control remoto.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a7438169eac13f82c3362d1_UFORCE_1000XL_Features_02.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-1000-xl-4.webp",
+      "titulo": "Versatilidad Todo Terreno",
+      "texto": "Los usuarios pueden conducir por terrenos accidentados con una tracción estable o utilizar una tracción en dos ruedas para hacer frente a los campos abiertos. Las llantas de aleación de aluminio de 12 pulgadas de serie y los neumáticos de 27 pulgadas combinados garantizan poder lidiar con caminos fangosos. Disfrutad juntos de la satisfacción y la diversión de la conducción todoterreno de ocio.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74381a1674b95bdfe9b96e_UFORCE_1000XL_Features_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/uforce-1000-xl-5.webp",
+      "titulo": "Dimensiones Grandes y Seguras",
+      "texto": "El exterior del UFORCE 1000 XL garantiza un amplio espacio de carga y de viaje. Con una configuración de asientos de doble fila 3+3, la cabina tipo furgoneta acomoda fácilmente a una familia de seis personas. Incluye cinturones de seguridad para todos los ocupantes, refuerzo de la estructura de la carrocería en áreas estratégicas y el uso de materiales de alta calidad.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a74381f8df1be49054bcbce_UFORCE_1000XL_Features_04.webp"
+    }
+  ],
+  "video": ""
 }

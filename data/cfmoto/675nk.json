@@ -137,5 +137,50 @@
     }
   ],
   "ficha_pdf": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/694550c37a9e973e6bdcd19a_FICHA_675NK.pdf",
-  "fuente": "cfmoto.es"
+  "fuente": "cfmoto.es",
+  "galeria": [
+    {
+      "foto": "/img/cfmoto/galeria/675nk-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a914788a4f0a324d782b37e_675NK_ASPAR_HERO_desktop.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675nk-2.webp",
+      "titulo": "Potencia",
+      "texto": "La plataforma de motor más reciente ofrece un rendimiento puro.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6942819abbaf74a38ff9af08_CARACTER%C3%8DSTICAS_675NK_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675nk-3.webp",
+      "titulo": "Diseño",
+      "texto": "Tan progresiva como siempre, heredando el lenguaje de diseño de la segunda generación NK.",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/694281a6d8097c554b802e6a_CARACTER%C3%8DSTICAS_675NK_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675nk-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a914b0d47a2526591532d93_GALER%C3%8DA_675NK_Aspar_03.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675nk-5.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a914b476e11c7fa45950756_GALER%C3%8DA_675NK_Aspar_01.webp"
+    },
+    {
+      "foto": "/img/cfmoto/galeria/675nk-6.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.prod.website-files.com/65809d660930f56d7ec25c7d/6a914aafff0e3baf99c8d862_GALER%C3%8DA_675NK_Aspar_02.webp"
+    }
+  ],
+  "video": "P_UGnZQadwI"
 }

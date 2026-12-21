@@ -190,12 +190,38 @@ def filas(v, completas=False):
     rs = [[txt(r.get('dato')), txt(r.get('valor'))] for r in (v or []) if isinstance(r, dict)]
     return [r for r in rs if r[1] and (r[0] or not completas)]
 specs = {}                  # las especificaciones de cada modelo que las tiene, por su identificador
+def galeria(m):
+    """Las fotos de más de la ficha: [ruta, ancho, alto, título, texto, nota, recortada]. Se salta la que no existe o no se puede abrir."""
+    out = []
+    for g in (m.get('galeria') or []):
+        if not isinstance(g, dict): continue
+        src = foto(g.get('foto'))
+        try:
+            with Image.open(os.path.join(ROOT, 'img', src)) as im:
+                w, h = im.size
+                # recortada (fondo transparente): se enseña entera sobre el fondo de la ficha; si no, llena el hueco
+                cut = 1 if im.mode in ('RGBA', 'LA', 'PA') and im.getchannel('A').getextrema()[0] < 250 else 0
+        except Exception:
+            print('AVISO: no se puede abrir la foto de la galería', src, 'de', m.get('nombre')); continue
+        out.append(['img/' + src, w, h, txt(g.get('titulo')), txt(g.get('texto')), txt(g.get('nota')), cut])
+    return out
+
+def video(v):
+    """El vídeo de la ficha: el identificador de YouTube, venga como enlace o suelto. Vacío si no se reconoce."""
+    v = txt(v)
+    m = re.search(r'(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/))([\w-]{11})', v)
+    if m: return m.group(1)
+    return v if re.fullmatch(r'[\w-]{11}', v) else ''
+
 def ficha(m):
     fig = filas(m.get('cifras'), completas=True)
     groups = [[txt(g.get('grupo')), filas(g.get('filas'))] for g in (m.get('especificaciones') or []) if isinstance(g, dict)]
     groups = [g for g in groups if g[1]]
-    if fig or groups:
+    gal, vid = galeria(m), video(m.get('video'))
+    if fig or groups or gal or vid:
         specs[m['_id']] = {'f': fig, 'g': groups, 'p': txt(m.get('ficha_pdf')) if txt(m.get('ficha_pdf')).lower().startswith(('http://', 'https://')) else '', 's': txt(m.get('fuente')) or 'el fabricante'}
+        if gal: specs[m['_id']]['m'] = gal
+        if vid: specs[m['_id']]['v'] = vid
         return m['_id']
     return ''
 

@@ -169,5 +169,36 @@
     }
   ],
   "ficha_pdf": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/Fichas_tecnicas_individuales_Talaria_A4.pdf",
-  "fuente": "talariaiberia.eu"
+  "fuente": "talariaiberia.eu",
+  "galeria": [
+    {
+      "foto": "/img/talaria/galeria/sting-r-l1e-1.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green4.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l1e-2.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting-l3e-green3.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l1e-3.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "Foto de la misma gama: puede ser otra versión.",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sospensioni-talaria-bike-600x400-1_79402559-2966-46d4-8e90-90b4e4c7dcdb.jpg"
+    },
+    {
+      "foto": "/img/talaria/galeria/sting-r-l1e-4.webp",
+      "titulo": "",
+      "texto": "",
+      "nota": "",
+      "origen": "https://cdn.shopify.com/s/files/1/0574/0131/1316/files/sting_r_l1e_green.png"
+    }
+  ],
+  "video": ""
 }
