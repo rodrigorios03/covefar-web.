@@ -150,8 +150,8 @@ FIX = {
 WHEELS = {
     'rzr':       [(393, 439, 135, 64.3), (101.5, 383.5, 84, 25.2)],        # sobre 1028 px de ancho
     'sportsman': [(410, 430, 84, 42.8), (131, 409, 72, 30.2)],        # sobre 1011 px de ancho; solo las llantas: la goma va en NEUMATICOS
-    'c5':        [(358, 467, 134, 79.1), (52, 393, 106, 49.8)],         # la cara entera: la goma de alrededor va en NEUMATICOS
-    'u10':       [(583, 553, 117, 79.1), (59, 491, 88, 43.1)],          # la cara entera, como en el C5
+    'c5':        [(358, 467, 90, 53.1), (52, 393, 71, 33.4)],           # solo las llantas, como en el Sportsman: el flanco lleva tacos y gira con la goma
+    'u10':       [(583, 553, 75, 50.7), (59, 491, 56.5, 27.7)],         # solo las llantas
 }
 # El neumático de una rueda vista en tres cuartos no se puede girar como un disco: es un cuerpo de revolución. Cada punto
 # de la goma es (ángulo, sitio en el perfil) y está en la elipse de centro (cx + fondo, cy), aplastada q en horizontal.
@@ -196,15 +196,15 @@ NEUMATICOS = {
                              [(540, 300), (700, 300), (700, 418), (598, 418), (590, 412), (548, 412)]])],
     # CFORCE C5: la delantera de cerca, la trasera y la delantera del otro lado. A la trasera la tapa el estribo y a la delantera del otro lado, el parachoques. En esta última no hay
     # disco que gire (se ve por dentro), así que el perfil arranca en la llanta y lleva también el flanco
-    'c5': [dict(c=(357, 465), q=0.59, prof=hombro(134, 148, 12, 65), tau=12.1),
-           dict(c=(52, 390), q=0.47, prof=hombro(106, 115, 9, 75), tau=12.1,
+    'c5': [dict(c=(357, 465), q=0.59, prof=linea([(0, 87), (-3, 104), (-4, 122), (0, 134), (2, 141.7), (5, 145.8), (12, 148), (56, 148), (62, 145), (65, 141)]), tau=12.1),
+           dict(c=(52, 390), q=0.47, prof=linea([(0, 69), (-2.4, 82), (-3.2, 96.5), (0, 106), (1.5, 110.5), (4, 113.5), (9, 115), (64, 115), (71, 112.5), (75, 109.5)]), tau=12.1,
                 hide=[[(117, 250), (117, 335), (150, 388), (180, 395), (260, 415), (260, 250)]]),
            dict(c=(674.5, 420), q=0.75, prof=hombro(80, 122, 20, 55), tau=12.1, arc=(-85, 165),
                 hide=[[(560, 280), (742, 280), (735, 300), (731, 330), (730, 362), (707, 386), (690, 398), (605, 442), (560, 445)]])],
     # UFORCE U10 XL PRO (seis plazas): las cuatro. La delantera de cerca, la trasera (la tapa el estribo), y las dos del otro
     # lado, que se ven por dentro: a la delantera la tapa el parachoques y de la trasera asoma solo la parte de abajo
-    'u10': [dict(c=(583, 553), q=0.676, prof=hombro(117, 132, 14, 52), tau=20.5),
-            dict(c=(59, 491), q=0.49, prof=hombro(88, 98, 10, 60), tau=20.5,
+    'u10': [dict(c=(583, 553), q=0.676, prof=linea([(0, 73), (-3, 92), (-4, 108), (0, 117), (2.3, 125), (6, 129.7), (14, 132), (45, 132), (50, 129.5), (52, 126)]), tau=20.5),
+            dict(c=(59, 491), q=0.49, prof=linea([(0, 55), (-2, 68), (-3, 80), (0, 88), (1.7, 93.3), (4.3, 96.5), (10, 98), (52, 98), (58, 96), (60, 93.5)]), tau=20.5,
                  hide=[[(109, 360), (123, 465), (136, 497), (200, 499), (200, 360)]]),
             dict(c=(914, 529.5), q=0.74, prof=linea([(0, 62), (0, 104), (4, 112), (14, 117), (38, 117), (44, 112)]), tau=20.5,
                  hide=[[(944, 411), (930, 435), (930, 466), (915, 469), (901, 477), (886, 500.5), (880.5, 533), (874.5, 544), (834, 545), (800, 545), (800, 380), (944, 380)]]),
