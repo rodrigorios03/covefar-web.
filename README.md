@@ -31,6 +31,10 @@ En Cloudflare Pages, con el repositorio conectado:
 - Variables secretas del proyecto: `CLAVE_EDITOR` (la contraseña del editor, de 12 caracteres o más) y `GITHUB_TOKEN` (un token de GitHub con permiso de lectura y escritura en «Contents» de este repositorio). Sin ellas la web funciona y el editor dice que no está configurado.
 - Para cambiar la contraseña se cambia `CLAVE_EDITOR` y se vuelve a desplegar; las sesiones abiertas dejan de valer.
 
+- Variable normal `URL_WEB`: la dirección pública de la web, sin barra final (por ejemplo `https://motor.covefar.es`). Con ella `tools/publicar.py` añade el `sitemap.xml`, la dirección canónica y la imagen que sale al compartir el enlace (`img/compartir.jpg`). Sin ella la web se publica igual, sin esas tres cosas.
+- `robots.txt` y los datos de la tienda para Google (JSON-LD, con el teléfono y el horario de `data/tienda.json`) se generan siempre.
+- La web no carga nada de terceros ni guarda nada en el navegador del visitante: la letra (Instrument Sans) va en `img/letra/`. Por eso no lleva aviso de cookies. Si algún día se añade analítica o un mapa incrustado, hay que revisarlo.
+
 `tools/publicar.py` se ejecuta en cada commit de `main`:
 
 1. Aligera las fotos nuevas del catálogo (lado mayor de 1400 px) y las deja derechas.
