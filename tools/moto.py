@@ -42,8 +42,10 @@ K = 12                        # fotogramas de cada neumático, como en tools/rod
 #   hecha: la foto ya es la de la animación (-r): solo se sacan las ruedas, no se rehace ni se voltea.
 MOTOS = {
     'talaria': dict(alt='Talaria Komodo L3e', ancho=820, base=1643, mini=420, elige=640,      # la foto entera solo se usa pequeña: en el remolque y en «Elige catálogo»
-        ruedas=[dict(c=(1322, 1181), rx=224, ry=284, dark=95, k=7, R=354),        # delantera: el disco de freno, plateado, gira con los radios
-                dict(c=(282, 1096), rx=156, ry=201, dark=None, k=13, R=291)],      # trasera: casi todo lo tapan el basculante, la corona y la cadena
+        ruedas=[dict(c=(1322, 1181), rx=224, ry=284, dark=95, k=7, R=354,         # delantera: el disco de freno, plateado, gira con los radios
+                     radios=dict(n=36, buje=0.17, llanta=0.955, freno=dict(tipo='ondas', r0=0.26, r1=0.42, n=12, brazos=6))),
+                dict(c=(282, 1096), rx=156, ry=201, dark=None, k=13, R=291,        # trasera: casi todo lo tapan el basculante, la corona y la cadena
+                     radios=dict(n=36, buje=0.3, llanta=0.955, cruce=40))],
         gomas=[dict(dentro=(1321, 1173, 256, 308), fuera=(1327, 1163.5, 300, 363.5), tau=13.6,
                     hide=[[(1086, 826), (1100, 818), (1140, 818), (1162, 845), (1180, 890), (1192, 940), (1212, 1000), (1235, 1060), (1150, 1060), (1138, 1000), (1118, 958), (1100, 905), (1086, 870)],
                           [(1150, 760), (1262, 760), (1262, 803), (1240, 810), (1215, 818), (1192, 829), (1172, 842), (1150, 842)]]),
@@ -53,15 +55,17 @@ MOTOS = {
         rotulos=[[(654, 606), (709, 580), (711, 594), (656, 621)], [(875, 880), (947.5, 876), (946, 895), (874, 897.5)]]),      # TALARIA del chasis y KOMODO del cubrecárter
     # CFMOTO 450MT: el recorte del menú de cfmoto.es (405 px, mira a la izquierda), ampliado al doble para medir y girar más fino
     'mt450': dict(alt='CFMOTO 450MT', ancho=820, base=808, mini=420, espejo=True,
-        ruedas=[dict(c=(652, 544), rx=100, ry=128, R=165, media=True,          # delantera: quieta la barra de la horquilla de este lado; lo demás gira
+        ruedas=[dict(c=(652, 544), rx=100, ry=128, R=165,                      # delantera: quieta la barra de la horquilla de este lado; lo demás gira
+                     radios=dict(n=36, buje=0.16, llanta=0.955, freno=dict(tipo='anillo', r0=0.4, r1=0.53, n=30, brazos=5, color=(176, 178, 181))),
                      fijo=[[(530, 384.5), (603.8, 384.5), (609, 422.4), (612, 453.4), (623, 463.8), (628, 488), (634, 512), (640, 532.8), (640, 553.4), (628, 560.3),
                             (603.8, 558.6), (590, 550), (588.3, 532.8), (572.8, 522.4), (559, 501.7), (548.6, 463.8), (530, 455)]]),
-                # trasera: el basculante, la corona y la cadena la tapan casi entera; los radios se ven por dos ventanas (abajo y arriba) y giran los de la delantera
-                dict(c=(113, 490), rx=62, ry=95.6, R=130.7, como=0,
+                # trasera: el basculante, la corona y la cadena la tapan casi entera; los radios se ven por dos ventanas (abajo y arriba)
+                dict(c=(113, 490), rx=62, ry=95.6, R=130.7, radios=dict(n=36, buje=0.22, llanta=0.955),
                      ventana=[[(71.5, 531.2), (93.5, 543), (117, 537), (137.6, 528.2), (173, 522.4), (180.3, 531.2), (173, 551.8), (158.2, 572.4), (137.6, 584.1), (108.2, 585.6), (83.2, 572.4), (70, 551.8)],
                               [(98, 406), (117, 400.3), (143.5, 403.2), (145, 418), (131.8, 422.4), (108.2, 421)]])],
         gomas=[dict(dentro=(652.5, 543.5, 107.5, 136.5), fuera=(654.5, 544, 147.5, 164.6), tau=14,
-                    hide=[[(503.8, 360.3), (697, 363.8), (695, 375.9), (676, 384.5), (652, 386.2), (628, 388.6), (607, 393), (605.5, 420.7), (503.8, 424)]]),
+                    hide=[[(503.8, 360.3), (697, 363.8), (695, 375.9), (676, 384.5), (652, 386.2), (628, 388.6), (607, 393), (605.5, 420.7), (503.8, 424)],
+                          [(529, 405), (606, 405), (612, 440), (640, 470), (640, 520), (566, 520), (564.5, 510), (556.5, 473), (537.5, 443), (531, 410)]]),      # el guardabarros y la funda de la horquilla, con su catadióptrico
                dict(dentro=(113, 490, 68, 103), fuera=(131, 488.7, 101, 130.7), tau=14,
                     hide=[[(139, 356), (146.5, 393), (151, 437), (158, 478), (179, 516.5), (208, 518), (234.7, 528), (270, 528), (270, 356)]])],
         rotulos=[[(479.3, 225.4), (515, 233.6), (514, 240.3), (478.6, 231.7)], [(424.3, 255), (470, 268.6), (468.6, 275.7), (423.6, 262.9)]]),      # CFMOTO y 450MT del depósito
@@ -89,8 +93,9 @@ def quieto(a, w, f):
         if st[i, cv2.CC_STAT_AREA] < 500 * f * f: m[lab == i] = 0
     return cv2.dilate(m, el(int(9 * f) | 1)).astype(bool) & dentro, dentro, np.zeros((H, W), bool)
 
-def disco(a, fijo, w, f, S):
-    """La rueda de frente (un disco de S px) y su versión borrosa. Devuelve también la caja que ocupa en la foto."""
+def disco(a, fijo, w, f, S, dibujada=None):
+    """La rueda de frente (un disco de S px) y su versión borrosa. Devuelve también la caja que ocupa en la foto.
+    Con «dibujada» (lo que da sintetica) no se saca de la foto: solo se le funde el borde y se hace la borrosa."""
     (cx, cy), q, ra = (w['c'][0] * f, w['c'][1] * f), w['rx'] / w['ry'], w['ry'] * f * 1.07
     k = 2 * ra / S
     M = np.float32([[k * q, 0, cx - S / 2 * k * q], [0, k, cy - S / 2 * k]])            # del disco a la foto
@@ -104,6 +109,7 @@ def disco(a, fijo, w, f, S):
         dr, orr = giro(d, t), giro(o, t)
         ok = falta & (orr < 0.05)
         out[ok] = dr[ok]; falta &= ~ok
+    if dibujada is not None: out = dibujada.copy()
     yy, xx = np.mgrid[0:S, 0:S]; r = np.hypot(xx - S / 2 + 0.5, yy - S / 2 + 0.5) / (S / 2)
     out *= np.clip((1 - r) * S / 2 / 1.5, 0, 1)[..., None]
     acc = np.zeros_like(out)
@@ -112,6 +118,73 @@ def disco(a, fijo, w, f, S):
         p = p.copy(); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3)
         return p.clip(0, 255).astype(np.uint8)
     return fin(out), fin(acc / 90), (cx, cy, ra, q)
+
+def sintetica(S, sp, ss=4):
+    """La rueda que gira, dibujada de frente en vez de sacada de la foto: un disco de S px con el color premultiplicado.
+    De la foto no sale una rueda limpia: la horquilla, la pinza o el basculante tapan parte, y lo que se rellena copiando
+    de otros ángulos deja el disco de freno partido y restos entre los radios, que al girar dan vueltas. Dibujada, es
+    idéntica a cada paso de radio. sp: n radios, que van del ala del buje (radio «buje») a la llanta (radio «llanta»),
+    cruzados («cruce»: los grados entre su agujero del buje y el de la llanta), la mitad en cada ala y la de detrás más
+    oscura; freno: el disco de freno, de pétalos («ondas») o un anillo taladrado, con su araña. Radios en partes del disco."""
+    N = S * ss; c = N / 2 - 0.5; R = N / 2
+    img = np.zeros((N, N, 4), np.float32)
+    def over(col, mask):                                  # pinta col (rgb) con cobertura mask (0-1) encima
+        a = mask[..., None]; img[..., :3] = img[..., :3] * (1 - a) + np.float32(col) * a; img[..., 3:] = img[..., 3:] * (1 - a) + 255 * a
+    def lienzo(): return np.zeros((N, N), np.uint8)
+    def P(r, deg): t = np.radians(deg); return (c + R * r * np.cos(t), c + R * r * np.sin(t))
+    def pt(p): return (int(round(p[0] * 16)), int(round(p[1] * 16)))
+    yy, xx = np.mgrid[0:N, 0:N].astype(np.float32); rr = np.hypot(xx - c, yy - c) / R; th = np.degrees(np.arctan2(yy - c, xx - c))
+    fr = sp.get('freno')
+    if fr:
+        m = lienzo(); r0, r1 = fr['r0'], fr['r1']
+        if fr['tipo'] == 'ondas':                          # disco de pétalos: el borde de fuera ondula
+            n = fr.get('n', 12); edge = r1 - fr.get('onda', 0.035) * (1 + np.cos(np.radians(th * n))) / 2
+            ring = ((rr < edge) & (rr > r0 + 0.02 * (1 + np.cos(np.radians(th * n + 180))) / 2)).astype(np.uint8) * 255
+            m = ring
+            for k in range(n):                             # ventanas ovaladas
+                p = P((r0 + r1) / 2 - 0.01, k * 360 / n + 180 / n)
+                cv2.ellipse(m, pt(p), (int(R * (r1 - r0) * 0.18 * 16), int(R * (r1 - r0) * 0.085 * 16)), k * 360 / n + 180 / n + 90 + 35, 0, 360, 0, -1, cv2.LINE_AA, 4)
+        else:                                              # anillo taladrado
+            m = ((rr < r1) & (rr > r0)).astype(np.uint8) * 255
+            n = fr.get('n', 36)
+            for k in range(n):
+                for j, (q, off) in enumerate(((0.3, 0), (0.7, 0.5))):
+                    cv2.circle(m, pt(P(r0 + (r1 - r0) * q, (k + off) * 360 / n)), int(R * (r1 - r0) * 0.085 * 16), 0, -1, cv2.LINE_AA, 4)
+        m = cv2.GaussianBlur(m, (0, 0), ss * 0.35).astype(np.float32) / 255
+        shade = 0.86 + 0.14 * np.cos(np.radians(th - fr.get('luz', -60)))       # el acero brilla más de un lado; al girar se nota poco
+        col = np.float32(fr.get('color', (158, 160, 163)))
+        img[..., :3] = img[..., :3] * (1 - m[..., None]) + (col[None, None] * shade[..., None]) * m[..., None]; img[..., 3] = img[..., 3] * (1 - m) + 255 * m
+        # la araña que lo une al buje
+        m = lienzo(); na = fr.get('brazos', 6)
+        for k in range(na):
+            a0 = k * 360 / na + fr.get('giro', 0)
+            cv2.fillPoly(m, [np.int32([pt(P(sp['buje'] * 0.9, a0 - 22)), pt(P(r0 + 0.012, a0 + 8)), pt(P(r0 + 0.012, a0 + 20)), pt(P(sp['buje'] * 0.9, a0 + 12))])], 255, cv2.LINE_AA, 4)
+        over(fr.get('arana', (34, 35, 37)), cv2.GaussianBlur(m, (0, 0), ss * 0.35).astype(np.float32) / 255)
+    # el buje
+    hb = sp['buje']
+    over((26, 27, 29), np.clip((hb * 1.12 - rr) * R / ss, 0, 1))
+    over((58, 60, 63), np.clip((0.012 - np.abs(rr - hb * 1.0)) * R / ss, 0, 1) * 0.9)
+    over((12, 12, 13), np.clip((hb * 0.55 - rr) * R / ss, 0, 1))
+    # los radios: los del ala de detrás primero, más oscuros
+    n, x, rim = sp['n'], sp.get('cruce', 60), sp['llanta']
+    wl = sp.get('grosor', 0.011)
+    for lado in (1, 0):
+        base = lienzo(); luz = lienzo(); nip = lienzo()
+        for i in range(n):
+            if i % 2 != lado: continue
+            s = 1 if (i // 2) % 2 == 0 else -1
+            a, b = P(hb, i * 360 / n + s * x), P(rim, i * 360 / n)
+            cv2.line(base, pt(a), pt(b), 255, max(1, int(round(R * wl))), cv2.LINE_AA, 4)
+            cv2.line(luz, pt(a), pt(b), 255, max(1, int(round(R * wl * 0.45))), cv2.LINE_AA, 4)
+            cv2.line(nip, pt((b[0] + (a[0] - b[0]) * 0.085, b[1] + (a[1] - b[1]) * 0.085)), pt(b), 255, max(1, int(round(R * wl * 1.9))), cv2.LINE_AA, 4)
+        k = 0.78 if lado else 1.0
+        over(np.float32(sp.get('sombra', (96, 99, 104))) * k, base.astype(np.float32) / 255)
+        over(np.float32(sp.get('color', (224, 226, 230))) * k, luz.astype(np.float32) / 255)
+        over(np.float32((150, 152, 156)) * k, nip.astype(np.float32) / 255)
+        over(np.float32((205, 207, 210)) * k, cv2.erode(nip, np.ones((ss, ss), np.uint8)).astype(np.float32) / 255 * 0.7)
+    pre = img.copy(); pre[..., :3] *= pre[..., 3:] / 255
+    out = cv2.resize(pre, (S, S), interpolation=cv2.INTER_AREA)
+    return cv2.GaussianBlur(out, (0, 0), sp.get('suave', 0.45))
 
 def girar_rotulo(a, quad):
     q = np.float32(quad); w = int(max(q[1][0] - q[0][0], q[2][0] - q[3][0]) * 4); h = int(max(q[3][1] - q[0][1], q[2][1] - q[1][1]) * 4)
@@ -182,9 +255,9 @@ for w in RUEDAS:
     if w.get('quieta'): continue
     i = len(ruedas) + 1
     fijo, dentro, quita = quieto(a, w, f)
-    S = int(min(300, max(160, w['ry'] * f * 1.07 * 2 * ANCHO / W0))) // 2 * 2
+    S = 440 if 'radios' in w else int(min(300, max(160, w['ry'] * f * 1.07 * 2 * ANCHO / W0))) // 2 * 2
     arriba = dentro & (np.mgrid[0:H0, 0:W0][0] < w['c'][1] * f) if w.get('media') else False
-    d, borroso, (cx, cy, ra, q) = disco(a, fijo | quita | arriba, w, f, S)
+    d, borroso, (cx, cy, ra, q) = disco(a, fijo | quita | arriba, w, f, S, sintetica(S, w['radios']) if 'radios' in w else None)
     if 'como' in w: d, borroso = discos[w['como']]
     discos.append((d, borroso))
     save(d, f'{NAME}-w{i}.webp', 80); save(borroso, f'{NAME}-w{i}s.webp', 60)
