@@ -321,7 +321,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
 .media__slide figcaption b + span { display: block; margin-top: 6px; opacity: 0.82; }
 .media__slide--cut figcaption { background: none; color: var(--muted); padding-top: 0; }
 .media__slide figcaption:empty { display: none; }
-.media__play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: #000; color: #fff; font: inherit; cursor: pointer; }
+.media__play { text-decoration: none; position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: #000; color: #fff; font: inherit; cursor: pointer; }
 .media__play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; }
 .media__play img.media__poster--cut { inset: 8% 6% 18%; width: 88%; height: 74%; object-fit: contain; border-radius: 12px; opacity: 0.5; }
 .media__play span { position: relative; display: grid; justify-items: center; gap: 10px; font-size: 15px; font-weight: 500; }
@@ -1287,12 +1287,14 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     // Sin foto de ambiente, el vídeo enseña el vehículo recortado, entero y centrado
     var pcut = !poster;
     if (pcut) poster = gal.length ? gal[0][0] : (big.getAttribute('src') || '');
-    if (sp && sp.v) html += '<figure class="media__slide media__slide--video"><button class="media__play" type="button" data-video="' + esc(sp.v) + '">' +
-      (poster ? '<img' + (pcut ? ' class="media__poster--cut"' : '') + ' src="' + esc(poster) + '" alt="" loading="lazy" decoding="async">' : '') + '<span><i>' + PLAY + '</i>Ver el vídeo oficial</span></button></figure>';
+    var vid = '';
+    if (sp && sp.v) vid = '<figure class="media__slide media__slide--video"><a class="media__play" href="https://www.youtube.com/watch?v=' + encodeURIComponent(sp.v) + '" target="_blank" rel="noopener" data-video="' + esc(sp.v) + '">' +
+      (poster ? '<img' + (pcut ? ' class="media__poster--cut"' : '') + ' src="' + esc(poster) + '" alt="" loading="lazy" decoding="async">' : '') + '<span><i>' + PLAY + '</i>Ver el vídeo oficial</span></a></figure>';
     gal.forEach(function (g, i) {
       var cap = g[3] ? '<b>' + esc(g[3]) + '</b>' + (g[5] ? '<span>' + esc(g[5]) + '</span>' : '') : (g[5] ? esc(g[5]) : '');
       html += '<figure class="media__slide ' + (g[6] ? 'media__slide--cut' : 'media__slide--photo') + '"><img src="' + esc(g[0]) + '" width="' + g[1] + '" height="' + g[2] + '" alt="' + esc(name + (g[3] ? ', ' + g[3] : ', foto ' + (i + 2))) + '" loading="lazy" decoding="async"><figcaption>' + cap + '</figcaption></figure>';
     });
+    html += vid;                       // el vídeo, siempre el último: si no carga, las fotos ya se han visto
     track.insertAdjacentHTML('beforeend', html);
     slides = [].slice.call(track.children);
     track.scrollLeft = 0; at = 0;
@@ -1304,7 +1306,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     part('feats').hidden = !feats.length;
     part('featlist').innerHTML = feats.map(function (x) {
       var g = x[0];
-      return '<li><button class="feat" type="button" data-slide="' + (x[1] + 1 + (sp.v ? 1 : 0)) + '" aria-expanded="false"><img src="' + esc(g[0]) + '" alt="" loading="lazy" decoding="async"><span class="feat__t"><b>' + esc(g[3]) + '</b>' + (g[4] ? '<span>' + esc(g[4]) + '</span>' : '') + '</span></button></li>';
+      return '<li><button class="feat" type="button" data-slide="' + (x[1] + 1) + '" aria-expanded="false"><img src="' + esc(g[0]) + '" alt="" loading="lazy" decoding="async"><span class="feat__t"><b>' + esc(g[3]) + '</b>' + (g[4] ? '<span>' + esc(g[4]) + '</span>' : '') + '</span></button></li>';
     }).join('');
     mark(0);
   }
@@ -1330,6 +1332,12 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   sheet.addEventListener('click', function (e) {
     var p = e.target.closest && e.target.closest('[data-video]');
     if (p) {
+      // Dentro de un marco (vista previa) o abierta como archivo, YouTube no deja reproducir el vídeo
+      // incrustado y sale una página rota: ahí se abre el vídeo en YouTube, en otra pestaña.
+      var suelta = /^https?:$/.test(location.protocol);
+      try { suelta = suelta && window.top === window; } catch (er) { suelta = false; }
+      if (!suelta) return;               // el enlace del botón abre YouTube en otra pestaña
+      e.preventDefault();
       // the video comes from YouTube only when it is asked for: until then nothing of theirs is loaded
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(p.getAttribute('data-video')) + '?autoplay=1&rel=0&playsinline=1&modestbranding=1';
