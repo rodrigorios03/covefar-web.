@@ -23,7 +23,7 @@ PLACAS = {
     'desierto': (130220200, False, .92, .96, .12, .47),
     'pista': (527341148, False, .72, .86, .30, .42),
     'ganado': (695099486, True, .88, .93, .22, .55),
-    'bosque': (477331994, False, .78, 1.08, 0, .55),
+    'bosque': (477331994, False, .85, 1.04, .1, .55),
     'puerto': (405587148, True, .88, .98, .10, .50),
     'senda': (206547117, False, .90, 1.0, .05, .45),
     'patio': (381084532, False, .78, .94, .15, .40),
@@ -39,6 +39,27 @@ def revela(im, sat, expo, luces):
     return Image.fromarray((a.clip(0, 1) * 255 + .5).astype(np.uint8))
 
 
+def grava(im, otra):
+    """La pista del bosque está desenfocada por delante y tira a rosa: se le quita el rosa y se le pone el grano de la grava del patio,
+    que tiene el horizonte en la misma fila y por eso encaja en perspectiva."""
+    from scipy.ndimage import gaussian_filter
+    a = np.asarray(im, np.float32)
+    h, w, _ = a.shape
+    y = np.linspace(0, 1, h, dtype=np.float32)[:, None]
+    suelo = np.clip((y - .64) / .04, 0, 1)
+    a[..., 1] += suelo * .8 * np.clip((a[..., 0] + a[..., 2]) / 2 - a[..., 1], 0, None)
+    a[..., 2] -= suelo * .35 * np.clip(a[..., 2] - a[..., 1], 0, None)
+    g = np.asarray(otra.convert('L').resize((w, round(w * otra.height / otra.width)), Image.LANCZOS), np.float32)
+    n = round(g.shape[0] * .62) - round(h * .62)
+    g = g[n:n + h]
+    grano = (g - gaussian_filter(g, 9)) / (gaussian_filter(g, 40) + 20)
+    verde = gaussian_filter(np.clip((a[..., 1] - a.mean(2)) / 6, 0, 1), 12)          # en la hierba no
+    k = np.clip((y - .70) / .22, 0, 1) * (1 - verde) * 1.15
+    a *= (1 + k * grano)[..., None]
+    a *= 1 + (suelo * (1 - verde))[..., None] * (np.float32([.93, .85, .72]) - 1)          # tierra clara: gris del todo parecía nieve
+    return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+
+
 def main():
     fotos = Path(sys.argv[1])
     (SALIDA / 'hd').mkdir(parents=True, exist_ok=True)
@@ -52,6 +73,8 @@ def main():
         if reves:
             im = im.transpose(Image.FLIP_LEFT_RIGHT)
         im = revela(im, sat, expo, luces)
+        if k == 'bosque':
+            im = grava(im, Image.open(fotos / f"AdobeStock_{PLACAS['patio'][0]}.jpg"))
         im.save(SALIDA / f'hd/placa-{k}.webp', quality=74, method=6)
         w = round(im.height * ASPECTO_MOVIL)
         x = min(max(round(centro * im.width - w / 2), 0), im.width - w)

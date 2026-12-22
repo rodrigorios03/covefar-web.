@@ -32,14 +32,15 @@ window.Escena = (function () {
   // movil: lo mismo en vertical; uf es la parte de la franja del móvil que queda en el centro; foto: cuánto se encoge la foto, si le sobra cielo liso y suelo para repetirlos por el borde
   // sol: de dónde viene (x, y, z). som: cuánto oscurece la sombra, lo borrosa que es y cuánto se cierra debajo del vehículo
   // luz: color y fuerza con que se revela el vehículo; mod: cuánto lo modela el sol; bruma: color, y a cuántos metros se come la mitad
-  // hund: centímetros de rueda que tapa el suelo; bache: lo que se mueve la suspensión
+  // hund: centímetros de rueda que tapa el suelo; marcha: metros por segundo a los que va mientras posa, para el barrido (parado del todo parecería un recorte);
+  // polvo: cuánto lleva pegado del suelo; bache: lo que se mueve la suspensión
   var SITIOS = [
-    { k: 'desierto', hz: 0.5, pared: 0.585, u: 0.58, z: 1.16, sol: [-0.5, 0.62, -0.25], som: [0.4, 1.4, 0.62], luz: [1.03, 0.96, 0.9], mod: 0.25, bruma: [0.8, 0.68, 0.6, 110], hund: 3, bache: 0.7 },
-    { k: 'pista', hz: 0.505, pared: 0.545, u: 0.5, sigue: 3, entra: 1.6, sol: [-0.35, 0.85, 0.1], som: [0.5, 0.8, 0.6], luz: [1.02, 1, 0.96], mod: 0.3, bruma: [0.7, 0.7, 0.7, 300], hund: 4, bache: 0.4, rastra: 1 },
-    { k: 'ganado', hz: 0.49, pared: 0.6, u: 0.515, esc: 0.72, dx: 0.225, pie: 0.26, entra: 0.6, sigue: 2.4, movil: { u: 0.605, uf: 0.605, dx: 0.175, esc: 0.68, foto: 0.8 }, sol: [-0.3, 0.9, 0.1], som: [0.24, 2.6, 0.62], luz: [1.0, 0.97, 0.93], mod: 0.15, bruma: [0.78, 0.77, 0.76, 70], hund: 9, bache: 0.6 },
-    { k: 'bosque', hz: 0.62, pared: 0.69, u: 0.56, sigue: 2.8, entra: 1.2, sol: [-0.1, 0.95, 0.1], som: [0.26, 2.8, 0.64], luz: [0.88, 0.89, 0.9], mod: 0.15, bruma: [0.3, 0.31, 0.32, 80], hund: 2, bache: 0.7 },
-    { k: 'puerto', hz: 0.585, pared: 0.7, u: 0.5, sigue: 3, entra: 1.4, sol: [-0.1, 0.95, 0.1], som: [0.3, 2.4, 0.6], luz: [0.95, 0.97, 1], mod: 0.15, bruma: [0.6, 0.64, 0.66, 300], hund: 0, bache: 0.1 },
-    { k: 'senda', hz: 0.48, pared: 0.6, u: 0.44, z: 1.14, sigue: 1.9, entra: 0.9, sol: [0.45, 0.6, 0.5], som: [0.55, 0.8, 0.6], luz: [1.03, 0.97, 0.88], mod: 0.35, bruma: [0.6, 0.6, 0.6, 300], hund: 2, bache: 0.8 },
+    { k: 'desierto', hz: 0.5, pared: 0.585, u: 0.58, z: 1.16, sol: [-0.5, 0.62, -0.25], som: [0.4, 1.4, 0.62], luz: [1.2, 1.1, 1.02], mod: 0.45, bruma: [0.8, 0.68, 0.6, 110], hund: 3, marcha: 6, polvo: 0.3, bache: 0.7 },
+    { k: 'pista', hz: 0.505, pared: 0.545, u: 0.5, sigue: 3, entra: 1.6, sol: [-0.35, 0.85, 0.1], som: [0.5, 0.8, 0.6], luz: [1.02, 1, 0.96], mod: 0.5, bruma: [0.7, 0.7, 0.7, 300], hund: 4, marcha: 3, polvo: 0.24, bache: 0.4, rastra: 1 },
+    { k: 'ganado', hz: 0.49, pared: 0.6, u: 0.515, esc: 0.72, dx: 0.225, pie: 0.26, entra: 0.6, sigue: 2.4, movil: { u: 0.605, uf: 0.605, dx: 0.175, esc: 0.68, foto: 0.8 }, sol: [-0.3, 0.9, 0.1], som: [0.24, 2.6, 0.62], luz: [1.0, 0.97, 0.93], mod: 0.15, bruma: [0.78, 0.77, 0.76, 70], hund: 9, marcha: 1.5, polvo: 0.2, bache: 0.6 },
+    { k: 'bosque', hz: 0.62, pared: 0.69, u: 0.56, sigue: 2.8, entra: 1.2, sol: [-0.1, 0.95, 0.1], som: [0.26, 2.8, 0.64], luz: [0.88, 0.89, 0.9], mod: 0.15, bruma: [0.3, 0.31, 0.32, 80], hund: 2, marcha: 5, polvo: 0.2, bache: 0.7 },
+    { k: 'puerto', hz: 0.585, pared: 0.7, u: 0.5, sigue: 3, entra: 1.4, sol: [-0.1, 0.95, 0.1], som: [0.3, 2.4, 0.6], luz: [0.95, 0.97, 1], mod: 0.15, bruma: [0.6, 0.64, 0.66, 300], hund: 0, marcha: 8, polvo: 0.05, bache: 0.1 },
+    { k: 'senda', hz: 0.48, pared: 0.6, u: 0.44, z: 1.14, sigue: 1.9, entra: 0.9, sol: [0.45, 0.6, 0.5], som: [0.55, 0.8, 0.6], luz: [1.03, 0.97, 0.88], mod: 0.55, bruma: [0.6, 0.6, 0.6, 300], hund: 2, marcha: 4.5, polvo: 0.22, bache: 0.8 },
     { k: 'patio', hz: 0.62, pared: 0.7, u: 0.45, sol: [-0.4, 0.75, -0.3], som: [0, 1, 0], luz: [1, 1, 1], mod: 0, bruma: [0.6, 0.6, 0.6, 300], hund: 0, bache: 0 }
   ];
 
@@ -59,11 +60,17 @@ window.Escena = (function () {
   // la placa: qué punto de la foto se ve en cada píxel. El rayo sale de la cámara, que está movida viaje.xy metros (derecha, hacia
   // atrás) de donde se hizo la foto, y da en el suelo o en la pared del fondo (a viaje.z metros de la foto); ese punto se busca en
   // ella. pl: tamaño de la foto en unidades de la lente y punto de ella que cae en og; og: un punto de la pantalla y la lente de ahora
-  var PLACA = 'uniform sampler2D placa;uniform vec4 pl,viaje;uniform vec3 og;vec2 enPlaca(vec2 p){vec2 r=(p-og.xy)/og.z;' +
-    'float t=min(r.y<-1e-5?-viaje.w/r.y:1e6,viaje.z+viaje.y);vec2 q=vec2(viaje.x+r.x*t,r.y*t)/(t-viaje.y);return vec2(pl.z+q.x/pl.x,pl.w-q.y/pl.y);}\n';
+  var PLACA = 'uniform sampler2D placa;uniform vec4 pl,viaje;uniform vec3 og;vec2 enPlacaDe(vec2 p,vec2 c){vec2 r=(p-og.xy)/og.z;' +
+    'float t=min(r.y<-1e-5?-viaje.w/r.y:1e6,viaje.z+c.y);vec2 q=vec2(c.x+r.x*t,r.y*t)/(t-c.y);return vec2(pl.z+q.x/pl.x,pl.w-q.y/pl.y);}' +
+    'vec2 enPlaca(vec2 p){return enPlacaDe(p,viaje.xy);}\n';
 
   var V_PLACA = '#version 300 es\nin vec2 q;void main(){gl_Position=vec4(q*2.-1.,.9999,1.);}';
-  var F_PLACA = COMUN + TONO + PLACA + 'out vec4 o;void main(){o=vec4(copia(texture(placa,enPlaca(gl_FragCoord.xy),-.3).rgb),1.);}';
+  // barre: lo que avanza la cámara mientras el obturador está abierto. Es el barrido de seguir un coche con la cámara: el suelo de
+  // cerca se corre, el fondo apenas y el vehículo sale nítido
+  var F_PLACA = COMUN + TONO + PLACA + 'uniform vec2 barre;uniform float tomas;out vec4 o;void main(){vec3 c=vec3(0.);vec2 p=gl_FragCoord.xy;' +
+    'if(dot(barre,barre)<1e-6)c=texture(placa,enPlaca(p),-.3).rgb;' +
+    'else{float j=rnd(p)-.5;for(int i=0;i<8;i++){if(float(i)>=tomas)break;vec3 k=texture(placa,enPlacaDe(p,viaje.xy+barre*((float(i)+.5+j)/tomas-.5))).rgb;c+=k*k;}c=sqrt(c/tomas);}' +
+    'o=vec4(copia(c),1.);}';
 
   // lo que el vehículo le hace al suelo: se multiplica sobre la foto. Cada píxel por debajo del horizonte es un punto del suelo
   var F_SOMBRA = COMUN + 'uniform vec2 tam;uniform vec3 cam,cen,sol,som;uniform vec4 pasa;uniform vec4 lente,ejes,caja,ojo,plano;uniform float pie,via,pisa,rastra;uniform sampler2D foto;out vec4 o;' +
@@ -72,8 +79,8 @@ window.Escena = (function () {
     'for(int i=0;i<30;i++){float y=(float(i)+.5)/30.;y=y*(.45+.55*y)*caja.z;vec2 r=q+sd*y;' +
     'float d=smoothstep(caja.x+.1,caja.x-.15,abs(r.x))*smoothstep(caja.y+.1,caja.y-.12,abs(r.y));if(d<=0.)continue;' +
     'vec3 w=vec3(cen.x+ejes.x*r.x+ejes.z*r.y,y,cen.z+ejes.y*r.x+ejes.w*r.y);float k=ojo.y/(ojo.y-w.z);' +
-    'vec2 uv=(vec2(w.x*k,ojo.x+(w.y-ojo.x)*k)-plano.xy)/plano.zw;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)continue;' +
-    's=max(s,d*smoothstep(.12,1.,textureLod(foto,vec2(uv.x,1.-uv.y),4.+min(2.,som.y*.5)+y*som.y).a));}return s;}\n' +
+    'vec2 uv=(vec2(w.x*k,ojo.x+(w.y-ojo.x)*k)-plano.xy)/plano.zw;vec2 fu=max(abs(uv-.5)-.5,0.);float cae=1.-smoothstep(0.,.07,fu.x+fu.y);if(cae<=0.)continue;uv=clamp(uv,0.,1.);' +
+    's=max(s,d*cae*smoothstep(.12,1.,textureLod(foto,vec2(uv.x,1.-uv.y),4.+min(2.,som.y*.5)+y*som.y).a));}return s;}\n' +
     'void main(){vec2 v=((gl_FragCoord.xy-pasa.xy)*pasa.w/tam+vec2(pasa.z,0.))*2.-1.;v.y+=pie/tam.y*2.;float ba=lente.w-v.y;if(ba<.004)discard;float z=lente.y*cam.y/ba;' +
     'vec2 P=vec2(cam.x+(v.x-lente.z)*z/lente.x,cam.z-z)-cen.xz;vec2 q=vec2(dot(P,ejes.xy),dot(P,ejes.zw)),a=abs(q);vec3 c=vec3(1.);' +
     'float lim=caja.z*1.4+.8;if(a.x<caja.x+lim&&a.y<caja.y+lim){' +
@@ -85,8 +92,8 @@ window.Escena = (function () {
     'if(rastra>0.&&a.y<1.2&&q.x<-1.6){float br=smoothstep(1.06,1.,a.y),w=fwidth(q.y)+fwidth(q.x)*.6;' +
     'float e=q.y+.012*sin(q.x*2.3),p=mix(.5+.5*sin(e*6.283/.09),.5,smoothstep(.02,.07,fwidth(q.y))),gr=.6+.4*sin(q.x*1.7)*sin(q.x*.63+q.y*2.);' +
     'float d=smoothstep(-1.72,-1.76,q.x)*smoothstep(-2.8,-2.76,q.x);vec2 m=abs(fract(vec2(q.x+q.y,q.x-q.y)/.085)-.5)*.085;float g=.009;' +
-    'float ma=1.-smoothstep(g,g+w,min(m.x,m.y));ma=mix(ma,.62,smoothstep(.02,.06,w));' +
-    'c*=1.-br*(d*(.22+.62*ma)+.13*p*gr*smoothstep(-2.75,-2.95,q.x));}' +
+    'float ma=1.-smoothstep(g,g+w,min(m.x,m.y));ma=mix(ma,.5,smoothstep(.02,.06,w))*(.7+.3*sin(q.x*7.+sin(q.y*5.)*1.6)*sin(q.y*3.1+q.x*2.));' +
+    'c*=1.-br*(d*(.16+.6*ma)+.13*p*gr*smoothstep(-2.75,-2.95,q.x));}' +
     'o=vec4(c,1.);}';
 
   // la rastra que lleva enganchada el quad: tubos de hierro
@@ -99,7 +106,7 @@ window.Escena = (function () {
     'void main(){uv=vec2(q.x,1.-q.y);vec3 b=vec3(plano.xy+q*plano.zw,0.);alto=clamp(b.y/plano.w,0.,1.);float z=texture(relieve,uv).r;' +
     'float iz=mix(1./(ojo.y+ojo.z),1./ojo.y,z);float k=mix(1.,1./(iz*ojo.y),ojo.w);vec3 c=vec3(0.,ojo.x,ojo.y);vec3 w=c+(b-c)*k;' +
     'float sus=smoothstep(.12,.55,alto);w.y+=pose.y*sus+pose.z*(q.x-.5)*sus;w.xz+=ejes.xy*pose.x;dist=length(w-cam);gl_Position=ver(w);}';
-  var F_COCHE = COMUN + TONO + PLACA + 'uniform sampler2D foto,relieve;uniform vec3 luz,sol;uniform vec4 bruma;uniform float mod_,hz,hund;uniform vec4 plano,apoyo;in vec2 uv;in float alto,dist;out vec4 o;' +
+  var F_COCHE = COMUN + TONO + PLACA + 'uniform sampler2D foto,relieve;uniform vec3 luz,sol;uniform vec4 bruma;uniform float mod_,hz,hund,polvo;uniform vec4 plano,apoyo;in vec2 uv;in float alto,dist;out vec4 o;' +
     'vec3 lin(vec3 c){return c*c;}' +
     'void main(){float gr=log2(float(textureSize(foto,0).x)/1280.),gf=log2(float(textureSize(placa,0).x)/2048.);vec4 t=texture(foto,uv,-.35);if(t.a<.004)discard;' +
     'vec3 c=lin(t.rgb/max(t.a,.001));vec2 e=vec2(1./256.,0.);float solido=smoothstep(.55,.95,t.a);' +
@@ -108,14 +115,17 @@ window.Escena = (function () {
     // lo que hay alrededor, sacado de la propia foto y muy borroso: el cielo por arriba y el suelo por abajo
     'vec2 a=enPlaca(gl_FragCoord.xy);vec3 cie=lin(textureLod(placa,vec2(clamp(a.x,.1,.9),hz*(.2+.6*(1.-alto))),6.5+gf).rgb),sue=lin(textureLod(placa,vec2(clamp(a.x,.15,.85),mix(hz,1.,.6)),6.5+gf).rgb);' +
     'vec3 alr=mix(sue,cie,smoothstep(.1,.6,alto+n.y*.35));' +
-    'vec3 k=c*luz*mix(1.,.55+.9*s,mod_)*mix(.5,1.,smoothstep(-.04,.3,alto));' +
+    'vec3 k=c*luz*mix(1.,.68+.95*s,mod_)*mix(.5,1.,smoothstep(-.04,.3,alto));' +
+    // el polvo del camino: se agarra a lo negro y a lo que queda cerca del suelo, y más a lo que mira hacia arriba
+    'float ma=max(c.r,max(c.g,c.b)),osc=1.-smoothstep(.02,.16,ma),su=texture(relieve,uv*vec2(3.1,2.3)).r;' +
+    'float po=polvo*(1.-smoothstep(.12,.62,alto))*osc*(.55+.45*smoothstep(-.2,.6,n.y))*(.7+.6*su);k+=sue*po*solido*(.05+.5*smoothstep(0.,.07,dot(k,vec3(.33))));' +
     'k+=sue*.012*(1.-smoothstep(0.,.55,alto))*solido;' +
     // el reflejo del sitio en la chapa y la luz que muerde los bordes
     'float bo=1.-smoothstep(.62,1.,textureLod(foto,uv,4.2+gr).a),br=dot(k,vec3(.33));k=mix(k,alr,(.004+.09*smoothstep(.02,.4,br))*solido);k+=alr*bo*.035*solido;' +
     'k=mix(bruma.rgb,k,exp(-max(0.,dist-5.)*.693/bruma.w)*.997);' +
     'k=mix(vec3(dot(k,vec3(.3,.59,.11))),k,.93);k=sqrt(max(k,0.));' +
     // la hierba y la arena de delante tapan el pie de las ruedas: el corte sigue el dibujo de la propia foto
-    'float ta=1.;if(hund>0.){vec2 b2=plano.xy+vec2(uv.x,1.-uv.y)*plano.zw;float sube=b2.y-(b2.x<apoyo.z?apoyo.x:b2.x>apoyo.w?apoyo.y:0.);float b=dot(textureLod(placa,a,0.).rgb-textureLod(placa,a,3.5+gf).rgb,vec3(.33));float h=hund*clamp(.55+b*3.2,.12,1.25);ta=smoothstep(h-.012,h+.012,sube);}' +
+    'float ta=1.;if(hund>0.){vec2 b2=plano.xy+vec2(uv.x,1.-uv.y)*plano.zw;float sube=b2.y-(b2.x<apoyo.z?apoyo.x:b2.x>apoyo.w?apoyo.y:0.);float b=dot(textureLod(placa,a,1.+gf).rgb-textureLod(placa,a,4.+gf).rgb,vec3(.33));float h=hund*clamp(.55+b*3.,.12,1.2);ta=smoothstep(h-.035,h+.03,sube);}' +
     'float al=t.a*mix(.75,1.,solido)*ta;o=vec4(copia(k)*al,al);}';
   // compone la foto con sus ruedas girando
   var V_PIEZA = COMUN + 'uniform vec4 cj;uniform vec4 gi;uniform vec2 tm;uniform vec4 tr;in vec2 q;out vec2 uv;void main(){vec2 p=(q-.5)*cj.zw*tm;p.x*=gi.z;' +
@@ -278,7 +288,7 @@ window.Escena = (function () {
       p.llanta.forEach(rueda); piloto('b');
       usa(0, c.t); gl.generateMipmap(gl.TEXTURE_2D); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
     }
-    // est: { i sitio, m avance del vehículo desde donde posa, s avance de la cámara que lo acompaña (0: donde se hizo la foto), v velocidad m/s, frena cabeceo, zoom, otro { el est del sitio de al lado }, funde cuánto se ve ese otro 0..1 }
+    // est: { i sitio, m avance del vehículo desde donde posa, s avance de la cámara que lo acompaña (0: donde se hizo la foto), v velocidad del vehículo y vs la de la cámara, en m/s, frena cabeceo, zoom, otro { el est del sitio de al lado }, funde cuánto se ve ese otro 0..1 }
     esc.pinta = function (est) {
       var o = est.otro, mez = o && est.funde > 0.004 && lista(o.i) && lista(est.i);
       if (o && est.funde > 0.004 && !lista(est.i)) return pinta1(o);
@@ -312,9 +322,9 @@ window.Escena = (function () {
       var com = { cam: cam, lente: lente, tam: [W, H], sol: sol, pl: [an / f0, hp / f0, u, s.hz], viaje: viaje, og: og };
       var ejes = con && [c.H[0], c.H[1], c.N[0], c.N[1]];
 
-      if (con) compone(c, clamp((est.v - 5) / 14, 0, 0.75));
+      if (con) compone(c, clamp((Math.max(est.v, s.marcha) - 2) / 12, 0, 0.75));
       gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND);
-      var pr = P.placa; gl.useProgram(pr.p); pon(pr, com); usa(0, s.ff.t); pon(pr, { placa: 0 }); dibuja(cuad);
+      var pr = P.placa; gl.useProgram(pr.p); pon(pr, com); usa(0, s.ff.t); var ob = con ? Math.min(Math.max(Math.abs(est.vs || 0), s.marcha) * 0.018, 0.3) : 0; pon(pr, { placa: 0, tomas: fina ? 8 : 5, barre: [c.H[0] * ob, c.H[1] * ob] }); dibuja(cuad);
       if (!con) { gl.bindVertexArray(null); return true; }
 
       // el suelo bajo el vehículo, visto como en su foto, y llevado con él a donde esté: pasa = dónde pisa la rueda ahora, dónde pisa parado en el centro, y cuánto mengua por la distancia
@@ -347,7 +357,7 @@ window.Escena = (function () {
       pr = P.coche; gl.useProgram(pr.p); pon(pr, com); usa(0, c.t); usa(1, c.z.t); usa(2, s.ff.t);
       // la suspensión sigue los bultos del camino: dependen de por dónde va, así que parado no se mueve nada
       var x = m * 1.7, bo = (Math.sin(x) * 0.5 + Math.sin(x * 2.3 + 1) * 0.3 + Math.sin(x * 0.6 + 2) * 0.5) * 0.02 * s.bache, ca = Math.sin(x * 0.9 + 0.7) * 0.02 * s.bache + (est.frena || 0) * 0.05;
-      pon(pr, { foto: 0, relieve: 1, placa: 2, hz: s.hz, hund: s.hund / 100, luz: s.luz, mod_: s.mod, bruma: s.bruma, ojo: [c.h, c.d, c.prof, 0.5 * clamp(1 - Math.abs(m - sa) / 4, 0, 1)], plano: c.plano, apoyo: [atras[1], alla[1], (atras[0] + ax) / 2, (ax + alla[0]) / 2], pose: [m, bo, ca, 0], ejes: ejes });
+      pon(pr, { foto: 0, relieve: 1, placa: 2, hz: s.hz, hund: s.hund / 100, polvo: s.polvo || 0, luz: s.luz, mod_: s.mod, bruma: s.bruma, ojo: [c.h, c.d, c.prof, 0.5 * clamp(1 - Math.abs(m - sa) / 4, 0, 1)], plano: c.plano, apoyo: [atras[1], alla[1], (atras[0] + ax) / 2, (ax + alla[0]) / 2], pose: [m, bo, ca, 0], ejes: ejes });
       dibuja(red); gl.bindVertexArray(null);
       return true;
     }

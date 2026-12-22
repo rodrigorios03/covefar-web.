@@ -1051,7 +1051,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var low = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
 
   // the 3D animation: each vehicle has a slice of the scroll in its own place, and the trailer waits in the yard at the end
-  var tresD = null, PASE = 0.0965, frena = 0, pintado = '', avance = null, activa = -1, res = 0, lento = 0, cuadros = 0, cargado = false, probado = 0, topado = false;
+  var tresD = null, PASE = 0.0965, frena = 0, pintado = '', avance = null, camara = 0, deriva = 0, activa = -1, res = 0, lento = 0, cuadros = 0, cargado = false, probado = 0, topado = false;
   var tela = document.querySelector('[data-esc]'), top0 = document.querySelector('.top'), stage = document.querySelector('.stage');
   if (!reduce.matches && window.Escena && !(navigator.connection && navigator.connection.saveData)) {
     tresD = Escena.crear(tela, vehs.map(function (v) { return v.el; }), 'img/escena/');
@@ -1084,25 +1084,29 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   function plano(i, t) {
     var c = tresD.coches[i], s = 0, r = 0;
     if (i < 6) {
-      var fuera = (c.d - 1.5) / Math.cos(c.th * Math.PI / 180) + c.eje, ent = 1 - span(t, 0, 0.42), sal = span(t, 0.62, 0.93), falta = 1 - boot;
+      var fuera = (c.d - 1.5) / Math.cos(c.th * Math.PI / 180) + c.eje, ent = 1 - span(t, 0, 0.42), sal = span(t, 0.62, 0.96), falta = 1 - boot;
       s = -(i ? tresD.sitios[i].sigue : 1.4) * (size.th > size.tw ? 0.65 : 1) * Math.pow(1 - span(t, 0, 0.8), 1.6); if (i) r = -tresD.sitios[i].entra * ent * ent;
       if (i === 0) { s -= 2.4 * falta; r -= 9 * falta; }
       r += fuera * sal * sal * sal;
     }
     return { i: i, m: s + r, s: s, v: 0, zoom: 1 + 0.03 * Math.sin(Math.PI * clamp(t)) };
   }
-  var FUNDE = 0.07;                                // one place dissolves into the next over this much on either side of the change
+  var FUNDE = 0.05;                                // one place dissolves into the next over this much on either side of the change
   function escena3D(p, dt) {
-    var i = Math.min(6, Math.floor(p / PASE)), t = i < 6 ? p / PASE - i : (p - 6 * PASE) / PASE, est = plano(i, t), m = est.m;
-    if (i !== activa) { activa = i; avance = null; }
+    var i = Math.min(6, Math.floor(p / PASE)), t = i < 6 ? p / PASE - i : (p - 6 * PASE) / PASE, est = plano(i, t);
+    // left alone it does not freeze: it goes on in slow motion for a few seconds, camera and all, and eases to a stop
+    if (i < 6 && boot === 1 && Math.abs(vel) < 0.0002) { if (deriva < 0.88) deriva += (0.9 - deriva) * (1 - Math.exp(-dt / 7000)); } else deriva *= Math.exp(-dt / 900);
+    var queda = Math.max(0.001, 0.15 - est.s), sigueSolo = i < 6 ? queda * (1 - Math.exp(-deriva * (i ? smooth(span(t, 0.05, 0.3)) : 1) * (1 - smooth(span(t, 0.66, 0.9))) / queda)) : 0, m = est.m += sigueSolo;
+    est.s += sigueSolo;
+    if (i !== activa) { activa = i; avance = null; camara = est.s; }
     var dm = avance === null ? 0 : m - avance; avance = m;
     if (i < 6) tresD.gira(i, dm);
-    est.v = dt ? Math.abs(dm) * 1000 / dt : 0;
+    est.v = dt ? Math.abs(dm) * 1000 / dt : 0; est.vs = dt ? (est.s - camara) * 1000 / dt : 0; camara = est.s;
     var hunde = -Math.min(1, Math.max(0, est.v - 2) * 0.05); frena += (hunde - frena) * (1 - Math.exp(-dt / 160)); if (Math.abs(frena - hunde) < 0.002) frena = hunde; est.frena = frena;      // it squats as it gathers speed
     lienzo();
     if (i > 0 && t < FUNDE) { est.otro = plano(i - 1, 1); est.funde = smooth(0.5 - t / FUNDE / 2); }
     else if (i < 6 && t > 1 - FUNDE) { est.otro = plano(i + 1, 0); est.funde = smooth(0.5 - (1 - t) / FUNDE / 2); }
-    var visto = [i, m, est.s, est.zoom, frena, est.v, est.funde, tela.width, tela.height, tresD.lista(i)].join();
+    var visto = [i, m, est.s, est.zoom, frena, est.v, est.vs, est.funde, tela.width, tela.height, tresD.lista(i)].join();
     if (visto !== pintado) { tresD.pinta(est); pintado = visto; }      // standing still it is a photograph: nothing to draw again
     caps.forEach(function (el, k) {
       var on = k === i ? smooth(span(t, 0.2, 0.36)) * (1 - smooth(span(t, 0.74, 0.86))) : 0; if (k === 0 && i === 0) on = boot * boot * (1 - smooth(span(t, 0.74, 0.86)));
