@@ -133,6 +133,12 @@ pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre);
 (`escena-<sitio>-cerca.webp`, desenfocada) pasa más deprisa por delante de él. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
 `.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
+**Prueba de toma filmada (22 de diciembre de 2026).** El primer sitio (RZR) ya no es foto con recorte encima sino una toma
+de vídeo real que avanza con el scroll: 48 fotogramas del clip 150929674 de la colección gratuita de Adobe Stock (un Polaris
+RZR 900 de cuatro plazas en dunas, no el Pro R), repartidos en cuatro hojas `img/intro/escena-desierto-toma0..3.webp` de
+4×3 fotogramas de 800×450 que se pintan en un `<canvas data-film>`. Mientras se ve la toma, el recorte del vehículo se
+oculta (`.stage--toma0`). Los otros cinco sitios siguen con foto.
+
 **Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la
 colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad para los quads y las cabinas.
 Los recortes están en `tools/pilotos/`, y `tools/pilotos.json` dice qué recorte lleva cada vehículo, a qué tamaño y dónde.
