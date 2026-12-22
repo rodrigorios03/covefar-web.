@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepara la carpeta que se publica: dist/ con index.html, img/, video/ y el editor de la tienda (editar/).
+"""Prepara la carpeta que se publica: dist/ con index.html, escena.js, img/, video/ y el editor de la tienda (editar/).
 
 Es lo que ejecuta el alojamiento cada vez que la tienda guarda un cambio en el editor
 (orden de compilación: `python3 tools/publicar.py`, carpeta de salida: `dist`).
@@ -61,6 +61,7 @@ subprocess.check_call([sys.executable, os.path.join(ROOT, 'tools', 'montar.py'),
 if os.path.isdir(DIST): shutil.rmtree(DIST)
 os.makedirs(DIST)
 shutil.copy2(os.path.join(ROOT, 'index.html'), DIST)
+shutil.copy2(os.path.join(ROOT, 'escena.js'), DIST)      # la animación en 3D de la portada
 for d in ('img', 'video', 'editar'):
     if os.path.isdir(os.path.join(ROOT, d)): shutil.copytree(os.path.join(ROOT, d), os.path.join(DIST, d))      # video/ no existe mientras ningún vehículo lleve vídeo
 # el editor mira este archivo para saber cuándo se ha publicado lo que acaba de guardar

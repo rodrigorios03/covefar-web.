@@ -88,6 +88,25 @@ ul { padding: 0; list-style: none; }
 .wind .loop { background-image: linear-gradient(90deg, transparent 0, var(--c) 16%, transparent 34%); }
 .near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.42) 14px, rgba(168, 102, 60, 0.42) 40px, transparent 54px); }
+/* the 3D animation (escena.js): one canvas behind everything takes the place of the drawn ground, the sky and the cut-outs. While its
+   first pieces load, the desert behind the first vehicle holds the picture. Without WebGL 2 none of this applies and the photographs play */
+.esc { position: absolute; inset: 0; width: 100%; height: 100%; display: none; opacity: 0; transition: opacity 500ms var(--ease-out); }
+.lane.is-3d { background: #c8864f url(img/escena/fondo-desierto.webp) 50% 34% / auto 38% repeat-x; }
+.lane.is-3d .esc { display: block; }
+.lane.is-3d.is-lista .esc { opacity: 1; }
+.lane.is-3d :is(.sky, .far, .mid, .cast, .floor, .wind, .veh, .near, .fg), .lane.is-3d ~ .hint::before { display: none; }
+.lane.is-3d .vig { background: linear-gradient(to top, rgba(10, 8, 6, 0.5), rgba(10, 8, 6, 0) 34%), linear-gradient(to bottom, rgba(10, 8, 6, 0.3), rgba(10, 8, 6, 0) 18%); }
+.lane.is-3d .slate { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); height: auto; }
+.lane.is-3d .slate p { top: auto; bottom: 0; right: auto; width: min(88vw, 15ch); padding-left: max(20px, 5vw); box-sizing: content-box; text-align: left; white-space: normal; text-wrap: balance; font-size: clamp(40px, 5.6vw, 92px); line-height: 0.92; font-weight: 600; font-stretch: 75%; letter-spacing: -0.01em; color: #fff; text-shadow: 0 1px 24px rgba(10, 8, 6, 0.35); }
+.lane.is-3d .slate b { display: block; margin: 0 0 10px; font-size: 14px; line-height: 1; font-stretch: 100%; letter-spacing: 0.06em; color: #fff; }
+.lane.is-3d .rig { bottom: 17%; }
+/* the trailer's own shadow: under the deck and dark where each tyre touches, drawn over the outline of its photograph (1600 x 399) */
+.lane.is-3d .rig::before { content: ""; position: absolute; left: -10%; top: -15.04%; width: 120%; height: 130.33%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-160 -60 1920 520'%3E%3Cdefs%3E%3Cfilter id='a' x='-20%25' y='-60%25' width='140%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='16 9'/%3E%3C/filter%3E%3Cfilter id='b' x='-60%25' y='-120%25' width='220%25' height='340%25'%3E%3CfeGaussianBlur stdDeviation='9 4'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='%230d0b09'%3E%3Cpath filter='url(%23a)' opacity='.62' d='M20 232L250 180L1090 270L1180 322L900 372L420 300Z'/%3E%3Cpath filter='url(%23a)' opacity='.4' d='M1000 330L1500 318L1530 336L1040 366Z'/%3E%3Cg filter='url(%23b)' opacity='.85'%3E%3Cellipse cx='300' cy='265' rx='62' ry='8'/%3E%3Cellipse cx='420' cy='294' rx='70' ry='10'/%3E%3Cellipse cx='1256' cy='392' rx='48' ry='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+.stage.is-3d-on .hint { border-color: #fff; }
+.stage.is-3d-on .hint::after { background: #fff; }
+body.is-intro .top.on-3d .logo { filter: brightness(0) invert(1); }
+@media (orientation: landscape) and (max-height: 500px) { .lane.is-3d .slate { bottom: 20px; } .lane.is-3d .slate p { font-size: 34px; } }
+
 /* the vehicles: real cut-out photographs. Each one comes from far away on the left and leaves close to the eye on the right */
 .veh { --vw: min(var(--w), var(--wmax), var(--wh)); --gnd: calc(min(104vw, 820px) * 0.0574); position: absolute; left: 50%; bottom: calc(32% + var(--gnd)); width: var(--vw); margin-left: calc(var(--vw) / -2); transform-origin: 50% 100%; will-change: transform; transform: translate3d(-160vw, 0, 0); }
 .veh__body { position: relative; transform-origin: 50% 100%; will-change: transform; }
@@ -536,6 +555,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     <div class="stage">
       <h1 class="sr" id="hero-h">Covefar: quads, buggys y motos de Polaris y CFMOTO, motos eléctricas Talaria y remolques, en Teruel</h1>
       <div class="lane" data-lane aria-hidden="true">
+        <canvas class="esc" data-esc></canvas>
         <div class="cam" data-cam>
         <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
@@ -907,6 +927,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Covefar%2C+Ctra.+Alca%C3%B1iz+65%2C+44003+Teruel" target="_blank" rel="noopener">Cómo llegar</a>
 </nav>
 
+<script src="escena.js"></script>
 <script>
 (function () {
   var intro = document.getElementById('intro');
@@ -1029,6 +1050,56 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var wide = window.matchMedia('(min-width: 760px), (orientation: landscape) and (max-height: 500px)');
   var low = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
 
+  // the 3D animation: each vehicle has a slice of the scroll in its own place, and the trailer waits in the yard at the end
+  var tresD = null, PASE = 0.0965, hora = 0, andado = 0, avance = null, activa = -1, res = 0, lento = 0, cuadros = 0;
+  var tela = document.querySelector('[data-esc]'), top0 = document.querySelector('.top'), stage = document.querySelector('.stage');
+  if (!reduce.matches && window.Escena && !(navigator.connection && navigator.connection.saveData)) {
+    tresD = Escena.crear(tela, vehs.map(function (v) { return v.el; }), 'img/escena/');
+    if (tresD) { lane.classList.add('is-3d'); stage.classList.add('is-3d-on'); }
+  }
+  function dejar3D() {      // something is missing or the graphics card gave up: back to the photographs
+    tresD = null; lane.classList.remove('is-3d', 'is-lista'); stage.classList.remove('is-3d-on'); top0.classList.remove('on-3d'); size = null;
+    caps.concat(capRig).forEach(function (c) { c.style.transform = ''; });
+  }
+  function lienzo() {      // the canvas follows the screen; a phone that cannot keep up gets fewer pixels, not fewer frames
+    if (!res) res = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 2 : 1.5);
+    var w = Math.round(tela.clientWidth * res), h = Math.round(tela.clientHeight * res);
+    if (w && (tela.width !== w || tela.height !== h)) { tela.width = w; tela.height = h; }
+  }
+  function cargar3D() {      // one place after another, so the first is on screen as soon as its own pieces are in
+    var i = 0;
+    (function sigue() {
+      if (!tresD) return;
+      if (tresD.rota) { dejar3D(); onScroll(); return; }
+      if (i >= tresD.sitios.length) return;
+      tresD.prepara(i);
+      if (i === 1) rig.querySelectorAll('img').forEach(function (m) { if (m.decode) m.decode().catch(function () {}); });      // the trailer must be whole when the dust clears
+      if (tresD.lista(i, true)) { if (i === 0) { lane.classList.add('is-lista'); if (boot < 1) bootAt = performance.now(); } i++; onScroll(); }
+      setTimeout(sigue, 16);
+    })();
+  }
+  function escena3D(p, dt) {
+    var i = Math.min(6, Math.floor(p / PASE)), t = i < 6 ? p / PASE - i : (p - 6 * PASE) / PASE, s = tresD.sitios[i], c = tresD.coches[i];
+    var m = 0, tapa = i > 0 ? 1 - smooth(span(t, 0, 0.13)) : 0;
+    if (i < 6) {
+      tapa = Math.max(tapa, smooth(span(t, 0.88, 1)));
+      // it comes from behind, keeps the camera company while it is looked at, and leaves past it
+      var fuera = (c.d - 1.5) / Math.cos(c.th * Math.PI / 180), ent = 1 - span(t, 0, 0.36), sal = span(t, 0.66, 1);
+      m = (i === 0 ? 0 : -15 * ent * ent) - 0.35 + 0.7 * span(t, 0.2, 0.7) + fuera * sal * sal * sal;
+      if (i === 0) m -= 17 * (1 - boot);
+    }
+    if (i !== activa) { activa = i; avance = null; }
+    var v = s.vel * (1 + Math.min(1.1, Math.abs(vel) * 420)), dm = avance === null ? 0 : m - avance; avance = m;
+    if (i < 6) { andado += v * dt / 1000; tresD.gira(i, Math.max(0, v * dt / 1000 + dm)); }
+    hora += dt / 1000;
+    lienzo();
+    tresD.pinta({ i: i, m: m, andado: i < 6 ? andado : 0, v: v, hora: hora, tapa: tapa, ladeo: i < 6 ? (t - 0.45) * 1.3 : 0, frena: i < 6 ? -Math.min(1, Math.max(0, dm) * 3) : 0, zoom: 1 + 0.05 * Math.sin(Math.PI * clamp(t)) });
+    caps.forEach(function (el, k) {
+      var on = k === i ? smooth(span(t, 0.2, 0.36)) * (1 - smooth(span(t, 0.74, 0.86))) : 0; if (k === 0 && i === 0) on = boot * boot * (1 - smooth(span(t, 0.74, 0.86)));
+      el.style.opacity = on.toFixed(3); el.style.transform = 'translate3d(0,' + ((1 - on) * 14).toFixed(1) + 'px,0)';
+    });
+    top0.classList.toggle('on-3d', p < 0.885);
+  }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
   function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
@@ -1039,7 +1110,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var STOP_A = 0.58, STOP_B = 0.66;                // here the road slows to a stop: the trailer is parked
   var vel = 0, pS = null, lastT = 0, running = false;
   var boot = 1, bootAt = 0;                        // the opening shot: 0 while the first buggy is still driving in, 1 once it has arrived
-  var size = null;
+  var size = null, reloj = 0;
   function fit() {
     var all6 = names.concat([nameRig]), wide6 = all6.map(function (el) { el.style.fontSize = '100px'; return el.firstChild.offsetWidth; });
     var room = low.matches ? 0.27 : 0.94;        // on a phone held sideways the name stands to the left of the vehicle, not behind it
@@ -1064,7 +1135,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     }
   }
 
-  function draw(p) {
+  function draw(p, dt) {
     if (!size) measure();
     var vw = size.vw, vh = size.vh;
     var arrive = 1 - boot;                          // what is left of the opening shot
@@ -1076,7 +1147,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var road = (Math.min(p, STOP_A) + (STOP_B - STOP_A) * (u0 - u0 * u0 / 2)) * (intro.offsetHeight - vh);
     var moving = 1 - u0;
     // each vehicle comes from far away on the left, small, and leaves close to the eye on the right, big
-    vehs.forEach(function (v, i) {
+    if (tresD) escena3D(p, dt || 0); else vehs.forEach(function (v, i) {
       var c = RUN * (i + 0.5) / N, h = RUN / N * 0.8;   // each one enters while the one before is still leaving
       var t = i === 0 ? clamp((p + c + h) / (2 * (c + h))) : span(p, c - h, c + h);   // the Polaris buggy is already there when the page opens
       var u = 2 * t - 1;
@@ -1139,7 +1210,8 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var tug = Math.sin(Math.PI * span(p, 0.845, 0.885)) * 0.7;   // it rocks back a touch as it pulls away
     // the trailer arrives parked (it is the camera that reaches it), so its wheels only turn when it drives off
     if (rigWh.r) { var gone = 190 * leave * vw; spin(rigWh, rigWh.x === null ? 0 : (gone - rigWh.x) / (rigWh.r * rw) * 57.3, 0); rigWh.x = gone; }
-    rig.style.transform = 'translate3d(' + (140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0) rotate(' + (-tug).toFixed(2) + 'deg)';
+    rig.style.visibility = tresD && p < 6 * PASE ? 'hidden' : '';      // in 3D the dust clears and the trailer is already there
+    rig.style.transform = 'translate3d(' + ((tresD ? 0 : 140 * (1 - easeOut(span(p, STOP_A - 0.01, STOP_B)))) + 190 * leave).toFixed(2) + 'vw,' + (load * 2).toFixed(1) + 'px,0) rotate(' + (-tug).toFixed(2) + 'deg)';
     // then the choices come down from above and land, one per catalogue
     var show = p >= 0.895;
     choose.style.visibility = show ? 'visible' : 'hidden';
@@ -1152,7 +1224,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var zoom = 1 + 0.055 * clamp((heroSum - 0.6) / 0.4) * (1 - span(p, 0.56, 0.62)) + 0.06 * loading * (1 - leave) + 0.07 * arrive;
     var panX = -follow * 1.8 * vw - leave * 9 * vw;
     var shake = speed * moving;
-    cam.style.transform = 'translate3d(' + (panX + Math.sin(road * 0.071) * 1.5 * shake).toFixed(1) + 'px,' + (Math.sin(road * 0.113 + 1) * 1.9 * shake).toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ') rotate(' + (Math.sin(road * 0.037) * 0.14 * shake).toFixed(3) + 'deg)';
+    cam.style.transform = tresD ? 'none' : 'translate3d(' + (panX + Math.sin(road * 0.071) * 1.5 * shake).toFixed(1) + 'px,' + (Math.sin(road * 0.113 + 1) * 1.9 * shake).toFixed(1) + 'px,0) scale(' + zoom.toFixed(4) + ') rotate(' + (Math.sin(road * 0.037) * 0.14 * shake).toFixed(3) + 'deg)';
     sun.style.transform = 'translate3d(' + ((20 - 44 * p) * vw).toFixed(1) + 'px,' + ((-0.11 + 0.34 * p) * vh).toFixed(1) + 'px,0)';
     chooseH.style.opacity = span(p, 0.965, 0.995).toFixed(3);
     var beat = 0.04 / Math.max(1, opts.length - 1);
@@ -1189,9 +1261,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     pS += (target - pS) * (1 - Math.exp(-dt / (fine.matches ? 105 : 34)));
     if (Math.abs(target - pS) < 0.00003) pS = target;
     vel += ((pS - prev) * 16 / dt - vel) * 0.3;
-    if (boot < 1) { boot = bootAt ? Math.min(1, 1 - Math.pow(1 - Math.min(1, (now - bootAt) / 1500), 3)) : 1; if (now - bootAt >= 1500) boot = 1; }
-    draw(pS);
-    var rolling = reel(dt);
+    if (boot < 1) { boot = bootAt ? 1 - Math.pow(1 - clamp((now - bootAt) / 1500), 3) : tresD ? 0 : 1; if (bootAt && now - bootAt >= 1500) boot = 1; }
+    draw(pS, dt);
+    var rolling = tresD ? pS < 0.93 && lane.classList.contains('is-lista') && !document.hidden && !document.body.hasAttribute('data-site') && intro.getBoundingClientRect().bottom > 0 : reel(dt);
+    // fewer pixels when the frames take too long, measured while it runs
+    if (tresD && rolling) { cuadros++; lento += (now - (reloj || now)); reloj = now; if (cuadros === 45) { if (lento / 45 > 26 && res > 0.7) res *= 0.8; cuadros = 0; lento = 0; } } else { reloj = 0; cuadros = 0; lento = 0; }
     if (Math.abs(vel) > 0.00002 || pS !== target || boot < 1 || rolling) requestAnimationFrame(frame); else { vel = 0; running = false; lastT = 0; draw(pS); }
   }
   function onScroll() { if (!running) { running = true; requestAnimationFrame(frame); } }
@@ -1201,9 +1275,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size = null; onScroll(); });
   function films0() { if (!reduce.matches && !(navigator.connection && navigator.connection.saveData)) setTimeout(function () { fetchFilm(0); }, 500); }
   if (document.readyState === 'complete') films0(); else window.addEventListener('load', films0);
+  document.addEventListener('visibilitychange', onScroll);
   pS = reduce.matches ? 1 : progress();
+  if (tresD) cargar3D();
   // the opening shot plays once, only when the page opens at the very top
-  if (!reduce.matches && pS < 0.004 && !location.hash) { boot = 0; draw(pS); running = true; requestAnimationFrame(function (now) { bootAt = now; lastT = now; requestAnimationFrame(frame); }); }
+  if (!reduce.matches && pS < 0.004 && !location.hash) { boot = 0; draw(pS); running = true; requestAnimationFrame(function (now) { if (!tresD) bootAt = now; lastT = now; requestAnimationFrame(frame); }); }
   else draw(pS);
 
   // the four catalogues open as their own site; the back button of the phone still works
@@ -1250,6 +1326,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     themeMeta.setAttribute('content', site ? getComputedStyle(document.body).getPropertyValue('--head').trim() || '#ffffff' : '#ffffff');
     document.title = site ? document.getElementById(site).getAttribute('data-brand') + ' en Covefar, Teruel' : homeTitle;
     document.body.classList.remove('nav-away');
+    if (!site) onScroll();
     if (site) { document.body.classList.remove('is-intro'); window.scrollTo(0, 0); arriveCover(site); }
     else {
       var el = document.getElementById(id);

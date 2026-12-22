@@ -39,7 +39,7 @@ En Cloudflare Pages, con el repositorio conectado:
 
 1. Aligera las fotos nuevas del catálogo (lado mayor de 1400 px) y las deja derechas.
 2. Ejecuta `tools/montar.py`, que rellena en `index.html` los bloques `<!-- gen:... -->` y los datos de la tienda marcados con `<!--t:...-->`.
-3. Copia a `dist/` solo `index.html`, `img/`, `video/` y `editar/`, y apunta en `version.txt` el commit publicado, que es lo que mira el editor para decir «Publicado».
+3. Copia a `dist/` solo `index.html`, `escena.js`, `img/`, `video/` y `editar/`, y apunta en `version.txt` el commit publicado, que es lo que mira el editor para decir «Publicado».
 
 Necesita Python 3 y Pillow (`requirements.txt`); si Pillow falta, lo instala.
 
@@ -110,6 +110,17 @@ Al abrir la ficha de un modelo se ven sus cuatro cifras principales y, junto a l
 - CFMOTO: los 33 modelos, de la ficha de cada uno en cfmoto.es (16 de diciembre de 2026). Las motos enlazan además su ficha técnica en PDF.
 - Polaris: los 35 modelos. Once (los nueve Sportsman 600 y los RZR XP y XP 4) salen de las fichas guardadas de polaristeruel.es. Los otros 24 se copiaron el 16 de diciembre de 2026 de polaris-spain.com, la web oficial de Polaris España, porque polaristeruel.es y polaris.com rechazaban las descargas (error 403). Están en `data/specs-polaris-es.json`, con la ficha, el acabado y el precio de cada uno: se eligió el acabado cuyo precio «desde» coincide con el del catálogo.
 - Se copia lo que dice el fabricante, con retoques de forma (unidades separadas, nombres de fila unificados). Correcciones: al U6 EV, que es eléctrico, se le quita la cilindrada que aparece por error en su web; al RZR Pro R se le quita «turboalimentado» del tipo de motor, porque es atmosférico (lo dice el texto de su propia ficha; el turbo es el Pro R Boost); se quita la fila de medidas de la caja cuando en la web de Polaris trae el dato de otra fila; y cuando Polaris da dos pesos según homologación, el peso se deja solo en la tabla.
+
+## Animación de la portada en 3D (22 de diciembre de 2026)
+
+La portada es una sola escena en 3D que se mueve con el deslizamiento. Cada modelo pasa por su sitio y una nube de polvo lleva al siguiente: RZR Pro R Boost en el desierto, Sportsman rastrillando una pista, U10 XL PRO entre vacas con heno en la caja, C5 en el bosque, 450MT en un puerto de montaña y Talaria en una senda. Al final esperan en una explanada el remolque y «Elige catálogo».
+
+- `escena.js` es el motor, en WebGL 2 y sin librerías. El suelo es un terreno con relieve por el que se avanza de verdad; la sombra del vehículo sale de su silueta y del sol de cada sitio, y el polvo, de sus ruedas. Los sitios están en `SITIOS` (suelo, fondo, sol, niebla, polvo y velocidad) y los vehículos en `COCHES` (medidas reales, dónde pisa cada rueda y piloto).
+- Los vehículos son las fotos oficiales de «De dónde sale cada foto», las mismas de `img/intro/` y con sus mismas ruedas, puestas sobre un relieve que les da volumen. No son modelos 3D completos: la cámara se mueve alrededor de ese ángulo, pero no puede dar la vuelta. Si algún día hay modelos 3D oficiales, es lo primero que conviene cambiar.
+- `index.html` reparte el deslizamiento: `PASE` es el trozo que le toca a cada sitio. Las piezas se cargan un sitio detrás de otro, así que la portada arranca con el primero. Si el dispositivo va justo, baja la resolución del lienzo.
+- Sin WebGL 2, con ahorro de datos o si falla algo, sale la animación anterior con las fotos sobre el suelo dibujado. Con «reducir movimiento» sale directamente «Elige catálogo».
+- Para quitarla basta con borrar la línea `<script src="escena.js"></script>` de `index.html`: vuelve la animación anterior.
+- Las piezas (3,6 MB) están en `img/escena/` y las prepara `tools/escena.py`: suelos, fondos, árboles, vacas y el relieve de cada vehículo (Depth Anything V2). Las fotos de origen son de la colección gratuita de Adobe Stock; sus números están en `SUELOS`, `FONDOS` y `RECORTES` de ese archivo. Los pilotos (`piloto-*.webp`) son también recortes de Adobe Stock gratuito, hechos aparte.
 
 ## Vídeos de los vehículos rodando
 
