@@ -13,12 +13,12 @@ window.Escena = (function () {
   // eje entre ejes, via entre ruedas, largo y ancho de la caja que da sombra; pil el conductor: izquierda, arriba y ancho en
   // tanto por ciento de la foto, y si va por detrás de ella (a), por delante (b) o en dos partes; tono cuánto se oscurece
   var COCHES = [
-    { k: 'rzr', pil: [29.38, 12.5, 11.33, 'b'], th: 28.8, m: 0.00306, a: [0.417, 0.908], h: 1.3, d: 6.2, eje: 2.64, via: 1.62, largo: 3.5, ancho: 1.9, alto: 1.8 },
+    { k: 'rzr', tono: 0.95, pil: [27.63, 10.09, 13.62, 'b'], th: 28.8, m: 0.00306, a: [0.417, 0.908], h: 1.3, d: 6.2, eje: 2.64, via: 1.62, largo: 3.5, ancho: 1.9, alto: 1.8 },
     { k: 'sportsman', pil: [22.35, -32.15, 46.98, 'a'], th: 30.4, m: 0.0023, a: [0.439, 0.97], h: 0.95, d: 6.6, eje: 1.45, via: 1.12, largo: 2.2, ancho: 1.3, alto: 1.95 },
     { k: 'u10', pil: [49.62, 16.69, 15.19, 'b'], th: 39.8, m: 0.00278, a: [0.588, 0.993], h: 1.14, d: 7.2, eje: 2.95, via: 1.32, largo: 4.1, ancho: 1.7, alto: 2 },
     { k: 'c5', pil: [14.39, -33.44, 57.93, 'a'], th: 36.6, m: 0.0022, a: [0.477, 0.998], h: 1.25, d: 6.2, eje: 1.3, via: 0.95, largo: 2.1, ancho: 1.25, alto: 1.9 },
     { k: 'mt450', tono: 1, pil: [28.57, -14.92, 46.31, 'ab'], th: 49, m: 0.00186, a: [0.81, 0.966], h: 1.3, d: 6.6, eje: 1.505, via: 0, largo: 2.3, ancho: 0.7, alto: 1.9 },
-    { k: 'talaria', tono: 1, pil: [17.98, -11.21, 59.17, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
+    { k: 'talaria', tono: 1, pil: [28.93, -12.44, 46.19, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
   ];
   // sol: de dónde viene (x, y, z). luz y sombra: colores en lineal. niebla: color y a cuántos metros se come la mitad.
   // fondo: cielo cuánto de la foto se puede repetir hacia arriba, hz altura del horizonte dentro de la foto, ang radianes que abarca, u parte que se ve en el centro
@@ -85,7 +85,7 @@ window.Escena = (function () {
   var COMUN = '#version 300 es\nprecision highp float;precision highp int;\n';
   var LENTE = 'uniform vec3 cam;uniform vec4 lente;' +      // lente: escala x, escala y, desplazamiento x, desplazamiento y
     'vec4 ver(vec3 w){vec3 q=w-cam;float z=-q.z;return vec4(lente.x*q.x+lente.z*z,lente.y*q.y+lente.w*z,(z*600.3-120.)/599.7,z);}\n';
-  var TONO = 'uniform vec2 tam;uniform vec4 niebla;uniform vec4 tela;' +      // tela: rgb del polvo que tapa el paso, cuánto tapa
+  var TONO = 'uniform vec2 tam;uniform vec4 niebla;' +
     'float rnd(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}' +
     'vec3 bruma(vec3 c,float d){return mix(niebla.rgb,c,exp(-d*.693/niebla.w));}' +
     'vec3 revelar(vec3 c){c*=1.04;c=c*(1.+c*.12)/(1.+c*.32);c=sqrt(max(c,0.));vec2 q=gl_FragCoord.xy/tam-.5;c*=1.-dot(q,q)*.34;' +
@@ -214,11 +214,9 @@ window.Escena = (function () {
     'vec2 r=q-.5;c=cos(-gi.x);s=sin(-gi.x);uv=vec2(c*r.x-s*r.y,s*r.x+c*r.y)+.5;uv=uv*tr.xy+tr.zw;}';
   var F_PIEZA = COMUN + 'uniform sampler2D foto;uniform float op,tono;in vec2 uv;out vec4 o;void main(){o=texture(foto,uv)*op;o.rgb*=tono;}';
 
-  var V_TELA = V_FONDO;
-  var F_TELA = COMUN + TONO + 'uniform float hora,barre;out vec4 o;float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
-    'float nb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vr(p);p=p*2.03+7.1;a*=.5;}return s;}' +
-    'void main(){vec2 p=gl_FragCoord.xy/tam.y;float p0=gl_FragCoord.x/tam.x;p.x-=hora*.45;float n=nb(p*2.6+nb(p*3.1+hora*.3)*.9);float y=gl_FragCoord.y/tam.y;float lado=barre>0.?p0:1.-p0;float t=tela.a*2.45-y*.28-lado*.7*abs(barre);' +
-    'float a=smoothstep(n-.12,n+.42,t);vec3 c=tela.rgb*(.72+.6*nb(p*3.4+3.+n));o=vec4(revelar(c*c)*a,a);}';
+  // el paso de un sitio a otro: lo que se acaba de pintar del sitio de al lado, fundido encima de este
+  var V_FUNDE = V_FONDO;
+  var F_FUNDE = COMUN + 'uniform vec2 tam;uniform sampler2D foto;uniform float op;out vec4 o;void main(){o=vec4(texture(foto,gl_FragCoord.xy/tam).rgb*op,op);}';
 
   /* ------------------------------------------------------------------ el motor */
   function crear(cv, els, base) {
@@ -305,7 +303,7 @@ window.Escena = (function () {
     var MAXQ = 900, datos = new Float32Array(MAXQ * 4 * 12), nq = 0;
     try {
       P.fondo = programa(V_FONDO, F_FONDO); P.cosa = programa(V_COSA, F_COSA); P.coche = programa(V_COCHE, F_COCHE);
-      P.pieza = programa(V_PIEZA, F_PIEZA); P.tela = programa(V_TELA, F_TELA);
+      P.pieza = programa(V_PIEZA, F_PIEZA); P.funde = programa(V_FUNDE, F_FUNDE);
     } catch (e) { if (window.console) console.warn('Escena:', e.message); return null; }
     cuad = malla(1, 1); red = malla(110, 80);
     (function () {      // el suelo: un abanico desde la cámara, con más detalle cerca
@@ -504,15 +502,29 @@ window.Escena = (function () {
       }
       nq++;
     }
-    // est: { i sitio, m avance del vehículo respecto a la cámara, andado metros, v velocidad m/s, hora s, tapa 0..1, otro sitio con el que se funde, barre 1 el polvo entra por la izquierda y -1 se va por la derecha, ladeo -1..1, zoom }
+    // est: { i sitio, m avance del vehículo respecto a la cámara, andado metros, v velocidad m/s, hora s, polvo cuánto se ve el que levanta 0..1, ladeo -1..1, zoom, otro { el est del sitio de al lado }, funde cuánto se ve ese otro 0..1 }
     esc.pinta = function (est) {
+      var o = est.otro, mez = o && est.funde > 0.004 && lista(o.i) && lista(est.i);
+      if (o && est.funde > 0.004 && !lista(est.i)) return pinta1(o);
+      if (mez) {
+        pinta1(o); gl.activeTexture(gl.TEXTURE0);
+        if (!copia) { copia = tex({}); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } else gl.bindTexture(gl.TEXTURE_2D, copia);
+        gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, cv.width, cv.height, 0);
+      }
+      var ok = pinta1(est);
+      if (mez && ok) {
+        var pr = P.funde; gl.useProgram(pr.p); usa(0, copia); pon(pr, { foto: 0, tam: [cv.width, cv.height], op: est.funde });
+        gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); dibuja(cuad); gl.depthMask(true); gl.bindVertexArray(null);
+      }
+      return ok;
+    };
+    var copia = null;
+    function pinta1(est) {
       var s = SITIOS[est.i], c = coches[est.i] || coches[2], con = !!coches[est.i], w = cv.width, h = cv.height;
       if (!viva || !w || !h) return false;
       W = w; H = h; gl.viewport(0, 0, W, H);
       var medio = H > W || !con ? 0 : 0.085 * W;      // en ancho el vehículo se aparta para dejar sitio al rótulo
-      var ot = est.otro == null ? s : SITIOS[est.otro], mz = 0.5 * est.tapa;      // el polvo toma a medias el color del sitio de al lado
-      var pan = [0, 1, 2].map(function (k) { return s.polvo[k] + (ot.polvo[k] - s.polvo[k]) * mz; }).concat(est.tapa);
-      if (!lista(est.i)) { gl.clearColor(Math.sqrt(pan[0]) * 0.9, Math.sqrt(pan[1]) * 0.9, Math.sqrt(pan[2]) * 0.9, 1); gl.clear(gl.COLOR_BUFFER_BIT); return false; }
+      if (!lista(est.i)) { gl.clearColor(Math.sqrt(s.niebla[0]) * 0.9, Math.sqrt(s.niebla[1]) * 0.9, Math.sqrt(s.niebla[2]) * 0.9, 1); gl.clear(gl.COLOR_BUFFER_BIT); return false; }
       var retrato = H > W, ancho = c.W || 2.9, alto = c.A || 1.9;
       var ppm = Math.min((retrato ? 0.96 : 0.62) * W / ancho, (retrato ? 0.42 : 0.62) * H / alto) * (est.zoom || 1);      // píxeles por metro donde pisa la rueda de delante
       if (!con) ppm = Math.min(W / 3.2, H / 4.4);
@@ -520,7 +532,7 @@ window.Escena = (function () {
       var cx = est.ladeo * 0.42 + Math.sin(est.hora * 0.37) * 0.07, cy = c.h + Math.sin(est.hora * 0.29 + 1) * 0.03, tb = est.v * 0.0016 * s.bache;
       var cam = [cx, cy, c.d], tiem = est.hora * 31;
       var lente = [2 * f / W, 2 * f / H, 2 * (f * cx / c.d + medio) / W + Math.sin(tiem) * tb * 0.2, 2 * (pie - H / 2) / H + 2 * f * cy / c.d / H + Math.sin(tiem * 1.31 + 2) * tb * 0.3];
-      var sol = norma(s.sol), com = { cam: cam, lente: lente, tam: [W, H], niebla: s.niebla, tela: pan, sol: sol, luz: s.luz, amb: s.amb };
+      var sol = norma(s.sol), com = { cam: cam, lente: lente, tam: [W, H], niebla: s.niebla, sol: sol, luz: s.luz, amb: s.amb };
       var ejes = [c.H[0], c.H[1], c.N[0], c.N[1]], cen = con ? c.cen : [0, 0, 0], S = est.andado, m = est.m;
 
       if (con) compone(c, clamp((est.v - 5) / 14, 0, 0.75));
@@ -566,14 +578,15 @@ window.Escena = (function () {
       // el polvo: cada bocanada nace en una rueda y se queda atrás mientras sube y se abre
       var hu = [];
       if (con && s.polvo[3] > 0 && est.v > 0.4) {
-        var fu = s.polvo[3] * clamp(est.v / s.vel, 0, 1.5), ruedas = c.via ? [[-c.eje / 2, -c.via / 2], [-c.eje / 2, c.via / 2], [c.eje / 2, -c.via / 2], [c.eje / 2, c.via / 2]] : [[-c.eje / 2, 0], [c.eje / 2, 0]];
+        var fu = s.polvo[3] * clamp(est.v / s.vel, 0, 1.5) * (est.polvo == null ? 1 : est.polvo), ruedas = c.via ? [[-c.eje / 2, -c.via / 2], [-c.eje / 2, c.via / 2], [c.eje / 2, -c.via / 2], [c.eje / 2, c.via / 2]] : [[-c.eje / 2, 0], [c.eje / 2, 0]];
         if (s.k === 'pista') ruedas = [[-2.3, -0.7], [-2.3, 0], [-2.3, 0.7], [-0.7, 0.5]];
         ruedas.forEach(function (ru, ir) {
           var del = ru[0] > 0, N = del ? 9 : 22, vida = del ? 0.55 : s.k === 'pista' ? 1.5 : 1.7;
           for (var j = 0; j < N; j++) {
             var g = est.hora / vida + j / N + ir * 0.13, ci = Math.floor(g), e = g - ci, z = azar(ci * 7 + j * 13 + ir * 101), z2 = azar(ci * 3 + j * 29 + ir * 17);
             var sv = m + ru[0] - 0.25 - est.v * vida * e * (0.62 + z * 0.3), n = ru[1] + (z2 - 0.5) * (0.3 + e * 1.8), p = mundo(sv, n), ta = (del ? 0.22 : 0.34) + e * (del ? 0.7 : 1.5 + z);
-            hu.push({ d: c.d - p[1], x: p[0], y: 0.06 + ta * 0.38 + e * e * 0.9 * (0.4 + z), z: p[1], ta: ta, al: fu * (del ? 0.36 : 0.66) * paso(0, 0.08, e) * Math.pow(1 - e, 1.5), k: Math.floor(z * 4), g: z2 * 6.28 + e * 0.6 });
+            // el que pasa pegado a la cámara se desvanece: de cerca sería una mancha
+            hu.push({ d: c.d - p[1], x: p[0], y: 0.06 + ta * 0.38 + e * e * 0.9 * (0.4 + z), z: p[1], ta: ta, al: fu * (del ? 0.36 : 0.66) * paso(0, 0.08, e) * Math.pow(1 - e, 1.5) * paso(1.8, 4.6, c.d - p[1]), k: Math.floor(z * 4), g: z2 * 6.28 + e * 0.6 });
           }
         });
       }
@@ -632,10 +645,9 @@ window.Escena = (function () {
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); dibuja(red); gl.enable(gl.DEPTH_TEST);
       }
       tanda(delante, nq);
-      if (est.tapa > 0.004) { pr = P.tela; gl.useProgram(pr.p); pon(pr, com); pon(pr, { hora: est.hora, barre: est.barre || 0 }); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); dibuja(cuad); }
       gl.depthMask(true); gl.bindVertexArray(null);
       return true;
-    };
+    }
     esc.gira = function (i, metros) { var c = coches[i]; if (c && c.p) c.giro += metros / (c.radio * c.W); };
     esc.prepara = prepara; esc.lista = lista;
     cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); viva = false; esc.rota = true; });
