@@ -13,12 +13,12 @@ window.Escena = (function () {
   // eje entre ejes, via entre ruedas, largo y ancho de la caja que da sombra; pil el conductor: izquierda, arriba y ancho en
   // tanto por ciento de la foto, y si va por detrás de ella (a), por delante (b) o en dos partes; tono cuánto se oscurece
   var COCHES = [
-    { k: 'rzr', tono: 0.95, pil: [27.63, 10.09, 13.62, 'b'], th: 28.8, m: 0.00306, a: [0.417, 0.908], h: 1.3, d: 6.2, eje: 2.64, via: 1.62, largo: 3.5, ancho: 1.9, alto: 1.8 },
-    { k: 'sportsman', pil: [22.35, -32.15, 46.98, 'a'], th: 30.4, m: 0.0023, a: [0.439, 0.97], h: 0.95, d: 6.6, eje: 1.45, via: 1.12, largo: 2.2, ancho: 1.3, alto: 1.95 },
-    { k: 'u10', pil: [49.62, 16.69, 15.19, 'b'], th: 39.8, m: 0.00278, a: [0.588, 0.993], h: 1.14, d: 7.2, eje: 2.95, via: 1.32, largo: 4.1, ancho: 1.7, alto: 2 },
-    { k: 'c5', pil: [14.39, -33.44, 57.93, 'a'], th: 36.6, m: 0.0022, a: [0.477, 0.998], h: 1.25, d: 6.2, eje: 1.3, via: 0.95, largo: 2.1, ancho: 1.25, alto: 1.9 },
-    { k: 'mt450', tono: 1, pil: [28.57, -14.92, 46.31, 'ab'], th: 49, m: 0.00186, a: [0.81, 0.966], h: 1.3, d: 6.6, eje: 1.505, via: 0, largo: 2.3, ancho: 0.7, alto: 1.9 },
-    { k: 'talaria', tono: 1, pil: [28.93, -12.44, 46.19, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
+    { k: 'rzr', tono: 0.95, pil: [27.72, 10.25, 13.52, 'b'], th: 28.8, m: 0.00306, a: [0.417, 0.908], h: 1.3, d: 6.2, eje: 2.64, via: 1.62, largo: 3.5, ancho: 1.9, alto: 1.8 },
+    { k: 'sportsman', pil: [24.48, -45.54, 32.64, 'ab'], th: 30.4, m: 0.0023, a: [0.439, 0.97], h: 0.95, d: 6.6, eje: 1.45, via: 1.12, largo: 2.2, ancho: 1.3, alto: 1.95 },
+    { k: 'u10', tono: 0.95, pil: [50.87, 13.58, 12.26, 'b'], th: 39.8, m: 0.00278, a: [0.588, 0.993], h: 1.14, d: 7.2, eje: 2.95, via: 1.32, largo: 4.1, ancho: 1.7, alto: 2 },
+    { k: 'c5', pil: [21.28, -49.51, 43.78, 'ab'], th: 36.6, m: 0.0022, a: [0.477, 0.998], h: 1.25, d: 6.2, eje: 1.3, via: 0.95, largo: 2.1, ancho: 1.25, alto: 1.9 },
+    { k: 'mt450', tono: 1, pil: [28.63, -14.79, 46.25, 'ab'], th: 49, m: 0.00186, a: [0.81, 0.966], h: 1.3, d: 6.6, eje: 1.505, via: 0, largo: 2.3, ancho: 0.7, alto: 1.9 },
+    { k: 'talaria', tono: 1, pil: [28.21, -32.7, 49.11, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
   ];
   // sol: de dónde viene (x, y, z). luz y sombra: colores en lineal. niebla: color y a cuántos metros se come la mitad.
   // fondo: cielo cuánto de la foto se puede repetir hacia arriba, hz altura del horizonte dentro de la foto, ang radianes que abarca, u parte que se ve en el centro
@@ -170,9 +170,9 @@ window.Escena = (function () {
 
   var V_FONDO = '#version 300 es\nin vec2 q;void main(){gl_Position=vec4(q*2.-1.,.9999,1.);}';
   var F_FONDO = COMUN + TONO + 'uniform sampler2D foto;uniform vec4 f;uniform vec4 g;out vec4 o;' +      // f: px por imagen en ancho y alto, u central, fila del horizonte; g: horizonte en px, desplazamiento, 0, 0
-    'void main(){vec2 p=gl_FragCoord.xy;float u=f.z+(p.x-tam.x*.5-g.y)/f.x;float v=f.w-(p.y-g.x)/f.y;float fuera=max(0.,-v);' +
-    'u=abs(mod(u+1.,2.)-1.);v=v<0.?min(-v,g.z):v;vec3 c=textureLod(foto,vec2(u,min(v,.995)),3.6*smoothstep(0.,.07,fuera)).rgb;' +
-    'vec3 a=textureLod(foto,vec2(mix(u,.5,.5),.06),6.5).rgb;c=mix(c,a*(1.-.22*smoothstep(0.,2.4,fuera)),smoothstep(0.,g.z*1.1,fuera));c*=c;' +
+    'void main(){float gf=log2(float(textureSize(foto,0).x)/2048.);vec2 p=gl_FragCoord.xy;float u=f.z+(p.x-tam.x*.5-g.y)/f.x;float v=f.w-(p.y-g.x)/f.y;float fuera=max(0.,-v);' +
+    'u=abs(mod(u+1.,2.)-1.);v=v<0.?min(-v,g.z):v;vec3 c=textureLod(foto,vec2(u,min(v,.995)),(3.6+gf)*smoothstep(0.,.07,fuera)).rgb;' +
+    'vec3 a=textureLod(foto,vec2(mix(u,.5,.5),.06),6.5+gf).rgb;c=mix(c,a*(1.-.22*smoothstep(0.,2.4,fuera)),smoothstep(0.,g.z*1.1,fuera));c*=c;' +
     'c=mix(c,niebla.rgb,.5*smoothstep(.12,0.,(p.y-g.x)/tam.y)*smoothstep(-.05,.02,(p.y-g.x)/tam.y));o=vec4(revelar(c*1.08),1.);}';
 
   // los recortes que hay de pie en el sitio, las sombras que echan, el polvo y los trozos que saltan
@@ -194,19 +194,21 @@ window.Escena = (function () {
   var F_COCHE = COMUN + TONO + 'uniform sampler2D foto,relieve,fondo;uniform float ex;uniform vec3 luz,amb,sol,tinte,rebote;uniform vec4 lejos,sucio;in vec2 uv;in float alto;in float dist;out vec4 o;' +
     // fondo y lejos: la foto de lo que hay detrás y qué fila es el horizonte; sucio: color de la tierra del sitio y cuánta lleva encima
     'float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
-    'void main(){vec4 t=texture(foto,uv);if(t.a<.004)discard;vec3 c=t.rgb/max(t.a,.001);vec2 e=vec2(1./256.,0.),r=uv;' +
+    'void main(){float gr=log2(float(textureSize(foto,0).x)/1280.),gf=log2(float(textureSize(fondo,0).x)/2048.);vec4 t=texture(foto,uv,-.35);if(t.a<.004)discard;' +
+    // un punto de nitidez, sin tocar los bordes
+    'vec4 bl=texture(foto,uv,1.3);t.rgb=clamp(t.rgb+.35*(t.rgb-bl.rgb)*smoothstep(.97,1.,bl.a),0.,t.a);vec3 c=t.rgb/max(t.a,.001);vec2 e=vec2(1./256.,0.),r=uv;' +
     'float gx=texture(relieve,r+e.xy).r-texture(relieve,r-e.xy).r,gy=texture(relieve,r+e.yx).r-texture(relieve,r-e.yx).r;' +
     'vec3 n=normalize(vec3(-gx*9.,gy*9.+.25,1.));float s=max(0.,dot(n,sol));float solido=smoothstep(.55,.95,t.a);c*=c;' +
     // lo que hay alrededor, muy borroso: cielo por arriba y suelo por abajo
-    'vec2 v=gl_FragCoord.xy/tam;vec3 cie=textureLod(fondo,vec2(clamp(.5+(v.x-.5)*.6,.1,.9),lejos.x*(.25+.6*(1.-alto))),6.).rgb;cie*=cie;' +
+    'vec2 v=gl_FragCoord.xy/tam;vec3 cie=textureLod(fondo,vec2(clamp(.5+(v.x-.5)*.6,.1,.9),lejos.x*(.25+.6*(1.-alto))),6.+gf).rgb;cie*=cie;' +
     'vec3 alr=mix(sucio.rgb*(luz*.5+amb),cie*1.15,smoothstep(.12,.6,alto+n.y*.35));' +
     // barro y polvo del camino, más cuanto más abajo
     'float m=vr(uv*vec2(26.,20.))*.55+vr(uv*vec2(70.,55.)+3.)*.3+vr(uv*190.)*.15;float y=alto;' +
-    'float su=sucio.a*clamp(smoothstep(.42,.0,y)*1.15-m*.55,0.,1.)+sucio.a*.16*smoothstep(.75,.1,y)*m;float cl=dot(c,vec3(.33));c=mix(c,sucio.rgb*(.16+min(cl*3.2,.75)+.2*m),su*.8);' +
+    'float su=sucio.a*clamp(smoothstep(.42,.0,y)*1.15-m*.55,0.,1.)+sucio.a*.16*smoothstep(.75,.1,y)*m;float cl=dot(c,vec3(.33));c=mix(c,sucio.rgb*(.16+min(cl*3.2,.75)+.2*m),su*.6);' +
     'vec3 l=tinte*(amb*1.35+luz*(.3+.95*s));l*=mix(.5,1.,smoothstep(-.02,.3,alto));' +
     'vec3 k=c*l*1.12+(rebote*.022*(1.-alto)+amb*.004+luz*s*s*.014)*solido;' +
     // el reflejo del sitio en la chapa y la luz que muerde los bordes
-    'float bo=1.-smoothstep(.62,1.,textureLod(foto,uv,4.2).a);float br=dot(k,vec3(.33));k=mix(k,alr,(.012+.07*smoothstep(.02,.4,br))*solido);k+=alr*bo*(.03+.1*s)*solido;' +
+    'float bo=1.-smoothstep(.62,1.,textureLod(foto,uv,4.2+gr).a);float br=dot(k,vec3(.33));k=mix(k,alr,(.012+.07*smoothstep(.02,.4,br))*solido);k+=alr*bo*(.03+.1*s)*solido;' +
     'o=vec4(revelar(bruma(k,max(0.,dist-6.5)))*t.a,t.a*mix(.75,1.,solido));o.rgb*=mix(.75,1.,solido);}';
   // compone la foto con sus ruedas girando
   var V_PIEZA = COMUN + 'uniform vec4 cj;uniform vec4 gi;uniform vec2 tm;uniform vec4 tr;in vec2 q;out vec2 uv;void main(){vec2 p=(q-.5)*cj.zw*tm;p.x*=gi.z;' +
@@ -262,6 +264,8 @@ window.Escena = (function () {
       return t;
     }
     // las imágenes se piden una vez y se suben cuando llegan
+    // en pantallas anchas, el vehículo, sus ruedas y el paisaje llegan en grande (img/escena/hd/); en el móvil no se notaría y pesan el triple
+    var fina = window.innerWidth >= 760, GRANDE = /\/(fondo-\w+|(rzr|sportsman|u10|c5)-(r|[wt]\d)|(mt450|talaria)-r-u)\.webp$/;
     var fotos = {};
     function foto(src, op) {
       if (fotos[src]) return fotos[src];
@@ -278,8 +282,9 @@ window.Escena = (function () {
         }
         if (im.decode) im.decode().then(sube, sube); else sube();
       };
-      im.onerror = function () { f.mal = true; f.espera.forEach(function (c) { c(); }); f.espera = []; };
-      im.src = (window.ESCENA_IMG && window.ESCENA_IMG[src]) || src;
+      im.onerror = function () { if (gr) { gr = false; im.src = src; return; } f.mal = true; f.espera.forEach(function (c) { c(); }); f.espera = []; };
+      var suya = window.ESCENA_IMG && window.ESCENA_IMG[src], gr = !suya && fina && GRANDE.test(src);
+      im.src = suya || (gr ? base + 'hd/' + src.split('/').pop() : src);
       return f;
     }
     function malla(nx, ny) {
@@ -462,7 +467,7 @@ window.Escena = (function () {
         c.plano = [-c.W / 2, -(1 - c.a[1]) * c.p.h * c.m, c.W, c.A];
         c.cen = [ax - c.H[0] * c.eje / 2 + c.N[0] * c.via / 2, 0, -c.H[1] * c.eje / 2 + c.N[1] * c.via / 2];
         c.prof = c.eje * c.H[1] + c.via * Math.abs(c.N[1]) + 0.35;
-        c.t = tex({ mip: 1 }); c.tw = 1280; c.tt = Math.round(1280 * c.p.h * (1 + c.ex) / c.p.w); gl.texStorage2D(gl.TEXTURE_2D, 11, gl.RGBA8, c.tw, c.tt);
+        c.t = tex({ mip: 1 }); c.tw = fina ? 2048 : 1280; c.tt = Math.round(c.tw * c.p.h * (1 + c.ex) / c.p.w); gl.texStorage2D(gl.TEXTURE_2D, 1 + Math.floor(Math.log2(Math.max(c.tw, c.tt))), gl.RGBA8, c.tw, c.tt);
         c.fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, c.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, c.t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       }
       s.pr = null;

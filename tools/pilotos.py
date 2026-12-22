@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Sienta a un motorista de verdad en la 450MT, en la Talaria y al volante del RZR de la portada en 3D.
+"""Sienta a un piloto de verdad en la 450MT, la Talaria y los dos quads, y al volante del RZR y del U10 de la portada en 3D.
 
 Cada piloto sale de una foto de alguien que va en moto con la misma postura y casi el mismo ángulo que la nuestra, así que las
 manos caen en el manillar, la cadera en el asiento y la bota en la estribera. Se recorta por partes (PARTES, puntos sobre la
-foto ya volteada y a tamaño de trabajo), se afina el borde con pymatting y se coloca cada parte con su propio tamaño.
+foto ya volteada, si toca, y a tamaño de trabajo), se afina el borde con pymatting y se coloca cada parte con su propio tamaño.
 La capa `a` va por detrás de la foto de la moto y la `b` por delante.
 
 Salen img/escena/piloto-<moto>-a.webp y -b.webp, y se imprime la caja que hay que poner en COCHES (`pil`) de escena.js.
-Las fotos son de la colección gratuita de Adobe Stock, no se guardan en el repo y se llaman <número>.jpg.
+Las fotos de motos son de la colección gratuita de Adobe Stock y se llaman <número>.jpg. Las de los quads son oficiales de
+CFMOTO (cfmoto.es), recortadas y ampliadas ×4 con tools/ampliar.py: `cforce-1000.png` es «CFORCE 1000 Touring Features_01»,
+caja 400,180,800,740; `cforce-625.png`, de la que solo se usa el casco, «CFORCE 625 Touring», caja 380,240,740,760. No van en el repo.
 
 Uso: python3 -I tools/pilotos.py <raíz del repo> <carpeta con las fotos> [carpeta para ver cada uno sobre su moto]
 Hace falta numpy, opencv, Pillow y pymatting.
@@ -22,12 +24,15 @@ from pymatting import estimate_alpha_cf, estimate_foreground_ml
 RAIZ, ORIGEN = Path(sys.argv[1]), Path(sys.argv[2])
 VER = Path(sys.argv[3]) if len(sys.argv) > 3 else None
 
-# foto: (número, recorte en tanto por uno x0 y0 x1 y1, ancho de trabajo); se voltean para que miren hacia donde va la moto
+# foto: (número, recorte en tanto por uno x0 y0 x1 y1, ancho de trabajo[, se voltea para que mire hacia donde va la moto, por cuánto
+# se multiplican los puntos de PARTES[, cuánto se corren después]])
 FOTOS = {
     'cuero': (306191727, (.28, 0, .8, .9), 1700),
     'giro': (306191715, (.3, .18, .75, .82), 1500),
     'campo': (504309920, (.15, 0, .65, 1), 1650),
-    'cross': (281281447, (.33, .36, .58, .94), 1419),
+    'arena': (427461730, (.38, 0, .94, 1), 2375, False, 1.25),
+    'duna': ('cforce-1000', (0, 0, 1, 1), 1600, False, 1.6, (0, -120)),
+    'roca': ('cforce-625', (0, 0, 1, 1), 1440, False, 1.04),
 }
 # parte: (foto, contorno, zonas de dentro que tapaba la otra moto y se rellenan)
 PARTES = {
@@ -45,16 +50,30 @@ PARTES = {
     'ta-mano': ('giro', [(597, 441), (610, 431), (640, 423), (675, 427), (690, 445), (699, 460), (698, 478), (688, 487), (672, 497), (655, 503), (637, 500), (622, 482), (615, 466), (600, 456)], []),
     'ta-casco': ('campo', [(625, 172), (640, 162), (700, 140), (760, 130), (830, 130), (940, 127), (965, 126), (980, 135), (983, 150), (960, 165), (895, 197), (898, 215), (897, 228), (904, 235), (904, 310),
         (918, 318), (940, 335), (963, 368), (958, 385), (945, 400), (930, 440), (915, 450), (900, 445), (842, 428), (826, 475), (700, 475), (670, 440), (672, 384), (658, 384), (600, 355), (592, 320), (595, 290), (610, 230), (635, 195)], []),
-    'mx-tronco': ('cross', [(345, 305), (395, 300), (420, 318), (480, 330), (545, 325), (565, 352), (600, 372), (640, 420), (655, 470), (650, 540), (600, 560), (592, 640), (590, 690), (520, 730), (440, 700),
-        (360, 680), (303, 688), (312, 655), (290, 570), (290, 500), (262, 498), (215, 492), (180, 480), (165, 425), (165, 385), (200, 350), (255, 308), (300, 303)],
-        [[(330, 505), (350, 500), (385, 462), (420, 462), (555, 520), (600, 500), (640, 520), (660, 575), (600, 590), (560, 590), (430, 592), (375, 575), (372, 522), (335, 525)]],
-        [[(415, 392), (565, 392), (565, 482), (415, 482)], [(425, 560), (600, 560), (600, 690), (425, 690)]]),
-    'mx-brazo': ('cross', [(545, 350), (600, 366), (640, 410), (670, 445), (720, 490), (760, 500), (800, 520), (838, 548), (850, 580), (840, 612), (800, 598), (760, 570), (715, 545), (640, 530), (585, 500), (560, 430)], []),
-    'mx-mano': ('cross', [(262, 452), (290, 438), (330, 440), (372, 447), (392, 462), (384, 480), (383, 505), (350, 512), (325, 518), (300, 505), (290, 500), (262, 498), (248, 475)], []),
-    'mx-pierna': ('cross', [(325, 668), (400, 690), (470, 705), (540, 700), (520, 730), (490, 780), (478, 850), (455, 905), (415, 955), (408, 990), (380, 1040), (345, 1085), (320, 1180), (318, 1260), (306, 1330),
-        (285, 1346), (235, 1335), (208, 1290), (203, 1230), (215, 1170), (232, 1090), (258, 1010), (275, 950), (290, 915), (318, 880), (330, 830), (308, 790), (308, 730)], []),
-    'mx-casco': ('cross', [(315, 95), (350, 70), (400, 72), (470, 78), (520, 105), (545, 135), (558, 150), (558, 182), (556, 215), (545, 262), (520, 275), (497, 275), (497, 325), (440, 320), (400, 300), (375, 296), (350, 270),
-        (343, 235), (350, 205), (348, 175), (352, 140), (335, 125)], []),
+    'ka-tronco': ('arena', [(808, 330), (805, 250), (825, 195), (855, 172), (900, 150), (960, 140), (1020, 148), (1075, 180), (1140, 225), (1200, 270), (1228, 302), (1130, 288), (1118, 330), (1085, 395), (1118, 392),
+        (1128, 430), (1112, 470), (1085, 515), (1050, 505), (1000, 470), (985, 480), (994, 520), (1000, 560), (995, 660), (965, 780), (945, 800), (940, 860), (660, 860), (655, 800), (668, 730), (668, 650), (674, 600), (682, 520), (695, 460), (715, 420),
+        (745, 395), (800, 385), (850, 378), (855, 360), (820, 345)], [[(675, 560), (820, 530), (900, 555), (1005, 565), (1005, 655), (960, 657), (800, 642), (675, 628)]]),
+    'ka-hombro': ('arena', [(735, 430), (770, 400), (820, 390), (870, 410), (888, 450), (880, 500), (845, 545), (800, 580), (760, 625), (710, 620), (690, 585), (692, 530), (705, 480)], []),
+    'ka-brazo': ('arena', [(692, 560), (715, 525), (760, 508), (800, 520), (850, 545), (940, 565), (1000, 570), (1022, 572), (1020, 636), (990, 655), (900, 650), (800, 640), (720, 625), (693, 600)], []),
+    'ka-mano': ('arena', [(1000, 575), (1030, 560), (1070, 550), (1105, 560), (1130, 600), (1137, 640), (1125, 668), (1080, 660), (1040, 652), (1010, 638)], []),
+    'ka-lejos': ('arena', [(960, 680), (1005, 640), (1030, 690), (1055, 750), (1130, 805), (1220, 865), (1250, 880), (1240, 925), (1190, 895), (1090, 890), (1010, 835), (950, 800)], []),
+    'ka-pierna': ('arena', [(660, 830), (720, 800), (830, 805), (940, 850), (1040, 910), (1100, 960), (1132, 1030), (1135, 1080), (1110, 1108), (1060, 1130), (990, 1165), (940, 1185), (900, 1215), (850, 1245), (800, 1275), (770, 1290), (755, 1320),
+        (745, 1360), (752, 1440), (745, 1475), (700, 1475), (640, 1430), (600, 1385), (580, 1340), (568, 1300), (590, 1265), (640, 1230), (660, 1210), (700, 1195), (735, 1140), (790, 1085), (805, 1060), (760, 1035), (715, 1010), (680, 970), (660, 900)], []),
+    'du-tronco': ('duna', [(515, 239), (529, 237), (545, 216), (550, 195), (562, 170), (584, 142), (601, 131), (640, 130), (680, 142), (711, 162), (734, 187), (759, 217), (791, 253), (790, 264), (783, 261), (773, 249), (749, 246), (749, 267), (738, 285), (726, 310), (718, 320), (710, 350), (698, 380),
+        (691, 394), (699, 420), (702, 440), (698, 470), (690, 505), (678, 530), (674, 560), (682, 590), (695, 611), (718, 646), (753, 681), (757, 697), (757, 711), (735, 726), (700, 710), (650, 683), (611, 653), (596, 635), (587, 605), (585, 590), (593, 580),
+        (592, 545), (594, 520), (569, 554), (544, 589), (535, 611), (538, 650), (546, 682), (620, 780), (600, 815), (510, 815), (460, 850), (395, 808), (300, 900), (200, 850), (232, 740), (238, 690), (234, 670), (233, 610), (233, 560), (233, 546), (242, 516), (253, 500), (282, 471), (302, 436),
+        (322, 411), (347, 381), (372, 353), (401, 327), (431, 307), (466, 299), (511, 294), (511, 284), (496, 265), (499, 256)],
+        [[(368, 480), (420, 480), (480, 520), (482, 585), (530, 660), (505, 665), (440, 592), (385, 565)], [(462, 650), (545, 650), (605, 715), (630, 790), (565, 805), (520, 725), (466, 725)]]),
+    'du-cuerpo': ('duna', [(691, 394), (699, 420), (702, 440), (698, 470), (690, 505), (678, 530), (674, 560), (682, 590), (695, 611), (718, 646), (753, 681), (757, 697), (757, 711), (735, 726), (700, 710), (650, 683), (611, 653), (596, 635), (587, 605), (585, 590), (593, 580),
+        (592, 545), (594, 520), (569, 554), (544, 589), (535, 611), (538, 650), (546, 682), (620, 780), (600, 815), (510, 815), (460, 850), (395, 808), (300, 900), (200, 850), (232, 740), (238, 690), (234, 670), (233, 610), (233, 560), (233, 546), (242, 516), (253, 500), (282, 471), (302, 436),
+        (322, 411), (347, 381), (372, 353), (401, 327), (431, 307), (466, 299), (511, 294), (540, 300), (600, 380)],      # el mismo, sin casco
+        [[(368, 480), (420, 480), (480, 520), (482, 585), (530, 660), (505, 665), (440, 592), (385, 565)], [(462, 650), (545, 650), (605, 715), (630, 790), (565, 805), (520, 725), (466, 725)]]),
+    'du-pierna': ('duna', [(232, 700), (330, 700), (375, 760), (385, 840), (330, 875), (295, 900), (290, 950), (262, 1000), (250, 1060), (235, 1120), (230, 1190), (218, 1250), (212, 1310), (190, 1330), (135, 1312), (130, 1290), (160, 1240),
+        (165, 1180), (148, 1130), (155, 1050), (170, 1000), (168, 930), (180, 870), (200, 810), (225, 780)], []),
+    'du-mano': ('duna', [(355, 660), (385, 645), (430, 660), (462, 680), (464, 725), (430, 738), (385, 735), (352, 695)], []),
+    'ro-tronco': ('roca', [(450, 420), (500, 440), (715, 470), (760, 480), (820, 525), (880, 580), (890, 640), (850, 690), (800, 705), (760, 700), (720, 740), (690, 810), (665, 850), (640, 900), (560, 960), (450, 1010), (330, 1040), (200, 1045), (210, 900),
+        (200, 870), (150, 780), (140, 700), (165, 650), (230, 580), (300, 490), (380, 440)], [[(195, 885), (285, 850), (360, 840), (440, 800), (570, 810), (590, 900), (470, 1020), (330, 1045), (195, 1050)]]),
+    'ro-casco': ('roca', [(445, 330), (443, 280), (465, 200), (500, 150), (560, 132), (630, 135), (690, 165), (730, 220), (750, 300), (748, 360), (735, 430), (715, 480), (660, 545), (590, 565), (540, 540), (480, 460), (455, 400)], []),
 }
 # dónde va cada parte en la foto de la moto: (parte, capa, punto de la foto, punto de la moto, escala x, escala y, giro en grados, color)
 # color: ((matiz nuevo, cuánto queda de su saturación, saturación de base) o None, saturación, claridad)
@@ -64,11 +83,28 @@ MONTAJE = {
         ('mt-pierna', 'b', (400, 870), (134, 128), .235, .215, 0, (None, .8, 1.12)),
     ],
     'talaria': [
-        ('mx-brazo', 'a', (620, 400), (250, 38), .235, .235, -17, (None, 1, 1.1)),
-        ('mx-tronco', 'a', (340, 480), (172, 61), .28, .28, 0, (None, 1, 1.1)),
-        ('mx-casco', 'a', (455, 290), (202, 12), -.29, .29, 4, (None, 1, 1.05)),
-        ('mx-pierna', 'b', (340, 480), (172, 61), .28, .28, 0, (None, 1, 1.15)),
-        ('mx-mano', 'b', (340, 480), (172, 61), .28, .28, 0, (None, 1, 1.1)),
+        ('ka-lejos', 'a', (1245, 900), (302, 66), .36, .36, 3, (None, 1, 1.1)),
+        ('ka-tronco', 'a', (700, 1000), (145, 125), .25, .3, 0, (None, 1, 1.05)),
+        ('ka-pierna', 'b', (700, 1000), (145, 125), .2, .3, 0, (None, 1, 1.05)),
+        ('ka-hombro', 'b', (800, 440), (170, -43), .3, .3, 26, (None, 1, 1.05)),
+        ('ka-brazo', 'b', (1040, 610), (172, 58), .3, .3, 60, (None, 1, 1.05)),
+        ('ka-mano', 'b', (1070, 610), (178, 60), .3, .3, 20, (None, .25, 1)),
+        ('ka-mano', 'b', (1070, 610), (306, 64), -.26, .26, 0, (None, .25, .9)),
+    ],
+    'c5': [
+        ('du-tronco', 'a', (410, 690), (320, 34), .6, .59, -3.7, (None, 1, 1)),
+        ('du-pierna', 'b', (410, 690), (320, 34), .6, .59, -3.7, (None, 1, 1)),
+        ('du-mano', 'b', (410, 690), (320, 34), .6, .6, -3.7, (None, 1, 1)),
+    ],
+    'sportsman': [
+        ('du-cuerpo', 'a', (410, 690), (388, 64), .54, .54, -2, (None, .12, .9)),
+        ('ro-casco', 'a', (590, 520), (482, -112), .45, .405, 4, (None, 1, 1)),
+        ('du-pierna', 'b', (410, 690), (388, 64), .54, .54, -2, (None, .12, .9)),
+        ('du-mano', 'b', (410, 690), (388, 64), .54, .54, -2, (None, .1, .55)),
+    ],
+    'u10': [
+        ('ro-tronco', 'b', (590, 345), (594, 138), .205, .205, 0, (None, .75, 1.15)),
+        ('ro-casco', 'b', (590, 345), (594, 138), .205, .205, 0, (None, 1, 1.6)),
     ],
     'rzr': [
         ('ta-tronco', 'b', (650, 465), (382, 179), .37, .37, 0, ((214, .2, .05), 1, 1.0)),
@@ -80,23 +116,29 @@ MONTAJE = {
 
 # lo que se ve del conductor por el hueco de la puerta (puntos sobre la foto): lo demás queda detrás de la chapa y de los tubos
 HUECO = {
+    'u10': [(471, 45), (770, 75), (740, 224), (579, 222), (576, 203), (562, 189), (536, 189)],      # el parabrisas, sin el volante
     'rzr': [(258, 145), (262, 100), (285, 60), (325, 42), (372, 34), (395, 52), (420, 90), (438, 122), (452, 146), (462, 156), (420, 160), (393, 166), (377, 180), (363, 190), (340, 184), (300, 172), (272, 158)],
 }
 
 
 def foto(k):
-    n, (x0, y0, x1, y1), w = FOTOS[k]
-    im = cv2.imread(str(ORIGEN / f'{n}.jpg'))
+    """La foto a tamaño de trabajo, y cuánto se multiplican y se corren los puntos de PARTES para caer en ella."""
+    n, (x0, y0, x1, y1), w, espejo, k, corre = (FOTOS[k] + (True, 1, (0, 0))[len(FOTOS[k]) - 3:])
+    im = cv2.imread(str(next(ORIGEN.glob(f'{n}.*'))))
     H, W = im.shape[:2]
-    im = im[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)][:, ::-1]
-    return cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA)
+    im = im[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)]
+    if espejo:
+        im = im[:, ::-1]
+    return cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA), k, np.array(corre)
 
 
-def recorta(im, puntos, tapado, letras=()):
+def recorta(foto, puntos, tapado, letras=()):
     """El trozo de la foto dentro del contorno, con el borde afinado y sin el color del fondo. Devuelve (BGRA, esquina)."""
-    p = np.array(puntos, np.int32)
+    im, k, corre = foto
+    en = lambda z: np.int32(np.array(z) * k + corre)
+    p = en(puntos)
     x0, y0 = p.min(0) - 24
-    x1, y1 = p.max(0) + 24
+    x1, y1 = np.minimum(p.max(0) + 24, im.shape[1::-1])
     x0, y0 = max(x0, 0), max(y0, 0)
     c = im[y0:y1, x0:x1].copy()
     m = np.zeros(c.shape[:2], np.uint8)
@@ -104,11 +146,11 @@ def recorta(im, puntos, tapado, letras=()):
     if tapado:
         t = np.zeros_like(m)
         for z in tapado:
-            cv2.fillPoly(t, [np.array(z, np.int32) - (x0, y0)], 255)
+            cv2.fillPoly(t, [en(z) - (x0, y0)], 255)
         c = cv2.inpaint(c, t, 9, cv2.INPAINT_TELEA)
     for z in letras:                             # rótulos blancos de la ropa: fuera
         t2 = np.zeros_like(m)
-        cv2.fillPoly(t2, [np.array(z, np.int32) - (x0, y0)], 255)
+        cv2.fillPoly(t2, [en(z) - (x0, y0)], 255)
         hsv = cv2.cvtColor(c, cv2.COLOR_BGR2HSV)
         t2[(hsv[:, :, 1] > 110) | (hsv[:, :, 2] < 90)] = 0
         c = cv2.inpaint(c, cv2.dilate(t2, np.ones((7, 7), np.uint8)), 5, cv2.INPAINT_TELEA)
@@ -122,7 +164,7 @@ def recorta(im, puntos, tapado, letras=()):
         a = np.where(cv2.dilate(t, nucleo) > 0, cv2.GaussianBlur(m, (0, 0), 1.5) / 255., a)
     a = np.clip((a - .3) / .62, 0, 1)
     fg = estimate_foreground_ml(f, a)
-    return np.dstack([fg, a]).astype(np.float32), (x0, y0)
+    return np.dstack([fg, a]).astype(np.float32), (x0, y0), k, corre
 
 
 def tine(q, color):
@@ -140,12 +182,13 @@ fotos = {k: foto(k) for k in FOTOS}
 piezas = {k: recorta(fotos[f], *p) for k, (f, *p) in PARTES.items()}
 for moto, partes in MONTAJE.items():
     base = Image.open(RAIZ / f'img/intro/{moto}-r.webp').convert('RGBA')
-    N = 2 if base.width < 600 else 1             # píxeles de la pieza por cada píxel de la foto del vehículo
-    M = 220                                      # sitio alrededor de la foto de la moto
+    N = 4 if base.width < 600 else 2             # píxeles de la pieza por cada píxel de la foto del vehículo
+    M = 420                                      # sitio alrededor de la foto de la moto
     w, h = (base.width + 2 * M) * N, (base.height + 2 * M) * N
     capas = {k: np.zeros((h, w, 4), np.float32) for k in 'ab'}        # color ya multiplicado por su opacidad
     for nombre, capa, de, a, ex, ey, giro, color in partes:
-        q, (ox, oy) = piezas[nombre]
+        q, (ox, oy), k, corre = piezas[nombre]
+        de, ex, ey = np.array(de) * k + corre, ex / k, ey / k
         q = tine(q, color)
         q = np.dstack([q[:, :, :3] * q[:, :, 3:], q[:, :, 3]])
         s = max(abs(ex), abs(ey)) * N
@@ -172,11 +215,12 @@ for moto, partes in MONTAJE.items():
         q = capas[capa]
         rgb = np.where(q[:, :, 3:] > .004, q[:, :, :3] / np.maximum(q[:, :, 3:], .004), 0)
         im = Image.fromarray((np.dstack([np.clip(rgb, 0, 1), q[:, :, 3]]) * 255).round().astype(np.uint8), 'RGBA')
-        im.crop((x0, y0, x1, y1)).save(RAIZ / f'img/escena/piloto-{moto}-{capa}.webp', quality=88, method=6)
+        if q[:, :, 3].max() > .01:                # las capas vacías no se guardan
+            im.crop((x0, y0, x1, y1)).save(RAIZ / f'img/escena/piloto-{moto}-{capa}.webp', quality=88, method=6)
         vista.alpha_composite(im)
         if capa == 'a':
             u = RAIZ / f'img/intro/{moto}-r-u.webp'
             u = u if u.exists() else RAIZ / f'img/intro/{moto}-r.webp'
             vista.alpha_composite(Image.open(u).convert('RGBA').resize((base.width * N, base.height * N), Image.LANCZOS), (M * N, M * N))
     if VER:
-        vista.convert('RGB').crop((M, M, w - M, h - M)).save(VER / f'pil-{moto}.jpg', quality=90)
+        vista.convert('RGB').save(VER / f'pil-{moto}.jpg', quality=90)

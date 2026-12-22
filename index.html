@@ -1062,7 +1062,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     caps.concat(capRig).forEach(function (c) { c.style.transform = ''; });
   }
   function lienzo() {      // the canvas follows the screen; a phone that cannot keep up gets fewer pixels, not fewer frames
-    if (!res) res = Math.min(window.devicePixelRatio || 1, window.innerWidth < 760 ? 2 : 1.5);
+    if (!res) res = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.round(tela.clientWidth * res), h = Math.round(tela.clientHeight * res);
     if (w && (tela.width !== w || tela.height !== h)) { tela.width = w; tela.height = h; }
   }

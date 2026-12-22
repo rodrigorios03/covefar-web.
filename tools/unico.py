@@ -33,7 +33,7 @@ html = re.sub(r'url\((img/[^)]+)\)', lambda m: f'url({data(m.group(1))})', html)
 js = os.path.join(root, 'escena.js')
 if '<script src="escena.js"></script>' in html and os.path.exists(js):
     import json
-    piezas = {f'img/escena/{f}': data(f'img/escena/{f}') for f in sorted(os.listdir(os.path.join(root, 'img', 'escena')))}
+    piezas = {f'img/escena/{f}': data(f'img/escena/{f}') for f in sorted(os.listdir(os.path.join(root, 'img', 'escena'))) if f.endswith('.webp')}
     codigo = 'window.ESCENA_IMG=' + json.dumps(piezas) + ';\n' + open(js, encoding='utf-8').read()
     html = html.replace('<script src="escena.js"></script>', '<script>\n' + codigo + '\n</script>')
 open(out, 'w', encoding='utf-8').write(html)
