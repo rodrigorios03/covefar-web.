@@ -98,6 +98,11 @@ ul { padding: 0; list-style: none; }
 .scn__tile--vuelta { transform: scaleX(-1); }
 .scn--cerca { z-index: 30; }
 .scn__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scn__model { position: absolute; right: max(16px, 3vw); bottom: calc(var(--slate, 17svh) + 44px); width: min(46vw, 300px); margin: 0; padding: 12px 14px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color: #111; }
+.scn__model img { display: block; width: 100%; height: auto; max-height: 22svh; object-fit: contain; }
+.scn__model figcaption { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+.scn__model small { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
+@media (min-width: 900px) { .scn__model { width: min(24vw, 360px); } .scn__model figcaption { font-size: 16px; } }
 .stage--toma0 .veh[data-veh="0"], .stage--toma1 .veh[data-veh="1"], .stage--toma2 .veh[data-veh="2"], .stage--toma3 .veh[data-veh="3"], .stage--toma4 .veh[data-veh="4"], .stage--toma5 .veh[data-veh="5"] { opacity: 0 !important; }
 .scn__far::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.45) 0, rgba(255, 255, 255, 0) 14%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.32) 100%); }
 /* whoever drives it: drawn in two pieces, the body behind the photograph, which hides what the vehicle would, and the near arm and
@@ -588,12 +593,12 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="mid"><div class="loop" data-loop="1100" data-k="0.3"></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:58% 50%" data-src="img/intro/escena-desierto-toma0.webp|img/intro/escena-desierto-toma1.webp|img/intro/escena-desierto-toma2.webp|img/intro/escena-desierto-toma3.webp"></canvas></div></div>
-        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:50% 50%" data-src="img/intro/escena-pista-toma0.webp|img/intro/escena-pista-toma1.webp|img/intro/escena-pista-toma2.webp|img/intro/escena-pista-toma3.webp"></canvas></div></div>
-        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:42% 50%" data-src="img/intro/escena-ganado-toma0.webp|img/intro/escena-ganado-toma1.webp|img/intro/escena-ganado-toma2.webp|img/intro/escena-ganado-toma3.webp"></canvas></div></div>
-        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:50% 50%" data-src="img/intro/escena-bosque-toma0.webp|img/intro/escena-bosque-toma1.webp|img/intro/escena-bosque-toma2.webp|img/intro/escena-bosque-toma3.webp"></canvas></div></div>
-        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:50% 50%" data-src="img/intro/escena-puerto-toma0.webp|img/intro/escena-puerto-toma1.webp|img/intro/escena-puerto-toma2.webp|img/intro/escena-puerto-toma3.webp"></canvas></div></div>
-        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="640" height="360" style="object-position:40% 50%" data-src="img/intro/escena-senda-toma0.webp|img/intro/escena-senda-toma1.webp|img/intro/escena-senda-toma2.webp|img/intro/escena-senda-toma3.webp"></canvas></div></div>
+        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="auto" poster="img/intro/toma-desierto.webp" src="img/intro/toma-desierto.mp4" style="object-position:58% 50%"></video></div><figure class="scn__model"><img src="img/intro/rzr-r.webp" width="1028" height="644" alt="Polaris RZR Pro R Boost" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>Polaris RZR Pro R Boost</figcaption></figure></div>
+        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-pista.webp" src="img/intro/toma-pista.mp4" style="object-position:50% 50%"></video></div><figure class="scn__model"><img src="img/intro/sportsman-r.webp" width="1011" height="594" alt="Polaris Sportsman XP 1000 S" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>Polaris Sportsman XP 1000 S</figcaption></figure></div>
+        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-ganado.webp" src="img/intro/toma-ganado.mp4" style="object-position:42% 50%"></video></div><figure class="scn__model"><img src="img/intro/u10-r.webp" width="1040" height="692" alt="CFMOTO U10 XL PRO" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>CFMOTO U10 XL PRO</figcaption></figure></div>
+        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-bosque.webp" src="img/intro/toma-bosque.mp4" style="object-position:50% 50%"></video></div><figure class="scn__model"><img src="img/intro/c5-r.webp" width="820" height="616" alt="CFMOTO C5" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>CFMOTO C5</figcaption></figure></div>
+        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-puerto.webp" src="img/intro/toma-puerto.mp4" style="object-position:50% 50%"></video></div><figure class="scn__model"><img src="img/intro/mt450-r-u.webp" width="820" height="745" alt="CFMOTO 450MT" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>CFMOTO 450MT</figcaption></figure></div>
+        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-senda.webp" src="img/intro/toma-senda.mp4" style="object-position:40% 50%"></video></div><figure class="scn__model"><img src="img/intro/talaria-r-u.webp" width="820" height="794" alt="Talaria eléctricas" loading="lazy" decoding="async"><figcaption><small>El modelo en Covefar</small>Talaria eléctricas</figcaption></figure></div>
         <!-- gen:cast -->
         <div class="cast"><p class="name" data-name style="--n:11"><span>Pro R Boost</span></p><p class="name" data-name style="--n:9"><span>Sportsman</span></p><p class="name" data-name style="--n:10"><span>U10 XL PRO</span></p><p class="name" data-name style="--n:3"><span>C5</span></p><p class="name" data-name style="--n:5"><span>450MT</span></p><p class="name" data-name style="--n:7"><span>Talaria</span></p><p class="name" data-name-rig style="--n:9"><span>Remolques</span></p></div>
         <!-- /gen:cast -->
@@ -1078,7 +1083,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   // the places the first vehicles drive through: each piece knows whose it is, what streams past in it and its ground
   var scns = all('[data-scn]').map(function (el) {
     return { el: el, i: +el.getAttribute('data-scn'), near: el.getAttribute('data-part') === 'near', o: 0, plane: el.querySelector('[data-plane]'),
-      film: (function (c) { if (!c) return null; var f = { c: c, g: c.getContext('2d'), n: +c.getAttribute('data-film'), at: -1, im: c.getAttribute('data-src').split('|').map(function (u) { var im = new Image(); im.onload = function () { f.at = -1; if (typeof onScroll === 'function') onScroll(); }; im.src = u; return im; }) }; return f; })(el.querySelector('[data-film]')),
+      film: el.querySelector('[data-film]'),
       strips: all('[data-strip]', el).map(function (st) { return { el: st, k: +st.getAttribute('data-strip'), ar: +st.getAttribute('data-ar'), alto: +st.getAttribute('data-alto') || 0, h: +st.getAttribute('data-h') || 0, w: 0, key: '' }; }) };
   });
   var places = scns.reduce(function (m, s) { return Math.max(m, s.i + 1); }, 0);
@@ -1243,11 +1248,6 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       var local = road - slot * (s.i + 0.5) * far;
       // the place travels with the drive: its photo, laid out again and again turned over so it never ends, passes behind
       // the vehicle, and the strip of ground nearest the camera passes faster in front of it
-      // a place that is a filmed take: the scroll runs the film, frame by frame
-      if (s.film) {
-        var fr = Math.round(span(p, slot * (s.i - 0.2), slot * (s.i + 1.15)) * (s.film.n - 1)), sheet = s.film.im[Math.floor(fr / 12)];
-        if (fr !== s.film.at && sheet.complete && sheet.naturalWidth) { s.film.at = fr; var fw = s.film.c.width, fh = s.film.c.height; s.film.g.drawImage(sheet, (fr % 12 % 4) * fw, Math.floor(fr % 12 / 4) * fh, fw, fh, 0, 0, fw, fh); }
-      }
       var W = 100 * vw, turn = local / (slot * far), key = W + '/' + vh;
       s.strips.forEach(function (st) {
         if (st.key !== key) {
@@ -1264,7 +1264,13 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       if (s.plane) s.plane.style.transform = 'rotateX(72deg) translate3d(' + (-((road * 1.6) % 128)).toFixed(1) + 'px,' + (-((road * 0.9) % 128)).toFixed(1) + 'px,0)';
     });
     // in a filmed take the vehicle is in the film, so its cut-out stays out of the way
-    scns.forEach(function (s) { if (s.film && (s.o > 0) !== s.hid) { s.hid = s.o > 0; s.el.parentNode.classList.toggle('stage--toma' + s.i, s.hid); } });
+    scns.forEach(function (s) {
+      if (!s.film || (s.o > 0) === s.hid) return;
+      s.hid = s.o > 0; s.el.parentNode.classList.toggle('stage--toma' + s.i, s.hid);
+      // the take plays while its place is up, and the next one starts loading meanwhile
+      if (s.hid) { var run = s.film.play(); if (run && run.catch) run.catch(function () {}); var nx = scns[s.i + 1]; if (nx && nx.film && nx.film.preload === 'none') nx.film.preload = 'auto'; }
+      else s.film.pause();
+    });
     // a place brings its own ground: the plain floor of the stage steps aside while one is up
     floor.parentNode.style.opacity = (1 - scns.reduce(function (m, s) { return Math.max(m, s.o); }, 0)).toFixed(3);
     tows.forEach(function (t) { t.el.style.opacity = (into(t.i) * (1 - into(t.i + 1))).toFixed(3); });

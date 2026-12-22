@@ -134,11 +134,13 @@ pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre);
 `.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
 **Tomas filmadas (22 de diciembre de 2026).** Los seis sitios ya no son foto con recorte encima sino una toma de vídeo
-real cada uno, con vehículo, piloto y entorno grabados juntos, que avanza con el scroll. `tools/tomas.py` saca de cada
-vídeo 48 fotogramas de 640×360 en cuatro hojas `img/intro/escena-<sitio>-toma0..3.webp`, que la página pinta en un
-`<canvas data-film>`; los vídeos de origen son de la colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`)
-y no se guardan en el repo: `python3 -I tools/tomas.py "$PWD" <carpeta con los vídeos>`. Son vehículos parecidos, no los
-modelos exactos. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
+real cada uno, con vehículo, piloto y entorno grabados juntos, que se reproduce en bucle mientras su modelo está en
+pantalla. `tools/tomas.py` saca de cada vídeo de origen `img/intro/toma-<sitio>.mp4` (H.264, 1280×720, sin sonido) y su
+primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la colección gratuita de Adobe
+Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo: `python3 -I tools/tomas.py "$PWD" <carpeta>`. Solo
+se carga el primero al entrar; cada uno empieza a cargar cuando llega el anterior. Los vehículos de las tomas son
+parecidos, no los modelos exactos, así que cada escena lleva una tarjeta (`.scn__model`) con la foto y el nombre del
+modelo de Covefar. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
 subiendo al remolque al final. Los párrafos de abajo sobre fondos y conductores de foto describen el montaje anterior,
 que ya no se ve.
 
