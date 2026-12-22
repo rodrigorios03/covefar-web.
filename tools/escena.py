@@ -8,6 +8,7 @@ Las de fondo son las que ya se eligieron para los seis sitios (fondo-<sitio>.web
 Modelos: depth_anything_v2_vits.onnx (relieve) e isnet-general-use.onnx (recorte). Hace falta numpy, opencv, scipy y onnxruntime.
 `solo` deja rehacer un grupo: suelos, fondos, recortes o relieve.
 """
+import re
 import sys
 from pathlib import Path
 import cv2
@@ -135,13 +136,38 @@ def recortes(raiz, src, mod):
         guarda(raiz / f'{n}.webp', out.clip(0, 255).astype(np.uint8), 80)
 
 
+def montado(raiz, n):
+    """El vehículo con su conductor puesto, en el mismo lienzo que usa escena.js (lo que sobresale por arriba incluido)."""
+    izq, arr, ancho, capas = re.search(rf"k: '{n}'.*?pil: \[([-.\d]+), ([-.\d]+), ([-.\d]+), '(\w+)'\]", (raiz.parents[1] / 'escena.js').read_text(encoding='utf-8')).groups()
+    izq, arr, ancho = float(izq) / 100, float(arr) / 100, float(ancho) / 100
+    im = leer(raiz.parent / 'intro' / f'{n}-r.webp', cv2.IMREAD_UNCHANGED)
+    h, w = im.shape[:2]
+    mas = round(h * (max(0, -arr) + (.02 if arr < 0 else 0)))
+    piezas = {c: leer(raiz / f'piloto-{n}-{c}.webp', cv2.IMREAD_UNCHANGED) for c in capas}
+    out = np.zeros((h + mas, w, 4), np.float32)
+
+    def pon(q, x, y):
+        y0, x0 = max(y, 0), max(x, 0)
+        q = q[y0 - y:, x0 - x:].astype(np.float32)[:out.shape[0] - y0, :w - x0]
+        d, al = out[y0:y0 + q.shape[0], x0:x0 + q.shape[1]], q[..., 3:] / 255
+        d[:] = np.dstack([q[..., :3] * al + d[..., :3] * (1 - al), q[..., 3:] + d[..., 3:] * (1 - al)])
+
+    def piloto(c):
+        if c in piezas:
+            q = piezas[c]
+            pon(cv2.resize(q, (round(ancho * w), round(ancho * w * q.shape[0] / q.shape[1])), interpolation=cv2.INTER_AREA), round(izq * w), round(arr * h) + mas)
+    piloto('a'); pon(im, 0, mas); piloto('b')
+    out[..., :3] /= np.maximum(out[..., 3:] / 255, 1e-3)
+    return out.clip(0, 255).astype(np.uint8)
+
+
 def relieve(raiz, mod):
-    """Profundidad de cada vehículo (blanco, cerca), a partir de la misma foto de la animación."""
+    """Profundidad de cada vehículo con su conductor (blanco, cerca), a partir de las mismas fotos de la animación."""
     import onnxruntime as ort
     from scipy.ndimage import distance_transform_edt
     ses = ort.InferenceSession(str(mod / 'depth_anything_v2_vits.onnx'))
     for n in RELIEVE:
-        im = leer(raiz.parent / 'intro' / f'{n}-r.webp', cv2.IMREAD_UNCHANGED)
+        im = montado(raiz, n)
         a = im[..., 3:] / 255.
         h, w = im.shape[:2]
         x = cv2.resize((im[..., :3] * a + 150 * (1 - a)).astype(np.uint8), (518, 518), interpolation=cv2.INTER_AREA)[..., ::-1] / 255.

@@ -11,30 +11,30 @@ window.Escena = (function () {
   /* ------------------------------------------------------------------ los sitios */
   // foto: th rumbo, m metros por píxel, a dónde pisa la rueda de delante (tanto por uno), h altura y d distancia de la cámara,
   // eje entre ejes, via entre ruedas, largo y ancho de la caja que da sombra; pil el conductor: izquierda, arriba y ancho en
-  // tanto por ciento de la foto, y si va por detrás de ella (a), por delante (b) o en dos partes
+  // tanto por ciento de la foto, y si va por detrás de ella (a), por delante (b) o en dos partes; tono cuánto se oscurece
   var COCHES = [
     { k: 'rzr', pil: [29.38, 12.5, 11.33, 'b'], th: 28.8, m: 0.00306, a: [0.417, 0.908], h: 1.3, d: 6.2, eje: 2.64, via: 1.62, largo: 3.5, ancho: 1.9, alto: 1.8 },
     { k: 'sportsman', pil: [22.35, -32.15, 46.98, 'a'], th: 30.4, m: 0.0023, a: [0.439, 0.97], h: 0.95, d: 6.6, eje: 1.45, via: 1.12, largo: 2.2, ancho: 1.3, alto: 1.95 },
     { k: 'u10', pil: [49.62, 16.69, 15.19, 'b'], th: 39.8, m: 0.00278, a: [0.588, 0.993], h: 1.14, d: 7.2, eje: 2.95, via: 1.32, largo: 4.1, ancho: 1.7, alto: 2 },
     { k: 'c5', pil: [14.39, -33.44, 57.93, 'a'], th: 36.6, m: 0.0022, a: [0.477, 0.998], h: 1.25, d: 6.2, eje: 1.3, via: 0.95, largo: 2.1, ancho: 1.25, alto: 1.9 },
-    { k: 'mt450', pil: [23.33, -30.76, 51.55, 'ab'], th: 49, m: 0.00186, a: [0.81, 0.966], h: 1.3, d: 6.6, eje: 1.505, via: 0, largo: 2.3, ancho: 0.7, alto: 1.9 },
-    { k: 'talaria', pil: [28.69, -35.22, 56.55, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
+    { k: 'mt450', tono: 1, pil: [28.57, -14.92, 46.31, 'ab'], th: 49, m: 0.00186, a: [0.81, 0.966], h: 1.3, d: 6.6, eje: 1.505, via: 0, largo: 2.3, ancho: 0.7, alto: 1.9 },
+    { k: 'talaria', tono: 1, pil: [17.98, -11.21, 59.17, 'ab'], th: 54.3, m: 0.00198, a: [0.809, 0.961], h: 1.3, d: 6.6, eje: 1.41, via: 0, largo: 2, ancho: 0.7, alto: 2 }
   ];
   // sol: de dónde viene (x, y, z). luz y sombra: colores en lineal. niebla: color y a cuántos metros se come la mitad.
   // fondo: cielo cuánto de la foto se puede repetir hacia arriba, hz altura del horizonte dentro de la foto, ang radianes que abarca, u parte que se ve en el centro
   var SITIOS = [
     { k: 'desierto', suelos: ['arena', 'arena'], fondo: { cielo: 0.1, hz: 0.84, ang: 1.25, u: 0.5 }, sol: [-0.62, 0.52, 0.3], luz: [1.5, 1.27, 0.98], amb: [0.3, 0.33, 0.43],
-      niebla: [0.79, 0.47, 0.25, 260], polvo: [0.86, 0.6, 0.38, 1], vel: 13, bache: 1, rodada: 1, tinte: [1.06, 0.99, 0.9] },
+      niebla: [0.79, 0.47, 0.25, 260], polvo: [0.86, 0.6, 0.38, 1], vel: 13, bache: 1, rodada: 1, sucio: [0.6, 0.34, 0.14, 0.75], tinte: [1.06, 0.99, 0.9] },
     { k: 'pista', suelos: ['pista', 'tierra'], fondo: { cielo: 0.34, hz: 0.955, ang: 0.86, u: 0.6 }, sol: [-0.45, 0.72, 0.42], luz: [1.22, 1.15, 1.02], amb: [0.36, 0.4, 0.48],
-      niebla: [0.62, 0.6, 0.55, 420], polvo: [0.78, 0.71, 0.6, 0.5], vel: 4.2, bache: 0.35, rodada: 0.5, tinte: [1.02, 1, 0.97] },
+      niebla: [0.62, 0.6, 0.55, 420], polvo: [0.78, 0.71, 0.6, 0.5], vel: 4.2, bache: 0.35, rodada: 0.5, sucio: [0.42, 0.35, 0.26, 0.6], tinte: [1.02, 1, 0.97] },
     { k: 'ganado', suelos: ['hierba', 'paja'], fondo: { cielo: 0.17, hz: 0.97, ang: 1, u: 0.42 }, sol: [-0.4, 0.75, 0.45], luz: [1.12, 1.08, 0.96], amb: [0.42, 0.45, 0.48],
-      niebla: [0.5, 0.56, 0.5, 420], polvo: [0.8, 0.72, 0.5, 0.12], vel: 3.4, bache: 0.5, rodada: 0.35, tinte: [1, 1, 0.98] },
+      niebla: [0.5, 0.56, 0.5, 420], polvo: [0.8, 0.72, 0.5, 0.12], vel: 3.4, bache: 0.5, rodada: 0.35, sucio: [0.16, 0.14, 0.07, 0.4], tinte: [1, 1, 0.98] },
     { k: 'bosque', suelos: ['tierra', 'hierba'], fondo: { cielo: 0.4, hz: 0.9, ang: 0.95, u: 0.45 }, sol: [-0.5, 0.7, 0.35], luz: [1.12, 1.04, 0.86], amb: [0.3, 0.35, 0.34],
-      niebla: [0.3, 0.37, 0.26, 120], polvo: [0.5, 0.41, 0.3, 0.42], vel: 7, bache: 1.1, rodada: 1, tinte: [0.97, 1, 0.95] },
+      niebla: [0.3, 0.37, 0.26, 120], polvo: [0.5, 0.41, 0.3, 0.42], vel: 7, bache: 1.1, rodada: 1, sucio: [0.13, 0.09, 0.055, 0.85], tinte: [0.97, 1, 0.95] },
     { k: 'puerto', suelos: ['asfalto', 'hierba'], fondo: { cielo: 0.3, hz: 0.8, ang: 0.86, u: 0.46 }, sol: [-0.5, 0.68, 0.45], luz: [1.25, 1.2, 1.08], amb: [0.36, 0.41, 0.5],
-      niebla: [0.45, 0.55, 0.62, 520], polvo: [0.6, 0.6, 0.58, 0], vel: 19, bache: 0.15, rodada: 0, tinte: [1, 1, 1] },
+      niebla: [0.45, 0.55, 0.62, 520], polvo: [0.6, 0.6, 0.58, 0], vel: 19, bache: 0.15, rodada: 0, sucio: [0.2, 0.2, 0.2, 0.22], tinte: [1, 1, 1] },
     { k: 'senda', suelos: ['tierra', 'hierba'], fondo: { cielo: 0.1, hz: 0.7, ang: 1.0, u: 0.42 }, sol: [-0.55, 0.5, 0.25], luz: [1.4, 1.14, 0.82], amb: [0.32, 0.34, 0.4],
-      niebla: [0.6, 0.52, 0.38, 260], polvo: [0.74, 0.6, 0.42, 0.7], vel: 9, bache: 1, rodada: 0.6, tinte: [1.05, 0.99, 0.9] },
+      niebla: [0.6, 0.52, 0.38, 260], polvo: [0.74, 0.6, 0.42, 0.7], vel: 9, bache: 1, rodada: 0.6, sucio: [0.24, 0.155, 0.085, 0.7], tinte: [1.05, 0.99, 0.9] },
     { k: 'patio', suelos: ['grava', 'hierba'], fondo: { cielo: 0.17, hz: 0.97, ang: 1.35, u: 0.4, de: 'ganado' }, sol: [-0.4, 0.75, 0.45], luz: [1.15, 1.1, 1], amb: [0.42, 0.45, 0.5],
       niebla: [0.6, 0.62, 0.6, 420], polvo: [0.76, 0.72, 0.64, 0], vel: 0, bache: 0, rodada: 0, tinte: [1, 1, 1] }
   ];
@@ -107,11 +107,11 @@ window.Escena = (function () {
     // la sombra del vehículo: del suelo hacia el sol, se mira si el rayo cruza su silueta tal como la ve la cámara
     'float sombra(){vec2 q=sn-vec2(mov,0.);vec2 sd=vec2(dot(sol.xz,ejes.xy),dot(sol.xz,ejes.zw))/sol.y;' +
     'vec2 lejos=q+sd*caja.z*.5;if(abs(lejos.x)>caja.x+caja.z+.6||abs(lejos.y)>caja.y+caja.z+.6)return 0.;float s=0.;' +
-    'for(int i=0;i<20;i++){float y=(float(i)+.3+.4*rnd(gl_FragCoord.xy))/20.*caja.z;vec2 r=q+sd*y;' +
+    'for(int i=0;i<30;i++){float y=(float(i)+.5)/30.;y=y*(.45+.55*y)*caja.z;vec2 r=q+sd*y;' +
     'float d=smoothstep(caja.x+.1,caja.x-.15,abs(r.x))*smoothstep(caja.y+.1,caja.y-.12,abs(r.y));if(d<=0.)continue;' +
     'vec3 w=vec3(cen.x+ejes.x*r.x+ejes.z*r.y,y,cen.z+ejes.y*r.x+ejes.w*r.y);float k=ojo.y/(ojo.y-w.z);' +
     'vec2 uv=(vec2(w.x*k,ojo.x+(w.y-ojo.x)*k)-plano.xy)/plano.zw;if(uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.)continue;' +
-    's=max(s,d*smoothstep(.3,.95,textureLod(foto,vec2(uv.x,1.-uv.y),3.+y*1.1).a));}return s;}\n' +
+    's=max(s,d*smoothstep(.12,1.,textureLod(foto,vec2(uv.x,1.-uv.y),4.+y*.9).a));}return s;}\n' +
     'float mota(vec2 p){return vr(p*3.7)*.5+vr(p*8.3+5.)*.32+vr(p*17.+2.)*.18;}' +
     'float bulto(vec2 p,float d){vec2 e=vec2(dot(sol.xz,ejes.xy),dot(sol.xz,ejes.zw))*.05;return clamp(1.+(mota(p)-mota(p+e))*4.*smoothstep(30.,6.,d),.45,1.5);}\n' +
     '//SITIO\n' +
@@ -153,7 +153,7 @@ window.Escena = (function () {
       'float eje=exp(-pow((abs(p.y)-.5)*3.4,2.));c*=1.-.35*eje;float r=rod(v,.14,.17)*rodada;c*=1.-.35*r;' +
       // charcos en las rodadas, que reflejan el cielo
       'float ch=smoothstep(.74,.84,vr(vec2(p.x*.6,p.y*1.3+4.))*eje*1.05+t*.12);vec3 e=normalize(P-cam);float fr=pow(1.-abs(e.y),3.);' +
-      'c=mix(c,vec3(.05,.045,.035)+vec3(.42,.5,.55)*fr*(.6+.5*vr(p*vec2(3.,9.))),ch*.85);br=ch*.5;' +
+      'c=mix(c,vec3(.05,.045,.035)+vec3(.3,.36,.37)*fr*(.6+.5*vr(p*vec2(3.,9.))),ch*.85);br=ch*.5;' +
       // la luz entra a manchas entre las copas
       'cl*=.3+.9*smoothstep(.42,.62,vr(p*.38+11.)*.65+vr(p*1.3)*.35);return c;}',
     puerto: 'vec3 sitio(vec2 p,vec2 v,float d,inout vec3 nn,inout float cl,inout float br){float n=p.y-.6;vec3 a=tierra(ta,p,2.2)*(.86+.2*vr(p*vec2(.05,.8)));' +
@@ -188,15 +188,26 @@ window.Escena = (function () {
   // el vehículo: la foto oficial doblada según su relieve
   var V_COCHE = COMUN + LENTE + 'uniform sampler2D relieve;uniform float ex;uniform vec4 ojo;uniform vec4 plano;uniform vec4 pose;uniform vec4 ejes;in vec2 q;out vec2 uv;out float alto;out float dist;' +
     // ojo: altura, distancia, fondo del relieve, cuánto; pose: avance, bote, cabeceo, 0
-    'void main(){uv=vec2(q.x,1.-q.y);vec3 b=vec3(plano.xy+q*plano.zw,0.);alto=clamp(b.y/plano.w,0.,1.);float z=texture(relieve,vec2(uv.x,uv.y*(1.+ex)-ex)).r;' +
+    'void main(){uv=vec2(q.x,1.-q.y);vec3 b=vec3(plano.xy+q*plano.zw,0.);alto=clamp(b.y/plano.w,0.,1.);float z=texture(relieve,uv).r;' +
     'float iz=mix(1./(ojo.y+ojo.z),1./ojo.y,z);float k=mix(1.,1./(iz*ojo.y),ojo.w);vec3 c=vec3(0.,ojo.x,ojo.y);vec3 w=c+(b-c)*k;' +
     'float sus=smoothstep(.12,.55,alto);w.y+=pose.y*sus+pose.z*(q.x-.5)*sus;w.xz+=ejes.xy*pose.x;dist=length(w-cam);gl_Position=ver(w);}';
-  var F_COCHE = COMUN + TONO + 'uniform sampler2D foto,relieve;uniform float ex;uniform vec3 luz,amb,sol,tinte,rebote;in vec2 uv;in float alto;in float dist;out vec4 o;' +
-    'void main(){vec4 t=texture(foto,uv);if(t.a<.004)discard;vec3 c=t.rgb/max(t.a,.001);vec2 e=vec2(1./256.,0.),r=vec2(uv.x,uv.y*(1.+ex)-ex);' +
+  var F_COCHE = COMUN + TONO + 'uniform sampler2D foto,relieve,fondo;uniform float ex;uniform vec3 luz,amb,sol,tinte,rebote;uniform vec4 lejos,sucio;in vec2 uv;in float alto;in float dist;out vec4 o;' +
+    // fondo y lejos: la foto de lo que hay detrás y qué fila es el horizonte; sucio: color de la tierra del sitio y cuánta lleva encima
+    'float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
+    'void main(){vec4 t=texture(foto,uv);if(t.a<.004)discard;vec3 c=t.rgb/max(t.a,.001);vec2 e=vec2(1./256.,0.),r=uv;' +
     'float gx=texture(relieve,r+e.xy).r-texture(relieve,r-e.xy).r,gy=texture(relieve,r+e.yx).r-texture(relieve,r-e.yx).r;' +
     'vec3 n=normalize(vec3(-gx*9.,gy*9.+.25,1.));float s=max(0.,dot(n,sol));float solido=smoothstep(.55,.95,t.a);c*=c;' +
-    'vec3 l=tinte*(amb*1.35+luz*(.3+.95*s));vec3 k=c*l*1.12+(rebote*.022*(1.-alto)+amb*.004+luz*s*s*.014)*solido;' +
-    'o=vec4(revelar(bruma(k,max(0.,dist-7.)))*t.a,t.a*mix(.75,1.,solido));o.rgb*=mix(.75,1.,solido);}';
+    // lo que hay alrededor, muy borroso: cielo por arriba y suelo por abajo
+    'vec2 v=gl_FragCoord.xy/tam;vec3 cie=textureLod(fondo,vec2(clamp(.5+(v.x-.5)*.6,.1,.9),lejos.x*(.25+.6*(1.-alto))),6.).rgb;cie*=cie;' +
+    'vec3 alr=mix(sucio.rgb*(luz*.5+amb),cie*1.15,smoothstep(.12,.6,alto+n.y*.35));' +
+    // barro y polvo del camino, más cuanto más abajo
+    'float m=vr(uv*vec2(26.,20.))*.55+vr(uv*vec2(70.,55.)+3.)*.3+vr(uv*190.)*.15;float y=alto;' +
+    'float su=sucio.a*clamp(smoothstep(.42,.0,y)*1.15-m*.55,0.,1.)+sucio.a*.16*smoothstep(.75,.1,y)*m;float cl=dot(c,vec3(.33));c=mix(c,sucio.rgb*(.16+min(cl*3.2,.75)+.2*m),su*.8);' +
+    'vec3 l=tinte*(amb*1.35+luz*(.3+.95*s));l*=mix(.5,1.,smoothstep(-.02,.3,alto));' +
+    'vec3 k=c*l*1.12+(rebote*.022*(1.-alto)+amb*.004+luz*s*s*.014)*solido;' +
+    // el reflejo del sitio en la chapa y la luz que muerde los bordes
+    'float bo=1.-smoothstep(.62,1.,textureLod(foto,uv,4.2).a);float br=dot(k,vec3(.33));k=mix(k,alr,(.012+.07*smoothstep(.02,.4,br))*solido);k+=alr*bo*(.03+.1*s)*solido;' +
+    'o=vec4(revelar(bruma(k,max(0.,dist-6.5)))*t.a,t.a*mix(.75,1.,solido));o.rgb*=mix(.75,1.,solido);}';
   // compone la foto con sus ruedas girando
   var V_PIEZA = COMUN + 'uniform vec4 cj;uniform vec4 gi;uniform vec2 tm;uniform vec4 tr;in vec2 q;out vec2 uv;void main(){vec2 p=(q-.5)*cj.zw*tm;p.x*=gi.z;' +
     'float c=cos(gi.y),s=sin(gi.y);p=vec2(c*p.x-s*p.y,s*p.x+c*p.y);p+=(cj.xy+cj.zw*.5)*tm;gl_Position=vec4(p/tm*2.-1.,0.,1.);' +
@@ -204,9 +215,9 @@ window.Escena = (function () {
   var F_PIEZA = COMUN + 'uniform sampler2D foto;uniform float op,tono;in vec2 uv;out vec4 o;void main(){o=texture(foto,uv)*op;o.rgb*=tono;}';
 
   var V_TELA = V_FONDO;
-  var F_TELA = COMUN + TONO + 'uniform float hora;out vec4 o;float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
+  var F_TELA = COMUN + TONO + 'uniform float hora,barre;out vec4 o;float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
     'float nb(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vr(p);p=p*2.03+7.1;a*=.5;}return s;}' +
-    'void main(){vec2 p=gl_FragCoord.xy/tam.y;p.x-=hora*.25;float n=nb(p*2.6+nb(p*3.1+hora*.3)*.9);float y=gl_FragCoord.y/tam.y;float t=tela.a*1.75-y*.28;' +
+    'void main(){vec2 p=gl_FragCoord.xy/tam.y;float p0=gl_FragCoord.x/tam.x;p.x-=hora*.45;float n=nb(p*2.6+nb(p*3.1+hora*.3)*.9);float y=gl_FragCoord.y/tam.y;float lado=barre>0.?p0:1.-p0;float t=tela.a*2.45-y*.28-lado*.7*abs(barre);' +
     'float a=smoothstep(n-.12,n+.42,t);vec3 c=tela.rgb*(.72+.6*nb(p*3.4+3.+n));o=vec4(revelar(c*c)*a,a);}';
 
   /* ------------------------------------------------------------------ el motor */
@@ -333,6 +344,7 @@ window.Escena = (function () {
         gr.addColorStop(0, 'rgb(' + (40 + h * 20 | 0) + ',' + (58 + h * 24 | 0) + ',22)'); gr.addColorStop(1, 'rgb(' + (cl * 1.35 | 0) + ',' + (cl * 1.55 | 0) + ',' + (cl * 0.62 | 0) + ')');
         g.fillStyle = gr; g.beginPath(); g.moveTo(x0 - 3.4, 256); g.quadraticCurveTo(x0 + dx * 0.15 - 2, 256 - al * 0.6, x0 + dx, 256 - al); g.quadraticCurveTo(x0 + dx * 0.15 + 3, 256 - al * 0.55, x0 + 3.4, 256); g.fill();
       }
+      g.globalCompositeOperation = 'destination-out'; gr = g.createLinearGradient(0, 200, 0, 256); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(0.9, '#000'); g.fillStyle = gr; g.fillRect(0, 196, 1024, 60);      // el pie se pierde en el suelo
       mata = deLienzo(c);
       c = document.createElement('canvas'); c.width = 512; c.height = 256; g = c.getContext('2d'); g.clearRect(0, 0, 512, 256);      // piezas pintadas: valla, quitamiedos y rastra
       var m = g.createLinearGradient(0, 0, 0, 60);      // quitamiedos: chapa ondulada, 4 m
@@ -478,7 +490,7 @@ window.Escena = (function () {
       function pinta(f, cj, giro, gi, sx, tr, op, tono) { if (!f || !f.lista || op < 0.01) return; usa(0, f.t); pon(pr, { foto: 0, cj: [cj[0], (cj[1] + c.ex) / (1 + c.ex), cj[2], cj[3] / (1 + c.ex)], gi: [giro, gi, sx, 0], tm: [c.p.w, c.p.h * (1 + c.ex)], tr: tr, op: op, tono: tono || 1 }); dibuja(cuad); }
       var T = [1, 1, 0, 0], g = c.giro;
       function rueda(r) { pinta(r.f, r.c, g, r.gi, r.sx, T, 1); if (r.b) pinta(r.b, r.c, g, r.gi, r.sx, T, borroso); }
-      function piloto(l) { p.pil.forEach(function (q) { if (q.capa === l && q.f.lista) { var a = c.pil[2] / 100; pinta(q.f, [c.pil[0] / 100, c.pil[1] / 100, a, a * p.w / p.h * q.f.h / q.f.w], 0, 0, 1, T, 1, 0.84); } }); }
+      function piloto(l) { p.pil.forEach(function (q) { if (q.capa === l && q.f.lista) { var a = c.pil[2] / 100; pinta(q.f, [c.pil[0] / 100, c.pil[1] / 100, a, a * p.w / p.h * q.f.h / q.f.w], 0, 0, 1, T, 1, c.tono || 0.84); } }); }
       p.bajo.forEach(rueda); piloto('a'); pinta(p.base, [0, 0, 1, 1], 0, 0, 1, T, 1);
       p.neum.forEach(function (n) { var f = ((Math.floor(g * 57.2958 / n.tau * n.k) % n.k) + n.k) % n.k; pinta(n.f, n.c, 0, 0, 1, [1 / n.k, 1, f / n.k, 0], 1); if (n.b) pinta(n.b, n.c, 0, 0, 1, T, borroso); });
       p.llanta.forEach(rueda); piloto('b');
@@ -492,13 +504,14 @@ window.Escena = (function () {
       }
       nq++;
     }
-    // est: { i sitio, m avance del vehículo respecto a la cámara, andado metros, v velocidad m/s, hora s, tapa 0..1, ladeo -1..1, zoom }
+    // est: { i sitio, m avance del vehículo respecto a la cámara, andado metros, v velocidad m/s, hora s, tapa 0..1, otro sitio con el que se funde, barre 1 el polvo entra por la izquierda y -1 se va por la derecha, ladeo -1..1, zoom }
     esc.pinta = function (est) {
       var s = SITIOS[est.i], c = coches[est.i] || coches[2], con = !!coches[est.i], w = cv.width, h = cv.height;
       if (!viva || !w || !h) return false;
       W = w; H = h; gl.viewport(0, 0, W, H);
       var medio = H > W || !con ? 0 : 0.085 * W;      // en ancho el vehículo se aparta para dejar sitio al rótulo
-      var pan = [s.polvo[0], s.polvo[1], s.polvo[2], est.tapa];
+      var ot = est.otro == null ? s : SITIOS[est.otro], mz = 0.5 * est.tapa;      // el polvo toma a medias el color del sitio de al lado
+      var pan = [0, 1, 2].map(function (k) { return s.polvo[k] + (ot.polvo[k] - s.polvo[k]) * mz; }).concat(est.tapa);
       if (!lista(est.i)) { gl.clearColor(Math.sqrt(pan[0]) * 0.9, Math.sqrt(pan[1]) * 0.9, Math.sqrt(pan[2]) * 0.9, 1); gl.clear(gl.COLOR_BUFFER_BIT); return false; }
       var retrato = H > W, ancho = c.W || 2.9, alto = c.A || 1.9;
       var ppm = Math.min((retrato ? 0.96 : 0.62) * W / ancho, (retrato ? 0.42 : 0.62) * H / alto) * (est.zoom || 1);      // píxeles por metro donde pisa la rueda de delante
@@ -573,13 +586,20 @@ window.Escena = (function () {
         if (y < 0) continue; var p = mundo(sv, n); gr.push({ d: c.d - p[1], x: p[0], y: y, z: p[1], ta: hen ? 0.05 + a3 * 0.06 : 0.008 + a3 * a3 * 0.02, al: 0.9, gr: 1, g: a1 * 6.28 + e * 6, hen: hen });
       }
       function bocanada(b) {
-        var c1 = Math.cos(b.g) * b.ta, s1 = Math.sin(b.g) * b.ta, k = b.k || 0;
+        var c1 = Math.cos(b.g) * b.ta, s1 = Math.sin(b.g) * b.ta, k = b.k || 0, al = b.ta * (b.col ? 0.45 : 0.8);
         if (b.gr) {
           var l = b.hen ? 0.12 : 1, q = s.k === 'bosque' ? [0.1, 0.075, 0.05, b.al] : b.hen ? [0.75, 0.55, 0.24, b.al] : [s.polvo[0] * 0.62, s.polvo[1] * 0.55, s.polvo[2] * 0.48, b.al], uv = b.hen ? [0.11, 0.46, 0.13, 0.54] : [0.05, 0.2, 0.2, 0.8];
           quad([b.x - c1 + s1 * l, b.y - s1 - c1 * l, b.z], [b.x + c1 + s1 * l, b.y + s1 - c1 * l, b.z], [b.x - c1 - s1 * l, b.y - s1 + c1 * l, b.z], [b.x + c1 - s1 * l, b.y + s1 + c1 * l, b.z], uv, 0, 1, q, 14); return;
         }
-        quad([b.x - b.ta, b.y - b.ta * 0.8, b.z], [b.x + b.ta, b.y - b.ta * 0.8, b.z], [b.x - b.ta, b.y + b.ta * 0.8, b.z], [b.x + b.ta, b.y + b.ta * 0.8, b.z], b.g > 3 ? [k / 4, 0, k / 4 + 0.25, 1] : [k / 4 + 0.25, 0, k / 4, 1], 0, 1, [s.polvo[0], s.polvo[1], s.polvo[2], b.al], 14);
+        quad([b.x - b.ta, b.y - al, b.z], [b.x + b.ta, b.y - al, b.z], [b.x - b.ta, b.y + al, b.z], [b.x + b.ta, b.y + al, b.z], b.g > 3 ? [k / 4, 0, k / 4 + 0.25, 1] : [k / 4 + 0.25, 0, k / 4, 1], 0, 1, (b.col || s.polvo).slice(0, 3).concat(b.al), 14);
       }
+      // la tierra suelta que se amontona contra cada rueda: tapa el borde de la goma y la mete en el suelo
+      if (con && s.k !== 'puerto') (c.via ? [[-1, -1], [1, -1], [1, 1]] : [[-1, 0], [1, 0]]).forEach(function (ru, ir) {
+        for (var j = 0; j < 5; j++) {
+          var z = azar(Math.floor(S * 5 + j * 0.2 + ir) * 5 + j * 11 + ir * 37), p = mundo(m + ru[0] * c.eje / 2 + (j - 2) * 0.09, ru[1] * c.via / 2 + ru[1] * 0.02), l = s.luz, q = s.sucio;
+          hu.push({ d: Math.min(c.d - p[1], zv) - 0.3, x: p[0], y: 0.03 + z * 0.02, z: p[1] + 0.25, ta: 0.17 + z * 0.06, al: 0.34 * (1 - Math.abs(j - 2) * 0.22), k: j & 3, g: z * 6.28, col: [q[0] * 0.75, q[1] * 0.7, q[2] * 0.66] });
+        }
+      });
       if (con && s.k === 'pista') hu.push({ d: zv + 0.6, rastra: 1 });
       var todo = arr.concat(hu, gr).sort(function (a, b) { return b.d - a.d; });
       todo.forEach(function (a) { if (delante < 0 && a.d < zv) delante = nq; if (a.q) cosa(a); else if (a.rastra) rastra(); else bocanada(a); });
@@ -606,13 +626,13 @@ window.Escena = (function () {
       }
       gl.enable(gl.DEPTH_TEST); tanda(0, delante);
       if (con) {
-        pr = P.coche; gl.useProgram(pr.p); pon(pr, com); usa(0, c.t); usa(1, c.z.t);
+        pr = P.coche; gl.useProgram(pr.p); pon(pr, com); usa(0, c.t); usa(1, c.z.t); usa(2, s.ff.t);
         var x = S * 1.7, bo = (Math.sin(x) * 0.5 + Math.sin(x * 2.3 + 1) * 0.3 + Math.sin(x * 0.6 + 2) * 0.5) * 0.02 * s.bache * clamp(est.v / s.vel, 0.15, 1.4), ca = Math.sin(x * 0.9 + 0.7) * 0.02 * s.bache + (est.frena || 0) * 0.05;
-        pon(pr, { foto: 0, relieve: 1, ex: c.ex, ojo: [c.h, c.d, c.prof, clamp(1 - Math.abs(m) / 14, 0, 1)], plano: c.plano, pose: [m, bo, ca, 0], ejes: ejes, tinte: s.tinte, rebote: [s.polvo[0], s.polvo[1], s.polvo[2]] });
+        pon(pr, { foto: 0, relieve: 1, fondo: 2, lejos: [s.fondo.hz, 0, 0, 0], sucio: s.sucio, ex: c.ex, ojo: [c.h, c.d, c.prof, clamp(1 - Math.abs(m) / 14, 0, 1)], plano: c.plano, pose: [m, bo, ca, 0], ejes: ejes, tinte: s.tinte, rebote: [s.polvo[0], s.polvo[1], s.polvo[2]] });
         gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); dibuja(red); gl.enable(gl.DEPTH_TEST);
       }
       tanda(delante, nq);
-      if (est.tapa > 0.004) { pr = P.tela; gl.useProgram(pr.p); pon(pr, com); pon(pr, { hora: est.hora }); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); dibuja(cuad); }
+      if (est.tapa > 0.004) { pr = P.tela; gl.useProgram(pr.p); pon(pr, com); pon(pr, { hora: est.hora, barre: est.barre || 0 }); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); dibuja(cuad); }
       gl.depthMask(true); gl.bindVertexArray(null);
       return true;
     };
