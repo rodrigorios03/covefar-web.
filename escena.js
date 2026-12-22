@@ -100,10 +100,11 @@ window.Escena = (function () {
   var F_SUELO = COMUN + 'uniform vec3 cam;' + TONO +
     'uniform sampler2D ta,tb,mapa,foto;uniform vec4 ejes;uniform vec3 cen,sol,luz,amb;uniform float andado,mov,barrido,rodada,via,pisa;' +
     'uniform vec4 caja;uniform vec4 ojo;uniform vec4 plano;in vec3 P;in vec2 sn;out vec4 o;vec2 gx,gy;' +
-    'float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),f.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),f.x),f.y);}' +
+    // el ruido sale de una textura: una lectura en vez de cuatro senos, y el suelo es lo que más cuesta de cada fotograma
+    'uniform sampler2D ruido;float vr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return textureLod(ruido,(i+f+.5)/256.,0.).r;}' +
     // la textura, con el barrido del movimiento a lo largo de la marcha
     'vec3 tx(sampler2D t,vec2 p,float m){vec3 c=textureGrad(t,p/m,gx/m,gy/m).rgb;return c*c;}' +
-    'vec3 tierra(sampler2D t,vec2 p,float m){vec3 a=tx(t,p,m),b=tx(t,p.yx*1.13+vec2(3.1,7.7),m*1.9);return mix(a,b,smoothstep(.35,.65,vr(p*.23)));}' +
+    'vec3 tierra(sampler2D t,vec2 p,float m){float k=smoothstep(.4,.6,vr(p*.23));vec3 a=vec3(0.),b=a;if(k<1.)a=tx(t,p,m);if(k>0.)b=tx(t,p.yx*1.13+vec2(3.1,7.7),m*1.9);return mix(a,b,k);}' +      // casi siempre basta con una de las dos
     // la sombra del vehículo: del suelo hacia el sol, se mira si el rayo cruza su silueta tal como la ve la cámara
     'float sombra(){vec2 q=sn-vec2(mov,0.);vec2 sd=vec2(dot(sol.xz,ejes.xy),dot(sol.xz,ejes.zw))/sol.y;' +
     'vec2 lejos=q+sd*caja.z*.5;if(abs(lejos.x)>caja.x+caja.z+.6||abs(lejos.y)>caja.y+caja.z+.6)return 0.;float s=0.;' +
@@ -228,21 +229,22 @@ window.Escena = (function () {
     var aniso = gl.getExtension('EXT_texture_filter_anisotropic'), fijo = null, viva = true;
     var esc = { ok: false, sitios: SITIOS, coches: COCHES };
 
-    function sh(tipo, src) {
-      var o = gl.createShader(tipo); gl.shaderSource(o, src); gl.compileShader(o);
-      if (!gl.getShaderParameter(o, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(o));
-      return o;
-    }
     var ATR = { q: 0, p: 0, t: 1, c: 2, k: 3 };
-    function programa(v, f) {
-      var p = gl.createProgram(), u = {};
-      gl.attachShader(p, sh(gl.VERTEX_SHADER, v)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, f));
+    var par = gl.getExtension('KHR_parallel_shader_compile');
+    function lanza(v, f) {      // se manda compilar y no se espera: la tarjeta lo hace por su cuenta
+      var p = gl.createProgram(), a = gl.createShader(gl.VERTEX_SHADER), b = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(a, v); gl.compileShader(a); gl.shaderSource(b, f); gl.compileShader(b); gl.attachShader(p, a); gl.attachShader(p, b);
       Object.keys(ATR).forEach(function (n) { if (new RegExp('in (vec\\d|float) ' + n + ';').test(v)) gl.bindAttribLocation(p, ATR[n], n); });
       gl.linkProgram(p);
-      if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p));
+      return { p: p, a: a, b: b };
+    }
+    function acaba(l) {
+      var p = l.p, u = {};
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p) || gl.getShaderInfoLog(l.a) || gl.getShaderInfoLog(l.b));
       for (var i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { var a = gl.getActiveUniform(p, i); u[a.name] = [gl.getUniformLocation(p, a.name), a.type]; }
       return { p: p, u: u };
     }
+    function programa(v, f) { return acaba(lanza(v, f)); }
     function pon(pr, vals) {
       for (var n in vals) {
         var u = pr.u[n]; if (!u) continue;
@@ -260,13 +262,15 @@ window.Escena = (function () {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, op.rep ? gl.REPEAT : gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, op.near ? gl.NEAREST : gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, op.near ? gl.NEAREST : op.mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-      if (op.rep && op.mip && aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(12, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      if (op.rep && op.mip && aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(window.innerWidth < 760 ? 6 : 12, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       return t;
     }
     // las imágenes se piden una vez y se suben cuando llegan
     // en pantallas anchas, el vehículo, sus ruedas y el paisaje llegan en grande (img/escena/hd/); en el móvil no se notaría y pesan el triple
     var fina = window.innerWidth >= 760, GRANDE = /\/(fondo-\w+|(rzr|sportsman|u10|c5)-(r|[wt]\d)|(mt450|talaria)-r-u)\.webp$/;
-    var fotos = {};
+    var fotos = {}, subidas = [];
+    // y pasan a la tarjeta de una en una, con un respiro entre medias: todas a la vez pararían el deslizamiento
+    function descarga() { if (!viva) return; subidas[0](); subidas.shift(); if (subidas.length) setTimeout(descarga, esc.lista0 ? (esc.prisa ? 60 : 24) : 0); }
     function foto(src, op) {
       if (fotos[src]) return fotos[src];
       var f = fotos[src] = { t: null, w: 0, h: 0, lista: false, mal: false, espera: [] }, im = new Image();
@@ -280,7 +284,8 @@ window.Escena = (function () {
           if (op.mip) gl.generateMipmap(gl.TEXTURE_2D);
           f.lista = true; f.espera.forEach(function (c) { c(); }); f.espera = [];
         }
-        if (im.decode) im.decode().then(sube, sube); else sube();
+        if (im.decode) im.decode().then(turno, turno); else turno();
+        function turno() { subidas.push(sube); if (subidas.length === 1) setTimeout(descarga, 0); }
       };
       im.onerror = function () { if (gr) { gr = false; im.src = src; return; } f.mal = true; f.espera.forEach(function (c) { c(); }); f.espera = []; };
       var suya = window.ESCENA_IMG && window.ESCENA_IMG[src], gr = !suya && fina && GRANDE.test(src);
@@ -304,12 +309,16 @@ window.Escena = (function () {
     }
     function dibuja(m) { gl.bindVertexArray(m.vao); gl.drawElements(gl.TRIANGLES, m.n, gl.UNSIGNED_SHORT, 0); }
 
-    var P = {}, cuad, suelo, red, cosas, humo, mata, pala;
+    var P = {}, cuad, suelo, red, cosas, humo, mata, pala, ruido;
     var MAXQ = 900, datos = new Float32Array(MAXQ * 4 * 12), nq = 0;
     try {
       P.fondo = programa(V_FONDO, F_FONDO); P.cosa = programa(V_COSA, F_COSA); P.coche = programa(V_COCHE, F_COCHE);
       P.pieza = programa(V_PIEZA, F_PIEZA); P.funde = programa(V_FUNDE, F_FUNDE);
     } catch (e) { if (window.console) console.warn('Escena:', e.message); return null; }
+    (function () {
+      var b = new Uint8Array(65536); for (var i = 0; i < 65536; i++) b[i] = azar(i * 1.37 + 5) * 256;
+      ruido = tex({ rep: 1 }); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 256, 256, 0, gl.RED, gl.UNSIGNED_BYTE, b); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    })();
     cuad = malla(1, 1); red = malla(110, 80);
     (function () {      // el suelo: un abanico desde la cámara, con más detalle cerca
       var nx = 150, ny = 190, v = [], ix = [];
@@ -364,7 +373,7 @@ window.Escena = (function () {
     // el mapa de un sitio: alturas, y con ellas la inclinación, la sombra de unas lomas sobre otras y lo hundido que está cada punto.
     // Son 262.000 puntos: se hacen a ratos de unos milisegundos, para que el dedo no note nada. Devuelve true al terminar
     function terreno(s) {
-      var N = MAPA, f = ALTURA[s.k], T = s.obra || (s.obra = { j: 0, h: new Float32Array(N * N), b: new Uint8Array(N * N * 4), luz: false }), h = T.h, b = T.b, i, j, fin = Date.now() + 7;
+      var N = MAPA, f = ALTURA[s.k], T = s.obra || (s.obra = { j: 0, h: new Float32Array(N * N), b: new Uint8Array(N * N * 4), luz: false }), h = T.h, b = T.b, i, j, fin = Date.now() + (esc.prisa ? 2 : 7);
       if (!T.luz) {
         for (; T.j < N; T.j++) { if (Date.now() > fin) return false; var n = (T.j < N / 2 ? T.j : T.j - N) * CELDA; for (i = 0; i < N; i++) h[T.j * N + i] = f(i * CELDA, n); }
         for (j = N / 2 - 24; j < N / 2 + 24; j++) for (i = 0; i < N; i++) {      // el canto de la baldosa cae a 128 m: se cose
@@ -455,7 +464,7 @@ window.Escena = (function () {
       return o;
     });
     function prepara(i) {      // un sitio y su vehículo, listos para verse
-      var s = SITIOS[i], c = coches[i]; if (!s || s.pedido) return; s.pedido = true;
+      var s = SITIOS[i], c = coches[i]; if (!s || s.pedido) return; s.pedido = true; s.obrero = lanza(V_SUELO, F_SUELO.replace('//SITIO', SITIO_GLSL[s.k]));
       s.fs = s.suelos.map(function (n) { return foto(base + 'suelo-' + n + '.webp', { rep: 1, mip: 1 }); });
       s.ff = foto(base + 'fondo-' + (s.fondo.de || s.k) + '.webp', { mip: 1 });
       poblar(s);
@@ -477,10 +486,12 @@ window.Escena = (function () {
       var f = s.fs.concat([s.ff], s.ft.filter(Boolean)); if (c) f = f.concat([c.p.base, c.z], c.p.bajo.map(function (p) { return p.f; }), c.p.llanta.map(function (p) { return p.f; }), c.p.neum.map(function (p) { return p.f; }), c.p.pil.map(function (p) { return p.f; }));
       for (var k = 0; k < f.length; k++) if (!f[k].lista) { if (f[k].mal) esc.rota = true; return false; }
       if (!s.pr) {      // el programa y el terreno se hacen con las fotos ya en casa
-        try { s.pr = programa(V_SUELO, F_SUELO.replace('//SITIO', SITIO_GLSL[s.k])); } catch (e) { if (window.console) console.warn('Escena:', e.message); esc.rota = true; return false; }
+        if (par && !gl.getProgramParameter(s.obrero.p, par.COMPLETION_STATUS_KHR) && !gl.isContextLost()) return false;
+        try { s.pr = acaba(s.obrero); } catch (e) { if (window.console) console.warn('Escena:', e.message); esc.rota = true; return false; }
         return false;
       }
       if (!s.h) return hacer && terreno(s);
+      esc.lista0 = true;      // el primer sitio ya se ve: desde aquí se carga sin prisa
       return true;
     }
 
@@ -512,9 +523,10 @@ window.Escena = (function () {
       var o = est.otro, mez = o && est.funde > 0.004 && lista(o.i) && lista(est.i);
       if (o && est.funde > 0.004 && !lista(est.i)) return pinta1(o);
       if (mez) {
-        pinta1(o); gl.activeTexture(gl.TEXTURE0);
+        pinta1(o, 0.5); gl.activeTexture(gl.TEXTURE0);
         if (!copia) { copia = tex({}); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); } else gl.bindTexture(gl.TEXTURE_2D, copia);
-        gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, cv.width, cv.height, 0);
+        var cw = cv.width >> 1, ch = cv.height >> 1;      // se funde y va en movimiento: a la mitad no se nota, y dibujar los dos sitios cuesta poco más que uno
+        if (copia.w !== cw || copia.h !== ch) { gl.copyTexImage2D(gl.TEXTURE_2D, 0, gl.RGB, 0, 0, cw, ch, 0); copia.w = cw; copia.h = ch; } else gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, cw, ch);
       }
       var ok = pinta1(est);
       if (mez && ok) {
@@ -524,8 +536,8 @@ window.Escena = (function () {
       return ok;
     };
     var copia = null;
-    function pinta1(est) {
-      var s = SITIOS[est.i], c = coches[est.i] || coches[2], con = !!coches[est.i], w = cv.width, h = cv.height;
+    function pinta1(est, k) {
+      var s = SITIOS[est.i], c = coches[est.i] || coches[2], con = !!coches[est.i], w = k ? cv.width >> 1 : cv.width, h = k ? cv.height >> 1 : cv.height;
       if (!viva || !w || !h) return false;
       W = w; H = h; gl.viewport(0, 0, W, H);
       var medio = H > W || !con ? 0 : 0.085 * W;      // en ancho el vehículo se aparta para dejar sitio al rótulo
@@ -549,8 +561,8 @@ window.Escena = (function () {
       gl.depthMask(false); dibuja(cuad); gl.depthMask(true);
       // el suelo
       pr = s.pr; gl.useProgram(pr.p); pon(pr, com);
-      usa(0, s.fs[0].t); usa(1, s.fs[1].t); usa(2, s.mapa); usa(3, con ? c.t : humo); usa(4, s.alt);
-      pon(pr, { ta: 0, tb: 1, mapa: 2, foto: 3, alt: 4, ejes: ejes, cen: cen, andado: S % (PER * 9), mov: m, barrido: est.v * 0.011, rodada: s.rodada, via: c.via, pisa: c.eje / 2,
+      usa(0, s.fs[0].t); usa(1, s.fs[1].t); usa(2, s.mapa); usa(3, con ? c.t : humo); usa(4, s.alt); usa(5, ruido);
+      pon(pr, { ta: 0, tb: 1, mapa: 2, foto: 3, alt: 4, ruido: 5, ejes: ejes, cen: cen, andado: S % (PER * 9), mov: m, barrido: est.v * 0.011, rodada: s.rodada, via: c.via, pisa: c.eje / 2,
         caja: con ? [c.largo / 2, c.ancho / 2, c.alto, 0] : [0.001, 0.001, 0, 0], ojo: [c.h, c.d, 0, 0], plano: con ? c.plano : [0, 0, 1, 1] });
       dibuja(suelo);
 
