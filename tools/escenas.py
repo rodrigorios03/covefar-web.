@@ -25,6 +25,8 @@ def svg(w, h, body, vb=None):
 
 
 def guardar(nombre, texto):
+    if nombre.startswith('escena-'):     # los sitios son ya fotografías (tools/fotos.py); de aquí solo salen la rastra y el heno
+        return
     with open(os.path.join(OUT, nombre), 'w', encoding='utf-8') as f:
         f.write(texto)
     print(nombre, len(texto) // 1024, 'KB')

@@ -65,7 +65,7 @@ ul { padding: 0; list-style: none; }
 .mid .loop { --period: 1100px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1100' height='46' viewBox='0 0 1100 46'%3E%3Cpath d='M0 46V34l90-16 60 10 110-24 80 20 120-12 90 16 130-26 100 22 110-14 90 18 120-10v22z' fill='%23a8663c' fill-opacity='.2'/%3E%3C/svg%3E"); }
 /* the name of whatever is passing, written huge on the horizon behind it */
 .cast { position: absolute; inset: 0 0 60% 0; pointer-events: none; }
-.name { position: absolute; left: -20vw; right: -20vw; bottom: var(--lift, 8svh); margin: 0; text-align: center; white-space: nowrap; font-size: min(calc(190vw / var(--n)), 26svh); line-height: 0.8; font-weight: 600; font-stretch: 75%; letter-spacing: -0.01em; text-transform: uppercase; color: rgba(168, 102, 60, 0.36); opacity: 0; will-change: transform, opacity; }
+.name { position: absolute; left: -20vw; right: -20vw; bottom: var(--lift, 8svh); margin: 0; text-align: center; white-space: nowrap; font-size: min(calc(190vw / var(--n)), 26svh); line-height: 0.8; font-weight: 600; font-stretch: 75%; letter-spacing: -0.01em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); text-shadow: 0 2px 26px rgba(0, 0, 0, 0.3); opacity: 0; will-change: transform, opacity; }
 /* out of focus, close to the lens: dark mounds that rush past in front of everything */
 .fg { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; }
 .fg .loop { --period: 1500px; background-image: radial-gradient(150px 100% at 210px 118%, rgba(92, 52, 28, 0.5), rgba(92, 52, 28, 0) 72%), radial-gradient(90px 62% at 640px 112%, rgba(92, 52, 28, 0.4), rgba(92, 52, 28, 0) 72%), radial-gradient(220px 84% at 1130px 124%, rgba(92, 52, 28, 0.46), rgba(92, 52, 28, 0) 72%); }
@@ -88,31 +88,22 @@ ul { padding: 0; list-style: none; }
 .wind .loop { background-image: linear-gradient(90deg, transparent 0, var(--c) 16%, transparent 34%); }
 .near { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%); }
 .near .loop { --period: 760px; background-image: linear-gradient(90deg, transparent 0, rgba(168, 102, 60, 0.42) 14px, rgba(168, 102, 60, 0.42) 40px, transparent 54px); }
-/* each vehicle drives through a place of its own, painted flat like the hills: the desert, a riding arena being raked, a pasture
-   where the cattle are fed, a pine wood, a mountain pass and the trails of the hills. Each place is three pieces that fade in over the plain stage and out again: the sky and
-   what stands far away (behind the name), the ground, and what stands on it close to the horizon (in front of the name) */
+/* each vehicle drives through a place of its own, in photographs: the desert, a riding arena being raked, a pasture
+   where the cattle are fed, a pine wood, a mountain pass and the trails of the hills. Each place is two pieces that fade in over the plain stage and out again: a photograph
+   of the sky and what stands far away, cut at the horizon (behind the name), and the ground, a seamless tile of its grain (tools/fotos.py) */
 .scn { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; will-change: opacity; }
-.scn__sky { position: absolute; inset: 0 0 60% 0; }
-.scn__far { position: absolute; left: 0; right: 0; bottom: 60%; height: 180px; overflow: hidden; }
-.scn__near { position: absolute; left: 0; right: 0; bottom: calc(60% - 60px); height: 200px; overflow: hidden; }
-.scn__strip { position: absolute; top: 0; bottom: 0; left: -700px; right: -700px; background-repeat: repeat-x; background-position: 50% 100%; background-size: 2400px 100%; will-change: transform; }
-.scn__floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; }
-.scn__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-size: 180px 180px; will-change: transform; }
-/* close to the lens the ground is out of focus: its marks melt into the colour of the sand or the grass */
-.scn__floor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 30%, var(--low) 96%); }
-.scn--desierto .scn__sky { background: radial-gradient(60vmin 46vmin at 64% 100%, rgba(255, 196, 120, 0.75), rgba(255, 196, 120, 0) 100%), linear-gradient(to bottom, #fff 0, #fdf2e4 45%, #f8dcbd 100%); }
-.scn--desierto .scn__floor { --low: rgba(247, 230, 208, 0.9); background: linear-gradient(to bottom, #e3b282 0, #efd0ab 50%, #f7e6d0 100%); }
-.scn--pista .scn__sky { background: linear-gradient(to bottom, #fff 0, #f7f4ec 50%, #ecebdd 100%); }
-.scn--pista .scn__floor { --low: rgba(239, 227, 207, 0.9); background: linear-gradient(to bottom, #d5bb95 0, #e2cfb0 50%, #efe3cf 100%); }
-.scn--ganado .scn__sky { background: linear-gradient(to bottom, #fff 0, #f1f7f2 45%, #dfeee2 100%); }
-.scn--ganado .scn__floor { --low: rgba(220, 233, 201, 0.9); background: linear-gradient(to bottom, #a5c48a 0, #c1d7a6 50%, #dce9c9 100%); }
-/* the wood is darker and the mountain pass taller than the rest: their far strips stand higher */
-.scn--bosque .scn__sky { background: linear-gradient(to bottom, #fff 0, #f0f5f1 45%, #dbe7df 100%); }
-.scn--bosque .scn__floor { --low: rgba(226, 219, 200, 0.9); background: linear-gradient(to bottom, #b3a481 0, #cabd9e 50%, #e2dbc8 100%); }
-.scn--puerto .scn__sky { background: linear-gradient(to bottom, #fff 0, #eff5fa 45%, #d9e7f2 100%); }
-.scn--puerto .scn__floor { --low: rgba(226, 227, 226, 0.9); background: linear-gradient(to bottom, #a9acae 0, #c6c8c9 50%, #e2e3e2 100%); }
-.scn--senda .scn__sky { background: linear-gradient(to bottom, #fff 0, #f6f6ee 45%, #e9eddc 100%); }
-.scn--senda .scn__floor { --low: rgba(238, 228, 208, 0.9); background: linear-gradient(to bottom, #cdb088 0, #decaa8 50%, #eee4d0 100%); }
+.scn__far { position: absolute; inset: 0 0 60% 0; overflow: hidden; }
+.scn__strip { position: absolute; top: 0; bottom: 0; left: -170px; right: -170px; background-repeat: no-repeat; background-position: 50% 100%; background-size: cover; will-change: transform; }
+.scn__far::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 0, rgba(255, 255, 255, 0) 30%); }
+.scn__floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; background: var(--ground); }
+.scn__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-size: 128px 128px; will-change: transform; }
+.scn__floor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--haze) 0, transparent 16%, transparent 62%, var(--low) 100%); }
+.scn--desierto { --ground: #c98445; --haze: rgba(196, 122, 62, 0.85); --low: rgba(247, 230, 208, 0.82); }
+.scn--pista { --ground: #d9cbbb; --haze: rgba(205, 192, 176, 0.9); --low: rgba(244, 238, 230, 0.82); }
+.scn--ganado { --ground: #4f6e27; --haze: rgba(70, 96, 36, 0.85); --low: rgba(226, 236, 208, 0.8); }
+.scn--bosque { --ground: #857659; --haze: rgba(92, 100, 66, 0.85); --low: rgba(232, 226, 210, 0.82); }
+.scn--puerto { --ground: #7f7c78; --haze: rgba(108, 112, 84, 0.8); --low: rgba(232, 232, 230, 0.82); }
+.scn--senda { --ground: #97805c; --haze: rgba(104, 98, 58, 0.85); --low: rgba(240, 231, 213, 0.82); }
 /* whoever drives it: drawn in two pieces, the body behind the photograph, which hides what the vehicle would, and the near arm and
    leg in front of it (tools/pilotos.py) */
 .veh__rider { position: absolute; max-width: none; height: auto; pointer-events: none; }
@@ -591,28 +582,22 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="mid"><div class="loop" data-loop="1100" data-k="0.3"></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-desierto-lejos.svg)"></div></div></div>
-        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-pista-lejos.svg)"></div></div></div>
-        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-ganado-lejos.svg)"></div></div></div>
-        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-bosque-lejos.svg)"></div></div></div>
-        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-puerto-lejos.svg)"></div></div></div>
-        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__sky"></div><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-senda-lejos.svg)"></div></div></div>
+        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-desierto-lejos.webp)"></div></div></div>
+        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-pista-lejos.webp)"></div></div></div>
+        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-ganado-lejos.webp)"></div></div></div>
+        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-bosque-lejos.webp)"></div></div></div>
+        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-puerto-lejos.webp)"></div></div></div>
+        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.14" style="background-image:url(img/intro/escena-senda-lejos.webp)"></div></div></div>
         <!-- gen:cast -->
         <div class="cast"><p class="name" data-name style="--n:11"><span>Pro R Boost</span></p><p class="name" data-name style="--n:9"><span>Sportsman</span></p><p class="name" data-name style="--n:10"><span>U10 XL PRO</span></p><p class="name" data-name style="--n:3"><span>C5</span></p><p class="name" data-name style="--n:5"><span>450MT</span></p><p class="name" data-name style="--n:7"><span>Talaria</span></p><p class="name" data-name-rig style="--n:9"><span>Remolques</span></p></div>
         <!-- /gen:cast -->
         <div class="floor"><div class="floor__plane" data-floor></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-desierto-suelo.svg)"></div></div></div>
-        <div class="scn scn--pista" data-scn="1" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-pista-suelo.svg)"></div></div></div>
-        <div class="scn scn--ganado" data-scn="2" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-ganado-suelo.svg)"></div></div></div>
-        <div class="scn scn--bosque" data-scn="3" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-bosque-suelo.svg)"></div></div></div>
-        <div class="scn scn--puerto" data-scn="4" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-puerto-suelo.svg)"></div></div></div>
-        <div class="scn scn--senda" data-scn="5" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-senda-suelo.svg)"></div></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-desierto-cerca.svg)"></div></div></div>
-        <div class="scn scn--pista" data-scn="1" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-pista-cerca.svg)"></div></div></div>
-        <div class="scn scn--ganado" data-scn="2" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-ganado-cerca.svg)"></div></div></div>
-        <div class="scn scn--bosque" data-scn="3" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-bosque-cerca.svg)"></div></div></div>
-        <div class="scn scn--puerto" data-scn="4" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-puerto-cerca.svg)"></div></div></div>
-        <div class="scn scn--senda" data-scn="5" data-part="near"><div class="scn__near"><div class="scn__strip" data-strip="0.45" style="background-image:url(img/intro/escena-senda-cerca.svg)"></div></div></div>
+        <div class="scn scn--desierto" data-scn="0" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-desierto-suelo.webp)"></div></div></div>
+        <div class="scn scn--pista" data-scn="1" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-pista-suelo.webp)"></div></div></div>
+        <div class="scn scn--ganado" data-scn="2" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-ganado-suelo.webp)"></div></div></div>
+        <div class="scn scn--bosque" data-scn="3" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-bosque-suelo.webp)"></div></div></div>
+        <div class="scn scn--puerto" data-scn="4" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-puerto-suelo.webp)"></div></div></div>
+        <div class="scn scn--senda" data-scn="5" data-part="floor"><div class="scn__floor"><div class="scn__plane" data-plane style="background-image:url(img/intro/escena-senda-suelo.webp)"></div></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
         <!-- gen:veh -->
         <div class="veh" data-veh="0" data-r="0.1401" data-lift="4,12.5,74" style="--w:104vw;--wmax:820px;--wh:96svh;--gk:0.0574"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__rider veh__rider--a" src="img/intro/piloto-rzr-a.svg" style="left:21.89%;top:5.75%;width:22.86%" alt="" decoding="async"><img class="veh__pic" src="img/intro/rzr-r.webp" width="1028" height="644" alt="" decoding="async" fetchpriority="high"><span class="tr" style="left:31.81%;top:45.65%;width:19.84%;height:45.19%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t1.webp)"></i><img data-trs src="img/intro/rzr-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:7.3%;top:45.5%;width:10.31%;height:28.26%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t2.webp)"></i><img data-trs src="img/intro/rzr-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:72.37%;top:45.34%;width:19.26%;height:35.87%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t3.webp)"></i><img data-trs src="img/intro/rzr-t3s.webp" alt="" decoding="async"></span><span class="wh" style="left:25.1%;top:47.2%;width:26.26%;transform:scaleX(0.476)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:1.7%;top:46.51%;width:16.34%;transform:scaleX(0.3)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span><img class="veh__rider veh__rider--b" src="img/intro/piloto-rzr-b.svg" style="left:21.89%;top:5.75%;width:22.86%" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span><span class="fx fx--arena" data-fx style="left:12%;bottom:27%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fx fx--arena" data-fx style="left:40%;bottom:6%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -1256,7 +1241,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       // what stands in it is set out around the middle of its vehicle's turn, and drifts past from there
       var local = road - slot * (s.i + 0.5) * far;
       s.strips.forEach(function (st) { st.el.style.transform = 'translate3d(' + (-local * st.k).toFixed(1) + 'px,0,0)'; });
-      if (s.plane) s.plane.style.transform = 'rotateX(72deg) translate3d(' + (-((road * 1.6) % 180)).toFixed(1) + 'px,' + (-((road * 0.9) % 180)).toFixed(1) + 'px,0)';
+      if (s.plane) s.plane.style.transform = 'rotateX(72deg) translate3d(' + (-((road * 1.6) % 128)).toFixed(1) + 'px,' + (-((road * 0.9) % 128)).toFixed(1) + 'px,0)';
     });
     tows.forEach(function (t) { t.el.style.opacity = (into(t.i) * (1 - into(t.i + 1))).toFixed(3); });
     // every layer that streams past moves with the road
