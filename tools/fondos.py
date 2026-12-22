@@ -12,7 +12,6 @@ from PIL import Image, ImageFilter, ImageEnhance
 
 # sitio: (foto, número en Adobe Stock, banda de la foto (y0, y1)[, cuánto suelo se le añade por abajo, reflejando el suyo])
 FOTOS = {
-    'desierto': ('desierto1', 572552209, (0.00, 1.00)),
     'pista': ('pista1', 527341148, (0.12, 1.00)),
     'ganado': ('ganado3', 705022398, (0.00, 1.00), 0.3),
     'bosque': ('senda4', 270096998, (0.38, 1.00)),
