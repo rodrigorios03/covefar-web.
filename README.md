@@ -133,11 +133,14 @@ pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre);
 (`escena-<sitio>-cerca.webp`, desenfocada) pasa más deprisa por delante de él. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
 `.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
-**Prueba de toma filmada (22 de diciembre de 2026).** El primer sitio (RZR) ya no es foto con recorte encima sino una toma
-de vídeo real que avanza con el scroll: 48 fotogramas del clip 150929674 de la colección gratuita de Adobe Stock (un Polaris
-RZR 900 de cuatro plazas en dunas, no el Pro R), repartidos en cuatro hojas `img/intro/escena-desierto-toma0..3.webp` de
-4×3 fotogramas de 800×450 que se pintan en un `<canvas data-film>`. Mientras se ve la toma, el recorte del vehículo se
-oculta (`.stage--toma0`). Los otros cinco sitios siguen con foto.
+**Tomas filmadas (22 de diciembre de 2026).** Los seis sitios ya no son foto con recorte encima sino una toma de vídeo
+real cada uno, con vehículo, piloto y entorno grabados juntos, que avanza con el scroll. `tools/tomas.py` saca de cada
+vídeo 48 fotogramas de 640×360 en cuatro hojas `img/intro/escena-<sitio>-toma0..3.webp`, que la página pinta en un
+`<canvas data-film>`; los vídeos de origen son de la colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`)
+y no se guardan en el repo: `python3 -I tools/tomas.py "$PWD" <carpeta con los vídeos>`. Son vehículos parecidos, no los
+modelos exactos. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
+subiendo al remolque al final. Los párrafos de abajo sobre fondos y conductores de foto describen el montaje anterior,
+que ya no se ve.
 
 **Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la
 colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad para los quads y las cabinas.
