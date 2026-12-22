@@ -1092,7 +1092,17 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     return { i: i, m: s + r, s: s, v: 0, zoom: 1 + 0.03 * Math.sin(Math.PI * clamp(t)) };
   }
   var FUNDE = 0.05;                                // one place dissolves into the next over this much on either side of the change
-  function escena3D(p, dt) {
+  // on a slow connection the next place may not have arrived yet: the vehicle on screen waits in its pose, and goes on when it has
+  var listos = 0, visible = null;
+  function espera(p, dt) {
+    while (listos < 6 && tresD.lista(listos + 1)) listos++;
+    var tope = listos < 6 && p < 6 * PASE ? (listos + 0.6) * PASE : 1;
+    if (p > tope) visible = visible === null ? tope : Math.min(tope, visible + (tope - visible) * (1 - Math.exp(-dt / 300)));
+    else if (visible !== null) { visible += (p - visible) * (1 - Math.exp(-dt / 300)); if (Math.abs(p - visible) < 0.0004 || p >= 6 * PASE || Math.abs(p - visible) > 1.5 * PASE) visible = null; }
+    return visible === null ? p : visible;
+  }
+  function escena3D(real, dt) {
+    var p = espera(real, dt);
     var i = Math.min(6, Math.floor(p / PASE)), t = i < 6 ? p / PASE - i : (p - 6 * PASE) / PASE, est = plano(i, t);
     // left alone it does not freeze: it goes on in slow motion for a few seconds, camera and all, and eases to a stop
     if (i < 6 && boot === 1 && Math.abs(vel) < 0.0002) { if (deriva < 0.88) deriva += (0.9 - deriva) * (1 - Math.exp(-dt / 7000)); } else deriva *= Math.exp(-dt / 900);
@@ -1113,7 +1123,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       if (on === el.on3d) return; el.on3d = on;
       el.style.opacity = on.toFixed(3); el.style.transform = 'translate3d(0,' + ((1 - on) * 14).toFixed(1) + 'px,0)';
     });
-    top0.classList.toggle('on-3d', p < 0.885);
+    top0.classList.toggle('on-3d', real < 0.885);
   }
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function span(p, a, b) { return clamp((p - a) / (b - a)); }
