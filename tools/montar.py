@@ -14,6 +14,14 @@ intro = J('intro')
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 90, 700), ('mt450', 76, 560)]
 PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
+# Lo que hace cada uno al pasar, además de rodar. Lo que levanta o suelta (arena, polvo de la rastra, heno, barro): de dónde sale,
+# en % del ancho y del alto de su caja, y cuántas motas. Y cuánto levanta el morro al acelerar: grados y el punto de la rueda
+# trasera sobre el que gira, en % de su foto.
+FX = {'rzr': [('arena', 12, 27, 9)], 'sportsman': [('polvo', -12, 24, 5), ('polvo', 8, 20, 5)], 'u10': [('heno', 5, 52, 7)],
+      'c5': [('barro', 46, 3, 6), ('barro', 11, 19, 5)], 'mt450': [('polvo', 16, 16, 5)], 'talaria': [('polvo', 18, 13, 4)]}
+LIFT = {'rzr': (2.5, 12.5, 74), 'mt450': (7, 16, 84.4), 'talaria': (13, 18, 87)}
+def fx(name):
+    return ''.join(f'<span class="fx fx--{k}" data-fx style="left:{l}%;bottom:{b}%">' + '<i></i>' * q + '</span>' for k, l, b, q in FX.get(name, []))
 
 def suelo(name):
     """Lo que le sobra a la foto por debajo de las ruedas (sombra), como parte de su alto: con eso todos pisan la misma línea."""
@@ -49,10 +57,11 @@ def veh(i, name, w, wmax):
     # lo que arrastra (la rastra del quad en la pista): un dibujo en las medidas de la foto, por detrás de ella (tools/escenas.py)
     t = d.get('tira')
     tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
-    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
+    lift = ' data-lift="%s,%s,%s"' % LIFT[name] if name in LIFT else ''
+    return (f'        <div class="veh" data-veh="{i}" data-r="{r}"{lift} style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
             f'<div class="veh__body" data-body><div class="veh__idle">{tow}<img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
-            f'{DUST}</div>')
+            f'{DUST}{fx(name)}</div>')
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante, sitio a lo ancho en % del ancho del

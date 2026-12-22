@@ -127,6 +127,7 @@ Lo pidió el cliente: los tres primeros vehículos pasan cada uno por su sitio, 
 
 - RZR Pro R Boost: el desierto (dunas, mesetas y sol bajo). Sportsman: una pista de arena que va rastrillando, con su valla, y lleva enganchada la rastra, que deja detrás la franja peinada. U10 XL PRO: un prado con la cerca, la nave y las vacas comiendo el heno que se les ha echado.
 - Son dibujos planos en SVG, como las lomas del fondo: `tools/escenas.py "$PWD"` los escribe en `img/intro/` (`escena-<sitio>-lejos.svg`, `-cerca.svg`, `-suelo.svg` y `rastra.svg`) y apunta en `data/intro.json` (`tira`, en la foto del Sportsman) dónde va la rastra. Para cambiar un color, una vaca o la valla se toca ese script y se vuelve a lanzar, y después `tools/montar.py`.
+- Cada vehículo hace además algo suyo al pasar, solo mientras se avanza: el RZR levanta arena y se sienta de atrás, la rastra del Sportsman levanta polvo, del U10 cae heno y deja el reguero (`heno.svg`), el C5 salpica barro y las dos motos levantan la rueda delantera. Está en `FX` y `LIFT` de `tools/montar.py` (de dónde sale cada cosa y cuántos grados) y en `.fx` de `index.html`.
 - En `index.html` cada sitio son tres piezas (`.scn`: cielo y fondo, suelo, y lo que pisa el suelo junto al horizonte) que aparecen mientras un vehículo sale y entra el siguiente (`scns` e `into` en el script). Para dar un sitio al cuarto vehículo basta con añadir sus tres piezas con `data-scn="3"`.
 
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)

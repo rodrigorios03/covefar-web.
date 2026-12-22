@@ -29,6 +29,15 @@ def guardar(nombre, texto):
     print(nombre, len(texto) // 1024, 'KB')
 
 
+def apuntar(foto, img, caja):
+    """Apunta en data/intro.json dónde va un dibujo sobre la foto de un vehículo, en % de su ancho y de su alto."""
+    ruta = os.path.join(ROOT, 'data', 'intro.json')
+    datos = json.load(open(ruta, encoding='utf-8'))
+    f = datos[foto]
+    f['tira'] = {'img': img, 'l': round(caja[0] / f['w'] * 100, 2), 't': round(caja[1] / f['h'] * 100, 2), 'w': round(caja[2] / f['w'] * 100, 2)}
+    json.dump(datos, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+
 def n(v):
     return f'{v:.1f}'.rstrip('0').rstrip('.')
 
@@ -177,12 +186,7 @@ def rastra():
     ya, yb = p(-largo, a1)[1] - 30, p(-.8, a0)[1] + 20
     caja = (math.floor(xa), math.floor(ya), math.ceil(xb - xa), math.ceil(yb - ya))
     guardar('rastra.svg', svg(caja[2], caja[3], body, f'{caja[0]} {caja[1]} {caja[2]} {caja[3]}'))
-    # dónde va sobre la foto del quad, en % de su ancho y de su alto: lo lee tools/montar.py
-    ruta = os.path.join(ROOT, 'data', 'intro.json')
-    datos = json.load(open(ruta, encoding='utf-8'))
-    foto = datos['sportsman-r']
-    foto['tira'] = {'img': 'rastra.svg', 'l': round(caja[0] / foto['w'] * 100, 2), 't': round(caja[1] / foto['h'] * 100, 2), 'w': round(caja[2] / foto['w'] * 100, 2)}
-    json.dump(datos, open(ruta, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    apuntar('sportsman-r', 'rastra.svg', caja)
 
 
 # ------------------------------------------------------------------ ganado
@@ -263,7 +267,27 @@ def ganado():
     guardar('escena-ganado-suelo.svg', svg(T, T, matas))
 
 
+def reguero():
+    """El heno que va cayendo de la caja del U10, en las medidas de su foto (1040 x 692): montones sueltos por donde ha pasado."""
+    rng = random.Random(41)
+    L, A, eje = (520, 90), (325, -65), (252, 553)
+    ang = math.degrees(math.atan2(L[1], L[0]))
+    largo, body = 4.2, ''
+    for i in range(46):
+        l = -(.42 + (largo - .42) * (i + rng.random()) / 46)
+        a = rng.uniform(-.2, .2)
+        x, y = eje[0] + L[0] * l + A[0] * a, eje[1] + L[1] * l + A[1] * a
+        o = min(1, (largo + l) / 1.6)
+        body += (f'<ellipse transform="translate({n(x)} {n(y)}) rotate({n(ang + rng.uniform(-14, 14))})" rx="{n(rng.uniform(26, 52))}" ry="{n(rng.uniform(7, 13))}" '
+                 f'fill="{rng.choice(["#dcb95f", "#e6c877", "#d2ad52"])}" fill-opacity="{n(o)}"/>')
+    x0, y0 = eje[0] - L[0] * largo - 80, eje[1] - L[1] * largo - 80
+    caja = (math.floor(x0), math.floor(y0), math.ceil(eje[0] - L[0] * .3 + 80 - x0), math.ceil(eje[1] + 60 - y0))
+    guardar('heno.svg', svg(caja[2], caja[3], body, f'{caja[0]} {caja[1]} {caja[2]} {caja[3]}'))
+    apuntar('u10-r', 'heno.svg', caja)
+
+
 desierto()
 pista()
 rastra()
 ganado()
+reguero()
