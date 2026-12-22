@@ -419,7 +419,7 @@ desierto()
 pista()
 rastra()
 ganado()
-reguero()
+
 bosque()
 puerto()
 senda()

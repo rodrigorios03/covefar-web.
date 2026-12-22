@@ -129,7 +129,14 @@ que queda lejos, cortada en el horizonte) y un suelo hecho con el grano de una f
 de cada foto están en su tabla `FOTOS`). Las fotos de origen son de la colección gratuita de Adobe Stock y no se guardan en
 el repo: para rehacerlas, `python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. `tools/escenas.py` ya solo se usa para
 la rastra y el reguero de heno; los `escena-*.svg` que dibujaba se han quitado. Los nombres de los modelos pasan a blanco
-para leerse sobre las fotos. Los conductores siguen siendo dibujo.
+para leerse sobre las fotos.
+
+**Conductores de foto (22 de diciembre de 2026).** Los conductores dibujados se han cambiado por personas de verdad,
+recortadas de dos fotos de la colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad
+para los quads y las cabinas. Los recortes están en `tools/pilotos/`, y `tools/pilotos.json` dice qué recorte lleva cada
+vehículo, a qué tamaño y dónde; `python3 -I tools/pilotos.py "$PWD"` saca `img/intro/piloto-<vehículo>.webp` y apunta su caja
+en `data/intro.json`. Para quitarlos, borra `piloto` de `data/intro.json` y vuelve a montar. El reguero de heno dibujado del
+U10 se ha quitado (quedan las briznas que suelta la caja) y la franja de la rastra va más tenue.
 
 Lo pidió el cliente: cada uno de los seis vehículos pasa por su sitio; el remolque y «Elige catálogo» siguen sobre el fondo liso de siempre.
 

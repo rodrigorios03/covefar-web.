@@ -57,9 +57,9 @@ def veh(i, name, w, wmax):
     # lo que arrastra (la rastra del quad en la pista): un dibujo en las medidas de la foto, por detrás de ella (tools/escenas.py)
     t = d.get('tira')
     tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
-    # el conductor (tools/pilotos.py): un dibujo por detrás de la foto y otro por delante, en la misma caja
+    # el conductor (tools/pilotos.py): una persona recortada de una foto, por detrás de la foto del vehículo (a) o por delante (b)
     c = d.get('piloto')
-    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}-{letra}.svg" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c else '')
+    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}.webp" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c and c.get('capa') == letra else '')
     # el ancho que le cabe por el alto de la pantalla: la foto hasta el 60 % del alto, o el 64 % contando al conductor si sobresale por arriba
     sobra = max(0, -c['t'] / 100) if c else 0
     alto = round((64 / (1 + sobra) if sobra else 60) * d['w'] / d['h'])
