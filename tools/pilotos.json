@@ -1,11 +1,227 @@
 {
  "_": "Cada conductor sale de un recorte de foto (tools/pilotos/<de>.webp). ancla: dónde cae, en píxeles de la foto del vehículo, el punto del recorte `punto`. capa: a = por detrás de la foto del vehículo, b = por delante. recorte: por dónde se le ve (el hueco de la cabina).",
- "rzr": {"de": "quad", "espejo": true, "escala": 0.44, "giro": 0, "punto": [506, 133], "ancla": [340, 112], "capa": "b", "nitidez": 1.5,
-  "recorte": [[302, 62], [388, 46], [424, 126], [418, 172], [352, 186], [302, 176]]},
- "sportsman": {"de": "quad", "espejo": true, "escala": 0.8, "giro": 0, "punto": [576, 469], "ancla": [358, 135], "capa": "a", "nitidez": 1.3},
- "u10": {"de": "quad", "espejo": true, "escala": 0.5, "giro": 0, "punto": [506, 133], "ancla": [588, 150], "capa": "b", "nitidez": 1.5,
-  "recorte": [[505, 96], [640, 96], [662, 122], [700, 214], [522, 214], [500, 180]]},
- "c5": {"de": "quad", "espejo": true, "escala": 0.8, "giro": 0, "punto": [576, 469], "ancla": [250, 120], "capa": "a", "nitidez": 1.3},
- "mt450": {"de": "moto", "espejo": false, "escala": 0.34, "giro": -10, "punto": [213, 702], "ancla": [125, 128], "capa": "b", "nitidez": 2},
- "talaria": {"de": "moto", "espejo": false, "escala": 0.34, "giro": -10, "punto": [213, 702], "ancla": [168, 108], "capa": "b", "nitidez": 2}
+ "rzr": {
+  "de": "quad",
+  "espejo": true,
+  "escala": 0.44,
+  "giro": 0,
+  "punto": [
+   506,
+   133
+  ],
+  "ancla": [
+   340,
+   112
+  ],
+  "capa": "b",
+  "nitidez": 2,
+  "recorte": [
+   [
+    302,
+    62
+   ],
+   [
+    388,
+    46
+   ],
+   [
+    424,
+    126
+   ],
+   [
+    418,
+    172
+   ],
+   [
+    352,
+    186
+   ],
+   [
+    302,
+    176
+   ]
+  ]
+ },
+ "sportsman": {
+  "de": "quad",
+  "espejo": true,
+  "escala": 0.8,
+  "giro": 0,
+  "punto": [
+   576,
+   469
+  ],
+  "ancla": [
+   358,
+   135
+  ],
+  "capa": "a",
+  "nitidez": 1
+ },
+ "u10": {
+  "de": "quad",
+  "espejo": true,
+  "escala": 0.5,
+  "giro": 0,
+  "punto": [
+   506,
+   133
+  ],
+  "ancla": [
+   588,
+   150
+  ],
+  "capa": "b",
+  "nitidez": 2,
+  "recorte": [
+   [
+    505,
+    96
+   ],
+   [
+    640,
+    96
+   ],
+   [
+    662,
+    122
+   ],
+   [
+    700,
+    214
+   ],
+   [
+    522,
+    214
+   ],
+   [
+    500,
+    180
+   ]
+  ]
+ },
+ "c5": {
+  "de": "quad",
+  "espejo": true,
+  "escala": 0.8,
+  "giro": 0,
+  "punto": [
+   576,
+   469
+  ],
+  "ancla": [
+   250,
+   120
+  ],
+  "capa": "a",
+  "nitidez": 1
+ },
+ "mt450": {
+  "de": "moto",
+  "espejo": false,
+  "escala": 0.4,
+  "punto": [
+   213,
+   702
+  ],
+  "ancla": [
+   138,
+   130
+  ],
+  "nitidez": 2,
+  "partes": [
+   {
+    "zona": "tronco",
+    "giro": -8,
+    "capa": "a"
+   },
+   {
+    "zona": "piernas",
+    "giro": 14,
+    "capa": "b"
+   }
+  ]
+ },
+ "talaria": {
+  "de": "moto",
+  "espejo": false,
+  "escala": 0.42,
+  "punto": [
+   213,
+   702
+  ],
+  "ancla": [
+   160,
+   110
+  ],
+  "nitidez": 2,
+  "partes": [
+   {
+    "zona": "tronco",
+    "giro": -12,
+    "capa": "a"
+   },
+   {
+    "zona": "piernas",
+    "giro": 10,
+    "capa": "b"
+   }
+  ]
+ },
+ "_zonas": {
+  "moto": {
+   "piernas": [
+    [
+     0,
+     575
+    ],
+    [
+     300,
+     555
+    ],
+    [
+     430,
+     615
+    ],
+    [
+     672,
+     650
+    ],
+    [
+     672,
+     1129
+    ],
+    [
+     0,
+     1129
+    ]
+   ],
+   "tronco": [
+    [
+     0,
+     0
+    ],
+    [
+     672,
+     0
+    ],
+    [
+     672,
+     650
+    ],
+    [
+     430,
+     615
+    ],
+    [
+     300,
+     555
+    ],
+    [
+     0,
+     575
+    ]
+   ]
+  }
+ }
 }

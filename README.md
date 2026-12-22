@@ -123,20 +123,21 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 
 ## Un fondo por modelo en la animación (22 de diciembre de 2026)
 
-**Fondos fotográficos (22 de diciembre de 2026).** Los seis sitios ya no son dibujos: cada uno es una fotografía (el cielo y lo
-que queda lejos, cortada en el horizonte) y un suelo hecho con el grano de una foto, que se repite sin costuras. Las piezas
-`img/intro/escena-<sitio>-lejos.webp` y `escena-<sitio>-suelo.webp` las saca `tools/fondos.py` (recortes, colores y el número
-de cada foto están en su tabla `FOTOS`). Las fotos de origen son de la colección gratuita de Adobe Stock y no se guardan en
-el repo: para rehacerlas, `python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. `tools/escenas.py` ya solo se usa para
-la rastra y el reguero de heno; los `escena-*.svg` que dibujaba se han quitado. Los nombres de los modelos pasan a blanco
-para leerse sobre las fotos.
+**Fondos fotográficos (22 de diciembre de 2026).** Cada sitio es una sola fotografía que cubre toda la escena, anclada por
+abajo para que su propio suelo quede bajo las ruedas: no hay suelo aparte ni corte en el horizonte. Las saca
+`tools/fondos.py` a `img/intro/escena-<sitio>.webp` (la banda de cada foto y su número están en la tabla `FOTOS`). Las fotos
+de origen son de la colección gratuita de Adobe Stock y no se guardan en el repo: para rehacerlas,
+`python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. Mientras hay un sitio en pantalla, el suelo liso del escenario
+se aparta. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
+`.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
-**Conductores de foto (22 de diciembre de 2026).** Los conductores dibujados se han cambiado por personas de verdad,
-recortadas de dos fotos de la colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad
-para los quads y las cabinas. Los recortes están en `tools/pilotos/`, y `tools/pilotos.json` dice qué recorte lleva cada
-vehículo, a qué tamaño y dónde; `python3 -I tools/pilotos.py "$PWD"` saca `img/intro/piloto-<vehículo>.webp` y apunta su caja
-en `data/intro.json`. Para quitarlos, borra `piloto` de `data/intro.json` y vuelve a montar. El reguero de heno dibujado del
-U10 se ha quitado (quedan las briznas que suelta la caja) y la franja de la rastra va más tenue.
+**Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la
+colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad para los quads y las cabinas.
+Los recortes están en `tools/pilotos/`, y `tools/pilotos.json` dice qué recorte lleva cada vehículo, a qué tamaño y dónde.
+En las motos va en dos partes giradas alrededor de la cadera: el tronco por detrás de la foto (el manillar y el depósito
+le tapan las manos) y las piernas por delante, con la bota en la estribera. `python3 -I tools/pilotos.py "$PWD"` saca
+`img/intro/piloto-<vehículo>-a.webp` y `-b.webp` y apunta su caja en `data/intro.json`; con `--ver <carpeta>` deja una
+vista de cada uno. Para quitarlos, borra `piloto` de `data/intro.json` y vuelve a montar.
 
 Lo pidió el cliente: cada uno de los seis vehículos pasa por su sitio; el remolque y «Elige catálogo» siguen sobre el fondo liso de siempre.
 

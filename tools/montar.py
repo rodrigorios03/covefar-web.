@@ -19,7 +19,7 @@ DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 # trasera sobre el que gira, en % de su foto.
 FX = {'rzr': [('arena', 12, 27, 14), ('arena', 40, 6, 8)], 'sportsman': [('polvo', -12, 24, 8), ('polvo', 8, 20, 8)], 'u10': [('heno', 5, 52, 12)],
       'c5': [('barro', 46, 3, 10), ('barro', 11, 19, 8), ('barro', 85, 10, 6)], 'mt450': [('polvo', 16, 16, 8)], 'talaria': [('arena', 18, 13, 10)]}
-LIFT = {'rzr': (4, 12.5, 74), 'c5': (3, 11, 82), 'mt450': (11, 16, 84.4), 'talaria': (20, 18, 87)}
+LIFT = {'rzr': (4, 12.5, 74), 'c5': (3, 11, 82), 'mt450': (5, 16, 84.4), 'talaria': (8, 18, 87)}
 def fx(name):
     return ''.join(f'<span class="fx fx--{k}" data-fx style="left:{l}%;bottom:{b}%">' + '<i></i>' * q + '</span>' for k, l, b, q in FX.get(name, []))
 
@@ -59,7 +59,7 @@ def veh(i, name, w, wmax):
     tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
     # el conductor (tools/pilotos.py): una persona recortada de una foto, por detrás de la foto del vehículo (a) o por delante (b)
     c = d.get('piloto')
-    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}.webp" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c and c.get('capa') == letra else '')
+    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}-{letra}.webp" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c and letra in c.get('capas', '') else '')
     # el ancho que le cabe por el alto de la pantalla: la foto hasta el 60 % del alto, o el 64 % contando al conductor si sobresale por arriba
     sobra = max(0, -c['t'] / 100) if c else 0
     alto = round((64 / (1 + sobra) if sobra else 60) * d['w'] / d['h'])
