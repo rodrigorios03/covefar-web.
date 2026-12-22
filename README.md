@@ -121,6 +121,14 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 - Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
 - Para probarlos en local hace falta servir la carpeta (`python3 -m http.server`), porque abriendo `index.html` como archivo el navegador no deja leer el vídeo desde WebGL. El HTML único sí funciona abierto como archivo.
 
+## Un fondo por modelo en la animación (22 de diciembre de 2026)
+
+Lo pidió el cliente: los tres primeros vehículos pasan cada uno por su sitio, y los demás siguen sobre el fondo liso de siempre.
+
+- RZR Pro R Boost: el desierto (dunas, mesetas y sol bajo). Sportsman: una pista de arena que va rastrillando, con su valla, y lleva enganchada la rastra, que deja detrás la franja peinada. U10 XL PRO: un prado con la cerca, la nave y las vacas comiendo el heno que se les ha echado.
+- Son dibujos planos en SVG, como las lomas del fondo: `tools/escenas.py "$PWD"` los escribe en `img/intro/` (`escena-<sitio>-lejos.svg`, `-cerca.svg`, `-suelo.svg` y `rastra.svg`) y apunta en `data/intro.json` (`tira`, en la foto del Sportsman) dónde va la rastra. Para cambiar un color, una vaca o la valla se toca ese script y se vuelve a lanzar, y después `tools/montar.py`.
+- En `index.html` cada sitio son tres piezas (`.scn`: cielo y fondo, suelo, y lo que pisa el suelo junto al horizonte) que aparecen mientras un vehículo sale y entra el siguiente (`scns` e `into` en el script). Para dar un sitio al cuarto vehículo basta con añadir sus tres piezas con `data-scn="3"`.
+
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
 - La portada de Polaris, CFMOTO, Talaria y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.

@@ -46,9 +46,12 @@ def veh(i, name, w, wmax):
     wheels = ruedas(name)
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
+    # lo que arrastra (la rastra del quad en la pista): un dibujo en las medidas de la foto, por detrás de ella (tools/escenas.py)
+    t = d.get('tira')
+    tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
     return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
-            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
+            f'<div class="veh__body" data-body><div class="veh__idle">{tow}<img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
             f'{DUST}</div>')
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben
