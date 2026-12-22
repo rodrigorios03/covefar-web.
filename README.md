@@ -128,7 +128,9 @@ abajo para que su propio suelo quede bajo las ruedas: no hay suelo aparte ni cor
 `tools/fondos.py` a `img/intro/escena-<sitio>.webp` (la banda de cada foto y su número están en la tabla `FOTOS`). Las fotos
 de origen son de la colección gratuita de Adobe Stock y no se guardan en el repo: para rehacerlas,
 `python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. Mientras hay un sitio en pantalla, el suelo liso del escenario
-se aparta. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
+se aparta. El sitio viaja con la marcha: la foto se repite, una vez del derecho y otra del revés para que no tenga fin, y
+pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre); la franja de suelo más cercana a la cámara
+(`escena-<sitio>-cerca.webp`, desenfocada) pasa más deprisa por delante de él. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
 `.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
 **Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la

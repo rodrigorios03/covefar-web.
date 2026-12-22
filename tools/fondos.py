@@ -8,7 +8,7 @@ que es donde pisan las ruedas. En la página se ancla por abajo y cubre toda la 
 """
 import sys
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageFilter, ImageEnhance
 
 # sitio: (foto, número en Adobe Stock, banda de la foto (y0, y1)[, cuánto suelo se le añade por abajo, reflejando el suyo])
 FOTOS = {
@@ -39,6 +39,11 @@ def main(raiz, origen):
         if im.width > ANCHO:
             im = im.resize((ANCHO, round(ANCHO * im.height / im.width)), Image.LANCZOS)
         im.save(dest / f'escena-{sitio}.webp', quality=76, method=6)
+        # la franja de suelo más cercana a la cámara, desenfocada, que pasa por delante del vehículo
+        c = im.crop((0, int(0.86 * im.height), im.width, im.height)).resize((1200, 160), Image.LANCZOS)
+        c = ImageEnhance.Brightness(c.filter(ImageFilter.GaussianBlur(5))).enhance(0.78).convert('RGBA')
+        c.putalpha(Image.linear_gradient('L').resize((1200, 160)).point(lambda v: min(255, int(v * 2.1))))
+        c.save(dest / f'escena-{sitio}-cerca.webp', quality=70, method=6)
         print(sitio, im.size)
 
 
