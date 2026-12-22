@@ -134,16 +134,20 @@ pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre);
 `.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
 
 **Tomas filmadas (22 de diciembre de 2026).** Los seis sitios ya no son foto con recorte encima sino una toma de vídeo
-real cada uno, con vehículo, piloto y entorno grabados juntos, que se reproduce en bucle mientras su modelo está en
-pantalla. `tools/tomas.py` saca de cada vídeo de origen `img/intro/toma-<sitio>.mp4` (H.264, 1280×720, sin sonido) y su
-primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la colección gratuita de Adobe
-Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo: `python3 -I tools/tomas.py "$PWD" <carpeta>`. Solo
-se carga el primero al entrar; cada uno empieza a cargar cuando llega el anterior. Los vehículos de las tomas son
-parecidos, no los modelos exactos. Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
-última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio y la tarjeta sube,
-para que el scroll siempre mueva algo. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
-subiendo al remolque al final. Los párrafos de abajo sobre fondos y conductores de foto describen el montaje anterior,
-que ya no se ve.
+real cada uno, con vehículo, piloto y entorno grabados juntos. `tools/tomas.py` saca de cada vídeo de origen
+`img/intro/toma-<sitio>.mp4` (H.264, 1280×720, sin sonido, para pantallas estrechas), `toma-<sitio>-hd.mp4` (1920×1080,
+desde 900 px de ancho) y su primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la
+colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo:
+`python3 -I tools/tomas.py "$PWD" <carpeta con los originales a 1080>`. Cada vídeo empieza a cargar cuando llega la escena
+anterior. Los vehículos de las tomas son parecidos, no los modelos exactos.
+
+El vídeo no se reproduce solo: lo mueve el scroll (más deprisa cuanto más rápido se desliza) y se va parando al soltar.
+Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
+última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio. Las seis llevan
+el mismo tratamiento (contraste, tinte cálido en `.scn__far::before`) y la misma capa gráfica (`.scn__gfx`: el número
+grande en contorno, que se desplaza con el scroll, y la barra de avance de abajo). Mientras se ve una toma, el recorte de
+su vehículo se oculta (`.stage--tomaN`); los recortes siguen subiendo al remolque al final. Los párrafos de abajo sobre
+fondos y conductores de foto describen el montaje anterior, que ya no se ve.
 
 **Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la
 colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad para los quads y las cabinas.
