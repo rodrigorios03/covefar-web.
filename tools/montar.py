@@ -17,9 +17,9 @@ DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
 # Lo que hace cada uno al pasar, además de rodar. Lo que levanta o suelta (arena, polvo de la rastra, heno, barro): de dónde sale,
 # en % del ancho y del alto de su caja, y cuántas motas. Y cuánto levanta el morro al acelerar: grados y el punto de la rueda
 # trasera sobre el que gira, en % de su foto.
-FX = {'rzr': [('arena', 12, 27, 9)], 'sportsman': [('polvo', -12, 24, 5), ('polvo', 8, 20, 5)], 'u10': [('heno', 5, 52, 7)],
-      'c5': [('barro', 46, 3, 6), ('barro', 11, 19, 5)], 'mt450': [('polvo', 16, 16, 5)], 'talaria': [('polvo', 18, 13, 4)]}
-LIFT = {'rzr': (2.5, 12.5, 74), 'mt450': (7, 16, 84.4), 'talaria': (13, 18, 87)}
+FX = {'rzr': [('arena', 12, 27, 14), ('arena', 40, 6, 8)], 'sportsman': [('polvo', -12, 24, 8), ('polvo', 8, 20, 8)], 'u10': [('heno', 5, 52, 12)],
+      'c5': [('barro', 46, 3, 10), ('barro', 11, 19, 8), ('barro', 85, 10, 6)], 'mt450': [('polvo', 16, 16, 8)], 'talaria': [('arena', 18, 13, 10)]}
+LIFT = {'rzr': (4, 12.5, 74), 'c5': (3, 11, 82), 'mt450': (11, 16, 84.4), 'talaria': (20, 18, 87)}
 def fx(name):
     return ''.join(f'<span class="fx fx--{k}" data-fx style="left:{l}%;bottom:{b}%">' + '<i></i>' * q + '</span>' for k, l, b, q in FX.get(name, []))
 

@@ -123,12 +123,13 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 
 ## Un fondo por modelo en la animación (22 de diciembre de 2026)
 
-Lo pidió el cliente: los tres primeros vehículos pasan cada uno por su sitio, y los demás siguen sobre el fondo liso de siempre.
+Lo pidió el cliente: cada uno de los seis vehículos pasa por su sitio; el remolque y «Elige catálogo» siguen sobre el fondo liso de siempre.
 
 - RZR Pro R Boost: el desierto (dunas, mesetas y sol bajo). Sportsman: una pista de arena que va rastrillando, con su valla, y lleva enganchada la rastra, que deja detrás la franja peinada. U10 XL PRO: un prado con la cerca, la nave y las vacas comiendo el heno que se les ha echado.
+- C5: un pinar con barro. 450MT: un puerto de montaña, con asfalto, quitamiedos y picos nevados. Talaria: un circuito de tierra con saltos, banderines y neumáticos.
 - Son dibujos planos en SVG, como las lomas del fondo: `tools/escenas.py "$PWD"` los escribe en `img/intro/` (`escena-<sitio>-lejos.svg`, `-cerca.svg`, `-suelo.svg` y `rastra.svg`) y apunta en `data/intro.json` (`tira`, en la foto del Sportsman) dónde va la rastra. Para cambiar un color, una vaca o la valla se toca ese script y se vuelve a lanzar, y después `tools/montar.py`.
 - Cada vehículo hace además algo suyo al pasar, solo mientras se avanza: el RZR levanta arena y se sienta de atrás, la rastra del Sportsman levanta polvo, del U10 cae heno y deja el reguero (`heno.svg`), el C5 salpica barro y las dos motos levantan la rueda delantera. Está en `FX` y `LIFT` de `tools/montar.py` (de dónde sale cada cosa y cuántos grados) y en `.fx` de `index.html`.
-- En `index.html` cada sitio son tres piezas (`.scn`: cielo y fondo, suelo, y lo que pisa el suelo junto al horizonte) que aparecen mientras un vehículo sale y entra el siguiente (`scns` e `into` en el script). Para dar un sitio al cuarto vehículo basta con añadir sus tres piezas con `data-scn="3"`.
+- En `index.html` cada sitio son tres piezas (`.scn`: cielo y fondo, suelo, y lo que pisa el suelo junto al horizonte) que aparecen mientras un vehículo sale y entra el siguiente (`scns` e `into` en el script). El orden de los sitios es el de los vehículos (`data-scn`).
 
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
