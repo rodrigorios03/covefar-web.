@@ -144,8 +144,10 @@ anterior. Los vehículos de las tomas son parecidos, no los modelos exactos.
 El vídeo no se reproduce solo: lo mueve el scroll (más deprisa cuanto más rápido se desliza) y se va parando al soltar.
 Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
 última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio. Las seis llevan
-el mismo tratamiento (contraste, tinte cálido en `.scn__far::before`) y la misma capa gráfica (`.scn__gfx`: el número
-grande en contorno, que se desplaza con el scroll, y la barra de avance de abajo). Mientras se ve una toma, el recorte de
+el mismo tratamiento (contraste, tinte cálido en `.scn__far::before`) y la misma capa gráfica (`.scn__gfx`: el rótulo
+abajo a la izquierda con número, marca y modelo, que entra y sale con el barrido, y la barra de avance de abajo). Los
+títulos grandes y los rótulos de antes (`.cast`, `.slate`) solo se ven ya en el remolque. Mientras hay toma, la cabecera
+se pone en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
 su vehículo se oculta (`.stage--tomaN`); los recortes siguen subiendo al remolque al final. Los párrafos de abajo sobre
 fondos y conductores de foto describen el montaje anterior, que ya no se ve.
 

@@ -13,9 +13,9 @@ from pathlib import Path
 TOMAS = {
     'desierto': ('dunas1', 150929674, 0, 14, 2),      # está rodado a cámara muy lenta
     'pista': ('quadrio1', 390004756, 0, 9.5, 1),
-    'ganado': ('buggy1', 535461390, 0, 6.6, 1),
+    'ganado': ('buggy1', 535461390, 1.3, 6, 1),
     'bosque': ('quadbosque2', 1746387425, 0, 8, 1),
-    'puerto': ('moto1', 187868207, 0, 9, 1),
+    'puerto': ('moto1', 187868207, 2, 9, 1),
     'senda': ('cross1', 270165828, 0, 5, 1),
 }
 
