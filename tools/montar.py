@@ -57,10 +57,16 @@ def veh(i, name, w, wmax):
     # lo que arrastra (la rastra del quad en la pista): un dibujo en las medidas de la foto, por detrás de ella (tools/escenas.py)
     t = d.get('tira')
     tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
+    # el conductor (tools/pilotos.py): un dibujo por detrás de la foto y otro por delante, en la misma caja
+    c = d.get('piloto')
+    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}-{letra}.svg" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c else '')
+    # el ancho que le cabe por el alto de la pantalla: la foto hasta el 60 % del alto, o el 64 % contando al conductor si sobresale por arriba
+    sobra = max(0, -c['t'] / 100) if c else 0
+    alto = round((64 / (1 + sobra) if sobra else 60) * d['w'] / d['h'])
     lift = ' data-lift="%s,%s,%s"' % LIFT[name] if name in LIFT else ''
-    return (f'        <div class="veh" data-veh="{i}" data-r="{r}"{lift} style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
+    return (f'        <div class="veh" data-veh="{i}" data-r="{r}"{lift} style="--w:{w}vw;--wmax:{wmax}px;--wh:{alto}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
-            f'<div class="veh__body" data-body><div class="veh__idle">{tow}<img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
+            f'<div class="veh__body" data-body><div class="veh__idle">{tow}{pil("a")}<img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}{pil("b")}</div></div>'
             f'{DUST}{fx(name)}</div>')
 
 # --- el remolque: la plataforma de Covefar y los vehículos que se suben

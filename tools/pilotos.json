@@ -1,0 +1,530 @@
+{
+ "sportsman": {
+  "r": 31,
+  "casco": 64,
+  "mira": 0.6,
+  "peto": "#b9c0a8",
+  "puntos": {
+   "cabeza": [
+    466,
+    -158
+   ],
+   "hombro_i": [
+    318,
+    -64
+   ],
+   "hombro_d": [
+    500,
+    -80
+   ],
+   "cadera_i": [
+    286,
+    130
+   ],
+   "cadera_d": [
+    430,
+    120
+   ],
+   "codo_i": [
+    300,
+    26
+   ],
+   "mano_i": [
+    372,
+    64
+   ],
+   "codo_d": [
+    566,
+    -4
+   ],
+   "mano_d": [
+    576,
+    60
+   ],
+   "rodilla_i": [
+    398,
+    178
+   ],
+   "pie_i": [
+    376,
+    350
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {},
+   "brazo_i": {
+    "por": [
+     "hombro_i",
+     "codo_i",
+     "mano_i"
+    ]
+   },
+   "brazo_d": {
+    "por": [
+     "hombro_d",
+     "codo_d",
+     "mano_d"
+    ],
+    "lejos": 1
+   },
+   "pierna_i": {
+    "por": [
+     "cadera_i",
+     "rodilla_i",
+     "pie_i"
+    ]
+   }
+  },
+  "atras": [
+   "brazo_d",
+   "tronco",
+   "casco"
+  ],
+  "delante": [
+   "pierna_i",
+   "brazo_i"
+  ],
+  "recorte": [
+   [
+    -300,
+    -400
+   ],
+   [
+    1300,
+    -400
+   ],
+   [
+    1300,
+    292
+   ],
+   [
+    336,
+    292
+   ],
+   [
+    336,
+    900
+   ],
+   [
+    -300,
+    900
+   ]
+  ]
+ },
+ "c5": {
+  "r": 30,
+  "casco": 62,
+  "mira": 0.6,
+  "peto": "#2aa9c9",
+  "puntos": {
+   "cabeza": [
+    380,
+    -196
+   ],
+   "hombro_i": [
+    240,
+    -98
+   ],
+   "hombro_d": [
+    420,
+    -114
+   ],
+   "cadera_i": [
+    192,
+    112
+   ],
+   "cadera_d": [
+    318,
+    100
+   ],
+   "codo_i": [
+    228,
+    -8
+   ],
+   "mano_i": [
+    300,
+    30
+   ],
+   "codo_d": [
+    500,
+    -36
+   ],
+   "mano_d": [
+    556,
+    30
+   ],
+   "rodilla_i": [
+    300,
+    152
+   ],
+   "pie_i": [
+    246,
+    360
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {},
+   "brazo_i": {
+    "por": [
+     "hombro_i",
+     "codo_i",
+     "mano_i"
+    ]
+   },
+   "brazo_d": {
+    "por": [
+     "hombro_d",
+     "codo_d",
+     "mano_d"
+    ],
+    "lejos": 1
+   },
+   "pierna_i": {
+    "por": [
+     "cadera_i",
+     "rodilla_i",
+     "pie_i"
+    ]
+   }
+  },
+  "atras": [
+   "brazo_d",
+   "tronco",
+   "casco"
+  ],
+  "delante": [
+   "pierna_i",
+   "brazo_i"
+  ],
+  "recorte": [
+   [
+    -900,
+    -900
+   ],
+   [
+    2000,
+    -900
+   ],
+   [
+    2000,
+    298
+   ],
+   [
+    284,
+    298
+   ],
+   [
+    284,
+    2000
+   ],
+   [
+    -900,
+    2000
+   ]
+  ]
+ },
+ "mt450": {
+  "ancho": 420,
+  "r": 14,
+  "casco": 32,
+  "mira": 0.6,
+  "peto": "#4a78b8",
+  "puntos": {
+   "cabeza": [
+    172,
+    -56
+   ],
+   "hombro_i": [
+    116,
+    0
+   ],
+   "hombro_d": [
+    192,
+    -10
+   ],
+   "cadera_i": [
+    92,
+    112
+   ],
+   "cadera_d": [
+    138,
+    106
+   ],
+   "codo_i": [
+    124,
+    50
+   ],
+   "mano_i": [
+    170,
+    78
+   ],
+   "codo_d": [
+    232,
+    34
+   ],
+   "mano_d": [
+    244,
+    76
+   ],
+   "rodilla_i": [
+    176,
+    138
+   ],
+   "pie_i": [
+    150,
+    232
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {},
+   "brazo_i": {
+    "por": [
+     "hombro_i",
+     "codo_i",
+     "mano_i"
+    ]
+   },
+   "brazo_d": {
+    "por": [
+     "hombro_d",
+     "codo_d",
+     "mano_d"
+    ],
+    "lejos": 1
+   },
+   "pierna_i": {
+    "por": [
+     "cadera_i",
+     "rodilla_i",
+     "pie_i"
+    ]
+   }
+  },
+  "atras": [
+   "brazo_d",
+   "tronco",
+   "casco"
+  ],
+  "delante": [
+   "pierna_i",
+   "brazo_i"
+  ]
+ },
+ "talaria": {
+  "ancho": 420,
+  "r": 15,
+  "casco": 35,
+  "mira": 0.6,
+  "peto": "#c9a13a",
+  "puntos": {
+   "cabeza": [
+    214,
+    -92
+   ],
+   "hombro_i": [
+    148,
+    -24
+   ],
+   "hombro_d": [
+    238,
+    -36
+   ],
+   "cadera_i": [
+    122,
+    106
+   ],
+   "cadera_d": [
+    176,
+    100
+   ],
+   "codo_i": [
+    142,
+    30
+   ],
+   "mano_i": [
+    170,
+    58
+   ],
+   "codo_d": [
+    290,
+    18
+   ],
+   "mano_d": [
+    314,
+    64
+   ],
+   "rodilla_i": [
+    214,
+    126
+   ],
+   "pie_i": [
+    188,
+    232
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {},
+   "brazo_i": {
+    "por": [
+     "hombro_i",
+     "codo_i",
+     "mano_i"
+    ]
+   },
+   "brazo_d": {
+    "por": [
+     "hombro_d",
+     "codo_d",
+     "mano_d"
+    ],
+    "lejos": 1
+   },
+   "pierna_i": {
+    "por": [
+     "cadera_i",
+     "rodilla_i",
+     "pie_i"
+    ]
+   }
+  },
+  "atras": [
+   "brazo_d",
+   "tronco",
+   "casco"
+  ],
+  "delante": [
+   "pierna_i",
+   "brazo_i"
+  ]
+ },
+ "rzr": {
+  "r": 14,
+  "casco": 33,
+  "mira": 0.6,
+  "color": "#e9e6df",
+  "puntos": {
+   "cabeza": [
+    340,
+    112
+   ],
+   "hombro_i": [
+    300,
+    158
+   ],
+   "hombro_d": [
+    386,
+    152
+   ],
+   "cadera_i": [
+    300,
+    260
+   ],
+   "cadera_d": [
+    386,
+    254
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {}
+  },
+  "atras": [],
+  "delante": [
+   "tronco",
+   "casco"
+  ],
+  "recorte": [
+   [
+    302,
+    62
+   ],
+   [
+    388,
+    46
+   ],
+   [
+    424,
+    126
+   ],
+   [
+    418,
+    172
+   ],
+   [
+    352,
+    186
+   ],
+   [
+    302,
+    176
+   ]
+  ]
+ },
+ "u10": {
+  "r": 14,
+  "casco": 38,
+  "mira": 0.6,
+  "color": "#e9e6df",
+  "puntos": {
+   "cabeza": [
+    588,
+    150
+   ],
+   "hombro_i": [
+    540,
+    204
+   ],
+   "hombro_d": [
+    640,
+    198
+   ],
+   "cadera_i": [
+    540,
+    320
+   ],
+   "cadera_d": [
+    640,
+    314
+   ]
+  },
+  "piezas": {
+   "tronco": {},
+   "casco": {}
+  },
+  "atras": [],
+  "delante": [
+   "tronco",
+   "casco"
+  ],
+  "recorte": [
+   [
+    505,
+    96
+   ],
+   [
+    640,
+    96
+   ],
+   [
+    662,
+    122
+   ],
+   [
+    700,
+    214
+   ],
+   [
+    522,
+    214
+   ],
+   [
+    500,
+    180
+   ]
+  ]
+ }
+}
