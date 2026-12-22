@@ -140,7 +140,9 @@ primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de o
 Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo: `python3 -I tools/tomas.py "$PWD" <carpeta>`. Solo
 se carga el primero al entrar; cada uno empieza a cargar cuando llega el anterior. Los vehículos de las tomas son
 parecidos, no los modelos exactos, así que cada escena lleva una tarjeta (`.scn__model`) con la foto y el nombre del
-modelo de Covefar. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
+modelo de Covefar. Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
+última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio y la tarjeta sube,
+para que el scroll siempre mueva algo. Mientras se ve una toma, el recorte de su vehículo se oculta (`.stage--tomaN`); los recortes siguen
 subiendo al remolque al final. Los párrafos de abajo sobre fondos y conductores de foto describen el montaje anterior,
 que ya no se ve.
 

@@ -97,8 +97,8 @@ ul { padding: 0; list-style: none; }
 .scn__tile { position: absolute; bottom: 0; background-image: var(--img); background-repeat: no-repeat; background-size: 100% 100%; }
 .scn__tile--vuelta { transform: scaleX(-1); }
 .scn--cerca { z-index: 30; }
-.scn__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scn__model { position: absolute; right: max(16px, 3vw); bottom: calc(var(--slate, 17svh) + 44px); width: min(46vw, 300px); margin: 0; padding: 12px 14px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color: #111; }
+.scn__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+.scn__model { position: absolute; right: max(16px, 3vw); bottom: calc(var(--slate, 17svh) + 44px); width: min(46vw, 300px); margin: 0; padding: 12px 14px 10px; border-radius: 14px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); color: #111; will-change: transform, opacity; }
 .scn__model img { display: block; width: 100%; height: auto; max-height: 22svh; object-fit: contain; }
 .scn__model figcaption { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.2; }
 .scn__model small { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.6; }
@@ -1083,7 +1083,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   // the places the first vehicles drive through: each piece knows whose it is, what streams past in it and its ground
   var scns = all('[data-scn]').map(function (el) {
     return { el: el, i: +el.getAttribute('data-scn'), near: el.getAttribute('data-part') === 'near', o: 0, plane: el.querySelector('[data-plane]'),
-      film: el.querySelector('[data-film]'),
+      film: el.querySelector('[data-film]'), card: el.querySelector('.scn__model'),
       strips: all('[data-strip]', el).map(function (st) { return { el: st, k: +st.getAttribute('data-strip'), ar: +st.getAttribute('data-ar'), alto: +st.getAttribute('data-alto') || 0, h: +st.getAttribute('data-h') || 0, w: 0, key: '' }; }) };
   });
   var places = scns.reduce(function (m, s) { return Math.max(m, s.i + 1); }, 0);
@@ -1242,6 +1242,22 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     scns.forEach(function (s) {
       var here = into(s.i), next = into(s.i + 1);
       var o = s.i < places - 1 && !s.near ? (next < 1 ? here : 0) : here * (1 - next);
+      if (s.film) {
+        // a filmed take does not fade: it sweeps in over the one before along a slanted edge that follows the scroll, and the
+        // last one is swept away the same way to leave the plain stage for the trailer
+        var a0 = slot * (s.i - 0.34), r = s.i ? smooth(span(p, a0, slot * (s.i + 0.1))) : 1, rn = smooth(span(p, a0 + slot, slot * (s.i + 1.1)));
+        var last = s.i === places - 1, lt = (1 - r) * 118, rt = last ? (1 - rn) * 118 : 118;
+        o = r > 0 && rn < 1 ? 1 : 0;
+        s.out = last && rn > 0;
+        if (last) floor.parentNode.style.clipPath = o && s.out ? 'polygon(' + rt.toFixed(2) + '% 0,130% 0,130% 100%,' + (rt - 18).toFixed(2) + '% 100%)' : 'none';
+        if (o) {
+          s.el.style.clipPath = r < 1 || (last && rn > 0) ? 'polygon(' + lt.toFixed(2) + '% 0,' + rt.toFixed(2) + '% 0,' + (rt - 18).toFixed(2) + '% 100%,' + (lt - 18).toFixed(2) + '% 100%)' : 'none';
+          // the scroll always moves something: the picture settles in from the side and closes in slowly, the card rises
+          var life = span(p, a0, slot * (s.i + 1.1));
+          s.film.style.transform = 'translate3d(' + ((1 - r) * 7).toFixed(2) + '%,0,0) scale(' + (1.02 + 0.12 * life).toFixed(4) + ')';
+          if (s.card) { var up = smooth(span(p, slot * (s.i - 0.05), slot * (s.i + 0.22))); s.card.style.opacity = (up * (1 - smooth(span(rn, 0.2, 0.8)))).toFixed(3); s.card.style.transform = 'translate3d(0,' + ((1 - up) * 26 - rn * 18).toFixed(1) + 'px,0)'; }
+        }
+      }
       if (o !== s.o) { s.o = o; s.el.style.opacity = o.toFixed(3); s.el.style.visibility = o > 0 ? 'visible' : 'hidden'; }
       if (!o) return;
       // what stands in it is set out around the middle of its vehicle's turn, and drifts past from there
@@ -1268,11 +1284,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       if (!s.film || (s.o > 0) === s.hid) return;
       s.hid = s.o > 0; s.el.parentNode.classList.toggle('stage--toma' + s.i, s.hid);
       // the take plays while its place is up, and the next one starts loading meanwhile
-      if (s.hid) { var run = s.film.play(); if (run && run.catch) run.catch(function () {}); var nx = scns[s.i + 1]; if (nx && nx.film && nx.film.preload === 'none') nx.film.preload = 'auto'; }
+      if (s.hid) { var run = s.film.play(); if (run && run.catch) run.catch(function () {}); var nx = scns[s.i + 1]; if (nx && nx.film && nx.film.preload === 'none') { nx.film.preload = 'auto'; nx.film.load(); } }
       else s.film.pause();
     });
     // a place brings its own ground: the plain floor of the stage steps aside while one is up
-    floor.parentNode.style.opacity = (1 - scns.reduce(function (m, s) { return Math.max(m, s.o); }, 0)).toFixed(3);
+    floor.parentNode.style.opacity = (1 - scns.reduce(function (m, s) { return Math.max(m, s.out ? 0 : s.o); }, 0)).toFixed(3);
     tows.forEach(function (t) { t.el.style.opacity = (into(t.i) * (1 - into(t.i + 1))).toFixed(3); });
     // every layer that streams past moves with the road
     loops.forEach(function (l) { l.el.style.transform = 'translate3d(' + (-((road * l.k) % l.period)).toFixed(1) + 'px,0,0)'; });
