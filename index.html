@@ -588,7 +588,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="mid"><div class="loop" data-loop="1100" data-k="0.3"></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="800" height="450" data-src="img/intro/escena-desierto-toma0.webp,img/intro/escena-desierto-toma1.webp,img/intro/escena-desierto-toma2.webp,img/intro/escena-desierto-toma3.webp"></canvas></div></div>
+        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><canvas class="scn__film" data-film="48" width="800" height="450" data-src="img/intro/escena-desierto-toma0.webp|img/intro/escena-desierto-toma1.webp|img/intro/escena-desierto-toma2.webp|img/intro/escena-desierto-toma3.webp"></canvas></div></div>
         <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.55" data-ar="1.8561" data-alto="0" style="--img:url(img/intro/escena-pista.webp)"></div></div></div>
         <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.55" data-ar="1.9215" data-alto="0" style="--img:url(img/intro/escena-ganado.webp)"></div></div></div>
         <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><div class="scn__strip" data-strip="0.55" data-ar="2.4164" data-alto="0.08" style="--img:url(img/intro/escena-bosque.webp)"></div></div></div>
@@ -1083,7 +1083,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   // the places the first vehicles drive through: each piece knows whose it is, what streams past in it and its ground
   var scns = all('[data-scn]').map(function (el) {
     return { el: el, i: +el.getAttribute('data-scn'), near: el.getAttribute('data-part') === 'near', o: 0, plane: el.querySelector('[data-plane]'),
-      film: (function (c) { if (!c) return null; var f = { c: c, g: c.getContext('2d'), n: +c.getAttribute('data-film'), at: -1, im: c.getAttribute('data-src').split(',').map(function (u) { var im = new Image(); im.onload = function () { f.at = -1; if (typeof onScroll === 'function') onScroll(); }; im.src = u; return im; }) }; return f; })(el.querySelector('[data-film]')),
+      film: (function (c) { if (!c) return null; var f = { c: c, g: c.getContext('2d'), n: +c.getAttribute('data-film'), at: -1, im: c.getAttribute('data-src').split('|').map(function (u) { var im = new Image(); im.onload = function () { f.at = -1; if (typeof onScroll === 'function') onScroll(); }; im.src = u; return im; }) }; return f; })(el.querySelector('[data-film]')),
       strips: all('[data-strip]', el).map(function (st) { return { el: st, k: +st.getAttribute('data-strip'), ar: +st.getAttribute('data-ar'), alto: +st.getAttribute('data-alto') || 0, h: +st.getAttribute('data-h') || 0, w: 0, key: '' }; }) };
   });
   var places = scns.reduce(function (m, s) { return Math.max(m, s.i + 1); }, 0);
