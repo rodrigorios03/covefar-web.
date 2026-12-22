@@ -139,7 +139,9 @@ real cada uno, con vehículo, piloto y entorno grabados juntos. `tools/tomas.py`
 desde 900 px de ancho) y su primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la
 colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo:
 `python3 -I tools/tomas.py "$PWD" <carpeta con los originales a 1080>`. Cada vídeo empieza a cargar cuando llega la escena
-anterior. Los vehículos de las tomas son parecidos, no los modelos exactos.
+anterior. La toma de Talaria es el vídeo de la propia marca (portada de talariaiberia.eu), con la moto real en estudio; en las
+otras cinco los vehículos son parecidos, no los modelos exactos, porque ni Polaris ni CFMOTO tienen vídeo descargable en
+sus webs.
 
 El vídeo no se reproduce solo: lo mueve el scroll (más deprisa cuanto más rápido se desliza) y se va parando al soltar.
 Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
