@@ -38,6 +38,8 @@ def revela(im, sat, expo, luces):
     a = g + (a - g) * sat
     return Image.fromarray((a.clip(0, 1) * 255 + .5).astype(np.uint8))
 
+MUCHO = ('bosque', 'puerto', 'senda', 'patio')          # con tanto detalle pesaban el triple, y en movimiento no se nota la diferencia
+
 
 def grava(im, otra):
     """La pista del bosque está desenfocada por delante y tira a rosa: se le quita el rosa y se le pone el grano de la grava del patio,
@@ -75,11 +77,11 @@ def main():
         im = revela(im, sat, expo, luces)
         if k == 'bosque':
             im = grava(im, Image.open(fotos / f"AdobeStock_{PLACAS['patio'][0]}.jpg"))
-        im.save(SALIDA / f'hd/placa-{k}.webp', quality=74, method=6)
+        im.save(SALIDA / f'hd/placa-{k}.webp', quality=60 if k in MUCHO else 74, method=6)
         w = round(im.height * ASPECTO_MOVIL)
         x = min(max(round(centro * im.width - w / 2), 0), im.width - w)
         m = im.crop((x, 0, x + w, im.height)).resize((round(ALTO_MOVIL * ASPECTO_MOVIL), ALTO_MOVIL), Image.LANCZOS)
-        m.save(SALIDA / f'placa-{k}.webp', quality=70, method=6)
+        m.save(SALIDA / f'placa-{k}.webp', quality=48 if k in MUCHO else 70, method=6)
         print(k, im.size, *(round((SALIDA / f).stat().st_size / 1024) for f in (f'hd/placa-{k}.webp', f'placa-{k}.webp')), 'KB')
 
 

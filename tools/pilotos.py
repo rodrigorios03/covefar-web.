@@ -103,8 +103,7 @@ MONTAJE = {
         ('du-mano', 'b', (410, 690), (388, 64), .54, .54, -2, (None, .1, .55)),
     ],
     'u10': [
-        ('ro-tronco', 'b', (590, 345), (594, 138), .205, .205, 0, (None, .75, 1.15)),
-        ('ro-casco', 'b', (590, 345), (594, 138), .205, .205, 0, (None, 1, 1.6)),
+        ('du-tronco', 'b', (645, 210), (437, 134), .27, .27, 0, (None, .12, .78)),
     ],
     'rzr': [
         ('ta-tronco', 'b', (650, 465), (382, 179), .37, .37, 0, ((214, .2, .05), 1, 1.0)),
@@ -116,7 +115,7 @@ MONTAJE = {
 
 # lo que se ve del conductor por el hueco de la puerta (puntos sobre la foto): lo demás queda detrás de la chapa y de los tubos
 HUECO = {
-    'u10': [(471, 45), (770, 75), (740, 224), (579, 222), (576, 203), (562, 189), (536, 189)],      # el parabrisas, sin el volante
+    'u10': [(331, 48), (448, 44), (493, 149), (457, 150), (451, 157), (451, 219), (455, 251), (384, 170), (325, 95)],      # detrás del volante: entre la red de la puerta, el espejo y el montante
     'rzr': [(258, 145), (262, 100), (285, 60), (325, 42), (372, 34), (395, 52), (420, 90), (438, 122), (452, 146), (462, 156), (420, 160), (393, 166), (377, 180), (363, 190), (340, 184), (300, 172), (272, 158)],
 }
 
@@ -132,7 +131,33 @@ def foto(k):
     return cv2.resize(im, (w, round(im.shape[0] * w / im.shape[1])), interpolation=cv2.INTER_AREA), k, np.array(corre)
 
 
-def recorta(foto, puntos, tapado, letras=()):
+def rellena(c, zona):
+    """Lo que tapaba un brazo se rellena de arriba abajo, columna a columna, y se le deja el grano de la foto: con inpaint salía una mancha."""
+    v = c.astype(np.float32)
+    lisa = cv2.GaussianBlur(v, (0, 0), 2.5)
+    azar = np.random.default_rng(1)
+    for x in np.where(zona.any(0))[0]:
+        ys = np.where(zona[:, x])[0]
+        a, b = max(ys[0] - 3, 0), min(ys[-1] + 3, len(c) - 1)
+        t = np.clip((np.arange(a, b) - a) / (b - a) * 2.2, 0, 1)[:, None]
+        t = t * t * (3 - 2 * t)
+        v[a:b, x] = lisa[a, x] * (1 - t) + lisa[b, x] * t + azar.normal(0, 2.5, (b - a, 1))
+    return v.clip(0, 255).astype(np.uint8)
+
+
+def limpia_borde(fg, a, ancho):
+    """El filo del recorte guarda la luz naranja de la arena: se le pone el color de lo que tiene justo dentro."""
+    dentro = cv2.erode((a > .95).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * ancho + 1,) * 2))
+    _, cual = cv2.distanceTransformWithLabels(1 - dentro, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+    ys, xs = np.where(dentro > 0)
+    n = np.zeros((cual.max() + 1, 3), fg.dtype)
+    n[cual[ys, xs]] = fg[ys, xs]
+    b = cv2.GaussianBlur((dentro == 0).astype(np.float32), (0, 0), 1.5)[:, :, None]
+    q = cv2.GaussianBlur(n[cual], (0, 0), 1.2)
+    return fg * (1 - b) + q * b
+
+
+def recorta(foto, puntos, tapado, letras=(), columnas=False, filo=0):
     """El trozo de la foto dentro del contorno, con el borde afinado y sin el color del fondo. Devuelve (BGRA, esquina)."""
     im, k, corre = foto
     en = lambda z: np.int32(np.array(z) * k + corre)
@@ -147,7 +172,7 @@ def recorta(foto, puntos, tapado, letras=()):
         t = np.zeros_like(m)
         for z in tapado:
             cv2.fillPoly(t, [en(z) - (x0, y0)], 255)
-        c = cv2.inpaint(c, t, 9, cv2.INPAINT_TELEA)
+        c = rellena(c, t) if columnas else cv2.inpaint(c, t, 9, cv2.INPAINT_TELEA)
     for z in letras:                             # rótulos blancos de la ropa: fuera
         t2 = np.zeros_like(m)
         cv2.fillPoly(t2, [en(z) - (x0, y0)], 255)
@@ -164,6 +189,8 @@ def recorta(foto, puntos, tapado, letras=()):
         a = np.where(cv2.dilate(t, nucleo) > 0, cv2.GaussianBlur(m, (0, 0), 1.5) / 255., a)
     a = np.clip((a - .3) / .62, 0, 1)
     fg = estimate_foreground_ml(f, a)
+    if filo:
+        fg = limpia_borde(fg, a, filo)
     return np.dstack([fg, a]).astype(np.float32), (x0, y0), k, corre
 
 
@@ -179,7 +206,7 @@ def tine(q, color):
 
 
 fotos = {k: foto(k) for k in FOTOS}
-piezas = {k: recorta(fotos[f], *p) for k, (f, *p) in PARTES.items()}
+piezas = {k: recorta(fotos[f], *p, columnas=k == 'ka-tronco', filo=14 if f == 'arena' else 0) for k, (f, *p) in PARTES.items()}
 for moto, partes in MONTAJE.items():
     base = Image.open(RAIZ / f'img/intro/{moto}-r.webp').convert('RGBA')
     N = 4 if base.width < 600 else 2             # píxeles de la pieza por cada píxel de la foto del vehículo
