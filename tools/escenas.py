@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dibuja los fondos de la animación de la portada, uno por vehículo: el desierto (RZR), la pista que se rastrilla
-(Sportsman), el ganado al que se le echa de comer (U10 XL PRO), el bosque (C5), el puerto de montaña (450MT) y el circuito de
-tierra (Talaria). Son dibujos planos en SVG, en img/intro/:
+(Sportsman), el ganado al que se le echa de comer (U10 XL PRO), el bosque (C5), el puerto de montaña (450MT) y las sendas de
+monte (Talaria). Son dibujos planos en SVG, en img/intro/:
 
   escena-<nombre>-lejos.svg   lo que hay en el horizonte, por detrás del nombre del modelo
   escena-<nombre>-cerca.svg   lo que pisa el suelo delante del horizonte (matas, valla, vacas)
@@ -356,49 +356,61 @@ def puerto():
     guardar('escena-puerto-suelo.svg', svg(T, T, suelo))
 
 
-# ------------------------------------------------------------------ circuito de tierra (Talaria)
-def circuito():
-    rng = random.Random(29)
-    arboles = ''.join(arbol(x, HF, rng.uniform(.9, 1.4), '#93a57f', '#a8b894') for x in (140, 210, 880, 940, 1010, 1580, 1650, 2290, 2350))
-    # los saltos del circuito, montones de tierra, y la torre de cronometraje
-    saltos = ''
-    for x, w, h in ((330, 260, 46), (700, 180, 30), (1180, 300, 54), (1820, 220, 38), (2080, 160, 28)):
-        saltos += f'<path d="M{x - w / 2} {HF}C{x - w / 4} {HF} {x - w / 5} {HF - h} {x} {HF - h}C{x + w / 6} {HF - h} {x + w / 4} {HF} {x + w / 2} {HF}z" fill="#c59a72"/>'
-        saltos += f'<path d="M{x} {HF - h}C{x + w / 6} {HF - h} {x + w / 4} {HF} {x + w / 2} {HF}H{x + w / 8}C{x + w / 10} {HF - h * .5} {x + w / 16} {HF - h} {x} {HF - h}z" fill="#b08660"/>'
-    torre = ''
-    for x in (1420,):
-        torre += (f'<rect x="{x}" y="{HF - 58}" width="5" height="58" fill="#8b8f93"/><rect x="{x + 49}" y="{HF - 58}" width="5" height="58" fill="#8b8f93"/>'
-                  f'<rect x="{x - 8}" y="{HF - 92}" width="70" height="36" fill="#f4efe6"/><rect x="{x - 12}" y="{HF - 98}" width="78" height="8" fill="#c8553d"/>'
-                  f'<rect x="{x}" y="{HF - 82}" width="54" height="14" fill="#5d7387"/>')
-    lejos = f'<path d="{loma(rng, HF, 40, 84, 380)}" fill="#e3ddcd"/><path d="{loma(rng, HF, 16, 44, 300)}" fill="#d6ceb6"/>' + arboles + torre + saltos
-    guardar('escena-circuito-lejos.svg', svg(W, HF, lejos))
-    # la cinta con banderines, las pilas de neumáticos y las pacas que marcan la pista
+# ------------------------------------------------------------------ sendas de monte (Talaria)
+def mata(x, y, s, c1, c2):
+    return (f'<ellipse cx="{n(x)}" cy="{n(y - 7 * s)}" rx="{n(15 * s)}" ry="{n(9 * s)}" fill="{c1}"/><ellipse cx="{n(x - 9 * s)}" cy="{n(y - 4 * s)}" rx="{n(9 * s)}" ry="{n(6 * s)}" fill="{c1}"/>'
+            f'<ellipse cx="{n(x + 5 * s)}" cy="{n(y - 10 * s)}" rx="{n(8 * s)}" ry="{n(5 * s)}" fill="{c2}"/>')
+
+
+def senda():
+    rng = random.Random(37)
+    # monte abierto: lomas una detrás de otra, con la senda que sube por una de ellas, sabinas sueltas y roquedos
+    rocas = ''
+    for x, w, h in ((260, 150, 52), (1120, 190, 64), (1930, 140, 46)):
+        rocas += (f'<path d="M{x} {HF}l{w * .1} {-h * .7}l{w * .2} {-h * .3}l{w * .3} {h * .1}l{w * .2} {h * .3}l{w * .2} {h * .6}z" fill="#c9b9a2"/>'
+                  f'<path d="M{x + w * .6} {HF - h * .9}l{w * .2} {h * .3}l{w * .2} {h * .6}h{-w * .3}z" fill="#b3a189"/>')
+    sabinas = ''
+    for i in range(26):
+        x = (i + rng.uniform(.1, .9)) * W / 26
+        sabinas += pino(x, HF + 2, rng.uniform(.8, 1.4), '#7f957a', '#93a78d') if i % 3 else mata(x, HF + 2, rng.uniform(1.2, 1.9), '#93a57f', '#a8b894')
+    # la senda, clara, que serpentea loma arriba
+    sendas = ''
+    for x in (620, 1560, 2240):
+        sendas += (f'<path d="M{x} {HF}c20 -14 -30 -22 -6 -36s34 -16 14 -30s-24 -14 -8 -24" fill="none" stroke="#efe3cf" stroke-width="7" stroke-linecap="round"/>')
+    lejos = (f'<path d="{loma(rng, HF, 76, 132, 420)}" fill="#dfe3d3"/><path d="{loma(rng, HF, 46, 92, 340)}" fill="#cfd8be"/>' + rocas
+             + f'<path d="{loma(rng, HF, 22, 58, 300)}" fill="#bccaa6"/>' + sendas + sabinas + f'<path d="{loma(rng, HF, 2, 14, 240)}" fill="#aebf95"/>')
+    guardar('escena-senda-lejos.svg', svg(W, HF, lejos))
+    # junto a la senda: matas de monte, piedras, hitos de piedras apiladas y los postes que la marcan
     y0 = HOR + 4
     cerca = ''
-    colores = ['#c8553d', '#f2c14e', '#3f6f9c', '#fff']
-    for i in range(W // 120):
-        x = i * 120 + 57
-        cerca += f'<rect x="{x}" y="{y0 - 40}" width="4" height="42" fill="#f4efe6" stroke="#a39581" stroke-width=".7"/>'
-        cerca += f'<path d="M{x + 2} {y0 - 38}q60 12 120 0" fill="none" stroke="#7c7468" stroke-width="1"/>'
-        for k in range(6):
-            fx = x + 12 + k * 19.5
-            fy = y0 - 38 + 12 * (1 - ((fx - x - 60) / 60) ** 2) * .5
-            cerca += f'<path d="M{n(fx - 6)} {n(fy)}h12l-6 13z" fill="{colores[(i + k) % 4]}"/>'
-    for x in (180, 640, 1300, 1960):
-        for k, (dx, dy) in enumerate(((0, 0), (26, 0), (52, 0), (13, -13), (39, -13))):
-            cerca += f'<ellipse cx="{x + dx}" cy="{y0 + 14 + dy}" rx="13" ry="7.5" fill="#2e2c2b"/><ellipse cx="{x + dx}" cy="{y0 + 13 + dy}" rx="6" ry="3" fill="#6d6966"/>'
-    for x in (430, 1010, 1650, 2250):
-        cerca += (f'<rect x="{x}" y="{y0 + 4}" width="42" height="20" rx="2" fill="#dcb95f"/><path d="M{x + 14} {y0 + 4}v20M{x + 28} {y0 + 4}v20" stroke="#b9953f" stroke-width="2"/>'
-                  f'<rect x="{x + 44}" y="{y0 + 6}" width="42" height="20" rx="2" fill="#d2ad52"/><path d="M{x + 58} {y0 + 6}v20M{x + 72} {y0 + 6}v20" stroke="#b9953f" stroke-width="2"/>')
-    guardar('escena-circuito-cerca.svg', svg(W, HC, cerca))
-    # el suelo: tierra con roderas
-    suelo = ''
-    for k, y in enumerate((30, 75, 120, 165)):
-        a = 5 if k % 2 else -5
-        suelo += f'<path d="M0 {y}q45 {a} 90 0t90 0" fill="none" stroke="#a87c55" stroke-opacity=".4" stroke-width="2.6" stroke-dasharray="26 7"/>'
+    for i in range(24):
+        x = (i + rng.uniform(.15, .85)) * W / 24
+        y = HOR + rng.uniform(8, 46)
+        k = i % 6
+        if k in (0, 3):
+            cerca += mata(x, y, rng.uniform(1.1, 1.8), rng.choice(['#7f9a6a', '#8aa373', '#72905f']), '#a3b88c')
+        elif k == 1:
+            cerca += f'<path d="M{n(x - 18)} {n(y)}l4 -10l11 -6l13 3l8 13z" fill="#b3a590"/><path d="M{n(x - 3)} {n(y - 16)}l13 3l8 13h-11z" fill="#9c8d77"/>'
+        elif k == 2:     # un hito: piedras apiladas
+            cerca += ''.join(f'<ellipse cx="{n(x + dx)}" cy="{n(y - dy)}" rx="{rx}" ry="{ry}" fill="{c}"/>' for dx, dy, rx, ry, c in
+                             ((0, 4, 13, 5, '#a89a86'), (1, 12, 10, 4.5, '#b8ab97'), (-1, 19, 7.5, 4, '#a89a86'), (0, 25.5, 5, 3.2, '#c4b8a5')))
+        elif k == 4:     # el poste de la senda, con su marca blanca y roja y la flecha
+            cerca += (f'<rect x="{n(x - 3)}" y="{n(y - 44)}" width="6" height="44" fill="#8a6a4c"/><rect x="{n(x - 3)}" y="{n(y - 40)}" width="6" height="4" fill="#fff"/>'
+                      f'<rect x="{n(x - 3)}" y="{n(y - 36)}" width="6" height="4" fill="#c8402f"/><path d="M{n(x - 2)} {n(y - 30)}h26l7 5l-7 5h-26z" fill="#a8845c"/>')
+        else:
+            hojas = ''.join(f'M{n(x)} {n(y)}q{n(a * 7)} {n(-11)} {n(a * 14)} {n(-(16 - abs(a) * 4))}' for a in (-1.2, -.6, -.1, .5, 1.1))
+            cerca += f'<path d="{hojas}" fill="none" stroke="#9c8a4d" stroke-width="2" stroke-linecap="round"/>'
+    guardar('escena-senda-cerca.svg', svg(W, HC, cerca))
+    # el suelo: tierra clara de senda, con piedras sueltas y hierba a los lados
     r2 = random.Random(6)
-    suelo += ''.join(f'<circle cx="{n(r2.uniform(4, T - 4))}" cy="{n(r2.uniform(4, T - 4))}" r="{n(r2.uniform(1, 2.2))}" fill="#946b46" fill-opacity=".5"/>' for _ in range(16))
-    guardar('escena-circuito-suelo.svg', svg(T, T, suelo))
+    suelo = ''
+    for k, y in enumerate((45, 135)):
+        a = 6 if k % 2 else -6
+        suelo += f'<path d="M0 {y}q45 {a} 90 0t90 0" fill="none" stroke="#b89468" stroke-opacity=".35" stroke-width="2.4" stroke-dasharray="30 9"/>'
+    suelo += ''.join(f'<ellipse cx="{n(r2.uniform(5, T - 5))}" cy="{n(r2.uniform(5, T - 5))}" rx="{n(r2.uniform(1.6, 3.6))}" ry="{n(r2.uniform(1.2, 2.4))}" fill="{r2.choice(["#9c8d77", "#b3a590", "#8c7d68"])}" fill-opacity=".6"/>' for _ in range(18))
+    suelo += ''.join(f'<path d="M{n(x)} {n(y)}l-3-6M{n(x)} {n(y)}l0-8M{n(x)} {n(y)}l3-5.5" fill="none" stroke="#8aa36c" stroke-opacity=".7" stroke-width="1.7" stroke-linecap="round"/>'
+                     for x, y in ((r2.uniform(10, T - 10), r2.uniform(12, T - 6)) for _ in range(7)))
+    guardar('escena-senda-suelo.svg', svg(T, T, suelo))
 
 
 desierto()
@@ -408,4 +420,4 @@ ganado()
 reguero()
 bosque()
 puerto()
-circuito()
+senda()
