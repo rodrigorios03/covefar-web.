@@ -125,9 +125,9 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 
 **Fondos fotográficos (22 de diciembre de 2026).** Los seis sitios ya no son dibujos: cada uno es una fotografía (el cielo y lo
 que queda lejos, cortada en el horizonte) y un suelo hecho con el grano de una foto, que se repite sin costuras. Las piezas
-`img/intro/escena-<sitio>-lejos.webp` y `escena-<sitio>-suelo.webp` las saca `tools/fotos.py` (recortes, colores y el número
+`img/intro/escena-<sitio>-lejos.webp` y `escena-<sitio>-suelo.webp` las saca `tools/fondos.py` (recortes, colores y el número
 de cada foto están en su tabla `FOTOS`). Las fotos de origen son de la colección gratuita de Adobe Stock y no se guardan en
-el repo: para rehacerlas, `python3 -I tools/fotos.py "$PWD" <carpeta con las fotos>`. `tools/escenas.py` ya solo se usa para
+el repo: para rehacerlas, `python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. `tools/escenas.py` ya solo se usa para
 la rastra y el reguero de heno; los `escena-*.svg` que dibujaba se han quitado. Los nombres de los modelos pasan a blanco
 para leerse sobre las fotos. Los conductores siguen siendo dibujo.
 

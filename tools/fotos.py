@@ -1,56 +1,118 @@
-"""Fondos fotográficos de la animación: recorta las fotos de origen y saca el suelo de cada sitio.
+"""Prepara las fotos de la web a partir de las descargas originales.
 
-Uso: python3 -I tools/fotos.py <raíz del repo> <carpeta con las fotos de origen>
+HISTÓRICO. Sirvió para la primera carga del catálogo. Desde que la tienda edita la web con el editor
+(/editar/), los modelos viven en data/polaris/ y data/cfmoto/, un archivo por modelo, y este script
+ya no los escribe: deja data/cfmoto.json y data/polaris.json, que tools/montar.py no lee, y pisa
+data/remolques.json. No lo ejecutes sobre el repositorio sin adaptar antes esa parte.
 
-Las fotos de origen son de Adobe Stock (colección gratuita) y no se guardan en el repo; el número de cada una está en FOTOS.
-De cada foto salen dos piezas en img/intro/:
-  escena-<sitio>-lejos.webp  el cielo y lo que queda lejos, cortado por abajo en la línea del horizonte
-  escena-<sitio>-suelo.webp  una loseta del suelo que se repite sin costuras
+Uso: python3 tools/fotos.py <carpeta de descargas> <carpeta del repo>
+
+Orígenes (diciembre de 2026):
+  - CFMOTO: cfmoto.es (recortes oficiales con fondo transparente).
+  - Polaris: polaristeruel.es (web oficial del concesionario Polaris de Covefar).
+  - Remolques, logo y fachada: covefar.es (fotos propias de la tienda).
+Escribe img/ (WebP) y data/*.json con los modelos, precios y nombres de archivo.
 """
-import sys
-from pathlib import Path
-import numpy as np
-from PIL import Image, ImageFilter
+import json, os, re, sys, unicodedata
+from PIL import Image
 
-# sitio: (foto, número en Adobe Stock, banda de la foto que hace de fondo (y0, y1),
-#         foto de la que sale el suelo, esquina del trozo (x, y) y su lado, en fracciones del alto de esa foto, color que se le da)
-FOTOS = {
-    'desierto': ('desierto1', 572552209, (0.00, 0.62), ('pista1', 0.08, 0.62, 0.36), '#c98445'),
-    'pista': ('pista1', 527341148, (0.10, 0.535), ('pista1', 0.90, 0.62, 0.36), '#d9cbbb'),
-    'ganado': ('ganado2', 270447946, (0.00, 0.80), ('ganado3', 1.30, 0.72, 0.27), '#4f6e27'),
-    'bosque': ('bosque1', 1114384343, (0.00, 0.72), ('bosque1', 0.17, 0.84, 0.15), '#857659'),
-    'puerto': ('puerto1', 1549595529, (0.02, 0.60), ('puerto1', 0.78, 0.86, 0.13), '#7f7c78'),
-    'senda': ('senda1', 371156613, (0.10, 0.72), ('bosque1', 0.36, 0.84, 0.15), '#97805c'),
+SRC, REPO = sys.argv[1], sys.argv[2]
+IMG = os.path.join(REPO, 'img')
+
+def slug(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+def save(im, path, q=80):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.save(path, 'WEBP', quality=q, method=6)
+    return os.path.getsize(path)
+
+def trim(im, pad=0):
+    box = im.getchannel('A').point(lambda a: 255 if a > 6 else 0).getbbox()
+    return im.crop(box)
+
+def fit(im, w):
+    if im.width > w:
+        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+    return im
+
+def ghost(im):
+    """Estela: la misma foto, pequeña y barrida en horizontal, para la sensación de velocidad."""
+    g = fit(im, 320)
+    w, h = g.size
+    return g.resize((max(8, w // 14), h), Image.BILINEAR).resize((round(w * 1.25), h), Image.BILINEAR)
+
+total = 0
+# --- portada: los cinco vehículos que pasan y el remolque
+# OJO: el rzr y el sportsman de la portada ya no salen de aquí sino de los renders de prensa de Polaris (ver README,
+# «Vehículos de la animación»). Si se relanza este paso entero hay que volver a poner sus dos fotos y rehacerlas con rodar.py.
+intro = {
+    'rzr':       ('polaris/img/home_csm_cgi-emea-xp-1000-grey_add235f64b.webp', 900, 'Polaris RZR XP'),
+    'sportsman': ('polaris/img/home_csm_cgi-emea-spts-570-agri_e5bda273d0.webp', 900, 'Polaris Sportsman 600'),   # el archivo se llama 570, pero es el mismo render que el Sportsman 600 de 2027
+    'u10':       ('cfmoto/img/menu_u10-xl-pro.webp', 1040, 'CFMOTO U10 XL PRO'),     # el recorte del menú de cfmoto.es (el buggy de seis plazas)
+    'c5':        ('cfmoto/img/atv_c5.webp', 820, 'CFMOTO C5'),
+    'remolque':  ('covefar/cut/caballos_01.png', 760, 'Remolque para caballos'),
 }
-ANCHO, LOSETA, SOLAPE = 2400, 256, 64
+meta = {}
+for name, (f, w, alt) in intro.items():
+    im = fit(trim(Image.open(os.path.join(SRC, f)).convert('RGBA')), w)
+    total += save(im, f'{IMG}/intro/{name}.webp', 84)
+    meta[name] = {'w': im.width, 'h': im.height, 'alt': alt}
+json.dump(meta, open(f'{REPO}/data/intro.json', 'w'), ensure_ascii=False, indent=1)
 
+# --- logo: negro sobre transparente
+lg = Image.open(os.path.join(SRC, 'covefar/logo.jpg')).convert('L')
+lg = lg.resize((round(lg.width * 256 / lg.height), 256), Image.LANCZOS)
+logo = Image.new('RGBA', lg.size, (10, 10, 10, 255)); logo.putalpha(lg.point(lambda v: 255 - v))
+os.makedirs(IMG, exist_ok=True); logo.save(f'{IMG}/logo.png', optimize=True); total += os.path.getsize(f'{IMG}/logo.png')
 
-def suelo(im, x, y, lado, color):
-    """Una loseta que se repite sin costuras: del trozo queda solo el grano, sobre el color pedido, y los bordes se funden con el lado contrario."""
-    h = im.height
-    n = LOSETA + SOLAPE
-    t = im.crop((int(x * h), int(y * h), int((x + lado) * h), int((y + lado) * h))).convert('L').resize((n, n), Image.LANCZOS)
-    g = np.asarray(t, dtype=np.float32) - np.asarray(t.filter(ImageFilter.GaussianBlur(28)), dtype=np.float32)
-    f = np.linspace(0, 1, SOLAPE, dtype=np.float32)
-    g[:, :SOLAPE] = g[:, :SOLAPE] * f + g[:, LOSETA:] * (1 - f)
-    g = g[:, :LOSETA]
-    g[:SOLAPE] = g[:SOLAPE] * f[:, None] + g[LOSETA:] * (1 - f[:, None])
-    g = g[:LOSETA] * 1.3
-    rgb = np.array([int(color[i:i + 2], 16) for i in (1, 3, 5)], dtype=np.float32)
-    return Image.fromarray(np.clip(rgb[None, None, :] + g[:, :, None], 0, 255).astype(np.uint8))
+# --- CFMOTO: recortes sobre un lienzo 4:3 para que todas las tarjetas midan igual
+cf = json.load(open(os.path.join(SRC, 'cfmoto.json')))
+out = []
+for href, m in cf.items():
+    s = href.strip('/').replace('/', '_')
+    im = trim(Image.open(m['file']).convert('RGBA'))
+    W, H = 560, 420
+    im.thumbnail((W - 24, H - 24), Image.LANCZOS)
+    can = Image.new('RGBA', (W, H), (0, 0, 0, 0)); can.alpha_composite(im, ((W - im.width) // 2, H - 12 - im.height))
+    fn = f'cfmoto/{slug(s)}.webp'; total += save(can, f'{IMG}/{fn}', 76)
+    out.append({'href': href, 'name': m['name'].strip(), 'cat': m['cat'], 'pvp': m['pvp'], 'promo': m['promo'], 'lic': m['lic'], 'img': fn})
+json.dump(out, open(f'{REPO}/data/cfmoto.json', 'w'), ensure_ascii=False, indent=1)
 
+# --- Polaris: fotos de estudio sobre blanco
+po = json.load(open(os.path.join(SRC, 'polaris.json')))
+res = {}
+seen = set()
+for fam in ['sportsman', 'rzr', 'ranger', 'youth']:
+    ms = []
+    for m in po[fam]['models']:
+        im = Image.open(os.path.join(SRC, 'polaris/img', m['file'])).convert('RGB')
+        fn = f"polaris/{slug(m['file'].split('_', 1)[1].rsplit('.', 1)[0])}.webp"
+        if fn not in seen: total += save(im, f'{IMG}/{fn}', 80); seen.add(fn)
+        ms.append({'name': m['name'], 'price': m['price'], 'desc': m['desc'], 'group': m['group'], 'img': fn})
+    res[fam] = {'lead': po[fam]['lead'], 'models': ms}
+im = Image.open(os.path.join(SRC, 'polaris/img/x_model26_trim_emea_grl_grl-abs-tr.jpg')).convert('RGB')
+total += save(im, f'{IMG}/polaris/general-1000.webp', 80)
+res['general'] = {'lead': [], 'models': [{'name': 'General 1000 EPS Deluxe ABS', 'price': '30 060 €', 'desc': 'Diviértete más en el camino y realiza las tareas rápidamente con una versatilidad sin igual.', 'group': None, 'img': 'polaris/general-1000.webp'}]}
+json.dump(res, open(f'{REPO}/data/polaris.json', 'w'), ensure_ascii=False, indent=1)
 
-def main(raiz, origen):
-    dest = Path(raiz) / 'img' / 'intro'
-    for sitio, (foto, _, (y0, y1), (de, x, y, lado), color) in FOTOS.items():
-        im = Image.open(Path(origen) / (foto + '.jpg')).convert('RGB')
-        w, h = im.size
-        lejos = im.crop((0, int(y0 * h), w, int(y1 * h)))
-        lejos = lejos.resize((ANCHO, round(ANCHO * lejos.height / lejos.width)), Image.LANCZOS)
-        lejos.save(dest / f'escena-{sitio}-lejos.webp', quality=78, method=6)
-        suelo(Image.open(Path(origen) / (de + '.jpg')), x, y, lado, color).save(dest / f'escena-{sitio}-suelo.webp', quality=82, method=6)
-        print(sitio, lejos.size)
+# --- Remolques: fotos propias de Covefar, por categoría
+rem = {}
+d = os.path.join(SRC, 'covefar/rem')
+for f in sorted(os.listdir(d)):
+    cat = f.split('_')[0]
+    im = Image.open(os.path.join(d, f)).convert('RGB'); im.thumbnail((800, 660), Image.LANCZOS)
+    fn = f'remolques/{f.rsplit(".", 1)[0]}.webp'; total += save(im, f'{IMG}/{fn}', 68)
+    rem.setdefault(cat, []).append({'img': fn, 'w': im.width, 'h': im.height})
+json.dump(rem, open(f'{REPO}/data/remolques.json', 'w'), ensure_ascii=False, indent=1)
 
-
-if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+# --- la fachada de la tienda (covefar.es) y la foto actual de cada gama Polaris (polaristeruel.es, modelos 2027)
+im = Image.open(os.path.join(SRC, 'covefar/rem/perros_03.jpg')).convert('RGB'); total += save(im, f'{IMG}/tienda.webp', 72)
+GAMA = {'sportsman': 0.0, 'rzr': 0.46, 'ranger': 0.69, 'general': 0.56}   # dónde cae el recorte 3:2, de 0 (izquierda) a 1 (derecha)
+for n, fx in GAMA.items():
+    im = Image.open(os.path.join(SRC, f'polaris/img/gama_{n}.jpg')).convert('RGB')
+    w, h = im.size; cw = round(h * 1.5); left = round((w - cw) * fx)
+    im = im.crop((left, 0, left + cw, h)); im.thumbnail((960, 640), Image.LANCZOS)
+    total += save(im, f'{IMG}/polaris/gama-{n}-2027.webp', 78)
+print('total', round(total / 1024), 'KB')
