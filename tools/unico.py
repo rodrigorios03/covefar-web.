@@ -29,12 +29,5 @@ def chica(path):
 
 html = re.sub(r'"(img/[a-z]+/galeria/[^"]+)"', lambda m: '"' + chica(m.group(1)) + '"', html)
 html = re.sub(r'url\((img/[^)]+)\)', lambda m: f'url({data(m.group(1))})', html)
-# La animación en 3D: el programa va dentro, y sus piezas en una tabla que mira antes de pedir un archivo
-js = os.path.join(root, 'escena.js')
-if '<script src="escena.js"></script>' in html and os.path.exists(js):
-    import json
-    piezas = {f'img/escena/{f}': data(f'img/escena/{f}') for f in sorted(os.listdir(os.path.join(root, 'img', 'escena'))) if f.endswith('.webp')}
-    codigo = 'window.ESCENA_IMG=' + json.dumps(piezas) + ';\n' + open(js, encoding='utf-8').read()
-    html = html.replace('<script src="escena.js"></script>', '<script>\n' + codigo + '\n</script>')
 open(out, 'w', encoding='utf-8').write(html)
 print(len(cache), 'archivos incrustados,', round(len(html) / 1024), 'KB')
