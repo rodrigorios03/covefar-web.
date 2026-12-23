@@ -138,17 +138,23 @@ real cada uno, con vehículo, piloto y entorno grabados juntos. `tools/tomas.py`
 `img/intro/toma-<sitio>.mp4` (H.264, 1280×720, sin sonido, para pantallas estrechas), `toma-<sitio>-hd.mp4` (1920×1080,
 desde 900 px de ancho) y su primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la
 colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo:
-`python3 -I tools/tomas.py "$PWD" <carpeta con los originales a 1080>`. Cada vídeo empieza a cargar cuando llega la escena
+`python3 -I tools/tomas.py "$PWD" <carpeta con los originales>` (a 4K los de la tabla `SEGUIR`). Cada vídeo empieza a cargar cuando llega la escena
 anterior. La toma de Talaria es el vídeo de la propia marca (portada de talariaiberia.eu), con la moto real en estudio; en las
 otras cinco los vehículos son parecidos, no los modelos exactos, porque ni Polaris ni CFMOTO tienen vídeo descargable en
 sus webs.
 
-El vídeo no se reproduce solo: lo mueve el scroll (más deprisa cuanto más rápido se desliza) y se va parando al soltar.
+En cuatro de ellas (Sportsman, U10, C5 y 450MT) el encuadre se recorta del original a 4K alrededor del vehículo y va con él
+(tabla `SEGUIR`: segundo, posición y ancho del encuadre), para que se vea grande y centrado también en un móvil. La de Talaria
+está montada con dos trozos, la moto entera a cámara lenta y el motor, y con más luz (`TROZOS` y `LUZ`).
+
+Al vídeo lo mueve el scroll (más deprisa cuanto más rápido se desliza); al soltar baja a cámara lenta (`REST`) y, si pasan
+15 segundos sin tocar nada, se para. Detrás de la última toma espera el remolque, en un estudio oscuro hecho con degradados
+(`.floor__set`) que sigue el tono del vídeo de Talaria, con su sombra (`.rig::before` y `::after`) y el rótulo de las demás.
 Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
 última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio. Las seis llevan
 el mismo tratamiento (contraste, tinte cálido en `.scn__far::before`) y la misma capa gráfica (`.scn__gfx`: el rótulo
 abajo a la izquierda con número, marca y modelo, que entra y sale con el barrido, y la barra de avance de abajo). Los
-títulos grandes y los rótulos de antes (`.cast`, `.slate`) solo se ven ya en el remolque. Mientras hay toma, la cabecera
+títulos grandes y los rótulos de antes (`.cast`, `.slate`) ya no se ven. Mientras hay toma, la cabecera
 se pone en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
 su vehículo se oculta (`.stage--tomaN`); los recortes siguen subiendo al remolque al final. Los párrafos de abajo sobre
 fondos y conductores de foto describen el montaje anterior, que ya no se ve.

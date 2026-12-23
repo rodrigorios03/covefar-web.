@@ -69,16 +69,29 @@ ul { padding: 0; list-style: none; }
 /* out of focus, close to the lens: dark mounds that rush past in front of everything */
 .fg { position: absolute; left: 0; right: 0; bottom: 0; height: 13%; z-index: 30; pointer-events: none; opacity: 0; will-change: opacity; }
 .fg .loop { --period: 1500px; background-image: radial-gradient(150px 100% at 210px 118%, rgba(92, 52, 28, 0.5), rgba(92, 52, 28, 0) 72%), radial-gradient(90px 62% at 640px 112%, rgba(92, 52, 28, 0.4), rgba(92, 52, 28, 0) 72%), radial-gradient(220px 84% at 1130px 124%, rgba(92, 52, 28, 0.46), rgba(92, 52, 28, 0) 72%); }
-.vig { position: absolute; inset: 0; z-index: 33; pointer-events: none; background: radial-gradient(125% 95% at 50% 54%, rgba(168, 102, 60, 0) 56%, rgba(168, 102, 60, 0.15) 100%); }
+.vig { position: absolute; inset: 0; z-index: 33; pointer-events: none; background: radial-gradient(125% 95% at 50% 54%, rgba(8, 10, 12, 0) 56%, rgba(8, 10, 12, 0.3) 100%); }
 /* the caption under each one, like the slate of a film: number and model */
 .slate { position: absolute; left: 0; right: 0; bottom: var(--slate, 17svh); z-index: 34; height: 20px; pointer-events: none; }
 .slate p { position: absolute; left: 0; right: 0; top: 0; margin: 0; text-align: center; white-space: nowrap; font-size: 13px; line-height: 20px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0; will-change: transform, opacity; }
 .slate b { margin-right: 10px; font-weight: 600; color: var(--earth); font-variant-numeric: tabular-nums; }
 /* the cloud the trailer leaves behind: it sweeps the whole picture away and the choice lands on a clean page */
 .wipe { position: absolute; top: 0; bottom: 0; left: 0; width: 170vw; z-index: 40; pointer-events: none; transform: translate3d(-171vw, 0, 0); will-change: transform; background: radial-gradient(16vw 30% at 72% 74%, rgba(244, 236, 229, 0.96), rgba(244, 236, 229, 0) 72%), radial-gradient(13vw 24% at 82% 58%, rgba(168, 102, 60, 0.2), rgba(168, 102, 60, 0) 72%), radial-gradient(15vw 26% at 90% 80%, rgba(168, 102, 60, 0.16), rgba(168, 102, 60, 0) 72%), linear-gradient(90deg, #fff 0, #fff 59%, rgba(255, 255, 255, 0.97) 64%, rgba(244, 236, 229, 0.9) 72%, rgba(168, 102, 60, 0.24) 86%, rgba(168, 102, 60, 0) 100%); }
-/* the ground: a plane tilted away from the eye; its lines run away behind the vehicles as they drive */
-.floor { position: absolute; inset: auto 0 0 0; height: 60%; perspective: 340px; perspective-origin: 50% 0; overflow: hidden; border-top: 1px solid rgba(168, 102, 60, 0.45); background: linear-gradient(to bottom, var(--earth-soft), rgba(244, 236, 229, 0) 70%); }
-.floor__plane { position: absolute; left: -150%; right: -150%; top: -90px; height: 320%; transform-origin: 50% 90px; transform: rotateX(72deg); background-image: repeating-linear-gradient(90deg, rgba(168, 102, 60, 0.3) 0 2px, transparent 2px 90px), repeating-linear-gradient(0deg, rgba(168, 102, 60, 0.2) 0 2px, transparent 2px 90px); will-change: transform; }
+/* where the trailer waits: the same dark studio of the last film, so the picture does not jump. A wall lit from behind and a
+   floor that takes its light; it reaches past the stage because the camera pans */
+.floor { position: absolute; inset: 0; }
+.floor__set { position: absolute; inset: -5% -16%; background: radial-gradient(46% 58% at 50% 50%, rgba(150, 170, 186, 0.92), rgba(92, 110, 126, 0.62) 42%, rgba(40, 50, 60, 0) 100%), linear-gradient(#0b0e11, #1a2026 62%); }
+.floor__set::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; background: radial-gradient(54% 70% at 50% 24%, rgba(196, 210, 220, 0.62), rgba(196, 210, 220, 0) 100%), linear-gradient(#5c6a76, #20272d 70%, #12161a); -webkit-mask-image: linear-gradient(transparent, #000 9%); mask-image: linear-gradient(transparent, #000 9%); }
+.floor__plane, .sky, .far, .mid, .wind, .near, .fg { display: none; }
+.scn__lock--rig { z-index: 34; opacity: 0; }
+/* its shadow: the body's, slanted like the trailer, and a tight dark one where each wheel stands */
+.rig::before, .rig::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
+.rig::before { left: 9%; width: 78%; top: 70%; height: 30%; border-radius: 50%; transform: rotate(5.5deg); background: radial-gradient(closest-side, rgba(4, 6, 8, 0.8), rgba(4, 6, 8, 0.55) 55%, rgba(4, 6, 8, 0)); }
+.rig::after { inset: 0 0 -12%; background: radial-gradient(5.5% 5% at 17% 60.5%, rgba(2, 3, 4, 0.95), rgba(2, 3, 4, 0)), radial-gradient(6.5% 6% at 25.4% 66%, rgba(2, 3, 4, 0.95), rgba(2, 3, 4, 0)), radial-gradient(4.5% 5% at 77.4% 88%, rgba(2, 3, 4, 0.9), rgba(2, 3, 4, 0)); }
+/* on an upright phone a whole motorbike does not fit across a full-height picture: the studio film sits as a band, its edges melted in the dark */
+@media (max-width: 599px) and (orientation: portrait) {
+  .scn--senda .scn__far { background: #050608; }
+  .scn--senda .scn__film { top: 21svh; height: 36svh; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent); }
+}
 /* everything that streams past is a strip one pattern wider than the screen, slid with a transform */
 .loop { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--period) * -1); background-repeat: repeat-x; background-size: var(--period) 100%; will-change: transform; }
 .far { position: absolute; left: 0; right: 0; bottom: 60%; height: 70px; overflow: hidden; }
@@ -106,7 +119,7 @@ ul { padding: 0; list-style: none; }
 .scn__eye span { opacity: 0.6; padding-right: 12px; border-right: 1px solid rgba(255, 255, 255, 0.5); }
 .scn__title { margin: 0; max-width: 12ch; font-size: clamp(52px, 10.5vw, 148px); line-height: 0.86; font-weight: 600; font-stretch: 75%; letter-spacing: -0.012em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
 @media (min-width: 900px) { .scn__lock { bottom: 9svh; } .scn__eye { font-size: 15px; margin-bottom: 14px; } .scn__title { max-width: 14ch; } .scn__film { object-position: var(--px, 50%) 50% !important; } }
-.cast [data-name], .slate [data-cap] { visibility: hidden !important; }
+.cast .name, .slate p { visibility: hidden !important; }
 .top--film .wrap { filter: invert(1) hue-rotate(180deg); }
 .scn__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff; opacity: 0.85; transform-origin: 0 50%; transform: scaleX(0); will-change: transform; }
 .stage--toma0 .veh, .stage--toma1 .veh, .stage--toma2 .veh, .stage--toma3 .veh, .stage--toma4 .veh, .stage--toma5 .veh[data-veh="4"], .stage--toma5 .veh[data-veh="5"] { opacity: 0 !important; }
@@ -599,16 +612,16 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="sky"><div class="sun" data-sun></div></div>
         <div class="far"><div class="loop" data-loop="900" data-k="0.12"></div></div>
         <div class="mid"><div class="loop" data-loop="1100" data-k="0.3"></div></div>
-        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-desierto.webp" data-src="img/intro/toma-desierto.mp4" data-hd="img/intro/toma-desierto-hd.mp4" style="--pm:58%;--px:58%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>01</b><span>/ 06</span>Polaris</p><p class="scn__title">RZR Pro R Boost</p></div><i class="scn__bar"></i></div></div>
-        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-pista.webp" data-src="img/intro/toma-pista.mp4" data-hd="img/intro/toma-pista-hd.mp4" style="--pm:62%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>02</b><span>/ 06</span>Polaris</p><p class="scn__title">Sportsman XP 1000 S</p></div><i class="scn__bar"></i></div></div>
-        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-ganado.webp" data-src="img/intro/toma-ganado.mp4" data-hd="img/intro/toma-ganado-hd.mp4" style="--pm:52%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>03</b><span>/ 06</span>CFMOTO</p><p class="scn__title">U10 XL PRO</p></div><i class="scn__bar"></i></div></div>
-        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-bosque.webp" data-src="img/intro/toma-bosque.mp4" data-hd="img/intro/toma-bosque-hd.mp4" style="--pm:48%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>04</b><span>/ 06</span>CFMOTO</p><p class="scn__title">C5</p></div><i class="scn__bar"></i></div></div>
-        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-puerto.webp" data-src="img/intro/toma-puerto.mp4" data-hd="img/intro/toma-puerto-hd.mp4" style="--pm:64%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>05</b><span>/ 06</span>CFMOTO</p><p class="scn__title">450MT</p></div><i class="scn__bar"></i></div></div>
-        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-senda.webp" data-src="img/intro/toma-senda.mp4" data-hd="img/intro/toma-senda-hd.mp4" style="--pm:50%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>06</b><span>/ 06</span>Talaria</p><p class="scn__title">Eléctricas</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--desierto" data-scn="0" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-desierto.webp" data-src="img/intro/toma-desierto.mp4" data-hd="img/intro/toma-desierto-hd.mp4" style="--pm:58%;--px:58%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>01</b><span>/ 07</span>Polaris</p><p class="scn__title">RZR Pro R Boost</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--pista" data-scn="1" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-pista.webp" data-src="img/intro/toma-pista.mp4" data-hd="img/intro/toma-pista-hd.mp4" style="--pm:57%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>02</b><span>/ 07</span>Polaris</p><p class="scn__title">Sportsman XP 1000 S</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--ganado" data-scn="2" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-ganado.webp" data-src="img/intro/toma-ganado.mp4" data-hd="img/intro/toma-ganado-hd.mp4" style="--pm:57%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>03</b><span>/ 07</span>CFMOTO</p><p class="scn__title">U10 XL PRO</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--bosque" data-scn="3" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-bosque.webp" data-src="img/intro/toma-bosque.mp4" data-hd="img/intro/toma-bosque-hd.mp4" style="--pm:57%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>04</b><span>/ 07</span>CFMOTO</p><p class="scn__title">C5</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--puerto" data-scn="4" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-puerto.webp" data-src="img/intro/toma-puerto.mp4" data-hd="img/intro/toma-puerto-hd.mp4" style="--pm:55%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>05</b><span>/ 07</span>CFMOTO</p><p class="scn__title">450MT</p></div><i class="scn__bar"></i></div></div>
+        <div class="scn scn--senda" data-scn="5" data-part="back"><div class="scn__far"><video class="scn__film" data-film muted playsinline loop preload="none" poster="img/intro/toma-senda.webp" data-src="img/intro/toma-senda.mp4" data-hd="img/intro/toma-senda-hd.mp4" style="--pm:50%;--px:50%"></video></div><div class="scn__gfx" aria-hidden="true"><div class="scn__lock"><p class="scn__eye"><b>06</b><span>/ 07</span>Talaria</p><p class="scn__title">Eléctricas</p></div><i class="scn__bar"></i></div></div>
         <!-- gen:cast -->
         <div class="cast"><p class="name" data-name style="--n:11"><span>Pro R Boost</span></p><p class="name" data-name style="--n:9"><span>Sportsman</span></p><p class="name" data-name style="--n:10"><span>U10 XL PRO</span></p><p class="name" data-name style="--n:3"><span>C5</span></p><p class="name" data-name style="--n:5"><span>450MT</span></p><p class="name" data-name style="--n:7"><span>Talaria</span></p><p class="name" data-name-rig style="--n:9"><span>Remolques</span></p></div>
         <!-- /gen:cast -->
-        <div class="floor"><div class="floor__plane" data-floor></div></div>
+        <div class="floor"><div class="floor__set"></div><div class="floor__plane" data-floor></div></div>
         <div class="wind" data-wind><i style="top:8%"><span class="loop" data-loop="420" data-k="3.1" style="--period:420px;--c:rgba(10,10,10,.5)"></span></i><i style="top:27%"><span class="loop" data-loop="610" data-k="4.3" style="--period:610px;--c:rgba(168,102,60,.8)"></span></i><i style="top:46%"><span class="loop" data-loop="350" data-k="2.6" style="--period:350px;--c:rgba(10,10,10,.38)"></span></i><i style="top:68%"><span class="loop" data-loop="520" data-k="3.7" style="--period:520px;--c:rgba(10,10,10,.46)"></span></i><i style="top:88%"><span class="loop" data-loop="460" data-k="5" style="--period:460px;--c:rgba(168,102,60,.7)"></span></i></div>
         <!-- gen:veh -->
         <div class="veh" data-veh="0" data-r="0.1401" data-lift="4,12.5,74" style="--w:104vw;--wmax:820px;--wh:96svh;--gk:0.0574"><img class="veh__ghost" data-ghost src="img/intro/rzr-r-b.webp" alt="" decoding="async"><div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/rzr-r.webp" width="1028" height="644" alt="" decoding="async" fetchpriority="high"><span class="tr" style="left:31.81%;top:45.65%;width:19.84%;height:45.19%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t1.webp)"></i><img data-trs src="img/intro/rzr-t1s.webp" alt="" decoding="async"></span><span class="tr" style="left:7.3%;top:45.5%;width:10.31%;height:28.26%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t2.webp)"></i><img data-trs src="img/intro/rzr-t2s.webp" alt="" decoding="async"></span><span class="tr" style="left:72.37%;top:45.34%;width:19.26%;height:35.87%;--k:12"><i data-tr data-k="12" data-tau="17.5" style="background-image:url(img/intro/rzr-t3.webp)"></i><img data-trs src="img/intro/rzr-t3s.webp" alt="" decoding="async"></span><span class="wh" style="left:25.1%;top:47.2%;width:26.26%;transform:scaleX(0.476)"><img data-wh src="img/intro/rzr-w1.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w1s.webp" alt="" decoding="async"></span><span class="wh" style="left:1.7%;top:46.51%;width:16.34%;transform:scaleX(0.3)"><img data-wh src="img/intro/rzr-w2.webp" alt="" decoding="async"><img data-whs src="img/intro/rzr-w2s.webp" alt="" decoding="async"></span><img class="veh__rider veh__rider--b" src="img/intro/piloto-rzr-b.webp" style="left:29.38%;top:12.5%;width:11.33%" alt="" decoding="async"></div></div><span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span><span class="fx fx--arena" data-fx style="left:12%;bottom:27%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="fx fx--arena" data-fx style="left:40%;bottom:6%"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -625,6 +638,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
         <div class="fg" data-fg><div class="loop" data-loop="1500" data-k="6.2"></div></div>
         </div>
         <div class="vig"></div>
+        <div class="scn__lock scn__lock--rig" data-lock-rig><p class="scn__eye"><b>07</b><span>/ 07</span>Covefar</p><p class="scn__title">Remolques</p></div>
         <!-- gen:slate -->
         <div class="slate"><p data-cap><b>01</b>Polaris RZR Pro R Boost</p><p data-cap><b>02</b>Polaris Sportsman XP 1000 S</p><p data-cap><b>03</b>CFMOTO U10 XL PRO</p><p data-cap><b>04</b>CFMOTO C5</p><p data-cap><b>05</b>CFMOTO 450MT</p><p data-cap><b>06</b>Talaria eléctricas</p><p data-cap-rig><b>07</b>Remolques y enganches</p></div>
         <!-- /gen:slate -->
@@ -1098,7 +1112,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var choose = document.querySelector('[data-choose]'), chooseH = document.querySelector('[data-choose-h]');
   var fg = document.querySelector('[data-fg]'), cam = document.querySelector('[data-cam]'), sun = document.querySelector('[data-sun]'), wipe = document.querySelector('[data-wipe]');
   var names = all('[data-name]'), caps = all('[data-cap]');
-  var nameRig = document.querySelector('[data-name-rig]'), capRig = document.querySelector('[data-cap-rig]');
+  var lockRig = document.querySelector('[data-lock-rig]'), nameRig = document.querySelector('[data-name-rig]'), capRig = document.querySelector('[data-cap-rig]');
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   var wide = window.matchMedia('(min-width: 760px), (orientation: landscape) and (max-height: 500px)');
   var low = window.matchMedia('(orientation: landscape) and (max-height: 500px)');
@@ -1112,10 +1126,17 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var N = vehs.length, RUN = 0.60;                 // the vehicles share the first 60% of the scroll
   var STOP_A = 0.58, STOP_B = 0.66;                // here the road slows to a stop: the trailer is parked
   var vel = 0, pS = null, lastT = 0, running = false;
-  var filmAt = 0, filmTop = null, topBar = document.querySelector('.top');
+  var REST = 0.6, filmAt = 0, filmTop = null, topBar = document.querySelector('.top');
   setInterval(function () {
-    if (performance.now() - filmAt < 140) return;
-    scns.forEach(function (s) { if (!s.film || s.film.paused) return; var k = s.film.playbackRate * 0.86; if (k < 0.18) s.film.pause(); else s.film.playbackRate = k; });
+    // when the scroll stops the film settles into slow motion instead of freezing; left alone for a while, it comes to rest
+    var idle = performance.now() - filmAt;
+    if (idle < 140) return;
+    scns.forEach(function (s) {
+      if (!s.film || s.film.paused) return;
+      var k = s.film.playbackRate, to = idle < 15000 ? REST : 0;
+      k += (to - k) * 0.14;
+      if (k < 0.18) s.film.pause(); else if (Math.abs(k - s.film.playbackRate) > 0.004) s.film.playbackRate = k;
+    });
   }, 90);
   var boot = 1, bootAt = 0;                        // the opening shot: 0 while the first buggy is still driving in, 1 once it has arrived
   var size = null;
@@ -1199,6 +1220,8 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     var parked = smooth(span(p, 0.655, 0.70)) * (1 - smooth(span(p, 0.835, 0.865)));
     nameRig.style.opacity = parked.toFixed(3);
     nameRig.style.transform = 'translate3d(' + ((0.75 - p) * 46).toFixed(2) + 'vw,0,0)';
+    lockRig.style.opacity = parked.toFixed(3);
+    lockRig.style.transform = 'translate3d(' + ((0.75 - p) * 12).toFixed(2) + 'vw,' + ((1 - parked) * 34).toFixed(1) + 'px,0)';
     capRig.style.opacity = parked.toFixed(3);
     capRig.style.transform = 'translate3d(0,' + ((1 - parked) * 8).toFixed(1) + 'px,0)';
     var load = 0, every = 0.12 / Math.max(1, minis.length - 1);
@@ -1273,9 +1296,11 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
             s.num.style.transform = 'translate3d(' + ((0.5 - life) * 3 - off * 6).toFixed(2) + 'vw,' + ((1 - up) * 34).toFixed(1) + 'px,0)';
             s.bar.style.transform = 'scaleX(' + span(p, slot * s.i, slot * (s.i + 1)).toFixed(4) + ')';
           }
-          // the film is not left playing by itself: scrolling drives it, faster the faster the scroll, and it coasts to a
-          // stop when the scroll does
-          s.film.playbackRate = Math.min(2.5, 0.7 + Math.min(1, Math.abs(vel) * 170) * 1.6); filmAt = performance.now();
+          // scrolling drives the film, faster the faster the scroll, and it coasts down to slow motion when the scroll stops
+          var rate = s.film.playbackRate, to = Math.min(2.2, REST + Math.min(1, Math.abs(vel) * 170) * 1.6);
+          rate += (to - rate) * 0.12;                   // it gathers speed and loses it, it does not jump
+          if (Math.abs(rate - s.film.playbackRate) > 0.012) s.film.playbackRate = rate;
+          filmAt = performance.now();
           if (s.film.paused && s.film.preload !== 'none') { var run = s.film.play(); if (run && run.catch) run.catch(function () {}); }
           if (s.card) { var up = smooth(span(p, slot * (s.i - 0.05), slot * (s.i + 0.22))); s.card.style.opacity = (up * (1 - smooth(span(rn, 0.2, 0.8)))).toFixed(3); s.card.style.transform = 'translate3d(0,' + ((1 - up) * 26 - rn * 18).toFixed(1) + 'px,0)'; }
         }
@@ -1310,7 +1335,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
       else s.film.pause();
     });
     // a place brings its own ground: the plain floor of the stage steps aside while one is up
-    var onFilm = scns.some(function (s) { return s.film && s.o && !(s.out && s.i === places - 1 && p > slot * (s.i + 0.9)); });
+    var onFilm = p < 0.887;                         // the studio of the trailer is dark too: the bar stays white until the cloud goes by
     if (onFilm !== filmTop) { filmTop = onFilm; topBar.classList.toggle('top--film', onFilm); }
     floor.parentNode.style.opacity = (1 - scns.reduce(function (m, s) { return Math.max(m, s.out ? 0 : s.o); }, 0)).toFixed(3);
     tows.forEach(function (t) { t.el.style.opacity = (into(t.i) * (1 - into(t.i + 1))).toFixed(3); });
