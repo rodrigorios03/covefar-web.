@@ -75,10 +75,8 @@ Para revisar: `node tools/capturas-intro.mjs "$PWD/index.html" shots` y `node to
 - El quad es el Sportsman XP 1000 S, el más caro del catálogo (20.490 €). Su foto es el render de prensa en tres cuartos, como el resto de vehículos (polaris-orv.media, «2027-ATV-Sportsman-XP1000S-T3a-CraterGray-cgi-3qFrontLeft», https://polaris-orv.media/wp_uploads/polaris-orv/2026/08/6a8eb42f4e270.png), recortado a su caja (1011 × 594). Para rehacerlo se guarda ese recorte como `img/intro/sportsman.webp`, se lanza `tools/rodar.py <descargas> "$PWD" sportsman` y se borra el recorte. Se probó antes la foto de perfil y no encajaba con los demás, que van todos en diagonal.
 - Las ruedas giran enteras, con su neumático. La llanta es un disco que se gira. El neumático no puede girar como un disco porque se ve en tres cuartos: `tools/rodar.py` lo trata como un cuerpo de revolución con las medidas de `NEUMATICOS` (centro, cuánto se aplasta el círculo, perfil de la goma y cada cuántos grados se repite el dibujo de los tacos) y saca una tira de 12 fotogramas (`img/intro/<vehículo>-t<n>.webp`) que cubren un paso de ese dibujo; la página enseña uno u otro según lo que ha girado la rueda, y a mucha velocidad funde la versión borrosa (`-t<n>s.webp`). En el RZR la tira es solo la banda de rodadura y el disco lleva la cara entera de la rueda; en el Sportsman, el U10 y el C5 el disco es solo la llanta y la tira lleva el neumático entero, flanco incluido (con el flanco en el disco, sus tacos y su luz giraban sobre los de la tira y se veía un doble borde). Del C5 no está en el repositorio la foto original (`c5.webp`): `rodar.py` parte entonces de la ya preparada (`c5-r.webp`) y solo saca las ruedas. `hide` y `arc` dejan fuera lo que tapa la rueda por delante (un guardabarros, los brazos de la suspensión). La lista sale en `data/intro.json`, en `treads` de cada vehículo. La portada del catálogo usa las mismas piezas y el mismo giro: `arriveCover` en `index.html` lee en cada fotograma cuánto ha avanzado el vehículo que llega y gira todas sus ruedas lo mismo, con el tope de `spin`. Antes lo hacía una animación de CSS que daba más vueltas a las ruedas que se ven pequeñas y, al arrancar, varias vueltas del dibujo entre un fotograma y el siguiente: las ruedas parpadeaban o parecían ir hacia atrás.
 - Giran todas las ruedas que se ven de cada vehículo, también las del otro lado (se ven por dentro: no llevan disco y su tira arranca en la llanta): tres en el RZR, cuatro en el Sportsman y el U10, tres en el C5 y las dos de cada moto.
-- En el remolque los vehículos van en fila por la línea del piso (`deck`), menos la 450MT, que va por el lado de acá y se pinta delante del quad (`LOAD` en `tools/montar.py`: sitio a lo ancho y orden de pintado). En fila detrás del quad quedaba tapada y su rueda delantera asomaba suelta por debajo de él.
-- En el remolque también giran: cada vehículo sube con sus ruedas (las mismas piezas, sin la versión borrosa) y giran según lo que avanza por el suelo y por el piso de la plataforma; quietos arriba, no giran. Las dos llantas del remolque giran cuando arranca, no cuando aparece, porque llega aparcado. `tools/remolque.py` recorta de `plataforma.webp` la corona de cada llanta donde están sus ventanas (`plataforma-w1.webp`, `-w2.webp`; el buje y el neumático se quedan en la foto) y apunta en `data/intro.json` dónde va y cuánto se inclina y se aplasta. Hay que pasarlo después de `rodar.py` si se rehace la plataforma.
-- El giro se suma fotograma a fotograma en `index.html` (función `spin`, la misma para el desfile y el remolque) (lo que avanza el suelo bajo el vehículo desde el fotograma anterior, entre el radio de la rueda al tamaño que tiene en ese momento). Antes se dividía todo el camino recorrido entre un radio que va creciendo, y del tercer vehículo en adelante las ruedas iban lentas o hacia atrás. El avance por fotograma se frena suavemente en un cuarto del dibujo más fino de la rueda (los tacos, o los radios cruzados de una moto, que se repiten cada 20°): por encima de eso el ojo ve el dibujo parado o al revés.
-- Todos pisan la misma línea: cada foto trae un margen distinto por debajo de las ruedas (la sombra), y `tools/montar.py` (`suelo`) lo saca de las tiras de los neumáticos y baja cada vehículo lo suyo, en el desfile (`--gk`), sobre el remolque (`data-g`) y en «Elige catálogo» (`--g`).
+- El giro se suma fotograma a fotograma en `index.html` (función `spin`) (lo que avanza el suelo bajo el vehículo desde el fotograma anterior, entre el radio de la rueda al tamaño que tiene en ese momento). Antes se dividía todo el camino recorrido entre un radio que va creciendo, y del tercer vehículo en adelante las ruedas iban lentas o hacia atrás. El avance por fotograma se frena suavemente en un cuarto del dibujo más fino de la rueda (los tacos, o los radios cruzados de una moto, que se repiten cada 20°): por encima de eso el ojo ve el dibujo parado o al revés.
+- Todos pisan la misma línea: cada foto trae un margen distinto por debajo de las ruedas (la sombra), y `tools/montar.py` (`suelo`) lo saca de las tiras de los neumáticos y baja cada vehículo lo suyo, en el desfile (`--gk`) y en «Elige catálogo» (`--g`).
 - Remolques, fachada y los remolques de la portada: covefar.es, fotos propias de la tienda subidas entre 2019 y 2022. La plataforma de la animación y el remolque de caballos solo existen a 800 px y se veían borrosos en grande: están ampliados con `tools/ampliar.py` (Real-ESRGAN ×4; ver su cabecera) y guardados a 2200 y 1400 px. A la plataforma se le redondeó además el borde del recorte, que venía en escalera, y se le quitó un resto naranja junto a la rueda jockey. Si se relanza `tools/rodar.py` entero (sin nombres de vehículo) vuelve a escribir la plataforma pequeña y hay que ampliarla otra vez.
 
 ## Talaria, la cuarta marca (19 de diciembre de 2026)
@@ -120,6 +118,76 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 - `data/films.json` guarda el ancho y el alto de cada uno; `tools/montar.py` pone el `<canvas>` de cada vehículo y `tools/unico.py` los incrusta en el HTML único.
 - Se cargan después del resto de la página, uno tras otro. Si un vídeo no carga, el navegador no deja reproducirlo o el visitante pide menos movimiento o ahorro de datos, se queda la foto.
 - Para probarlos en local hace falta servir la carpeta (`python3 -m http.server`), porque abriendo `index.html` como archivo el navegador no deja leer el vídeo desde WebGL. El HTML único sí funciona abierto como archivo.
+
+## Un fondo por modelo en la animación (22 de diciembre de 2026)
+
+**Fondos fotográficos (22 de diciembre de 2026).** Cada sitio es una sola fotografía que cubre toda la escena, anclada por
+abajo para que su propio suelo quede bajo las ruedas: no hay suelo aparte ni corte en el horizonte. Las saca
+`tools/fondos.py` a `img/intro/escena-<sitio>.webp` (la banda de cada foto y su número están en la tabla `FOTOS`). Las fotos
+de origen son de la colección gratuita de Adobe Stock y no se guardan en el repo: para rehacerlas,
+`python3 -I tools/fondos.py "$PWD" <carpeta con las fotos>`. Mientras hay un sitio en pantalla, el suelo liso del escenario
+se aparta. El sitio viaja con la marcha: la foto se repite, una vez del derecho y otra del revés para que no tenga fin, y
+pasa por detrás del vehículo según se avanza (`data-strip` es cuánto corre); la franja de suelo más cercana a la cámara
+(`escena-<sitio>-cerca.webp`, desenfocada) pasa más deprisa por delante de él. Cada vehículo lleva una sombra en el suelo y un ajuste de luz y color para el sitio por el que pasa (las reglas
+`.veh[data-veh="N"] .veh__idle` de `index.html`). `tools/escenas.py` ya solo dibuja la rastra del Sportsman.
+
+**Tomas filmadas (22 de diciembre de 2026).** Los seis sitios ya no son foto con recorte encima sino una toma de vídeo
+real cada uno, con vehículo, piloto y entorno grabados juntos. `tools/tomas.py` saca de cada vídeo de origen
+`img/intro/toma-<sitio>.mp4` (H.264, 1280×720, sin sonido, para pantallas estrechas), `toma-<sitio>-hd.mp4` (1920×1080,
+desde 900 px de ancho) y su primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la
+colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo:
+`python3 -I tools/tomas.py "$PWD" <carpeta con los originales>` (a 4K los de la tabla `SEGUIR`). Cada vídeo empieza a cargar cuando llega la escena
+anterior. La toma de Talaria es el vídeo de la propia marca (portada de talariaiberia.eu), con la moto real y su piloto por el campo; en las
+otras cinco los vehículos son parecidos, no los modelos exactos, porque ni Polaris ni CFMOTO tienen vídeo descargable en
+sus webs.
+
+En las otras cinco el encuadre se recorta del original a 4K alrededor del vehículo y va con él
+(tabla `SEGUIR`: segundo, posición y ancho del encuadre), para que se vea grande y centrado también en un móvil. La de Talaria
+está montada con tres trozos: el salto, la pista y la subida (`TROZOS` y `LUZ`). El final de cada toma se funde con su principio
+(`CRUCE`) para que no dé un salto al repetirse. El buggy de la toma del U10 es de otra marca: se le quita el emblema de atrás
+(`BORRAR`), pero conviene cambiarla por una de CFMOTO en cuanto haya.
+
+**Baraja (28 de diciembre de 2026).** Cada toma es una carta (`.scn`) y debajo asoma el borde de las dos siguientes. La de
+arriba sale lanzada hacia arriba con un leve giro y la siguiente crece hasta ocupar su sitio (`stack()` en `index.html`); la
+séptima es el remolque (`data-rigcard`). La carta no sigue al scroll milímetro a milímetro: `aim()` decide cuál está arriba,
+un muelle sin rebote lleva la imagen hasta ella y, cuando el scroll se para, `settle()` lo recoloca sin que se note, así que
+nunca queda una carta a medias. Un gesto pasa una carta; uno muy largo, varias. Las flechas del teclado pasan de una en una.
+Después del remolque queda una parada más, «Elige catálogo», que se pasa igual, de un gesto.
+
+**Carga del remolque (28 de diciembre de 2026).** La séptima carta es un vídeo de 8,5 segundos en que los seis modelos se suben, de uno en uno y a compás,
+al remolque en el campo. Está generado con inteligencia artificial (dos fotos de GPT Image 2.6, a partir de las fotos de los
+vehículos de la web, y tres tomas de MiniMax H3 entre ellas) y montado con `tools/carga.py`, que explica qué material necesita, separa los dos
+vehículos de cada toma para darles su tiempo (`CADA`) y coloca las dos motos en paralelo (`paralelo()`);
+ese material no se guarda en el repo. Salen tres versiones: `toma-remolque-hd.mp4` (desde 900 px), `toma-remolque.mp4` y
+`toma-remolque-alto.mp4`, vertical, para pantallas más altas que anchas, donde la cámara se abre hasta que cabe la carga. Se
+reproduce una vez, solo, al llegar la carta y se queda en la última imagen (`haulAt()` en `index.html`); si se vuelve desde las
+cartas anteriores, se repite. Si el navegador no deja reproducirlo, se ve `-fin.webp`, con todo cargado. Al seguir, la carta
+sale lanzada como las demás y deja a la vista «Elige catálogo». El remolque recortado de antes ya no se usa.
+
+Al vídeo lo mueve el scroll (más deprisa cuanto más rápido se desliza); al soltar baja a cámara lenta (`REST`) y, si pasan
+30 segundos sin tocar nada, se para. Solo corre el que se ve. El tratamiento de color (contraste y tinte cálido) va dentro de
+los propios vídeos (`tratamiento()` en `tools/tomas.py`), para que el navegador no lo calcule en cada fotograma.
+El rótulo de cada carta es `.scn__lock`; los títulos grandes y los rótulos de antes (`.cast`,
+`.slate`) ya no se ven. Hasta que se va el remolque, la cabecera está en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
+su vehículo se oculta (`.stage--tomaN`). Los párrafos de abajo sobre
+fondos y conductores de foto describen el montaje anterior, que ya no se ve.
+
+**Conductores de foto (22 de diciembre de 2026).** Los conductores son personas de verdad, recortadas de dos fotos de la
+colección gratuita de Adobe Stock: un piloto de campo para las motos y un conductor de quad para los quads y las cabinas.
+Los recortes están en `tools/pilotos/`, y `tools/pilotos.json` dice qué recorte lleva cada vehículo, a qué tamaño y dónde.
+En las motos va en dos partes giradas alrededor de la cadera: el tronco por detrás de la foto (el manillar y el depósito
+le tapan las manos) y las piernas por delante, con la bota en la estribera. `python3 -I tools/pilotos.py "$PWD"` saca
+`img/intro/piloto-<vehículo>-a.webp` y `-b.webp` y apunta su caja en `data/intro.json`; con `--ver <carpeta>` deja una
+vista de cada uno. Para quitarlos, borra `piloto` de `data/intro.json` y vuelve a montar.
+
+Lo pidió el cliente: cada uno de los seis vehículos pasa por su sitio; el remolque y «Elige catálogo» siguen sobre el fondo liso de siempre.
+
+- RZR Pro R Boost: el desierto (dunas, mesetas y sol bajo). Sportsman: una pista de arena que va rastrillando, con su valla, y lleva enganchada la rastra, que deja detrás la franja peinada. U10 XL PRO: un prado con la cerca, la nave y las vacas comiendo el heno que se les ha echado.
+- C5: un pinar con barro. 450MT: un puerto de montaña, con asfalto, quitamiedos y picos nevados. Talaria: sendas de monte, con lomas, sabinas, hitos de piedra y postes de sendero.
+- Son dibujos planos en SVG, como las lomas del fondo: `tools/escenas.py "$PWD"` los escribe en `img/intro/` (`escena-<sitio>-lejos.svg`, `-cerca.svg`, `-suelo.svg` y `rastra.svg`) y apunta en `data/intro.json` (`tira`, en la foto del Sportsman) dónde va la rastra. Para cambiar un color, una vaca o la valla se toca ese script y se vuelve a lanzar, y después `tools/montar.py`.
+- Cada vehículo hace además algo suyo al pasar, solo mientras se avanza: el RZR levanta arena y se sienta de atrás, la rastra del Sportsman levanta polvo, del U10 cae heno y deja el reguero (`heno.svg`), el C5 salpica barro y las dos motos levantan la rueda delantera. Está en `FX` y `LIFT` de `tools/montar.py` (de dónde sale cada cosa y cuántos grados) y en `.fx` de `index.html`.
+- Cada vehículo lleva conductor, dibujado (22 de diciembre de 2026: se pidió realista, pero no había saldo en Higgsfield). `tools/pilotos.py "$PWD"` lo dibuja a partir de `tools/pilotos.json` (dónde caen la cabeza, los hombros, las manos, las rodillas y los pies sobre cada foto) en dos piezas: `piloto-<vehículo>-a.svg` por detrás de la foto y `-b.svg` por delante. En el RZR y el U10 solo se ve el casco dentro de la cabina. Para quitarlos basta con borrar `piloto` de `data/intro.json` y lanzar `tools/montar.py`. En el remolque y en «Elige catálogo» van sin conductor.
+- En `index.html` cada sitio son tres piezas (`.scn`: cielo y fondo, suelo, y lo que pisa el suelo junto al horizonte) que aparecen mientras un vehículo sale y entra el siguiente (`scns` e `into` en el script). El orden de los sitios es el de los vehículos (`data-scn`).
 
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
