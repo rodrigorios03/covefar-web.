@@ -1112,14 +1112,14 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
   var N = vehs.length, RUN = 0.60, slot = RUN / N; // the films share the first 60% of the scroll, one card each
   var STOP_A = 0.51, STOP_B = 0.605;                // here the road slows to a stop: the trailer is parked
   var vel = 0, pS = null, lastT = 0, running = false;
-  var REST = 0.6, filmAt = 0, filmTop = null, topBar = document.querySelector('.top');
+  var REST = 0.8, filmAt = 0, filmTop = null, topBar = document.querySelector('.top');
   setInterval(function () {
     // when the scroll stops the film settles into slow motion instead of freezing; left alone for a while, it comes to rest
     var idle = performance.now() - filmAt;
     if (idle < 140) return;
     scns.forEach(function (s) {
       if (!s.film || s.film.paused) return;
-      var k = s.film.playbackRate, to = idle < 15000 ? REST : 0;
+      var k = s.film.playbackRate, to = idle < 30000 ? REST : 0;
       k += (to - k) * 0.14;
       if (k < 0.18) s.film.pause(); else if (Math.abs(k - s.film.playbackRate) > 0.004) s.film.playbackRate = k;
     });
@@ -1164,6 +1164,16 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     return true;
   }
 
+  // the words of a card come in just behind it: the small line first and the big one after, rising into place as it lands
+  function words(el, d) {
+    if (!el.words) el.words = [el.querySelector('.scn__eye'), el.querySelector('.scn__title')];
+    var far = Math.min(1, Math.abs(d));
+    el.words.forEach(function (w, i) {
+      w.style.opacity = (1 - span(far, 0.08 + 0.02 * i, 0.55)).toFixed(3);
+      w.style.transform = 'translate3d(0,' + (d > 0 ? far * (34 + 46 * i) : far * (10 + 26 * i)).toFixed(1) + 'px,0)';
+    });
+  }
+
   function draw(p) {
     if (!size) measure();
     var vw = size.vw, vh = size.vh;
@@ -1194,6 +1204,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     // the deck
     scns.forEach(function (s) {
       var d = s.i - L, on = stack(s.el, d, N - s.i + 1, vh);
+      if (on && d < 1.02) words(s.el, d);
       // each film rides inside its card a little slower than the card itself, which gives the picture some depth
       s.film.style.transform = 'translate3d(0,' + (d < 0 ? Math.min(1, -d) * 9 : 0).toFixed(2) + '%,0) scale(' + (1.03 + 0.07 * clamp(Math.abs(d))).toFixed(4) + ')';
       // the one waiting right underneath starts loading while this one is up
@@ -1209,7 +1220,7 @@ body[data-site] .sheet__pic { background: radial-gradient(95% 62% at 50% 106%, r
     });
     // the trailer goes like the rest, thrown upwards, and leaves the choice in sight
     var gone = smooth(span(p, 0.846, 0.945)), dr = p > 0.84 ? -gone : Math.max(0, N - L);
-    stack(rigCard, dr, 1, vh);
+    if (stack(rigCard, dr, 1, vh) && dr < 1.02) words(rigCard, dr);
     haul.style.transform = 'translate3d(0,' + (gone * 9).toFixed(2) + '%,0) scale(' + (1.03 + 0.07 * clamp(Math.abs(dr))).toFixed(4) + ')';
     var onFilm = p < 0.89;                          // the bar stays white until the last film is out of the way
     if (onFilm !== filmTop) { filmTop = onFilm; topBar.classList.toggle('top--film', onFilm); }

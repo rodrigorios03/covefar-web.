@@ -154,9 +154,10 @@ un muelle sin rebote lleva la imagen hasta ella y, cuando el scroll se para, `se
 nunca queda una carta a medias. Un gesto pasa una carta; uno muy largo, varias. Las flechas del teclado pasan de una en una.
 Después del remolque queda una parada más, «Elige catálogo», que se pasa igual, de un gesto.
 
-**Carga del remolque (28 de diciembre de 2026).** La séptima carta es un vídeo de 11,5 segundos en que los seis modelos se suben
+**Carga del remolque (28 de diciembre de 2026).** La séptima carta es un vídeo de 8,5 segundos en que los seis modelos se suben, de uno en uno y a compás,
 al remolque en el campo. Está generado con inteligencia artificial (dos fotos de GPT Image 2.6, a partir de las fotos de los
-vehículos de la web, y tres tomas de MiniMax H3 entre ellas) y montado con `tools/carga.py`, que explica qué material necesita;
+vehículos de la web, y tres tomas de MiniMax H3 entre ellas) y montado con `tools/carga.py`, que explica qué material necesita, separa los dos
+vehículos de cada toma para darles su tiempo (`CADA`) y coloca las dos motos en paralelo (`paralelo()`);
 ese material no se guarda en el repo. Salen tres versiones: `toma-remolque-hd.mp4` (desde 900 px), `toma-remolque.mp4` y
 `toma-remolque-alto.mp4`, vertical, para pantallas más altas que anchas, donde la cámara se abre hasta que cabe la carga. Se
 reproduce una vez, solo, al llegar la carta y se queda en la última imagen (`haulAt()` en `index.html`); si se vuelve desde las
@@ -164,7 +165,7 @@ cartas anteriores, se repite. Si el navegador no deja reproducirlo, se ve `-fin.
 sale lanzada como las demás y deja a la vista «Elige catálogo». El remolque recortado de antes ya no se usa.
 
 Al vídeo lo mueve el scroll (más deprisa cuanto más rápido se desliza); al soltar baja a cámara lenta (`REST`) y, si pasan
-15 segundos sin tocar nada, se para. Solo corre el que se ve. El tratamiento de color (contraste y tinte cálido) va dentro de
+30 segundos sin tocar nada, se para. Solo corre el que se ve. El tratamiento de color (contraste y tinte cálido) va dentro de
 los propios vídeos (`tratamiento()` en `tools/tomas.py`), para que el navegador no lo calcule en cada fotograma.
 El rótulo de cada carta es `.scn__lock`; los títulos grandes y los rótulos de antes (`.cast`,
 `.slate`) ya no se ven. Hasta que se va el remolque, la cabecera está en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
