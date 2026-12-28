@@ -7,7 +7,7 @@ De cada uno salen img/intro/toma-<sitio>.mp4 (H.264, 1280×720, sin sonido), tom
 fotograma, toma-<sitio>.webp, que se ve mientras el vídeo carga. Hay que partir de los originales a 1080 o más, y a 4K los
 de SEGUIR: en esos el encuadre se recorta alrededor del vehículo y va con él, para que se vea grande y no se pierda a lo lejos.
 """
-import subprocess, sys
+import os, subprocess, sys
 from pathlib import Path
 
 import cv2
@@ -90,8 +90,29 @@ def seguir(src, sitio, t0, dur, vel, sale):
         raise SystemExit(f'{sitio}: ffmpeg no ha podido guardar la toma')
 
 
+def tratamiento(sale):
+    """Escribe en `sale` la tabla de color (.cube) de todas las tomas: más contraste y color y un tinte cálido.
+
+    Va dentro del vídeo y no en la página: así el navegador no tiene que calcularlo en cada fotograma mientras se mueven las cartas.
+    """
+    n = 33
+    e = np.linspace(0, 1, n)
+    b, g, r = np.meshgrid(e, e, e, indexing='ij')                 # en un .cube el rojo es el que cambia más deprisa
+    c = np.clip((np.stack([r, g, b], -1) - 0.5) * 1.1 + 0.5, 0, 1)
+    gris = c @ np.array([0.213, 0.715, 0.072])
+    c = np.clip(np.clip(gris[..., None] + (c - gris[..., None]) * 1.1, 0, 1) * 0.97, 0, 1)
+    tinte = np.array([0xc4, 0x78, 0x3c]) / 255                    # mezclado en luz suave, al 22 %
+    claro = np.where(c <= 0.25, ((16 * c - 12) * c + 4) * c, np.sqrt(c))
+    suave = np.where(tinte <= 0.5, c - (1 - 2 * tinte) * c * (1 - c), c + (2 * tinte - 1) * (claro - c))
+    c = c + (suave - c) * 0.22
+    Path(sale).write_text(f'LUT_3D_SIZE {n}\n' + '\n'.join('%.5f %.5f %.5f' % tuple(v) for v in c.reshape(-1, 3)) + '\n')
+
+
 def main(raiz, origen):
     dest = Path(raiz) / 'img' / 'intro'
+    lut = Path(origen) / f'tomas-{os.getpid()}.cube'
+    tratamiento(lut)
+    color = f",format=gbrp,lut3d=file='{lut}':interp=tetrahedral,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
     for sitio, (video, _, t0, dur, vel, *mas) in TOMAS.items():
         if len(sys.argv) > 3 and sitio not in sys.argv[3:]:
             continue
@@ -109,15 +130,16 @@ def main(raiz, origen):
             src, t0, dur, vel = cerca, 0, sum(d / v for _, d, v in TROZOS[sitio]), 1
         # la de 720 es para pantallas estrechas y la de 1080 (-hd) para el resto
         for cola, w, h, crf, tope, ritmo in (('', 1280, 720, 25, 3500, 'slow'), ('-hd', 1920, 1080, 22, 7000, 'medium')):
-            vf = f'{pre}setpts=PTS/{vel},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}'
+            vf = f'{pre}setpts=PTS/{vel},scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,crop={w}:{h}{color}'
             sale = dest / f'toma-{sitio}{cola}.mp4'
             subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0), '-t', str(dur), '-i', src, '-vf', vf, '-an', '-r', '30',
                                    '-c:v', 'libx264', '-preset', ritmo, '-crf', str(crf), '-maxrate', f'{tope}k', '-bufsize', f'{2 * tope}k',
-                                   '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(sale)])
+                                   '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', str(sale)])
             print(sitio + cola, sale.stat().st_size // 1024, 'KB')
         subprocess.check_call(['ffmpeg', '-v', 'error', '-y', '-ss', str(t0 + (0 if sitio in SEGUIR or sitio in TROZOS else 2)), '-i', src, '-vf',
-                               f'{pre}setpts=PTS/{vel},scale=1600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=1600:900',
+                               f'{pre}setpts=PTS/{vel},scale=1600:900:force_original_aspect_ratio=increase:flags=lanczos,crop=1600:900' + color.split(',scale=')[0],
                                '-frames:v', '1', '-quality', '74', str(dest / f'toma-{sitio}.webp')])
+    lut.unlink()
 
 
 if __name__ == '__main__':

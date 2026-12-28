@@ -147,15 +147,19 @@ En cuatro de ellas (Sportsman, U10, C5 y 450MT) el encuadre se recorta del origi
 (tabla `SEGUIR`: segundo, posición y ancho del encuadre), para que se vea grande y centrado también en un móvil. La de Talaria
 está montada con dos trozos, la moto entera a cámara lenta y el motor, y con más luz (`TROZOS` y `LUZ`).
 
+**Baraja (28 de diciembre de 2026).** Cada toma es una carta (`.scn`) y debajo asoma el borde de las dos siguientes. La de
+arriba sale lanzada hacia arriba con un leve giro y la siguiente crece hasta ocupar su sitio (`stack()` en `index.html`); la
+séptima es el remolque (`data-rigcard`). La carta no sigue al scroll milímetro a milímetro: `aim()` decide cuál está arriba,
+un muelle sin rebote lleva la imagen hasta ella y, cuando el scroll se para, `settle()` lo recoloca sin que se note, así que
+nunca queda una carta a medias. Un gesto pasa una carta; uno muy largo, varias. Las flechas del teclado pasan de una en una.
+A partir del remolque la imagen vuelve a seguir al scroll.
+
 Al vídeo lo mueve el scroll (más deprisa cuanto más rápido se desliza); al soltar baja a cámara lenta (`REST`) y, si pasan
-15 segundos sin tocar nada, se para. Detrás de la última toma espera el remolque, en un estudio oscuro hecho con degradados
-(`.floor__set`) que sigue el tono del vídeo de Talaria, con su sombra (`.rig::before` y `::after`) y el rótulo de las demás.
-Las tomas no se funden: cada una entra barriendo en diagonal sobre la anterior, con el borde siguiendo al scroll, y la
-última se retira igual para dejar el escenario del remolque; mientras tanto el vídeo se acerca despacio. Las seis llevan
-el mismo tratamiento (contraste, tinte cálido en `.scn__far::before`) y la misma capa gráfica (`.scn__gfx`: el rótulo
-abajo a la izquierda con número, marca y modelo, que entra y sale con el barrido, y la barra de avance de abajo). Los
-títulos grandes y los rótulos de antes (`.cast`, `.slate`) ya no se ven. Mientras hay toma, la cabecera
-se pone en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
+15 segundos sin tocar nada, se para. Solo corre el que se ve. El tratamiento de color (contraste y tinte cálido) va dentro de
+los propios vídeos (`tratamiento()` en `tools/tomas.py`), para que el navegador no lo calcule en cada fotograma. El remolque
+espera en un estudio oscuro hecho con degradados (`.floor__set`) que sigue el tono del vídeo de Talaria, con su sombra
+(`.rig::before` y `::after`). El rótulo de cada carta es `.scn__lock`; los títulos grandes y los rótulos de antes (`.cast`,
+`.slate`) ya no se ven. Hasta que se va el remolque, la cabecera está en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
 su vehículo se oculta (`.stage--tomaN`); los recortes siguen subiendo al remolque al final. Los párrafos de abajo sobre
 fondos y conductores de foto describen el montaje anterior, que ya no se ve.
 
