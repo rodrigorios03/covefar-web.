@@ -73,7 +73,7 @@ def veh(i, name, w, wmax):
 # (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante, sitio a lo ancho en % del ancho del
 # remolque: 0 por la línea del piso, positivo hacia el lado de acá, y orden de pintado: el mayor tapa a los demás)
 # La 450MT va por el lado de acá, delante del quad: en fila detrás de él quedaba tapada y su rueda delantera asomaba suelta por debajo
-LOAD = [('rzr', 27, 0.84, 0, 9), ('sportsman', 21, 0.66, 0, 8), ('u10', 29, 0.49, 0, 7), ('c5', 20, 0.31, 0, 5), ('mt450', 15.5, 0.13, 1.15, 6)]
+LOAD = [('rzr', 25, 0.86, 0, 9), ('sportsman', 19, 0.65, 0.5, 8), ('u10', 26.5, 0.44, 0, 7), ('c5', 18.5, 0.225, 0, 5), ('mt450', 14, 0.1, 0.9, 6)]
 LOAD += [('talaria', 13, 0.03, 0, 4)]
 
 def rig():

@@ -139,25 +139,32 @@ real cada uno, con vehículo, piloto y entorno grabados juntos. `tools/tomas.py`
 desde 900 px de ancho) y su primer fotograma `toma-<sitio>.webp`, que se ve mientras carga; los vídeos de origen son de la
 colección gratuita de Adobe Stock (su número está en la tabla `TOMAS`) y no se guardan en el repo:
 `python3 -I tools/tomas.py "$PWD" <carpeta con los originales>` (a 4K los de la tabla `SEGUIR`). Cada vídeo empieza a cargar cuando llega la escena
-anterior. La toma de Talaria es el vídeo de la propia marca (portada de talariaiberia.eu), con la moto real en estudio; en las
+anterior. La toma de Talaria es el vídeo de la propia marca (portada de talariaiberia.eu), con la moto real y su piloto por el campo; en las
 otras cinco los vehículos son parecidos, no los modelos exactos, porque ni Polaris ni CFMOTO tienen vídeo descargable en
 sus webs.
 
-En cuatro de ellas (Sportsman, U10, C5 y 450MT) el encuadre se recorta del original a 4K alrededor del vehículo y va con él
+En las otras cinco el encuadre se recorta del original a 4K alrededor del vehículo y va con él
 (tabla `SEGUIR`: segundo, posición y ancho del encuadre), para que se vea grande y centrado también en un móvil. La de Talaria
-está montada con dos trozos, la moto entera a cámara lenta y el motor, y con más luz (`TROZOS` y `LUZ`).
+está montada con tres trozos: el salto, la pista y la subida (`TROZOS` y `LUZ`). El final de cada toma se funde con su principio
+(`CRUCE`) para que no dé un salto al repetirse. El buggy de la toma del U10 es de otra marca: se le quita el emblema de atrás
+(`BORRAR`), pero conviene cambiarla por una de CFMOTO en cuanto haya.
 
 **Baraja (28 de diciembre de 2026).** Cada toma es una carta (`.scn`) y debajo asoma el borde de las dos siguientes. La de
 arriba sale lanzada hacia arriba con un leve giro y la siguiente crece hasta ocupar su sitio (`stack()` en `index.html`); la
 séptima es el remolque (`data-rigcard`). La carta no sigue al scroll milímetro a milímetro: `aim()` decide cuál está arriba,
 un muelle sin rebote lleva la imagen hasta ella y, cuando el scroll se para, `settle()` lo recoloca sin que se note, así que
 nunca queda una carta a medias. Un gesto pasa una carta; uno muy largo, varias. Las flechas del teclado pasan de una en una.
-A partir del remolque la imagen vuelve a seguir al scroll.
+Después del remolque queda una parada más, «Elige catálogo», que se pasa igual, de un gesto.
+
+**Carga del remolque.** Al llegar su carta, los vehículos se suben solos, con un reloj propio (`cargo`, en segundos) y no con el
+scroll: baja la rampa (`drawRamp()`, dibujada en SVG con las medidas de la foto), suben los seis uno detrás de otro (`RAMP`,
+`EVERY`, `CLIMB`, `FOLD`), la suspensión cede con cada uno y la rampa se recoge. Si se vuelve a la carta desde las anteriores,
+se repite; si se sigue adelante antes de que acabe, se completa deprisa. En el móvil la cámara se va abriendo hasta que cabe la carga.
 
 Al vídeo lo mueve el scroll (más deprisa cuanto más rápido se desliza); al soltar baja a cámara lenta (`REST`) y, si pasan
 15 segundos sin tocar nada, se para. Solo corre el que se ve. El tratamiento de color (contraste y tinte cálido) va dentro de
 los propios vídeos (`tratamiento()` en `tools/tomas.py`), para que el navegador no lo calcule en cada fotograma. El remolque
-espera en un estudio oscuro hecho con degradados (`.floor__set`) que sigue el tono del vídeo de Talaria, con su sombra
+espera en un estudio oscuro hecho con degradados (`.floor__set`) de tono frío, con su sombra
 (`.rig::before` y `::after`). El rótulo de cada carta es `.scn__lock`; los títulos grandes y los rótulos de antes (`.cast`,
 `.slate`) ya no se ven. Hasta que se va el remolque, la cabecera está en blanco (`.top--film`). El encuadre de cada vídeo es `--pm` en móvil y `--px` desde 900 px. Mientras se ve una toma, el recorte de
 su vehículo se oculta (`.stage--tomaN`); los recortes siguen subiendo al remolque al final. Los párrafos de abajo sobre
