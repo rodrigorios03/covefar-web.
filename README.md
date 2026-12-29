@@ -124,7 +124,7 @@ Ahora mismo ningún vehículo lleva vídeo: todos ruedan con las ruedas de su fo
 ## Portada de cada catálogo y fichas (18 de diciembre de 2026)
 
 - La portada de Polaris, CFMOTO, Talaria y Remolques es un plano de la animación: el nombre en grande sobre el horizonte, el mismo suelo en perspectiva con el color de la marca y el vehículo, que llega rodando desde el fondo y frena. La monta `hero()` en `tools/montar.py` con la foto original y las ruedas de la animación (puestas en el lado contrario, porque aquellas se recortaron de la foto dada la vuelta). El ancho de cada título en la letra estrecha está medido y apuntado en `EM`: si cambia un nombre, hay que volver a medirlo.
-- Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y en CFMOTO el ahorro de la promoción, que es la resta de los dos precios de cfmoto.es.
+- Cada tarjeta de modelo enseña hasta dos cifras (cilindrada, potencia o peso) que salen de las «cifras» del archivo de cada modelo, y, si la tienda pone un precio de oferta desde el editor, el ahorro. Desde el 29 de diciembre de 2026 la web enseña solo el precio de catálogo de cada marca (el PVP oficial), sin las promociones de cfmoto.es: se quitaron las doce ofertas que había.
 - Los nombres de las gamas y las tarjetas aparecen al llegar a ellos. Sin JavaScript, con movimiento reducido o al imprimir se ven desde el principio.
 - En la tienda se marca la fila del horario que toca hoy, con la hora de Teruel. No dice «abierto» ni «cerrado», porque no sabe de festivos.
 
