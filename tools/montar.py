@@ -258,7 +258,7 @@ def family(fid, title, kind, text, body, photo=''):
             f'          <div class="{cls}" data-rv><div><h3 id="{fid}-h"><span>{E(title)}</span></h3><p class="fam__kind">{E(kind)} <span class="fam__n">{n} modelo{"s" if n != 1 else ""}</span></p><p class="fam__txt">{E(text)}</p></div>{ph}</div>\n'
             f'          <div class="grps">\n{body}\n          </div>\n        </section>')
 
-def site(sid, mark, title, lead, more, art, chips, fams, note):
+def site(sid, mark, title, lead, more, art, chips, fams, note, nav=''):
     others = [(i, t) for i, t in CATALOGOS if i != sid]
     ch = ''.join(f'<a class="chip" data-jump href="#{i}">{E(t)}</a>' for i, t in chips)
     ot = ''.join(f'<a class="next" href="#{i}">{t}{NEXT}</a>' for i, t in others)
@@ -277,7 +277,7 @@ def site(sid, mark, title, lead, more, art, chips, fams, note):
         <p class="site__lead">{E(lead)}</p>{mo}
       </div>
     </div>
-    <div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de {E(mark)}">{ch}</nav></div></div>
+    {nav or f'<div class="site__nav"><div class="wrap"><nav class="chips" aria-label="Gamas de {E(mark)}">{ch}</nav></div></div>'}
     <div class="wrap">
       <div class="fams">
 {chr(10).join(fams)}
@@ -393,31 +393,93 @@ def talaria():
         hero('talaria', 'Moto eléctrica Talaria'), chips, fams, T('talaria', 'nota'))
 
 # --- Remolques -----------------------------------------------------------------------
+# «Elige tu remolque»: el cliente dice qué va a llevar y ve solo lo suyo. Las fotos de cada tipo están en
+# data/remolques.json (las cambia la tienda desde el editor); los usos, sus consejos y los modelos de
+# caballos de Ifor Williams y Cheval Liberté, en data/elige-remolque.json.
 rem = J('remolques')
+elige = J('elige-remolque')
 R_CATS = [(t['id'], t['titulo'], t['uno']) for t in estructura['remolques']['tipos']]
+OUT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10"/></svg>'
+def plazas_txt(n): return '1 caballo' if n == 1 else f'{n} caballos'
+def caballo(marca, m):
+    """La tarjeta de un modelo de caballos: se abre como las de los demás catálogos, con sus cifras y su tabla."""
+    m = dict(m, _id='remolques/' + txt(m.get('id')), fuente=txt(marca.get('fuente')))
+    n = num(m.get('plazas'))
+    fig = dict(filas(m.get('cifras')))
+    mma = fig.get('MMA') or fig.get('MMA máxima') or ''
+    two = ' · '.join(x for x in (plazas_txt(n) if n else '', ('MMA ' + mma) if mma else '') if x)
+    tag = f'<span class="model__tag">{E(txt(m.get("etiqueta")))}</span>' if txt(m.get('etiqueta')) else ''
+    say = f'{txt(marca.get("nombre"))} {m["nombre"]}'
+    spec = ficha(m)
+    d = f' data-spec="{E(spec)}"' if spec else ''
+    src = foto(m.get('foto'))
+    return (f'<li data-plazas="{n}"><button class="model" type="button" data-model data-name="{E(say)}" data-price="Precio a medida" data-desc="{E(txt(m.get("descripcion")))}"{d}>'
+            f'<span class="model__pic{(" model__pic--mult" if m.get("fondo_blanco") else "") if src else " model__pic--logo"}">{pic(src, say) or pic("logo.png")}{tag}{GO}</span>'
+            f'<span class="model__name">{E(m["nombre"])}</span><span class="model__keys">{E(two)}</span></button></li>')
+def caballos():
+    """Los modelos de caballos, por marca, con el filtro por número de caballos. La web de la marca es un enlace discreto."""
+    out, ns = [], set()
+    for marca in elige.get('marcas') or []:
+        ms = [m for m in marca.get('modelos') or [] if txt(m.get('nombre')) and m.get('mostrar') is not False]
+        if not ms: continue
+        ns.update(num(m.get('plazas')) for m in ms)
+        web = txt(marca.get('web'))
+        link = f'<a class="brand__web" href="{E(web)}" target="_blank" rel="noopener">Web de {E(marca["nombre"])}{OUT}</a>' if web.startswith('https://') else ''
+        out.append(f'          <div class="grp grp--brand" data-marca><div class="brand"><div><h4 class="grp__h">{E(marca["nombre"])}</h4>'
+                   f'<p class="grp__p">{E(txt(marca.get("texto")))}</p></div>{link}</div>'
+                   f'<ul class="models">{"".join(caballo(marca, m) for m in ms)}</ul></div>')
+    if not out: return ''
+    opts = [('', 'Todos')] + [(str(n), plazas_txt(n)) for n in sorted(ns) if 0 < n < 3] + ([('3', '3 o 4 caballos')] if any(n >= 3 for n in ns) else [])
+    filt = ''.join(f'<button class="chip chip--s" type="button" data-plazas-pick="{v}" aria-pressed="{"true" if not v else "false"}">{E(t)}</button>' for v, t in opts)
+    return (f'          <div class="plazas" data-rv-h><p class="label" id="r-plazas">¿Cuántos caballos llevas?</p><div class="plazas__row" role="group" aria-labelledby="r-plazas">{filt}</div></div>\n'
+            + '\n'.join(out) + '\n')
 def remolques():
-    fams, chips = [], []
+    fams, uses, chips = [], [], []
+    usos = elige.get('usos') or {}
     for key, title, one in R_CATS:
+        u = usos.get(key) or {}
         fotos = [p for p in (pic(foto(s), f'{one}, foto {n}') for n, s in enumerate(rem.get(key) or [], 1)) if p]
-        if not fotos: continue      # un tipo de remolque sin fotos no sale
-        chips.append(('r-' + key, title))
+        marcas = caballos() if key == 'caballos' else ''
+        if not fotos and not marcas: continue      # un tipo de remolque sin fotos no sale
+        name = txt(u.get('uso')) or title
+        more = txt(u.get('detalle'))
+        first = pic(foto((rem.get(key) or [''])[0])) or pic('logo.png')
+        uses.append(f'<button class="use" type="button" data-use="{key}" aria-pressed="false"><span class="use__pic">{first}</span>'
+                    f'<span class="use__txt"><span class="use__name">{E(name)}</span><span class="use__more">{E(more)}</span></span></button>')
+        chips.append(f'<button class="chip" type="button" data-use="{key}" aria-pressed="false">{E(name)}</button>')
+        tips = ''.join(f'<li>{E(txt(t))}</li>' for t in u.get('mirar') or [] if txt(t))
+        tips = f'<div class="mirar"><p class="label">En qué fijarte</p><ul>{tips}</ul></div>' if tips else ''
+        kind = f'<p class="fam__kind">{E(more)}</p>' if more else ''
         shots = ''.join(
             f'<li><button class="shot" type="button" data-model data-name="{E(one)}" data-price="Precio a medida" data-desc="Dinos qué necesitas llevar y te preparamos el presupuesto de este remolque o de uno parecido.">'
             f'{p}</button></li>' for p in fotos)
-        fams.append(f'        <section class="fam fam--shots" id="r-{key}" aria-labelledby="r-{key}-h">\n'
-                    f'          <div class="fam__head" data-rv><div><h3 id="r-{key}-h"><span>{E(title)}</span></h3></div></div>\n'
-                    f'          <ul class="shots">{shots}</ul>\n        </section>')
+        tienda = (f'          <div class="grp grp--shots"><h4 class="grp__h">En la tienda</h4><p class="grp__p">Fotos hechas en Covefar. Toca una y pídenos presupuesto de ese remolque o de uno parecido.</p>'
+                  f'<ul class="shots">{shots}</ul></div>\n') if shots else ''
+        fams.append(f'        <section class="fam fam--use" id="r-{key}" data-use-panel="{key}" aria-labelledby="r-{key}-h">\n'
+                    f'          <div class="fam__head fam__head--tips" data-rv><div><h3 id="r-{key}-h"><span>{E(name)}</span></h3>{kind}<p class="fam__txt">{E(txt(u.get("texto")))}</p></div>{tips}</div>\n'
+                    f'{marcas}{tienda}        </section>')
+    if txt(elige.get('carnet')):
+        fams.append('        <aside class="carnet" data-rv-h><p class="label">Carnet y coche</p>'
+                    f'<p>{E(txt(elige.get("carnet")))}</p></aside>')
     fams.append('        <section class="fam" id="r-enganches" aria-labelledby="r-enganches-h">\n'
                 '          <div class="fam__head" data-rv><div><h3 id="r-enganches-h"><span>Enganches</span></h3><p class="fam__kind">Y portabicicletas y portaesquís</p>'
                 f'<p class="fam__txt">{E(T("remolques", "enganches"))}</p></div></div>\n        </section>')
+    todos = '<button class="chip" type="button" data-use="" aria-pressed="true">Todos</button>'
+    nav = (f'<section class="pick" id="r-elige" aria-labelledby="r-elige-h"><div class="wrap">\n'
+           f'      <p class="pick__k">Elige tu remolque</p>\n'
+           f'      <h3 class="pick__h" id="r-elige-h">{E(txt(elige.get("titulo")) or "¿Qué vas a llevar?")}</h3>\n'
+           f'      <p class="pick__p">{E(txt(elige.get("entrada")))}</p>\n'
+           f'      <div class="uses">{"".join(uses)}</div>\n'
+           f'    </div></section>\n'
+           f'    <div class="site__nav site__nav--use"><div class="wrap"><nav class="chips" aria-label="Elige tu remolque">{todos}{"".join(chips)}</nav></div></div>')
     return site('remolques', 'Remolques', 'Remolques', T('remolques', 'entrada'), T('remolques', 'mas'),
         hero('remolque', 'Remolque para caballos'),
-        chips + [('r-enganches', 'Enganches')], fams, T('remolques', 'nota'))
+        [], fams, T('remolques', 'nota'), nav=nav)
 
 # --- «Elige catálogo»: el último plano de la animación, con un vehículo por catálogo
 # el último dato es la escala de la foto dentro de su hueco: una moto llena el hueco a lo alto y, sin reducir, sale más grande que un buggy
 CHOOSE = [('polaris', 'Polaris', 'Buggys y quads', 'rzr', 1), ('cfmoto', 'CFMOTO', 'Buggys, quads y motos', 'u10', 1),
-          ('talaria', 'Talaria', 'Motos eléctricas', 'talaria', 0.7), ('remolques', 'Remolques', 'Y enganches', 'remolque', 0.92)]
+          ('talaria', 'Talaria', 'Motos eléctricas', 'talaria', 0.7), ('remolques', 'Remolques', 'Elige el tuyo', 'remolque', 0.92)]
 def hueco(pic_):
     """Lo que sobra por debajo en una foto sin ruedas medidas (el remolque): las filas de abajo casi vacías, como parte del alto."""
     al = Image.open(os.path.join(ROOT, 'img/intro', pic_ + '.webp')).convert('RGBA').getchannel('A').point(lambda v: 255 if v > 128 else 0)
