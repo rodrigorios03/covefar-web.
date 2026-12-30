@@ -2,7 +2,7 @@
   "polaris": {
     "entrada": "Somos distribuidores oficiales de Polaris, la marca líder del sector de los vehículos todo-terreno. En nuestras instalaciones tenemos una amplia variedad de modelos para que pueda conocerlos y apreciar su calidad por sí mismo.",
     "mas": "Los Polaris son aptos para todo tipo de trabajos así como para los amantes de la conducción de aventura. Su versatilidad, potencia, calidad y resistencia los convierten en la máquina perfecta que todo amante del campo valora y aprecia.",
-    "nota": "Precios «desde» de la web oficial de Polaris de la tienda, a diciembre de 2026. Confirma el precio final y la disponibilidad en Covefar.",
+    "nota": "Precios de catálogo de Polaris («desde» oficial de la marca en España) a diciembre de 2026. Confirma el precio final y la disponibilidad en Covefar.",
     "gamas": {
       "sportsman": {
         "texto": "El legendario comportamiento y manejabilidad del Sportsman te permitirán atacar las curvas más cerradas y dominar los terrenos más difíciles. La suspensión trasera independiente y el recorrido de suspensión de 9,25″, el mejor de la industria, te permitirá conducir con comodidad y confianza durante todo el día.",
@@ -81,9 +81,9 @@
     }
   },
   "cfmoto": {
-    "entrada": "Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de la marca y las promociones que tiene ahora.",
+    "entrada": "Quads, buggys y motos CFMOTO en Covefar. Toda la gama, con el precio de catálogo de la marca.",
     "mas": "",
-    "nota": "Precios de cfmoto.es a diciembre de 2026: el de promoción cuando la hay, con el precio anterior tachado. Confirma el precio final y la disponibilidad en Covefar.",
+    "nota": "Precios de catálogo de CFMOTO (PVP oficial de cfmoto.es) a diciembre de 2026, sin promociones. Confirma el precio final y la disponibilidad en Covefar.",
     "gamas": {
       "cforce": {
         "texto": "Ya sea como vehículo de diversión o como caballo de batalla, la gama de ATVs es rica en especificaciones, con una relación calidad-precio imbatible. Tenemos el ATV que se adapta a sus necesidades."
@@ -102,7 +102,7 @@
   "talaria": {
     "entrada": "Motos eléctricas Talaria en Covefar. Toda la gama del importador oficial para España, con las versiones que se matriculan y las de circuito, y el precio de cada una.",
     "mas": "Hay versiones L1e, que se matriculan como ciclomotor y se conducen con el carnet AM, versiones L3e, equivalentes a una 125 cc, y versiones MX para circuito y terrenos autorizados.",
-    "nota": "Precios de talariaiberia.eu, el importador oficial de Talaria para España, a diciembre de 2026, sin la gestión de la matriculación. Confirma el precio final y la disponibilidad en Covefar.",
+    "nota": "Precios de catálogo de Talaria (los de su importador oficial para España) a diciembre de 2026, sin la gestión de la matriculación. Confirma el precio final y la disponibilidad en Covefar.",
     "gamas": {
       "komodo": {
         "texto": "La Komodo ha llegado para romper las reglas: es la moto eléctrica más salvaje que Talaria ha creado hasta hoy, con lo último en potencia, electrónica y suspensión. Perfecta para enduro, pistas MX o caminos de tierra y, en versión L3e, lista para circular legalmente por la calle."
