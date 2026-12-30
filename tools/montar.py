@@ -14,6 +14,14 @@ intro = J('intro')
 PARADE = [('rzr', 104, 820), ('sportsman', 92, 700), ('u10', 112, 940), ('c5', 90, 700), ('mt450', 76, 560)]
 PARADE += [('talaria', 60, 450)]        # la moto eléctrica de Talaria cierra el desfile, detrás de la moto de CFMOTO
 DUST = '<span class="dust" data-dust><i></i><i></i><i></i><i></i><i></i></span>'
+# Lo que hace cada uno al pasar, además de rodar. Lo que levanta o suelta (arena, polvo de la rastra, heno, barro): de dónde sale,
+# en % del ancho y del alto de su caja, y cuántas motas. Y cuánto levanta el morro al acelerar: grados y el punto de la rueda
+# trasera sobre el que gira, en % de su foto.
+FX = {'rzr': [('arena', 12, 27, 14), ('arena', 40, 6, 8)], 'sportsman': [('polvo', -12, 24, 8), ('polvo', 8, 20, 8)], 'u10': [('heno', 5, 52, 12)],
+      'c5': [('barro', 46, 3, 10), ('barro', 11, 19, 8), ('barro', 85, 10, 6)], 'mt450': [('polvo', 16, 16, 8)], 'talaria': [('arena', 18, 13, 10)]}
+LIFT = {'rzr': (4, 12.5, 74), 'c5': (3, 11, 82), 'mt450': (5, 16, 84.4), 'talaria': (8, 18, 87)}
+def fx(name):
+    return ''.join(f'<span class="fx fx--{k}" data-fx style="left:{l}%;bottom:{b}%">' + '<i></i>' * q + '</span>' for k, l, b, q in FX.get(name, []))
 
 def suelo(name):
     """Lo que le sobra a la foto por debajo de las ruedas (sombra), como parte de su alto: con eso todos pisan la misma línea."""
@@ -46,49 +54,31 @@ def veh(i, name, w, wmax):
     wheels = ruedas(name)
     r = d['wheels'][0]['r'] if d['wheels'] else 0
     prio = ' fetchpriority="high"' if i == 0 else ''
-    return (f'        <div class="veh" data-veh="{i}" data-r="{r}" style="--w:{w}vw;--wmax:{wmax}px;--wh:{round(60 * d["w"] / d["h"])}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
+    # lo que arrastra (la rastra del quad en la pista): un dibujo en las medidas de la foto, por detrás de ella (tools/escenas.py)
+    t = d.get('tira')
+    tow = (f'<img class="veh__tow" data-tow="{i}" src="img/intro/{t["img"]}" style="left:{t["l"]}%;top:{t["t"]}%;width:{t["w"]}%" alt="" decoding="async">' if t else '')
+    # el conductor (tools/pilotos.py): una persona recortada de una foto, por detrás de la foto del vehículo (a) o por delante (b)
+    c = d.get('piloto')
+    pil = lambda letra: (f'<img class="veh__rider veh__rider--{letra}" src="img/intro/piloto-{name}-{letra}.webp" style="left:{c["l"]}%;top:{c["t"]}%;width:{c["w"]}%" alt="" decoding="async">' if c and letra in c.get('capas', '') else '')
+    # el ancho que le cabe por el alto de la pantalla: la foto hasta el 60 % del alto, o el 64 % contando al conductor si sobresale por arriba
+    sobra = max(0, -c['t'] / 100) if c else 0
+    alto = round((64 / (1 + sobra) if sobra else 60) * d['w'] / d['h'])
+    lift = ' data-lift="%s,%s,%s"' % LIFT[name] if name in LIFT else ''
+    return (f'        <div class="veh" data-veh="{i}" data-r="{r}"{lift} style="--w:{w}vw;--wmax:{wmax}px;--wh:{alto}svh;--gk:{round(suelo(name) * d["h"] / d["w"], 4)}">'
             f'<img class="veh__ghost" data-ghost src="img/intro/{name}-r-b.webp" alt="" decoding="async">'
-            f'<div class="veh__body" data-body><div class="veh__idle"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}</div></div>'
-            f'{DUST}</div>')
-
-# --- el remolque: la plataforma de Covefar y los vehículos que se suben
-# (ancho en % del ancho del remolque, sitio a lo largo del piso: 0 atrás, 1 delante, sitio a lo ancho en % del ancho del
-# remolque: 0 por la línea del piso, positivo hacia el lado de acá, y orden de pintado: el mayor tapa a los demás)
-# La 450MT va por el lado de acá, delante del quad: en fila detrás de él quedaba tapada y su rueda delantera asomaba suelta por debajo
-LOAD = [('rzr', 27, 0.84, 0, 9), ('sportsman', 21, 0.66, 0, 8), ('u10', 29, 0.49, 0, 7), ('c5', 20, 0.31, 0, 5), ('mt450', 15.5, 0.13, 1.15, 6)]
-LOAD += [('talaria', 13, 0.03, 0, 4)]
-
-def rig():
-    p = intro['plataforma']
-    # las llantas del remolque giran cuando arranca (tools/remolque.py): cada una es un aro inclinado y aplastado como en la foto
-    aros = ''.join(
-        f'<span class="wh" style="left:{k["l"]}%;top:{k["t"]}%;width:{k["w"]}%;transform:rotate({k["giro"]}deg) scaleX({k["sx"]})">'
-        f'<img data-rwh src="img/intro/plataforma-w{n}.webp" alt="" decoding="async"></span>' for n, k in enumerate(p.get('wheels', []), 1))
-    out = [f'        <div class="rig" data-rig data-deck="{",".join(str(v) for v in p["deck"])}" data-r="{p["wheels"][0]["r"] if p.get("wheels") else 0}">'
-           f'<img class="rig__t" src="img/intro/plataforma.webp" width="{p["w"]}" height="{p["h"]}" alt="" decoding="async">{aros}']
-    # los vehículos que se suben llevan sus ruedas, como en el desfile, para que giren mientras ruedan hasta su sitio
-    for name, w, s, lado, z in LOAD:
-        d = intro[name + '-r']
-        pic = name + ('-r-u' if d.get('under') else '-r')
-        r = d['wheels'][0]['r'] if d['wheels'] else 0
-        out.append(f'<span class="mini" data-mini data-w="{w}" data-s="{s}" data-ar="{round(d["h"] / d["w"], 4)}" data-g="{round(suelo(name), 4)}" data-r="{r}" data-y="{lado}" style="width:{w}%;z-index:{z}">'
-                   f'<span class="mini__in"><img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async">{ruedas(name, False)}</span></span>')
-    return ''.join(out) + '</div>'
-
+            f'<div class="veh__body" data-body><div class="veh__idle">{tow}{pil("a")}<img class="veh__pic" src="img/intro/{pic}.webp" width="{d["w"]}" height="{d["h"]}" alt="" decoding="async"{prio}>{wheels}{film}{pil("b")}</div></div>'
+            f'{DUST}{fx(name)}</div>')
 
 # --- el reparto: el nombre de cada uno, enorme en el horizonte, y su rótulo debajo (número y modelo)
 CAST = [('Pro R Boost', 'Polaris RZR Pro R Boost'), ('Sportsman', 'Polaris Sportsman XP 1000 S'), ('U10 XL PRO', 'CFMOTO U10 XL PRO'), ('C5', 'CFMOTO C5'), ('450MT', 'CFMOTO 450MT')]
 CAST += [('Talaria', 'Talaria eléctricas')]       # de Talaria se anuncia la marca, no el modelo
-CAST_RIG = ('Remolques', 'Remolques y enganches')
 
 def cast():
     rows = [f'<p class="name" data-name style="--n:{max(len(big), 3)}"><span>{big}</span></p>' for big, _ in CAST]
-    rows.append(f'<p class="name" data-name-rig style="--n:{len(CAST_RIG[0])}"><span>{CAST_RIG[0]}</span></p>')
     return '        <div class="cast">' + ''.join(rows) + '</div>'
 
 def slate():
     rows = [f'<p data-cap><b>{i:02d}</b>{small}</p>' for i, (_, small) in enumerate(CAST, 1)]
-    rows.append(f'<p data-cap-rig><b>{len(CAST) + 1:02d}</b>{CAST_RIG[1]}</p>')
     return '        <div class="slate">' + ''.join(rows) + '</div>'
 
 
@@ -454,7 +444,6 @@ def spec_data():
 
 BLOCKS = {
     'veh': '\n'.join(veh(i, *v) for i, v in enumerate(PARADE)),
-    'rig': rig(),
     'choose': choose(),
     'sites': SITES,
     'cast': cast(),
