@@ -116,14 +116,14 @@
         "uno": "Remolque para caballos"
       },
       {
-        "id": "ganadero",
-        "titulo": "Ganaderos",
-        "uno": "Remolque ganadero"
-      },
-      {
         "id": "perros",
         "titulo": "Para perros",
         "uno": "Remolque para perros"
+      },
+      {
+        "id": "plataformas",
+        "titulo": "Portacoches y plataformas",
+        "uno": "Plataforma"
       },
       {
         "id": "carga",
@@ -131,9 +131,14 @@
         "uno": "Remolque de carga"
       },
       {
-        "id": "plataformas",
-        "titulo": "Plataformas",
-        "uno": "Plataforma"
+        "id": "lena",
+        "titulo": "Para leña",
+        "uno": "Remolque basculante"
+      },
+      {
+        "id": "ganadero",
+        "titulo": "Ganaderos",
+        "uno": "Remolque ganadero"
       },
       {
         "id": "motos",

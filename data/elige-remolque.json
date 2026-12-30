@@ -1,0 +1,1550 @@
+{
+  "titulo": "¿Qué vas a llevar?",
+  "entrada": "Elige el uso y te enseñamos los remolques que encajan. Si dudas entre dos, llámanos: te decimos cuál puede llevar tu coche.",
+  "carnet": "Con el carnet B puedes llevar un remolque de hasta 750 kg de MMA, o uno mayor si el coche y el remolque juntos no pasan de 3.500 kg. Por encima hace falta el B96 (hasta 4.250 kg el conjunto) o el B+E. Mira también cuánto puede arrastrar tu coche: lo pone su ficha técnica.",
+  "usos": {
+    "caballos": {
+      "uso": "Caballos",
+      "detalle": "De 1 a 4 caballos",
+      "texto": "Trabajamos las dos marcas de referencia: Ifor Williams y Cheval Liberté. Elige por número de caballos y abre cada modelo para ver pesos y medidas.",
+      "mirar": [
+        "Cuántos caballos llevas y su alzada: los modelos grandes admiten caballos de 1,70 m o más.",
+        "La MMA del remolque: de ella depende qué coche y qué carnet necesitas.",
+        "Rampa delantera si quieres que salgan de frente, y guadarnés si llevas el equipo."
+      ]
+    },
+    "perros": {
+      "uso": "Perros",
+      "detalle": "Caza y rehalas",
+      "texto": "Remolques para perros con departamentos separados, ventilación y sitio para el equipo.",
+      "mirar": [
+        "Cuántos perros llevas y si van juntos o separados.",
+        "La ventilación y la sombra, sobre todo en verano.",
+        "Si necesitas hueco aparte para el equipo o la caza."
+      ]
+    },
+    "plataformas": {
+      "uso": "Coches",
+      "detalle": "Portacoches y maquinaria",
+      "texto": "Plataformas para llevar un coche, un buggy, un tractor pequeño o maquinaria.",
+      "mirar": [
+        "El peso de lo que subes más el del remolque no puede pasar de la MMA.",
+        "El largo y el ancho útiles, y que las rampas sirvan para tu vehículo.",
+        "Basculante o con cabrestante si lo que subes no arranca."
+      ]
+    },
+    "carga": {
+      "uso": "Carga",
+      "detalle": "Obra, campo y mudanzas",
+      "texto": "Remolques de carga abiertos, con laterales de malla, con lona o cerrados.",
+      "mirar": [
+        "Abierto, con malla, con lona o cerrado, según lo que lleves y si se puede mojar.",
+        "Hasta 750 kg de MMA van sin freno y sin matrícula propia; por encima llevan freno, matrícula e ITV.",
+        "Un eje para el día a día; dos ejes si cargas peso o haces carretera."
+      ]
+    },
+    "lena": {
+      "uso": "Leña",
+      "detalle": "Basculantes",
+      "texto": "Remolques basculantes: se descarga levantando la caja, sin palear.",
+      "mirar": [
+        "La leña pesa: mira la carga útil, no solo el tamaño de la caja.",
+        "Basculante para descargar solo y en poco sitio.",
+        "Laterales altos o de malla para aprovechar el volumen."
+      ]
+    },
+    "ganadero": {
+      "uso": "Ganado",
+      "detalle": "Ovejas, terneros y cerdos",
+      "texto": "Remolques ganaderos con rampa y puertas pensadas para cargar animales.",
+      "mirar": [
+        "Qué animales llevas y cuántos: de ahí salen el tamaño y la altura.",
+        "Suelo que no resbale y que se limpie bien.",
+        "Rampa y puertas cómodas para cargar tú solo."
+      ]
+    },
+    "motos": {
+      "uso": "Motos y quads",
+      "detalle": "Abiertos o cerrados",
+      "texto": "Remolques para una o varias motos, y para quads y buggys.",
+      "mirar": [
+        "Cuántas motos llevas: cada una va en su raíl.",
+        "Un quad o un buggy necesitan plataforma ancha y rampa.",
+        "Cerrado si además quieres guardarlas dentro."
+      ]
+    }
+  },
+  "marcas": [
+    {
+      "id": "ifor-williams",
+      "nombre": "Ifor Williams",
+      "texto": "Fabricante británico. Tres gamas: HBX, con carrocería de aluminio; HBE, la ligera; y HB, la clásica.",
+      "web": "https://www.iwt.co.uk/products/horsebox/",
+      "fuente": "Ifor Williams (iwt.co.uk)",
+      "modelos": [
+        {
+          "id": "iw-hbx403",
+          "nombre": "HBX403",
+          "plazas": 1,
+          "etiqueta": "",
+          "foto": "/img/remolques/iw-hbx403.webp",
+          "descripcion": "El HBX para un caballo: una plaza más ancha que la de los dobles, con la carrocería de planchas de aluminio anodizado de la gama HBX.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "1"
+            },
+            {
+              "dato": "MMA",
+              "valor": "1.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "720 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,68 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "1 caballo"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "720 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "880 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,19 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,30 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,30 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "1,77 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hbx-large-red.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hbx506",
+          "nombre": "HBX506",
+          "plazas": 2,
+          "etiqueta": "",
+          "foto": "/img/remolques/iw-hbx506.webp",
+          "descripcion": "Dos caballos de hasta 1,68 m de alzada. Laterales, suelo y rampas de planchas de aluminio. Se pide con rampa delantera o con guadarnés integrado.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "865 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,68 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "865 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "1.735 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,26 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,67 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,30 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,14 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hbx-large-black.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hbx511",
+          "nombre": "HBX511",
+          "plazas": 2,
+          "etiqueta": "Caballos grandes",
+          "foto": "/img/remolques/iw-hbx511.webp",
+          "descripcion": "El HBX grande: dos caballos de hasta 1,78 m de alzada, con más largo y más ancho por dentro. Con rampa delantera o con guadarnés integrado.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA",
+              "valor": "2.700 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "950 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,78 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,78 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.700 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "950 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "1.750 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,63 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,79 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,67 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,27 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hbx-large-silver.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hbe506",
+          "nombre": "HBE506",
+          "plazas": 2,
+          "etiqueta": "Ligero",
+          "foto": "/img/remolques/iw-hbe506.webp",
+          "descripcion": "Dos caballos con solo 2.000 kg de MMA, para arrastrarlo con más coches. Sin rampa delantera; la rampa trasera también se abre como puerta.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA",
+              "valor": "2.000 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "775 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,68 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.000 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "775 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "1.225 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,26 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,67 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,30 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,14 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hbe-large-silver.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hb403",
+          "nombre": "HB403",
+          "plazas": 1,
+          "etiqueta": "",
+          "foto": "/img/remolques/iw-hb403.webp",
+          "descripcion": "El clásico de Ifor Williams para un caballo, con más anchura de plaza que los dobles. Con rampa delantera a derecha o a izquierda, o sin ella.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "1"
+            },
+            {
+              "dato": "MMA",
+              "valor": "1.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "767 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,68 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "1 caballo"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "767 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "833 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,08 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,30 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,36 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "1,76 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hb-blue-large.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hb506",
+          "nombre": "HB506",
+          "plazas": 2,
+          "etiqueta": "",
+          "foto": "/img/remolques/iw-hb506.webp",
+          "descripcion": "El remolque de dos caballos más conocido de la marca, para caballos de hasta 1,68 m de alzada. Con rampa delantera a derecha o a izquierda, o sin ella.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "920 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,68 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "920 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "1.680 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,16 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,67 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,30 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,13 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hb-silver-large.jpg",
+          "fondo_blanco": true
+        },
+        {
+          "id": "iw-hb511",
+          "nombre": "HB511",
+          "plazas": 2,
+          "etiqueta": "Caballos grandes",
+          "foto": "/img/remolques/iw-hb511.webp",
+          "descripcion": "Como el HB506 pero más largo y más ancho por dentro: dos caballos de hasta 1,78 m de alzada.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA",
+              "valor": "2.700 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "1.000 kg"
+            },
+            {
+              "dato": "Alzada máxima",
+              "valor": "1,78 m"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "Alzada máxima del caballo",
+                  "valor": "1,78 m"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.700 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "1.000 kg"
+                },
+                {
+                  "dato": "Carga útil",
+                  "valor": "1.700 kg"
+                },
+                {
+                  "dato": "Ejes",
+                  "valor": "2"
+                },
+                {
+                  "dato": "Neumáticos",
+                  "valor": "165R13C"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,52 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,79 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,65 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,26 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://www.iwt.co.uk/assets/products/colourslarge/hb-graphite-large.jpg",
+          "fondo_blanco": true
+        }
+      ]
+    },
+    {
+      "id": "cheval-liberte",
+      "nombre": "Cheval Liberté",
+      "texto": "Fabricante francés. Suelo y laterales de aluminio, y una rampa trasera que también abre como puerta.",
+      "web": "https://cheval-liberte.com/es/horse-trailers/",
+      "fuente": "Cheval Liberté (cheval-liberte.com)",
+      "modelos": [
+        {
+          "id": "cl-gold-one-origins",
+          "nombre": "Gold One Origins",
+          "plazas": 1,
+          "etiqueta": "Ligero",
+          "foto": "/img/remolques/cl-gold-one-origins.webp",
+          "descripcion": "Ligero, para un caballo con anchura de sobra (plaza y media). Suelo de aluminio y rampa trasera que también abre como puerta.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "1"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "1.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "615 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "1 caballo"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.100 a 1.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "615 kg (650 kg con guadarnés)"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,17 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,33 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,34 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,45 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "1,80 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,70 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Gold-one-origins-miniature4.webp"
+        },
+        {
+          "id": "cl-touring-one",
+          "nombre": "Touring One",
+          "plazas": 1,
+          "etiqueta": "",
+          "foto": "/img/remolques/cl-touring-one.webp",
+          "descripcion": "Plaza y media para un caballo, con rampa delantera y suspensión Pullman 2. Suelo y laterales de aluminio.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "1"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "1.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "765 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "1 caballo"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.100 a 1.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "765 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,34 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,37 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,34 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,52 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "1,84 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,70 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-One-miniature.webp"
+        },
+        {
+          "id": "cl-gold-origins",
+          "nombre": "Gold Origins",
+          "plazas": 2,
+          "etiqueta": "Ligero",
+          "foto": "/img/remolques/cl-gold-origins.webp",
+          "descripcion": "Dos caballos con poco peso en vacío, para el día a día. Rampa trasera de aluminio que también abre como puerta.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.000 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "730 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.100 a 2.000 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "Desde 730 kg"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,17 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,66 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,34 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,47 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,13 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,70 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Gold-origins-miniature.webp"
+        },
+        {
+          "id": "cl-gold-3",
+          "nombre": "Gold 3",
+          "plazas": 2,
+          "etiqueta": "",
+          "foto": "/img/remolques/cl-gold-3.webp",
+          "descripcion": "Dos caballos, con guadarnés integrado, suspensión Pullman 2 y rampa trasera que también abre como puerta.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "820 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "820 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,17 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,67 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,35 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,45 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,15 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,70 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Gold-3-miniature.webp"
+        },
+        {
+          "id": "cl-touring-jumping",
+          "nombre": "Touring Jumping",
+          "plazas": 2,
+          "etiqueta": "",
+          "foto": "/img/remolques/cl-touring-jumping.webp",
+          "descripcion": "Pensado para ir a concursos: dos caballos, guadarnés integrado y suspensión Pullman 2.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "850 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "850 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,31 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,68 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,31 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,46 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,15 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,68 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-Jumping-miniature.webp"
+        },
+        {
+          "id": "cl-touring-country",
+          "nombre": "Touring Country",
+          "plazas": 2,
+          "etiqueta": "Rampa delantera",
+          "foto": "/img/remolques/cl-touring-country.webp",
+          "descripcion": "Dos caballos, con rampa delantera para que salgan de frente. Suspensión Pullman 2, suelo y laterales de aluminio.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "850 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "850 kg (900 kg con guadarnés)"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,31 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,67 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,31 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,47 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,15 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,68 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-Country-miniature.webp"
+        },
+        {
+          "id": "cl-touring-xl",
+          "nombre": "Touring XL",
+          "plazas": 2,
+          "etiqueta": "Caballos grandes",
+          "foto": "/img/remolques/cl-touring-xl.webp",
+          "descripcion": "Para caballos grandes, de 1,70 m o más: más alto y más ancho por dentro, con rampa delantera ancha.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "935 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "935 kg (955 kg con guadarnés)"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,80 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,81 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,38 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "4,97 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,28 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,72 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-XL-miniature.webp"
+        },
+        {
+          "id": "cl-multimax",
+          "nombre": "Multimax",
+          "plazas": 2,
+          "etiqueta": "",
+          "foto": "/img/remolques/cl-multimax.webp",
+          "descripcion": "Dos caballos grandes y un guadarnés delantero que se adapta a lo que lleves cada día.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "980 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "980 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,78 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,81 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,38 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "5,03 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,29 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,78 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-multimax-miniature.webp"
+        },
+        {
+          "id": "cl-maxi-2",
+          "nombre": "Maxi 2",
+          "plazas": 2,
+          "etiqueta": "En diagonal",
+          "foto": "/img/remolques/cl-maxi-2.webp",
+          "descripcion": "Dos caballos colocados en diagonal, que viajan más tranquilos: para los que suben mal. Con guadarnés amplio y rampa delantera ancha.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "2"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "2.600 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "960 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "2 caballos, en diagonal"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "1.400 a 2.600 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "960 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "3,78 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "1,80 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,38 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "5,03 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,29 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,78 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Touring-maxi2-miniature.webp"
+        },
+        {
+          "id": "cl-maxi-3",
+          "nombre": "Maxi 3",
+          "plazas": 3,
+          "etiqueta": "En diagonal",
+          "foto": "/img/remolques/cl-maxi-3.webp",
+          "descripcion": "Tres caballos en diagonal, con chasis rebajado y un guadarnés amplio.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "3"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "3.500 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "1.395 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "3 caballos, en diagonal"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.700 a 3.500 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "1.395 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "4,20 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "2,02 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,35 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "5,54 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,31 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,85 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Maxi3-miniature.webp"
+        },
+        {
+          "id": "cl-maxi-4",
+          "nombre": "Maxi 4",
+          "plazas": 4,
+          "etiqueta": "En diagonal",
+          "foto": "/img/remolques/cl-maxi-4.webp",
+          "descripcion": "Hasta cuatro caballos en diagonal, con separadores telescópicos y rampa delantera ancha.",
+          "cifras": [
+            {
+              "dato": "Caballos",
+              "valor": "4"
+            },
+            {
+              "dato": "MMA máxima",
+              "valor": "3.500 kg"
+            },
+            {
+              "dato": "Peso en vacío",
+              "valor": "1.550 kg"
+            }
+          ],
+          "especificaciones": [
+            {
+              "grupo": "Capacidad y pesos",
+              "filas": [
+                {
+                  "dato": "Caballos",
+                  "valor": "4 caballos, en diagonal"
+                },
+                {
+                  "dato": "MMA",
+                  "valor": "2.700 a 3.500 kg"
+                },
+                {
+                  "dato": "Peso en vacío",
+                  "valor": "1.550 kg"
+                },
+                {
+                  "dato": "Suspensión",
+                  "valor": "Pullman 2"
+                },
+                {
+                  "dato": "Suelo y laterales",
+                  "valor": "Aluminio"
+                }
+              ]
+            },
+            {
+              "grupo": "Medidas",
+              "filas": [
+                {
+                  "dato": "Largo interior",
+                  "valor": "4,90 m"
+                },
+                {
+                  "dato": "Ancho interior",
+                  "valor": "2,02 m"
+                },
+                {
+                  "dato": "Alto interior",
+                  "valor": "2,35 m"
+                },
+                {
+                  "dato": "Largo total",
+                  "valor": "6,22 m"
+                },
+                {
+                  "dato": "Ancho total",
+                  "valor": "2,32 m"
+                },
+                {
+                  "dato": "Alto total",
+                  "valor": "2,85 m"
+                }
+              ]
+            }
+          ],
+          "origen": "https://cheval-liberte.com/wp-content/uploads/2026/02/Maxi4-miniature.webp"
+        }
+      ]
+    }
+  ]
+}
