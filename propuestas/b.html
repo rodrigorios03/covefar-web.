@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es" data-raiz="..">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Covefar, propuesta B: Buscador</title>
+<meta name="claude:search" content="Propuesta de diseño B para la web de una tienda de quads, buggys, motos y remolques en Teruel. Página clara con un buscador de modelos: filtros por tipo, marca, carnet y precio, orden, comparador de hasta tres modelos, ficha de cada uno y un selector de remolques por pasos. Concesionario, catálogo con filtros.">
+<link rel="stylesheet" href="comun.css">
+<style>
+/* B · BUSCADOR: página clara de herramienta. Filtros a la izquierda, todos los modelos en una rejilla y comparador abajo. */
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url(letra/schibsted-grotesk-400-900.woff2) format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url(letra/jetbrains-mono-400-700.woff2) format("woff2"); }
+:root {
+  color-scheme: light;
+  --fondo: #f4f6f8; --panel: #ffffff; --tinta: #101820; --tenue: #5b6672; --raya: #dde2e7;
+  --acento: #0b5cff; --acento-tinta: #ffffff; --escena: #f4f6f8; --oferta: #c8102e;
+  --letra: "Schibsted Grotesk", system-ui, sans-serif; --letra-titulo: "Schibsted Grotesk", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace; --radio: 10px;
+  --ancho: min(88rem, 100% - 2rem);
+}
+h1, h2, h3 { font-weight: 800; letter-spacing: -.025em; line-height: 1.05; }
+.ancho { width: var(--ancho); margin-inline: auto; }
+.mono { font-family: var(--mono); font-size: .78rem; letter-spacing: .02em; text-transform: uppercase; color: var(--tenue); }
+
+.cab { background: var(--panel); border-bottom: 1px solid var(--raya); position: sticky; top: 0; z-index: 20; }
+.cab__in { display: flex; align-items: center; gap: 1.2rem; height: 3.8rem; }
+.marca { display: flex; align-items: center; gap: .5rem; text-decoration: none; font-weight: 800; font-size: 1.2rem; letter-spacing: -.02em; }
+.marca img { height: 1.9rem; width: auto; }
+.cab nav { display: flex; gap: .3rem; margin-left: 1rem; }
+.cab nav a { text-decoration: none; font-weight: 600; font-size: .92rem; padding: .4rem .7rem; border-radius: 8px; color: var(--tenue); }
+.cab nav a:hover { background: var(--fondo); color: var(--tinta); }
+.cab__tel { margin-left: auto; text-decoration: none; font-family: var(--mono); font-weight: 700; font-size: .95rem; display: flex; align-items: center; gap: .5rem; }
+.cab__tel::before { content: ''; width: .55rem; height: .55rem; border-radius: 50%; background: #17a34a; }
+
+.intro { padding: clamp(1.8rem, 4vw, 3rem) 0 1.4rem; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+.intro h1 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 16ch; margin-top: .6rem; }
+.intro h1 span { color: var(--acento); }
+.intro p { color: var(--tenue); max-width: 50ch; }
+.tipos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.tipos button, .tipos a { background: var(--panel); border: 1.5px solid var(--raya); border-radius: var(--radio); padding: .8rem .8rem .7rem; text-align: left; display: grid; gap: .1rem; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.tipos img { height: 4.2rem; width: 100%; object-fit: contain; object-position: left center; mix-blend-mode: multiply; margin-bottom: .4rem; }
+.tipos b { font-size: .95rem; letter-spacing: -.01em; line-height: 1.15; }
+.tipos small { font-family: var(--mono); font-size: .72rem; color: var(--tenue); }
+.tipos button:hover, .tipos a:hover { border-color: var(--tinta); }
+.tipos button[aria-pressed="true"] { border-color: var(--acento); box-shadow: inset 0 0 0 1.5px var(--acento); }
+
+.busca { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1.6rem 0 4rem; align-items: start; }
+.filtros { position: sticky; top: 5rem; background: var(--panel); border: 1px solid var(--raya); border-radius: var(--radio); padding: 1.1rem; display: grid; gap: 1.2rem; }
+.filtros fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.filtros legend { padding: 0; margin-bottom: .5rem; }
+.filtros label { display: flex; gap: .55rem; align-items: center; font-size: .93rem; cursor: pointer; }
+.filtros label span { margin-left: auto; font-family: var(--mono); font-size: .72rem; color: var(--tenue); }
+.filtros input[type="checkbox"] { width: 1.05rem; height: 1.05rem; accent-color: var(--acento); margin: 0; }
+.filtros input[type="range"] { width: 100%; accent-color: var(--acento); }
+.filtros input[type="search"] { width: 100%; font: inherit; padding: .55rem .7rem; border: 1.5px solid var(--raya); border-radius: 8px; background: var(--fondo); }
+.filtros output { font-family: var(--mono); font-weight: 700; font-size: .9rem; }
+.limpiar { background: none; border: 0; padding: 0; color: var(--acento); font-weight: 600; font-size: .9rem; text-align: left; text-decoration: underline; }
+
+.barra { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-bottom: 1rem; }
+.barra h2 { font-size: 1.3rem; }
+.barra h2 b { font-family: var(--mono); color: var(--acento); }
+.barra label { margin-left: auto; font-size: .9rem; color: var(--tenue); display: flex; gap: .5rem; align-items: center; }
+.barra select { font: inherit; padding: .4rem .6rem; border: 1.5px solid var(--raya); border-radius: 8px; background: var(--panel); color: var(--tinta); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: .8rem; }
+.t { background: var(--panel); border: 1px solid var(--raya); border-radius: var(--radio); display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); min-width: 0; position: relative; transition: border-color .15s, box-shadow .15s; }
+.t:hover { border-color: var(--tinta); box-shadow: 0 6px 20px -12px rgb(16 24 32 / .4); }
+.t__foto { aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 1rem 1rem 0; }
+.t__foto img { max-height: 100%; object-fit: contain; }
+.t__txt { padding: .7rem 1rem .9rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .3rem; align-content: start; }
+.t__txt a { text-decoration: none; font-weight: 800; font-size: 1.12rem; letter-spacing: -.015em; line-height: 1.15; }
+.t__txt a::after { content: ''; position: absolute; inset: 0; }
+.t__datos { font-size: .82rem; color: var(--tenue); }
+.t .pvp { white-space: normal; }
+.t .mono { overflow-wrap: anywhere; }
+.t .pvp b { font-family: var(--mono); font-size: 1.1rem; }
+.t .pvp s { font-family: var(--mono); }
+.t__pie { border-top: 1px solid var(--raya); padding: .5rem 1rem; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.t__pie label { font-size: .82rem; display: flex; gap: .45rem; align-items: center; color: var(--tenue); cursor: pointer; }
+.t__pie input { accent-color: var(--acento); width: 1rem; height: 1rem; margin: 0; }
+.t__chapa { position: absolute; top: .6rem; left: .6rem; display: flex; gap: .3rem; }
+.chapa { font-family: var(--mono); font-size: .68rem; font-weight: 700; text-transform: uppercase; padding: .15rem .4rem; border-radius: 5px; background: var(--fondo); border: 1px solid var(--raya); }
+.chapa--oferta { background: var(--oferta); border-color: var(--oferta); color: #fff; }
+.nada { background: var(--panel); border: 1px dashed var(--raya); border-radius: var(--radio); padding: 2.5rem 1.5rem; text-align: center; color: var(--tenue); grid-column: 1 / -1; }
+
+.comp { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 30; background: var(--tinta); color: #fff; border-radius: 14px; padding: .6rem .7rem .6rem 1.1rem; display: flex; gap: 1rem; align-items: center; box-shadow: 0 12px 40px -10px rgb(0 0 0 / .5); width: max-content; max-width: calc(100% - 1.5rem); }
+.comp[hidden] { display: none; }
+.comp span { font-size: .92rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.comp .boton { min-height: 2.4rem; padding: .3rem .9rem; border-radius: 9px; flex: none; }
+.comp button.x { background: none; border: 0; color: #b9c2cc; text-decoration: underline; font-size: .85rem; flex: none; }
+.tabla-comp { width: 100%; border-collapse: collapse; font-size: .92rem; table-layout: fixed; }
+.tabla-comp th, .tabla-comp td { padding: .55rem .8rem; border-bottom: 1px solid var(--raya); text-align: left; vertical-align: top; }
+.tabla-comp thead th { vertical-align: bottom; }
+.tabla-comp thead img { height: 7rem; width: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.tabla-comp tbody th { color: var(--tenue); font-weight: 400; width: 9rem; }
+.ficha--comp .ficha__caja { display: block; padding: 3rem 1.2rem 1.5rem; }
+.ficha--comp h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.ficha--comp .desliza { overflow-x: auto; }
+.ficha--comp table { min-width: 34rem; }
+
+.rem { background: var(--panel); border-block: 1px solid var(--raya); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.rem h2, .tienda h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: .5rem 0 .6rem; }
+.rem__p { color: var(--tenue); max-width: 60ch; }
+.pasos { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.5rem; margin-top: 1.6rem; align-items: start; }
+.paso { display: grid; gap: .4rem; }
+.paso button { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; text-align: left; background: var(--fondo); border: 1.5px solid var(--raya); border-radius: var(--radio); padding: .7rem .9rem; }
+.paso button b { font-size: 1rem; } .paso button small { color: var(--tenue); font-size: .84rem; grid-column: 1; }
+.paso button i { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-family: var(--mono); font-size: .72rem; color: var(--tenue); }
+.paso button[aria-pressed="true"] { border-color: var(--acento); background: #eef4ff; }
+.resp { border: 1px solid var(--raya); border-radius: var(--radio); padding: 1.2rem; display: grid; gap: 1rem; background: var(--fondo); }
+.resp h3 { font-size: 1.4rem; }
+.resp p { color: var(--tenue); }
+.resp__fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .5rem; }
+.resp__fotos img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-radius: 8px; }
+.resp__pie { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.resp__pie a.enlace { font-weight: 600; color: var(--acento); margin-right: .6rem; }
+
+.tienda { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.tienda__in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.caja { background: var(--panel); border: 1px solid var(--raya); border-radius: var(--radio); padding: 1.2rem; display: grid; gap: .8rem; align-content: start; }
+.caja img { border-radius: 8px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.caja address { font-style: normal; font-size: 1.1rem; font-weight: 600; }
+.caja p { color: var(--tenue); font-size: .95rem; }
+.pie { border-top: 1px solid var(--raya); padding: 1.4rem 0 5rem; color: var(--tenue); font-size: .85rem; }
+.pie .ancho { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; justify-content: space-between; }
+
+@media (max-width: 980px) {
+  .cab nav { display: none; }
+  .intro, .busca, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .tipos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; scrollbar-width: none; }
+  .tipos > * { flex: none; width: 8.6rem; scroll-snap-align: start; }
+  .filtros { position: static; grid-template-columns: 1fr 1fr; }
+  .filtros .ancho-todo { grid-column: 1 / -1; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .t__txt { padding: .5rem .7rem .7rem; } .t__pie { padding: .45rem .7rem; } .t__txt a { font-size: 1rem; }
+  .tienda__in { grid-template-columns: minmax(0, 1fr); }
+  .barra label { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<header class="cab"><div class="ancho cab__in">
+  <a class="marca" href="#top"><img data-img="img/logo.png" alt="">Covefar</a>
+  <nav aria-label="Secciones"><a href="#modelos">Modelos</a><a href="#remolques">Remolques</a><a href="#tienda">Tienda y horario</a></nav>
+  <a class="cab__tel" data-tel href="#tienda">978 22 13 67</a>
+</div></header>
+
+<main id="top">
+<div class="ancho">
+  <section class="intro">
+    <div><p class="mono">Covefar · Teruel · Polaris, CFMOTO, Talaria y remolques</p>
+      <h1>Encuentra el tuyo entre <span id="total">77</span> modelos</h1></div>
+    <p>Elige qué buscas y ajusta marca, carnet y precio. Marca hasta tres para compararlos y pide el presupuesto desde la ficha.</p>
+  </section>
+  <div class="tipos" id="tipos" role="group" aria-label="Qué buscas"></div>
+
+  <section class="busca" id="modelos" aria-label="Modelos">
+    <form class="filtros" id="filtros" onsubmit="return false">
+      <div class="ancho-todo"><label class="solo-lector" for="f-texto">Buscar por nombre</label><input type="search" id="f-texto" placeholder="Buscar: Sportsman, 450MT…"></div>
+      <fieldset id="f-marcas"><legend class="mono">Marca</legend></fieldset>
+      <fieldset id="f-carnets"><legend class="mono">Carnet</legend></fieldset>
+      <fieldset class="ancho-todo"><legend class="mono">Precio hasta</legend>
+        <input type="range" id="f-precio" aria-label="Precio máximo"><output id="f-precio-o" for="f-precio"></output></fieldset>
+      <label class="ancho-todo"><input type="checkbox" id="f-oferta"> Solo en oferta <span id="n-oferta"></span></label>
+      <button type="button" class="limpiar ancho-todo" id="limpiar">Quitar los filtros</button>
+    </form>
+    <div>
+      <div class="barra"><h2 aria-live="polite"><b id="cuantos"></b> <span id="cuantos-t"></span></h2>
+        <label for="orden">Ordenar <select id="orden"><option value="cat">Como en el catálogo</option><option value="asc">Precio: de menos a más</option><option value="desc">Precio: de más a menos</option><option value="nom">Nombre</option></select></label></div>
+      <div class="rejilla" id="rejilla"></div>
+    </div>
+  </section>
+</div>
+
+<section class="rem" id="remolques"><div class="ancho">
+  <p class="mono">Remolques y enganches</p>
+  <h2>Elige tu remolque</h2>
+  <p class="rem__p">Marca qué vas a llevar y verás los remolques que tenemos para eso. El precio va a medida: te lo damos en la tienda o por teléfono.</p>
+  <div class="pasos"><div class="paso" id="usos" role="group" aria-label="Qué vas a llevar"></div><div class="resp" id="resp" aria-live="polite"></div></div>
+</div></section>
+
+<section class="tienda" id="tienda"><div class="ancho">
+  <p class="mono">La tienda</p>
+  <h2 id="tienda-h"></h2>
+  <div class="tienda__in">
+    <div class="caja"><img data-img="img/tienda.webp" alt="La fachada de Covefar en Teruel"><p id="tienda-p"></p></div>
+    <div class="caja"><p class="mono">Horario</p><dl id="horario"></dl></div>
+    <div class="caja"><p class="mono">Dónde y cómo</p><address>Ctra. Alcañiz 65<br>44003 Teruel</address><p id="contacto"></p>
+      <a class="boton boton--1" data-tel href="#">Llamar</a><a class="boton boton--2" id="mapa" href="#">Cómo llegar</a></div>
+  </div>
+</div></section>
+</main>
+<footer class="pie"><div class="ancho"><span>© 2026 Covefar · Ctra. Alcañiz 65, 44003 Teruel</span><span>Polaris, CFMOTO y Talaria son marcas de sus propietarios.</span></div></footer>
+<div class="comp" id="comp" hidden><span id="comp-t"></span><button type="button" class="boton boton--1" id="comp-ver">Comparar</button><button type="button" class="x" id="comp-x">Vaciar</button></div>
+<dialog class="ficha ficha--comp" id="comp-dlg"></dialog>
+
+<script src="datos.js"></script>
+<script src="comun.js"></script>
+<script>
+const C = window.COVEFAR, $ = s => document.querySelector(s), e = C.esc;
+document.querySelectorAll('[data-img]').forEach(i => i.src = C.src(i.dataset.img));
+document.querySelectorAll('[data-tel]').forEach(a => { a.href = C.tel; if (a.textContent === 'Llamar') a.textContent = 'Llamar al ' + C.telefono; });
+$('#mapa').href = C.MAPA; $('#tienda-h').textContent = C.tienda.titulo; $('#tienda-p').textContent = C.tienda.texto;
+$('#horario').innerHTML = C.horario(); $('#contacto').textContent = C.telefono + ' · ' + C.tienda.correo;
+$('#total').textContent = C.modelos.length;
+
+/* ---------- estado del buscador ---------- */
+const tope = Math.ceil(Math.max(...C.modelos.map(C.ahora)) / 1000) * 1000;
+const E = { uso: '', marcas: new Set(), carnets: new Set(), max: tope, oferta: false, texto: '', orden: 'cat', comp: [] };
+const cuenta = f => C.modelos.filter(f).length;
+const muestra = u => C.modelos.filter(m => m.uso === u.id).sort((a, b) => C.ahora(b) - C.ahora(a))[Math.floor(cuenta(m => m.uso === u.id) / 2)];
+$('#tipos').innerHTML = C.USOS.map(u => '<button type="button" data-uso="' + u.id + '" aria-pressed="false"><img src="' + C.src(muestra(u).foto) + '" alt=""><b>' + u.titulo + '</b><small>' + cuenta(m => m.uso === u.id) + ' modelos</small></button>').join('') +
+  '<a href="#remolques"><img src="' + C.src('img/remolques/caballos_00.webp') + '" alt="" style="object-fit:cover;mix-blend-mode:normal;border-radius:6px"><b>Remolques</b><small>' + C.remolques.length + ' tipos</small></a>';
+$('#f-marcas').insertAdjacentHTML('beforeend', Object.keys(C.MARCAS).map(k => '<label><input type="checkbox" id="f-m-' + k + '" data-marca="' + k + '"> ' + C.MARCAS[k] + '<span>' + cuenta(m => m.marca === k) + '</span></label>').join(''));
+const carnets = [...new Set(C.modelos.map(m => m.carnet).filter(Boolean))].sort();
+$('#f-carnets').insertAdjacentHTML('beforeend', carnets.map(k => '<label><input type="checkbox" id="f-c-' + k + '" data-carnet="' + e(k) + '"> ' + e(k) + '<span>' + cuenta(m => m.carnet === k) + '</span></label>').join(''));
+const R = $('#f-precio'); R.min = 2000; R.max = tope; R.step = 500; R.value = tope;
+$('#n-oferta').textContent = cuenta(m => m.oferta);
+
+const tarjeta = m => '<article class="t"><div class="t__chapa">' + (m.oferta ? '<span class="chapa chapa--oferta">Oferta</span>' : '') + (m.carnet ? '<span class="chapa">' + e(m.carnet) + '</span>' : '') + (m.etiqueta ? '<span class="chapa">' + e(m.etiqueta) + '</span>' : '') + '</div>' +
+  '<div class="t__foto"><img loading="lazy" src="' + C.src(m.foto) + '" alt=""></div>' +
+  '<div class="t__txt"><p class="mono">' + C.MARCAS[m.marca] + ' · ' + e(C.usoDe(m).uno) + '</p><a href="#" data-ficha="' + m.id + '">' + e(m.nombre) + '</a>' +
+  '<p class="t__datos">' + m.cifras.slice(0, 2).map(c => e(c[1])).join(' · ') + '</p>' + C.precio(m) + '</div>' +
+  '<div class="t__pie"><label><input type="checkbox" data-comp="' + m.id + '"' + (E.comp.includes(m.id) ? ' checked' : '') + '> Comparar</label></div></article>';
+
+function pinta() {
+  const t = E.texto.trim().toLowerCase();
+  let l = C.modelos.filter(m => (!E.uso || m.uso === E.uso) && (!E.marcas.size || E.marcas.has(m.marca)) && (!E.carnets.size || E.carnets.has(m.carnet)) &&
+    C.ahora(m) <= E.max && (!E.oferta || m.oferta) && (!t || (C.MARCAS[m.marca] + ' ' + m.nombre).toLowerCase().includes(t)));
+  if (E.orden === 'asc') l = [...l].sort((a, b) => C.ahora(a) - C.ahora(b));
+  if (E.orden === 'desc') l = [...l].sort((a, b) => C.ahora(b) - C.ahora(a));
+  if (E.orden === 'nom') l = [...l].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  $('#rejilla').innerHTML = l.map(tarjeta).join('') || '<p class="nada">Ningún modelo cumple todo eso. Sube el precio o quita algún filtro.</p>';
+  $('#cuantos').textContent = l.length;
+  $('#cuantos-t').textContent = (E.uso ? C.USOS.find(u => u.id === E.uso).titulo.toLowerCase() : l.length === 1 ? 'modelo' : 'modelos') + (E.max < tope ? ' hasta ' + C.eur(E.max) : '');
+  $('#f-precio-o').textContent = E.max >= tope ? 'Sin límite' : C.eur(E.max);
+  document.querySelectorAll('[data-uso]').forEach(b => { if (b.closest('#tipos')) b.setAttribute('aria-pressed', b.dataset.uso === E.uso); });
+  const n = E.comp.length; $('#comp').hidden = !n;
+  $('#comp-t').textContent = n + ' para comparar: ' + E.comp.map(id => C.porId(id).nombre).join(', ');
+  $('#comp-ver').disabled = n < 2; $('#comp-ver').style.opacity = n < 2 ? .5 : 1;
+}
+$('#tipos').addEventListener('click', ev => { const b = ev.target.closest('button[data-uso]'); if (!b) return; E.uso = E.uso === b.dataset.uso ? '' : b.dataset.uso; pinta(); });
+$('#filtros').addEventListener('input', ev => {
+  const i = ev.target;
+  if (i.dataset.marca) E.marcas[i.checked ? 'add' : 'delete'](i.dataset.marca);
+  if (i.dataset.carnet) E.carnets[i.checked ? 'add' : 'delete'](i.dataset.carnet);
+  if (i.id === 'f-precio') E.max = +i.value;
+  if (i.id === 'f-oferta') E.oferta = i.checked;
+  if (i.id === 'f-texto') E.texto = i.value;
+  pinta();
+});
+$('#orden').addEventListener('change', ev => { E.orden = ev.target.value; pinta(); });
+$('#limpiar').addEventListener('click', () => { $('#filtros').reset(); R.value = tope; Object.assign(E, { uso: '', marcas: new Set(), carnets: new Set(), max: tope, oferta: false, texto: '' }); pinta(); });
+
+/* ---------- comparador ---------- */
+$('#rejilla').addEventListener('change', ev => {
+  const id = ev.target.dataset.comp; if (!id) return;
+  if (ev.target.checked) { if (E.comp.length >= 3) E.comp.shift(); E.comp.push(id); } else E.comp = E.comp.filter(x => x !== id);
+  pinta();
+});
+$('#comp-x').addEventListener('click', () => { E.comp = []; pinta(); });
+$('#comp-ver').addEventListener('click', () => {
+  const ms = E.comp.map(C.porId), datos = [...new Set(ms.flatMap(m => m.cifras.map(c => c[0])))];
+  const val = (m, d) => (m.cifras.find(c => c[0] === d) || [, '—'])[1];
+  const d = $('#comp-dlg');
+  d.innerHTML = '<div class="ficha__caja"><button class="ficha__cerrar" data-cerrar>Cerrar</button><h2>Comparar</h2><div class="desliza"><table class="tabla-comp"><thead><tr><th></th>' +
+    ms.map(m => '<th scope="col"><img src="' + C.src(m.foto) + '" alt=""><span class="mono">' + C.MARCAS[m.marca] + '</span><br>' + e(m.nombre) + '</th>').join('') + '</tr></thead><tbody>' +
+    '<tr><th scope="row">Precio</th>' + ms.map(m => '<td>' + C.precio(m) + '</td>').join('') + '</tr>' +
+    '<tr><th scope="row">Tipo</th>' + ms.map(m => '<td>' + e(C.usoDe(m).uno) + '</td>').join('') + '</tr>' +
+    (ms.some(m => m.carnet) ? '<tr><th scope="row">Carnet</th>' + ms.map(m => '<td>' + e(m.carnet || '—') + '</td>').join('') + '</tr>' : '') +
+    datos.map(x => '<tr><th scope="row">' + e(x) + '</th>' + ms.map(m => '<td>' + e(val(m, x)) + '</td>').join('') + '</tr>').join('') +
+    '<tr><th></th>' + ms.map(m => '<td><a href="#" data-ver="' + m.id + '" style="font-weight:600;color:var(--acento)">Ver la ficha</a></td>').join('') + '</tr></tbody></table></div></div>';
+  d.showModal();
+});
+$('#comp-dlg').addEventListener('click', ev => {
+  const d = $('#comp-dlg'), v = ev.target.closest('[data-ver]');
+  if (v) { ev.preventDefault(); d.close(); C.ficha(v.dataset.ver); }
+  else if (ev.target === d || ev.target.closest('[data-cerrar]')) d.close();
+});
+pinta();
+
+/* ---------- elige tu remolque ---------- */
+$('#usos').innerHTML = C.REMOLQUE_USOS.map(u => '<button type="button" data-rem="' + u.id + '" aria-pressed="false"><b>' + e(u.titulo) + '</b><small>' + e(u.frase) + '</small><i>' + u.fotos.length + ' fotos</i></button>').join('');
+function rem(id) {
+  const u = C.REMOLQUE_USOS.find(x => x.id === id);
+  document.querySelectorAll('[data-rem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.rem === id));
+  $('#resp').innerHTML = '<div><p class="mono">Para ' + e(u.titulo.toLowerCase()) + '</p><h3>' + e(u.tipo) + '</h3><p>' + e(u.texto) + '</p></div>' +
+    '<div class="resp__fotos">' + u.fotos.slice(0, 8).map(f => '<img loading="lazy" src="' + C.src(f) + '" alt="' + e(u.tipo) + ' en la tienda">').join('') + '</div>' +
+    '<div class="resp__pie">' + (u.marcas || []).map(m => '<a class="enlace" href="' + m.url + '" target="_blank" rel="noopener">Ver ' + e(m.nombre) + ' ↗</a>').join('') +
+    '<a class="boton boton--1" href="' + C.correoPara('Remolque: ' + u.titulo) + '">Pedir precio</a><a class="boton boton--2" href="' + C.tel + '">Llamar al ' + C.telefono + '</a></div>';
+}
+rem('caballos');
+$('#usos').addEventListener('click', ev => { const b = ev.target.closest('[data-rem]'); if (b) rem(b.dataset.rem); });
+</script>
+</body>
+</html>
