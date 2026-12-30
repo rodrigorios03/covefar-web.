@@ -3,6 +3,7 @@
 
     python3 -I tools/sincronizar.py "$PWD"                 solo mira y escribe el informe
     python3 -I tools/sincronizar.py "$PWD" --aplicar       además cambia precio y oferta en data/
+    python3 -I tools/sincronizar.py "$PWD" --enlaces       apunta en cada modelo su página en la web de la marca («web»)
 
 Es una PRUEBA: no está conectado a la publicación. Lee solo páginas públicas:
   - Polaris: las páginas de gama de polaristeruel.es (la web oficial de la tienda).
@@ -115,7 +116,7 @@ def comparar(raiz, marca, web):
     alias = ALIAS[marca]
     nuestros = {f[:-5]: json.load(open(os.path.join(d, f), encoding='utf-8'))
                 for f in sorted(os.listdir(d)) if f.endswith('.json')}
-    vistos, cambios, dudas, nuevos = set(), [], [], []
+    vistos, cambios, dudas, nuevos, enlaces = set(), [], [], [], {}
     for clave, w in web.items():
         k = alias.get(clave, clave)
         if k not in nuestros:
@@ -125,6 +126,7 @@ def comparar(raiz, marca, web):
             continue
         vistos.add(k)
         m = nuestros[k]
+        enlaces[k] = w['enlace']
         if m.get('sincronizar') is False or w['precio'] is None:
             continue
         antes = (m.get('precio'), m.get('oferta'))
@@ -137,6 +139,13 @@ def comparar(raiz, marca, web):
         (dudas if salta else cambios).append(c)
     faltan = [{'archivo': f'data/{marca}/{k}.json', 'nombre': m['nombre']}
               for k, m in nuestros.items() if k not in vistos and m.get('visible', True)]
+    if '--enlaces' in sys.argv:  # apunta en cada modelo la dirección de su página en la web de la marca
+        for k, url in enlaces.items():
+            if nuestros[k].get('web') != url:
+                nuestros[k]['web'] = url
+                with open(os.path.join(d, k + '.json'), 'w', encoding='utf-8') as f:
+                    json.dump(nuestros[k], f, ensure_ascii=False, indent=2)
+                    f.write('\n')
     return {'leidos': len(web), 'en_catalogo': len(nuestros), 'cambios': cambios, 'a_revisar': dudas,
             'nuevos_en_la_marca': nuevos, 'ya_no_salen_en_la_marca': faltan}
 

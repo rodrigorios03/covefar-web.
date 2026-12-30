@@ -220,17 +220,28 @@ def brief2(spec, keys=('Cilindrada', 'Potencia', 'Peso')):
     """Las dos cifras que se leen solas en la tarjeta (cilindrada, potencia o peso), de las mismas especificaciones de la ficha."""
     fig = dict(map(tuple, specs[spec]['f'])) if spec in specs else {}
     return [fig[k] for k in keys if k in fig and len(fig[k]) < 12][:2]
-def model(name, price_html, src, desc='', tag='', say='', spec='', off='', keys=None):
+OUT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10"/></svg>'
+WEBS = {'www.polaristeruel.es': 'Polaris Teruel', 'cfmoto.es': 'CFMOTO'}
+def web_de(m):
+    """La página del modelo en la web oficial de su marca, si está apuntada y es de una web conocida: (dirección, nombre)."""
+    u = txt(m.get('web'))
+    h = re.match(r'https://([^/]+)/', u)
+    return (u, WEBS[h.group(1)]) if h and h.group(1) in WEBS else ('', '')
+def model(name, price_html, src, desc='', tag='', say='', spec='', off='', keys=None, web=('', '')):
     """Una ficha del catálogo: al tocarla se abre grande, con la descripción, las especificaciones y los botones de contacto."""
     t = f'<span class="model__tag">{E(tag)}</span>' if tag else ''
     if off: t += f'<span class="model__off">{off}</span>'
     d = f' data-desc="{E(desc)}"' if desc else ''
     if spec: d += f' data-spec="{E(spec)}"'
+    out = ''
+    if web[0]:
+        d += f' data-web="{E(web[0])}" data-webname="{E(web[1])}"'
+        out = f'<span class="model__out">Ver en {E(web[1])}{OUT}</span>'
     two = ' · '.join(brief2(spec, keys) if keys else brief2(spec))
     k = f'<span class="model__keys">{E(two)}</span>' if two else ''
     return (f'<li><button class="model" type="button" data-model data-name="{E(say or name)}"{d}>'
             f'<span class="model__pic">{pic(src) or pic("logo.png")}{t}{GO}</span>'      # sin foto, el emblema de Covefar: la ficha necesita una imagen
-            f'<span class="model__name">{E(name)}</span>{k}<span class="model__price">{price_html}</span></button></li>')
+            f'<span class="model__name">{E(name)}</span>{k}<span class="model__price">{price_html}</span>{out}</button></li>')
 
 def group(title, text, items):
     # en ordenador los grupos cortos comparten fila: cada uno ocupa tantas columnas como modelos tiene (hasta 4)
@@ -340,7 +351,7 @@ def polaris():
         body = []
         for g, ms in por[key].items():
             if not ms: continue
-            cards = [model(m['nombre'], precio(m, 'Desde '), foto(m.get('foto')), txt(m.get('descripcion')), say='Polaris ' + m['nombre'], spec=ficha(m)) for m in ms]
+            cards = [model(m['nombre'], precio(m, 'Desde '), foto(m.get('foto')), txt(m.get('descripcion')), say='Polaris ' + m['nombre'], spec=ficha(m), web=web_de(m)) for m in ms]
             body.append(group(grupo_titulo('polaris', key, g) if g else '', T('polaris', 'gamas', key, 'grupos', g, 'texto'), cards))
         fams.append(family('p-' + key, title, kind, T('polaris', 'gamas', key, 'texto'), '\n'.join(body), pic(f'polaris/gama-{key}-2027.webp', f'Polaris {title}, modelo actual')))
     return site('polaris', 'Polaris', 'Polaris', T('polaris', 'entrada'), T('polaris', 'mas'),
@@ -353,7 +364,7 @@ def cf_card(m):
     lic = txt(m.get('carnet'))
     p, o = num(m.get('precio')), num(m.get('oferta'))
     off = f'−{eur(p - o)}' if o and o < p else ''
-    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else '', say='CFMOTO ' + m['nombre'], spec=ficha(m), off=off)
+    return model(m['nombre'], precio(m), foto(m.get('foto')), txt(m.get('descripcion')), tag=('Carnet ' + lic) if lic else '', say='CFMOTO ' + m['nombre'], spec=ficha(m), off=off, web=web_de(m))
 def cfmoto():
     fams, por = [], reparto('cfmoto', C_FAMS)
     for key, title, kind, _ in C_FAMS:
@@ -389,7 +400,6 @@ def talaria():
 rem = J('remolques')
 elige = J('elige-remolque')
 R_CATS = [(t['id'], t['titulo'], t['uno']) for t in estructura['remolques']['tipos']]
-OUT = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 2 10"/></svg>'
 def plazas_txt(n): return '1 caballo' if n == 1 else f'{n} caballos'
 def caballo(marca, m):
     """La tarjeta de un modelo de caballos: se abre como las de los demás catálogos, con sus cifras y su tabla."""
