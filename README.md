@@ -12,7 +12,7 @@ En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. P
 | En el editor | Archivo | Qué se cambia |
 |---|---|---|
 | CFMOTO, Polaris, Talaria | `data/cfmoto/*.json`, `data/polaris/*.json`, `data/talaria/*.json` (uno por modelo) | Nombre, gama, precio, oferta, foto, descripción, si se enseña, cifras y especificaciones. Añadir y borrar modelos |
-| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden |
+| Remolques | `data/remolques.json` | Las fotos de cada tipo de remolque y su orden (la primera es la del botón de «Elige tu remolque») |
 | Tienda y horario | `data/tienda.json` | Teléfono, correo, horario y el texto del apartado de la tienda |
 | Textos | `data/textos.json` | Textos de entrada, de cada gama y de cada grupo, y la nota de precios |
 
@@ -22,6 +22,17 @@ En el pie de la web hay un enlace, «Editar página», que lleva a `/editar/`. P
 - El diseño, la animación de la portada y la dirección no se tocan desde el editor.
 - `tools/montar.py` no se cae con datos raros: un modelo sin precio sale con «Consultar precio», uno sin foto sale con el emblema, y lo que no se puede pintar se salta con un `AVISO` en la salida.
 - Si alguien cambia el repositorio mientras la tienda tiene el editor abierto, el editor avisa y pide recargar en vez de pisar el cambio.
+
+## «Elige tu remolque» (30 de diciembre de 2026)
+
+El catálogo de Remolques empieza por «¿Qué vas a llevar?»: siete usos (caballos, perros, coches, carga, leña, ganado, motos y quads). Al tocar uno se queda solo su apartado, con tres cosas en que fijarse y las fotos de la tienda; «Todos» los vuelve a enseñar. Sin JavaScript se ven todos.
+
+- Los usos, sus textos, la nota del carnet y los modelos de caballos están en `data/elige-remolque.json`. Todavía no se cambian desde el editor. Las fotos de cada tipo siguen en `data/remolques.json` y sí se cambian desde el editor; la primera de cada tipo es la de su botón.
+- «Leña» es un tipo nuevo (`lena` en `data/estructura.json`), con los dos basculantes que estaban en carga.
+- Caballos enseña los modelos de las dos marcas de la tienda, con filtro por número de caballos y la ficha de cada uno (pesos y medidas): 7 de Ifor Williams (HBX403, HBX506, HBX511, HBE506, HB403, HB506, HB511) y 11 de Cheval Liberté. Sin precios. La web de cada marca es un enlace pequeño junto a su nombre: el cliente lo ve todo en Covefar.
+- Datos de Ifor Williams: tablas de iwt.co.uk (gamas HBX, HBE y HB). La alzada máxima viene en palmos (16.2hh y 17.2hh) y se ha pasado a metros (1,68 y 1,78). La carga útil es la MMA menos el peso en vacío.
+- Datos de Cheval Liberté: la página de cada modelo en cheval-liberte.com/es. No se han puesto Gold Marathon, Maxi 3 Living, Islandic ni la Touring XL de doble puerta.
+- Fotos: las oficiales de cada marca, en `img/remolques/iw-*.webp` y `cl-*.webp`, con el enlace original en `origen`. Las de Cheval Liberté son la miniatura recortada de cada modelo. Ifor Williams solo publica fotos de estudio por gama y color, no por tamaño: los tres HBX, el HBE y los tres HB llevan la de su gama en colores distintos. Vienen sobre blanco (`fondo_blanco`) y se posan sobre la tarjeta con `mix-blend-mode`.
 
 ## Cómo se publica
 
